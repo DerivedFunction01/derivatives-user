@@ -131,16 +131,43 @@ def _document_text(url: str) -> str:
     return _get(url).decode("utf-8", errors="replace")
 
 
+def _detail_entry(entry: dict) -> dict | None:
+    """Normalize one filing-detail entry to {name, type, size,
+    url}, or None where the entry names no document. A data-files
+    entry may arrive wrapped, its real entry nested under a
+    single file key; the entry is the file object, wrapped or
+    not. An entry's name stands in its doc field where present,
+    else in the final segment of its doc-href's path; an entry
+    carrying neither — a pointer at the Archives directory
+    itself — names no document and is passed over."""
+    if isinstance(entry.get("file"), dict):
+        entry = entry["file"]
+    name = entry.get("doc")
+    if not name:
+        href = str(entry.get("doc-href", ""))
+        name = href.rsplit("/", 1)[-1] if href else ""
+    if not name:
+        return None
+    return {
+        "name": str(name),
+        "type": str(entry.get("type", "")),
+        "size": entry.get("size"),
+        "url": str(entry["doc-href"]),
+    }
+
+
 def _index_items(index: dict, base: str) -> list[dict]:
     """Normalize an Archives -index.json payload to the candidate
     items the document selection reads — {name, type, size, url} —
     from whichever response shape the payload carries. The
     filing-detail shape names its files under filingDocs (the
     format-files group, then the data-files group), each entry
-    carrying its document name as doc and its own absolute
-    Archives URL as doc-href; the classic shape names them under
-    directory.item, each fetched under the filing's Archives
-    base. A payload carrying neither shape is refused by name."""
+    carrying its own absolute Archives URL as doc-href and its
+    document name as doc or in the doc-href's path alone; the
+    classic shape names them under directory.item, each fetched
+    under the filing's Archives base. A payload carrying neither
+    shape is refused by name, as is a filing-detail payload whose
+    entries name no document at all."""
     if "directory" in index:
         return [
             {
@@ -156,14 +183,15 @@ def _index_items(index: dict, base: str) -> list[dict]:
         docs = index["filingDocs"]
         for group in ("format-files", "data-files"):
             for entry in docs.get(group, {}).get("files", []):
-                items.append(
-                    {
-                        "name": str(entry["doc"]),
-                        "type": str(entry.get("type", "")),
-                        "size": entry.get("size"),
-                        "url": str(entry["doc-href"]),
-                    }
-                )
+                item = _detail_entry(entry)
+                if item is not None:
+                    items.append(item)
+        if not items:
+            raise RuntimeError(
+                "the filing-detail shape names no file entry: every "
+                "entry carries neither a doc name nor a doc-href "
+                "ending in one"
+            )
         return items
     raise RuntimeError(
         "the Archives index payload carries neither the filing-detail "

@@ -576,6 +576,10 @@ FIXTURE_FETCH_TEXTS = {
     "fds.txt": "Fixture financial data schedule text.",
     "0001000002-19-000004.txt": "Fixture complete submission text.",
     "0001000002-19-000004.zip": "Fixture submission archive bytes.",
+    "variant-primary.htm": "Fixture variant primary document text.",
+    "variant-ex13.htm": "Fixture variant EX-13 exhibit text.",
+    "variant-ex13-data.htm": "Fixture variant data-group EX-13 exhibit text.",
+    "variant-data.xml": "Fixture variant financial data text.",
 }
 
 # One candidate set in the filing-detail shape's field form: the
@@ -611,15 +615,102 @@ FIXTURE_FETCH_SPECIMEN_FILES = [
 ]
 
 
+FIXTURE_FETCH_VARIANT_FILING = {
+    "key": "1000003_2020",
+    "accession": "0001000003-20-000007",
+    "cik": "1000003",
+}
+
+# The second filing-detail variant's forms, under fictional
+# names: a doc-less format entry whose name stands only in its
+# doc-href's path (the largest primary candidate, so the
+# href-named document is the selected primary); a directory
+# pointer entry carrying neither a doc nor a doc-href ending in
+# a name, passed over; and data-files entries wrapped under a
+# single file key, the wrapped EX-13 the largest exhibit, so
+# the unwrapped entry is the selected exhibit.
+FIXTURE_FETCH_VARIANT_FILES = [
+    (
+        "format-files",
+        {
+            "seq": 1,
+            "type": "10-K",
+            "size": 6000,
+            "desc": "Annual report",
+            "doc-href": (
+                "https://www.sec.gov/Archives/edgar/data/0001000003/"
+                "000100000320000007/variant-primary.htm"
+            ),
+        },
+    ),
+    ("format-files", {"seq": 2, "type": "EX-13", "doc": "variant-ex13.htm", "size": 1100}),
+    (
+        "format-files",
+        {
+            "seq": 3,
+            "type": "",
+            "size": 100,
+            "desc": "Archives directory",
+            "doc-href": "https://www.sec.gov/Archives/edgar/data/0001000003/",
+        },
+    ),
+    (
+        "data-files",
+        {"file": {"seq": 1, "type": "EX-101.INS", "doc": "variant-data.xml", "size": 2000}},
+    ),
+    (
+        "data-files",
+        {"file": {"seq": 2, "type": "EX-13", "doc": "variant-ex13-data.htm", "size": 1700}},
+    ),
+]
+
+# Every entry defeats both name routes — no doc field, and no
+# doc-href ending in a name — so the payload names no file
+# entry at all: the trigger of the filing-detail refusal by
+# name, distinct from a payload in neither shape.
+FIXTURE_FETCH_NAMELESS_FILES = [
+    (
+        "format-files",
+        {
+            "seq": 1,
+            "type": "",
+            "size": 100,
+            "doc-href": "https://www.sec.gov/Archives/edgar/data/0001000003/",
+        },
+    ),
+    (
+        "data-files",
+        {
+            "file": {
+                "seq": 1,
+                "type": "EX-101.INS",
+                "size": 50,
+                "doc-href": (
+                    "https://www.sec.gov/Archives/edgar/data/0001000003/"
+                    "000100000320000007/"
+                ),
+            }
+        },
+    ),
+]
+
+
 def _fixture_detail_payload(filing, grouped_files):
     compact = filing["accession"].replace("-", "")
     groups = {}
     for group, entry in grouped_files:
         entry = dict(entry)
-        entry["doc-href"] = (
-            f"https://www.sec.gov/Archives/edgar/data/"
-            f"{int(filing['cik']):010d}/{compact}/{entry['doc']}"
-        )
+        wrapped = isinstance(entry.get("file"), dict)
+        inner = dict(entry["file"]) if wrapped else entry
+        if "doc-href" not in inner:
+            inner["doc-href"] = (
+                f"https://www.sec.gov/Archives/edgar/data/"
+                f"{int(filing['cik']):010d}/{compact}/{inner['doc']}"
+            )
+        if wrapped:
+            entry["file"] = inner
+        else:
+            entry = inner
         groups.setdefault(group, []).append(entry)
     return {
         "filingInfo": {"type": "10-K", "accno": filing["accession"]},
@@ -677,8 +768,13 @@ def check_index_fetch_shapes() -> list[str]:
     the EX-13 exhibit) is the same selection over either shape's
     candidates, each document fetched at its own URL: the entry's
     doc-href verbatim on the detail shape, the Archives base plus
-    name on the directory shape. A payload in neither shape is
-    refused by name."""
+    name on the directory shape. The detail shape's variant forms
+    stand in the same normalization: a data-files entry wrapped
+    under a single file key is the entry itself, and an entry
+    with no doc field is named by the final segment of its
+    doc-href's path, an entry carrying neither passed over. A
+    payload in neither shape is refused by name, as is a detail
+    payload whose entries name no document at all."""
     problems = []
     root = str(HOME.parent)
     if root not in sys.path:
@@ -737,12 +833,47 @@ def check_index_fetch_shapes() -> list[str]:
             "complete submission text file as its primary"
         )
 
+    variant = _fixture_detail_payload(
+        FIXTURE_FETCH_VARIANT_FILING, FIXTURE_FETCH_VARIANT_FILES
+    )
+    variant_documents, variant_requested = _fetch_with_payload(
+        build_run_module, FIXTURE_FETCH_VARIANT_FILING, variant
+    )
+    variant_selected = [(d["role"], d["name"]) for d in variant_documents]
+    if variant_selected != [
+        ("primary", "variant-primary.htm"),
+        ("ex13", "variant-ex13-data.htm"),
+    ]:
+        problems.append(
+            f"the variant shape selects {variant_selected}, not the "
+            "doc-href-named primary and the unwrapped data-group EX-13"
+        )
+    for document in variant_documents:
+        if document["text"] != FIXTURE_FETCH_TEXTS[document["name"]]:
+            problems.append(
+                f"{document['name']}: the fetched text is not its own"
+            )
+    if "https://www.sec.gov/Archives/edgar/data/0001000003/" in variant_requested:
+        problems.append("the directory pointer entry is fetched as a document")
+
     try:
         _fetch_with_payload(build_run_module, FIXTURE_FETCH_FILING, {})
         problems.append("a payload in neither shape is not refused")
     except RuntimeError as exc:
         if "neither" not in str(exc):
             problems.append(f"the shapeless payload's refusal is unnamed: {exc}")
+    try:
+        _fetch_with_payload(
+            build_run_module,
+            FIXTURE_FETCH_VARIANT_FILING,
+            _fixture_detail_payload(
+                FIXTURE_FETCH_VARIANT_FILING, FIXTURE_FETCH_NAMELESS_FILES
+            ),
+        )
+        problems.append("a detail payload naming no file entry is not refused")
+    except RuntimeError as exc:
+        if "names no file entry" not in str(exc):
+            problems.append(f"the nameless payload's refusal is unnamed: {exc}")
     try:
         _fetch_with_payload(
             build_run_module,
