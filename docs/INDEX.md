@@ -26,6 +26,13 @@ in the tree; they stand in the preservation archive outside it.
   program's frames, each listed once at its strongest measured face;
   the live open-items register (§8), the reconciliation face (§9), and
   the binding query procedure (§11).
+- [ITERATION.md](ITERATION.md): the round checklist — what one
+  iteration of the classifier programme must contain, in checkable
+  items: the base and change set stated, status changes priced on
+  materialized faces under Rule 19 in full form, carried blocks
+  declared, headline deltas decomposed in the round, the ledger
+  row's pre-check, the gate and export, the forced gate every
+  fourth round, and the closing wrong-against-correct pass.
 - [SUPPLY-SPEC.md](SUPPLY-SPEC.md): the supply spec — the combined
   goal for processed filings into gold: the CSV strategy's draw form,
   the drain pool's stocking discipline, the conditions that close the

@@ -1,0 +1,80 @@
+# Iteration: the round checklist
+
+The contract for one iteration of the classifier programme.
+A round ships when every item below is met, or is named as
+missed with its reason and its cure in the round's own record
+under item 12. A round record cites items by number. The bar
+throughout is the standing bar: precision and recall at or
+above 0.90 on the drawn face, evaluated under
+classifier/RULES.md.
+
+## Round construction
+
+1. **Base stated.** The round's face names its parent commit
+   and the branch of record, refs/heads/master. Evidence: the
+   parent commit and branch named in the round's record and
+   in its ledger row.
+2. **Change set enumerated before pricing.** Every file the
+   round touches is listed before any price is struck, by
+   class: form record, leaf, wiring, machinery, docs, ledger.
+   Evidence: the enumeration in the round's record.
+3. **Status changes priced on materialized faces.** Every
+   status change carries its materialized per-form face in
+   the row: p, dev_p, oos_p, tp, fp. A promotion or demotion
+   with no materialized face does not ship.
+4. **Rule 19 in full form.** Rule 19 is evaluated in full
+   form, DEV and OOS each at the bar, for every status
+   change. Where an at-bar condition stands on a form, the
+   condition is answered on its own terms, in the round that
+   claims against it.
+5. **Carried blocks declared.** Every carried block is
+   declared on the row's face, naming the source row it
+   carries from. Prices, controls, buckets, shadow: each is
+   either fresh, with its run named, or declared carried. An
+   undeclared carry is a defect on detection.
+6. **Headline deltas decomposed in the same round.** Any
+   headline delta beyond noise, precision or recall moving
+   0.01 or more, or any decided-face flip class, ships with
+   its decomposition into legs in the same round: guard,
+   table, basis, and demotion legs separated, each priced.
+7. **Controls fresh or declared.** Controls are recomputed,
+   or declared carried under item 5. A controls block
+   value-identical to an earlier row's, without declaration,
+   fails the round's own check.
+
+## Ledger row form
+
+The row author's pre-check, on the cured validator's
+grounds:
+
+8. **Row form complete.** frame.counts and frame.selection
+   are present; dispositions is a list; fp_buckets is a
+   named-bucket dict whose sum reconciles to the prices
+   total it claims. No measured face is replaced by a
+   carried total inside a repair.
+
+## Gate and export
+
+9. **Gate clean.** check.py is clean and the seam tests run,
+   with results stated in the round's record. A red is cured
+   by whoever owns its origin, never skipped.
+10. **Export from the branch of record.** The bundle is
+    exported from refs/heads/master, with its sha256
+    manifest. The drop statement names what changed, what
+    was priced, what carries and from where, and the next
+    forced gate.
+11. **Forced gate every fourth round.** A full live reprice
+    on the whole frame: controls recomputed, and the
+    interval's headline movement decomposed under item 6.
+
+## Self-audit
+
+12. **Wrong against correct, in the round's own record.**
+    The round closes with a pass against this checklist:
+    each item marked met, or missed with the reason and the
+    cure, written into the round's own record at the close,
+    not reconstructed later.
+
+Amendments to this checklist land as gated packets under
+the repo's landing discipline, like any change to the
+standing documents.
