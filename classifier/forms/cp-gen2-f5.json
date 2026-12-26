@@ -11,7 +11,45 @@
   "state_claim": "EXPLICIT_NONE",
   "pattern": {
     "form": "looked-and-absent non-use (NU-0)",
-    "content": "no_position arm; realized all cells"
+    "content": "no_position arm; realized all cells",
+    "leaf": {
+      "legs": [],
+      "or_series": [
+        "did not have any commodity derivative",
+        "did not have any commodity derivatives",
+        "had no commodity derivative",
+        "had no commodity derivatives",
+        "no outstanding commodity derivative",
+        "no outstanding commodity derivatives",
+        "not a party to any commodity derivative",
+        "not party to any commodity derivative"
+      ],
+      "sentence": {},
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "except"
+            }
+          ],
+          "or_series": [
+            "commodity"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "other than"
+            }
+          ],
+          "or_series": [
+            "commodity"
+          ],
+          "scope": "sentence"
+        }
+      ]
+    }
   },
   "tags": [
     {
@@ -26,7 +64,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 family F5 (census/generator2-coverage.md §3)",
+  "source": "generator2 family F5 (census/generator2-coverage.md §3); leaf bound in fork round-075-pareto-frontier-gen2f5-quant-cue (fork tip 89dcb63; or_series of 8 non-use phrases with except / other-than sentence-scope negations; the row's gen2_f5_impact block reads neg_gold_hits 5 / pos_gold_hits 4 for this form, fork frame n=8,330; unpriced on our frame at binding -- per-leaf bleed pricing on our frame is the candidacy evidence)",
   "price": {},
   "status": "loose",
   "caveats": [

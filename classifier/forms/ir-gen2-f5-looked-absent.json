@@ -11,7 +11,45 @@
  "state_claim": "EXPLICIT_NONE",
  "pattern": {
   "form": "looked-and-absent (NU-0)",
-  "content": "no_position arm: the filing was looked at and no interest-rate position is present"
+  "content": "no_position arm: the filing was looked at and no interest-rate position is present",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "did not have any interest rate swap",
+    "did not have any interest rate swaps",
+    "had no interest rate swap",
+    "had no interest rate swaps",
+    "no outstanding interest rate swap",
+    "no outstanding interest rate derivative",
+    "not a party to any interest rate swap",
+    "not party to any interest rate derivative"
+   ],
+   "sentence": {},
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "except"
+      }
+     ],
+     "or_series": [
+      "interest rate"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "other than"
+      }
+     ],
+     "or_series": [
+      "interest rate"
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -30,7 +68,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF5 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF5 (census/generator2-coverage.md §3); leaf bound in fork round-075-pareto-frontier-gen2f5-quant-cue (fork tip 89dcb63; or_series of 8 non-use phrases with except / other-than sentence-scope negations; the row's gen2_f5_impact block reads neg_gold_hits 38 / pos_gold_hits 31 for this form, fork frame n=8,330; unpriced on our frame at binding -- per-leaf bleed pricing on our frame is the candidacy evidence)",
  "price": {},
  "status": "loose",
  "caveats": [
