@@ -14,8 +14,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 try:
     import duckdb as _duckdb  # type: ignore[import-not-found]
@@ -52,6 +53,94 @@ def _sql_quote_path(path: Path | str) -> str:
     return "'" + str(path).replace("'", "''") + "'"
 
 
+def _canonicalize_case_variant_keys(
+    obj: Any,
+    path: Tuple[str, ...],
+    seen_case: Dict[Tuple[str, ...], str],
+    collisions: List[str],
+) -> Any:
+    """Normalize cross-row case-variant JSON object keys without dropping data.
+
+    DuckDB's JSON struct auto-detector treats field names case-insensitively.
+    When two JSONL rows emit e.g. ``explicit_none_bound`` and
+    ``EXPLICIT_NONE_bound`` at the same nested dict path, ``read_json_auto``
+    raises ``NotImplementedException: Duplicate name ...``. This helper maps
+    later cross-row variants to the first-seen casing at that path, and
+    disambiguates same-object case collisions with a deterministic suffix.
+    """
+    if isinstance(obj, dict):
+        out: Dict[str, Any] = {}
+        used_lower: Dict[str, str] = {}
+        for raw_key, val in obj.items():
+            key_str = str(raw_key)
+            key_low = key_str.lower()
+            slot = path + (key_low,)
+            canon = seen_case.get(slot)
+            if canon is None:
+                seen_case[slot] = key_str
+                target = key_str
+            else:
+                if canon != key_str:
+                    collisions.append(".".join(path + (key_str,)) + "->" + canon)
+                target = canon
+            if key_low in used_lower:
+                idx = 2
+                while f"{target}_case{idx}".lower() in used_lower:
+                    idx += 1
+                target = f"{target}_case{idx}"
+                collisions.append(".".join(path + (key_str,)) + "->" + target)
+            used_lower[target.lower()] = target
+            out[target] = _canonicalize_case_variant_keys(
+                val, slot, seen_case, collisions
+            )
+        return out
+    if isinstance(obj, list):
+        return [
+            _canonicalize_case_variant_keys(item, path + ("[]",), seen_case, collisions)
+            for item in obj
+        ]
+    return obj
+
+
+def _load_jsonl_relation(conn: Any, jsonl_path: Path | str) -> List[str]:
+    """Expose a JSONL file as ``data`` in DuckDB, handling case-variant keys."""
+    quoted = _sql_quote_path(jsonl_path)
+    try:
+        conn.execute(
+            f"CREATE VIEW data AS SELECT * FROM read_json_auto({quoted}, format='newline_delimited')"
+        )
+        return []
+    except Exception as exc:
+        msg = str(exc)
+        if "Duplicate name" not in msg or "struct auto-detected" not in msg:
+            raise
+
+    seen_case: Dict[Tuple[str, ...], str] = {}
+    collisions: List[str] = []
+    src = Path(jsonl_path)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        norm_path = Path(tmpdir) / "normalized.jsonl"
+        with src.open("r", encoding="utf-8") as fin, norm_path.open(
+            "w", encoding="utf-8"
+        ) as fout:
+            for line in fin:
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                parsed = json.loads(stripped)
+                norm_obj = _canonicalize_case_variant_keys(
+                    parsed, (), seen_case, collisions
+                )
+                fout.write(
+                    json.dumps(norm_obj, sort_keys=True, separators=(",", ":")) + "\n"
+                )
+        conn.execute(
+            "CREATE TABLE data AS SELECT * FROM read_json_auto("
+            f"{_sql_quote_path(norm_path)}, format='newline_delimited')"
+        )
+    return sorted(set(collisions))
+
+
 def query_parquet(
     parquet_path: Path | str,
     sql: str = "SELECT * FROM data",
@@ -82,10 +171,7 @@ def query_jsonl(
     ddb = _require_duckdb()
     conn = ddb.connect(database=":memory:")
     try:
-        conn.execute(
-            "CREATE VIEW data AS SELECT * FROM read_json_auto("
-            f"{_sql_quote_path(jsonl_path)}, format='newline_delimited')"
-        )
+        _load_jsonl_relation(conn, jsonl_path)
         stmt = sql.strip().rstrip(";")
         if limit is not None:
             stmt = f"SELECT * FROM ({stmt}) AS _q LIMIT {int(limit)}"
@@ -121,20 +207,20 @@ def summarize_ledger_jsonl(
     ddb = _require_duckdb()
     conn = ddb.connect(database=":memory:")
     try:
-        quoted = _sql_quote_path(jsonl_path)
-        conn.execute(
-            f"CREATE VIEW data AS SELECT * FROM read_json_auto({quoted}, format='newline_delimited')"
-        )
+        normalized = _load_jsonl_relation(conn, jsonl_path)
         row_count = int(conn.execute("SELECT COUNT(*) FROM data").fetchone()[0])
         round_rows = conn.execute("SELECT round_id FROM data ORDER BY round_id").fetchall()
         round_ids = [str(r[0]) for r in round_rows]
         schema_rows = conn.execute("DESCRIBE data").fetchall()
-        return {
+        summary: Dict[str, Any] = {
             "path": str(jsonl_path),
             "row_count": row_count,
             "round_ids": round_ids,
             "columns": [str(r[0]) for r in schema_rows],
         }
+        if normalized:
+            summary["case_variant_keys_normalized"] = normalized
+        return summary
     finally:
         conn.close()
 
