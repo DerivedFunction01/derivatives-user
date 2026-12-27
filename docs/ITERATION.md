@@ -75,6 +75,52 @@ grounds:
     cure, written into the round's own record at the close,
     not reconstructed later.
 
+## Loop conviction
+
+The loop convicts what it has not worked. The conviction
+classes and their detection rules stand in
+docs/LOOP-SPEC.md; the checker is the `loop-convictions`
+leg of the check entry, and its findings on the standing
+registers are the loop's work list.
+
+16. **Unpriced without a surface convicts.** Every unpriced
+    item on a standing register names its deciding surface
+    or its missing act in its record. An item the checker
+    names under `unpriced-no-surface` is priced, or its
+    record is amended to name the surface, in the round that
+    touches its register. Evidence: the checker's output for
+    the round's registers.
+17. **Exhaustion without combination pricing convicts.** An
+    exhaustion claim stands only with a combination price
+    behind it or in rule 26's re-entry form: re-entered
+    loose and priced in combination, or carried explicitly
+    as unpriced with its missing act named. Evidence: the
+    combination price, or the re-entry entry in the item's
+    record.
+18. **A disposition without a test convicts.** Every
+    disposition carries a test or a specimen behind it: a
+    measured face, a payload, an evidence record. A
+    disposition the checker names under
+    `disposition-without-test` gains its evidence or is
+    withdrawn in the round that carries it. Evidence: the
+    face, payload, or evidence entry on the disposition.
+19. **Write-off only after tightening and combining stand
+    recorded.** A write-off, discard, or (D) disposition
+    stands only with its combination and tightening
+    attempts recorded, or a standing ruling cited. A
+    write-off the checker names under
+    `writeoff-without-attempt` gains its record or its
+    ruling citation, or returns to the priced pool.
+    Evidence: the attempt record or the ruling citation in
+    the item's register entry.
+20. **Feature combination is considered before any
+    discard.** Before an item is discarded, the round's
+    record names the combination forms it was considered
+    under — conjunctions, context gates, class and era
+    scoping — and their prices or the reason each does not
+    apply. Evidence: the combination consideration in the
+    round's record, beside the discard it precedes.
+
 ## Steering
 
 The dispositions the reconciliation side applies to round
