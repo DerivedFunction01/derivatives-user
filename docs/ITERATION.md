@@ -75,6 +75,41 @@ grounds:
     cure, written into the round's own record at the close,
     not reconstructed later.
 
+## Steering
+
+The dispositions the reconciliation side applies to round
+families, stated so a round's author can price them before
+the round ships. A disposition is a standing reading of a
+family's returns on the reconciled record, not a bar on
+shipping: a round in a verdicted family still ships, still
+validates, and still appends; what the disposition governs
+is what the round's evidence can move on this side.
+
+13. **The voting and filter family stands verdicted
+    diminishing.** Quorum tiers, the multiplicity path,
+    Guard-6 membership expansions, and occurrence counting
+    as a decision input reconcile as ledger records, their
+    prices held, unless the round carries a full-frame
+    (n=8,330) face. A partial-span face does not steer an
+    adoption, a promotion, or a disposition change on this
+    side, whatever it shows on its span.
+14. **Single-constant lowerings are the named tail of that
+    family.** A round whose change set is a threshold value
+    and its comment, in a mechanism already verdicted,
+    inherits the family's disposition entire; its span face
+    is recorded, not acted on.
+15. **What changes a disposition.** Two classes of evidence:
+    a full-frame re-price under item 11, on the whole frame
+    with controls recomputed; and feature- or coverage-side
+    work, new evidence entering the decision rather than a
+    re-weighting of evidence already counted. The standing
+    specimen of the second class: in the owner-commissioned
+    era-by-class model test over the counts face, EQ was the
+    weakest class in every configuration, and the unseen
+    tranche stands outside the counted frame entire —
+    coverage the voting family cannot reach, priced by
+    neither a span face nor a threshold.
+
 Amendments to this checklist land as gated packets under
 the repo's landing discipline, like any change to the
 standing documents.
