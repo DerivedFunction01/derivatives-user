@@ -30,6 +30,8 @@ from classifier.check import (  # noqa: E402
     FIXTURE_FETCH_TEXTS,
     FIXTURE_FETCH_VARIANT_FILING,
     FIXTURE_FETCH_VARIANT_FILES,
+)
+from classifier.check_fetch_shapes import (  # noqa: E402
     _fetch_with_payload,
     _fixture_detail_payload,
     _fixture_directory_payload,
