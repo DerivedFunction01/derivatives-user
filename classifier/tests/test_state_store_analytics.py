@@ -216,7 +216,8 @@ def test_sqlite_concurrent_writers_wal() -> None:
 def test_cli_status_and_export_jsonl() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         db_path = Path(tmp) / "cli.db"
-        ledger = Path("classifier/rounds/ledger.jsonl")
+        repo_root = Path(__file__).resolve().parents[2]
+        ledger = repo_root / "classifier" / "rounds" / "ledger.jsonl"
         assert ledger.is_file()
         assert verify_ledger_export(ledger) == []
         rc = state_store_main(["--db", str(db_path), "--import-jsonl", str(ledger)])
@@ -236,7 +237,8 @@ def test_duckdb_readonly_analytics_smoke() -> None:
     ver = duckdb_version()
     assert ver is not None and len(ver) > 0
 
-    ledger = Path("classifier/rounds/ledger.jsonl")
+    repo_root = Path(__file__).resolve().parents[2]
+    ledger = repo_root / "classifier" / "rounds" / "ledger.jsonl"
     summary = summarize_ledger_jsonl(ledger)
     assert summary["row_count"] >= 19
     assert "round_id" in summary["columns"]
@@ -249,7 +251,7 @@ def test_duckdb_readonly_analytics_smoke() -> None:
     assert len(rows) == 3
 
     # Parquet smoke check against a real repo parquet shard when present.
-    pq_candidates = sorted(Path(".").rglob("*.parquet"))
+    pq_candidates = sorted(repo_root.rglob("*.parquet"))
     if pq_candidates:
         pq = pq_candidates[0]
         pq_sum = summarize_parquet(pq)
