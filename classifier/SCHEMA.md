@@ -307,9 +307,14 @@ per round, appended by the round itself. A round's entry carries:
   entry's `round_id`, standing at the entry's top level, with
   `carry_reason` stating why the prices stand carried and
   `prices_sha256` carrying the canonical digest of the prices
-  block. An entry from r87 onward whose prices duplicate a
-  prior entry's without this declaration does not stand, and
-  a declaration naming no standing prior round does not
+  block. The declaration stands under its own name or under
+  either accepted spelling of it — `carried_metrics_from`,
+  `carried_prices_from` — each standing at the entry's top
+  level and naming the same prior entry's `round_id` under
+  the same semantics; no other key is a spelling of it. An
+  entry from r87 onward whose prices duplicate a prior
+  entry's without this declaration does not stand, and a
+  declaration naming no standing prior round does not
   stand: the validator (`classifier/rounds_ledger.py`,
   `validate_proof_of_work`) enforces the declaration inside
   `validate_ledger_file` and `append_entry`, from r87 onward

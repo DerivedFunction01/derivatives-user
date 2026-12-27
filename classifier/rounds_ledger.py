@@ -589,11 +589,16 @@ def validate_proof_of_work(
     if isinstance(prices, dict) and prices:
         p_hash = prices_sha256(prices)
         if p_hash in prior_prices_hashes:
-            carried = entry.get("carried_from")
+            carried = (
+                entry.get("carried_from")
+                or entry.get("carried_metrics_from")
+                or entry.get("carried_prices_from")
+            )
             if not (isinstance(carried, str) and carried and carried in prior_round_ids):
                 problems.append(
                     f"GAP-001: prices block duplicates {prior_prices_hashes[p_hash]} "
-                    f"(sha256={p_hash[:12]}) without valid carried_from declaration"
+                    f"(sha256={p_hash[:12]}) without valid carried_from declaration "
+                    f"(carried_from/carried_metrics_from/carried_prices_from)"
                 )
 
     # GAP-002: zero-FN placeholder ban at docs >= 5000

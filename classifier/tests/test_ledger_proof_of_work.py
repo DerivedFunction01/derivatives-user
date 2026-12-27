@@ -96,3 +96,19 @@ def test_historical_rounds_before_r87_exempt() -> None:
     }
     probs = validate_proof_of_work(entry, {}, {"r83-dup": "r83"}, {"r83"})
     assert probs == [], probs
+
+
+def test_gap001_accepts_origin_carry_aliases() -> None:
+    prices = _sample_prices()
+    h = prices_sha256(prices)
+    for alias in ("carried_metrics_from", "carried_prices_from"):
+        entry = {
+            "round_id": "r88",
+            "run_id": f"r88-alias-{alias}",
+            "parent_commit": "fd9699ac69074c3c2d556f1e1dc9c451ad949d65",
+            alias: "r85",
+            "frame": {"run_id": f"r88-alias-{alias}", "n_filings": 8293},
+            "prices": prices,
+        }
+        probs = validate_proof_of_work(entry, {h: "r85"}, {"r85-run": "r85"}, {"r85"})
+        assert probs == [], (alias, probs)
