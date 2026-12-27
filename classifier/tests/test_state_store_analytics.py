@@ -23,8 +23,8 @@ from classifier.analytics_duckdb import (
 from classifier.state_store import (
     StateStore,
     _main as state_store_main,
-    verify_ledger_export,
 )
+from classifier.state_verify import verify_ledger_export
 
 
 def test_sqlite_wal_pragmas_and_status() -> None:

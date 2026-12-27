@@ -726,7 +726,7 @@ def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
         raise ValueError("invalid round ledger proof-of-work: " + "; ".join(pow_problems))
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
-        # The canonical line form is state_store.verify_ledger_export's
+        # The canonical line form is state_verify.verify_ledger_export's
         # definition (sorted keys, compact separators); the writer
         # writes that form so an append stands canonical by
         # construction, not by a later re-export.

@@ -174,7 +174,7 @@ def test_append_writes_canonical_line(tmp_path=None):
     import tempfile
 
     from classifier.rounds_ledger import DEFAULT_LEDGER_PATH
-    from classifier.state_store import verify_ledger_export
+    from classifier.state_verify import verify_ledger_export
 
     priced = price_round(DECISIONS, GOLD)
     entry = dict(_entry(priced), round_id="fixture-round-canonical")
