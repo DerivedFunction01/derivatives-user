@@ -527,14 +527,120 @@ def validate_entry(entry: dict) -> list[str]:
     return problems
 
 
+POW_ENFORCE_FROM_ROUND = 87
+
+
+def _round_number(round_id: object) -> int | None:
+    if not isinstance(round_id, str) or not round_id.startswith("r"):
+        return None
+    tail = round_id[1:]
+    return int(tail) if tail.isdigit() else None
+
+
+def prices_sha256(prices: object) -> str:
+    """Canonical SHA-256 digest of a ledger entry's prices block."""
+    payload = json.dumps(prices, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _prices_split_totals(prices: object) -> tuple[int, int, int, int]:
+    """Return (dev_cells, oos_cells, total_tp_fp, total_fn) across prices."""
+    dev_cells = 0
+    oos_cells = 0
+    total_tp_fp = 0
+    total_fn = 0
+    if not isinstance(prices, dict):
+        return dev_cells, oos_cells, total_tp_fp, total_fn
+    for eras in prices.values():
+        if not isinstance(eras, dict):
+            continue
+        for splits in eras.values():
+            if not isinstance(splits, dict):
+                continue
+            for split_name, cell in splits.items():
+                if not isinstance(cell, dict):
+                    continue
+                tp = int(cell.get("tp") or 0)
+                fp = int(cell.get("fp") or 0)
+                fn = int(cell.get("fn") or 0)
+                total_tp_fp += tp + fp
+                total_fn += fn
+                if split_name == "dev":
+                    dev_cells += tp + fp + fn
+                elif split_name == "oos":
+                    oos_cells += tp + fp + fn
+    return dev_cells, oos_cells, total_tp_fp, total_fn
+
+
+def validate_proof_of_work(
+    entry: dict,
+    prior_prices_hashes: dict[str, str],
+    prior_run_ids: dict[str, str],
+    prior_round_ids: set[str],
+) -> list[str]:
+    """Forward-only proof-of-work checks (GAP-001..GAP-004) for r87+."""
+    problems: list[str] = []
+    rnum = _round_number(entry.get("round_id"))
+    if rnum is None or rnum < POW_ENFORCE_FROM_ROUND:
+        return problems
+
+    # GAP-001: undeclared duplicate prices block
+    prices = entry.get("prices")
+    if isinstance(prices, dict) and prices:
+        p_hash = prices_sha256(prices)
+        if p_hash in prior_prices_hashes:
+            carried = entry.get("carried_from")
+            if not (isinstance(carried, str) and carried and carried in prior_round_ids):
+                problems.append(
+                    f"GAP-001: prices block duplicates {prior_prices_hashes[p_hash]} "
+                    f"(sha256={p_hash[:12]}) without valid carried_from declaration"
+                )
+
+    # GAP-002: zero-FN placeholder ban at docs >= 5000
+    dev_cells, oos_cells, total_tp_fp, total_fn = _prices_split_totals(prices)
+    frame = entry.get("frame") if isinstance(entry.get("frame"), dict) else {}
+    n_filings = int(frame.get("n_filings") or 0)
+    if n_filings >= 5000 and total_tp_fp > 0 and total_fn == 0:
+        if not entry.get("placeholder_exempt"):
+            problems.append(
+                f"GAP-002: zero-FN placeholder detected at n_filings={n_filings} "
+                f"(tp+fp={total_tp_fp}, fn=0) without placeholder_exempt"
+            )
+
+    # GAP-003: non-empty DEV/OOS splits when prices populated
+    if total_tp_fp + total_fn > 0:
+        if dev_cells == 0 or oos_cells == 0:
+            problems.append(
+                f"GAP-003: empty split detected in prices (dev={dev_cells}, oos={oos_cells})"
+            )
+
+    # GAP-004: non-empty parent_commit and unique run_id
+    parent_commit = entry.get("parent_commit")
+    if not (isinstance(parent_commit, str) and len(parent_commit) >= 7):
+        problems.append("GAP-004: parent_commit must be a non-empty commit SHA string")
+    run_id = entry.get("run_id") or frame.get("run_id")
+    if not (isinstance(run_id, str) and run_id):
+        problems.append("GAP-004: run_id must be a non-empty string")
+    elif run_id in prior_run_ids:
+        problems.append(
+            f"GAP-004: duplicate run_id: {run_id} (first stands at {prior_run_ids[run_id]})"
+        )
+
+    return problems
+
+
 def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
     """Validate every non-empty line of the ledger at path. A
     round_id standing on more than one line is a problem by name:
-    round identity is unique over the whole ledger."""
+    round identity is unique over the whole ledger. For r87+,
+    forward-only proof-of-work checks (GAP-001..GAP-004) also run."""
     if not path.is_file():
         return [f"missing rounds ledger: {path.name}"]
     problems: list[str] = []
     seen: dict[str, int] = {}
+    prior_prices_hashes: dict[str, str] = {}
+    prior_run_ids: dict[str, str] = {}
+    prior_round_ids: set[str] = set()
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not raw.strip():
             continue
@@ -547,6 +653,10 @@ def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
             problems.append(f"line {lineno}: {problem}")
         if isinstance(entry, dict):
             round_id = entry.get("round_id")
+            for problem in validate_proof_of_work(
+                entry, prior_prices_hashes, prior_run_ids, prior_round_ids
+            ):
+                problems.append(f"line {lineno}: {problem}")
             if isinstance(round_id, str) and round_id:
                 if round_id in seen:
                     problems.append(
@@ -555,6 +665,15 @@ def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
                     )
                 else:
                     seen[round_id] = lineno
+                    prior_round_ids.add(round_id)
+                prices = entry.get("prices")
+                if isinstance(prices, dict) and prices:
+                    p_hash = prices_sha256(prices)
+                    prior_prices_hashes.setdefault(p_hash, round_id)
+                frame = entry.get("frame") if isinstance(entry.get("frame"), dict) else {}
+                run_id = entry.get("run_id") or frame.get("run_id")
+                if isinstance(run_id, str) and run_id:
+                    prior_run_ids.setdefault(run_id, round_id)
     return problems
 
 
@@ -563,12 +682,16 @@ def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
     that does not stand in §11's form raises ValueError naming its
     problems and is not appended; an entry whose round_id already
     stands in the ledger is refused the same way, so round identity
-    stays unique over the whole ledger."""
+    stays unique over the whole ledger. For r87+, proof-of-work
+    checks (GAP-001..GAP-004) are enforced before appending."""
     problems = validate_entry(entry)
     if problems:
         raise ValueError("invalid round ledger entry: " + "; ".join(problems))
     round_id = entry.get("round_id")
-    if isinstance(round_id, str) and round_id and path.is_file():
+    prior_prices_hashes: dict[str, str] = {}
+    prior_run_ids: dict[str, str] = {}
+    prior_round_ids: set[str] = set()
+    if path.is_file():
         for raw in path.read_text(encoding="utf-8").splitlines():
             if not raw.strip():
                 continue
@@ -576,10 +699,26 @@ def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
                 standing = json.loads(raw)
             except json.JSONDecodeError:
                 continue
-            if isinstance(standing, dict) and standing.get("round_id") == round_id:
-                raise ValueError(
-                    f"round_id already stands in the ledger: {round_id}"
-                )
+            if isinstance(standing, dict):
+                sid = standing.get("round_id")
+                if isinstance(round_id, str) and round_id and sid == round_id:
+                    raise ValueError(
+                        f"round_id already stands in the ledger: {round_id}"
+                    )
+                if isinstance(sid, str) and sid:
+                    prior_round_ids.add(sid)
+                    sp = standing.get("prices")
+                    if isinstance(sp, dict) and sp:
+                        prior_prices_hashes.setdefault(prices_sha256(sp), sid)
+                    sf = standing.get("frame") if isinstance(standing.get("frame"), dict) else {}
+                    srun = standing.get("run_id") or sf.get("run_id")
+                    if isinstance(srun, str) and srun:
+                        prior_run_ids.setdefault(srun, sid)
+    pow_problems = validate_proof_of_work(
+        entry, prior_prices_hashes, prior_run_ids, prior_round_ids
+    )
+    if pow_problems:
+        raise ValueError("invalid round ledger proof-of-work: " + "; ".join(pow_problems))
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         # The canonical line form is state_store.verify_ledger_export's

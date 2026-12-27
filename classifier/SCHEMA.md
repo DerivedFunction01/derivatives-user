@@ -302,6 +302,22 @@ per round, appended by the round itself. A round's entry carries:
   (§12), never by hand; validated for shape and vocabulary when
   present, and entries without the block stand as they are — the
   block is additive, never required retroactively.
+- `carried_from` — the declaration an entry carries when its
+  `prices` duplicate a prior entry's prices block: the prior
+  entry's `round_id`, standing at the entry's top level, with
+  `carry_reason` stating why the prices stand carried and
+  `prices_sha256` carrying the canonical digest of the prices
+  block. An entry from r87 onward whose prices duplicate a
+  prior entry's without this declaration does not stand, and
+  a declaration naming no standing prior round does not
+  stand: the validator (`classifier/rounds_ledger.py`,
+  `validate_proof_of_work`) enforces the declaration inside
+  `validate_ledger_file` and `append_entry`, from r87 onward
+  only. Entries before r87 stand as they are — the
+  declaration is additive, never required retroactively —
+  and a carry note an earlier entry carries in its frame,
+  under whatever name its round gave it, is that round's
+  record, not this declaration.
 
 The ledger reconciles: a round's decisions equal its frame's
 filings × classes, its gen records counted beside, never inside.
