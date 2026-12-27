@@ -8,8 +8,8 @@ Read in order: `docs/STRATEGY-SPEC.md` (the adopted strategy —
 the lifecycle states and their semantics), `docs/INDEX.md`
 (the standing documents, each with its present role),
 `docs/SPEC.md` (the disposition and pricing rules), then
-`docs/CHECKLIST.md` (the measured entries and the binding query
-procedure). The classifier apparatus — `classifier/SCHEMA.md` (including
+`docs/CHECKLIST.md` (the binding rules and the binding query
+procedure; the measured entries stand in the archive). The classifier apparatus — `classifier/SCHEMA.md` (including
 §§14–15: `ENearChain`/`near_chain`, `EBetween`/`between`,
 reusable boilerplate sentence-class tagging in
 `classifier/boilerplate.py`, and duration-vs-time checks in

@@ -21,11 +21,13 @@ in the tree; they stand in the preservation archive outside it.
   vocabulary, the combination-pricing doctrine, the exhaustion-claim
   standard, the hard shapes ruled out by steering, the mechanism traps
   of the EFTS surface, the census join, and the reconciliation method.
-- [CHECKLIST.md](CHECKLIST.md): the phrase checklist — every phrase,
-  term, form, or construction with a measured disposition on this
-  program's frames, each listed once at its strongest measured face;
-  the live open-items register (§8), the reconciliation face (§9), and
-  the binding query procedure (§11).
+- [CHECKLIST.md](CHECKLIST.md): the operative checklist — the
+  binding rules (§10) and the binding query procedure (§11). The
+  measured entries (§§1–7, §9) and the retired programme's
+  open-items register (§8) stand in the archive at
+  [archive/docs/CHECKLIST-FACES.md](../archive/docs/CHECKLIST-FACES.md)
+  and [archive/docs/CHECKLIST-OPEN-ITEMS.md](../archive/docs/CHECKLIST-OPEN-ITEMS.md),
+  in their original numbering.
 - [ITERATION.md](ITERATION.md): the round checklist — what one
   iteration of the classifier programme must contain, in checkable
   items: the base and change set stated, status changes priced on

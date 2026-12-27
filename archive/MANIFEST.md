@@ -600,3 +600,25 @@ split entry above describes.
 | archive/tools/scanners/structure/path_discipline.py | tools/scanners/structure/path_discipline.py |
 | archive/tools/scanners/structure/scratch_residue.py | tools/scanners/structure/scratch_residue.py |
 | archive/tools/scanners/structure/tests_tracked_only.py | tools/scanners/structure/tests_tracked_only.py |
+
+## Moved out of a live file — the checklist split
+
+This act, on the owner's direction, splits the tracked checklist
+monolith: docs/CHECKLIST.md keeps its operative intent (§10's
+binding rules with their numerics reduced to pointers, §11's
+binding query procedure entire with its numbering), and its
+historical sections move here as dated evidence records, in
+their original numbering and text. The split's record, with the
+section dispositions and the cross-reference re-points, stands
+in the research home (checklist-skills-split-record-20261227.md).
+
+Restoration: reinsert each section at its numeric seam in
+docs/CHECKLIST.md (§§1–7 before §10, §8 between §7 and §9, §9
+between §8 and §10), reversing this move; the live file's §§10–11
+were never moved, so every standing citation of them resolves
+before and after.
+
+| Archive path | Origin path |
+| --- | --- |
+| archive/docs/CHECKLIST-FACES.md | docs/CHECKLIST.md §§1–7, §9 |
+| archive/docs/CHECKLIST-OPEN-ITEMS.md | docs/CHECKLIST.md §8 |

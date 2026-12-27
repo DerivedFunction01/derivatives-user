@@ -1,8 +1,10 @@
 # SPEC: phrase dispositions, combination pricing, exhaustion claims
 
-This spec states the rules once. CHECKLIST.md carries the entries;
-nothing in the checklist restates a rule from here, and nothing here
-restates an entry's measured face.
+This spec states the rules once. CHECKLIST.md carries the binding
+rules and the query procedure; the measured entries stand in the
+archive (archive/docs/CHECKLIST-FACES.md). Nothing in the checklist
+restates a rule from here, and nothing here restates an entry's
+measured face.
 
 ## 1. Disposition vocabulary
 
@@ -59,7 +61,8 @@ An exhaustion claim: that a surface, family, or feature space is
 worked out: stands only if it prices combinations over the
 checklist's entries for that surface, or names the entries it does
 not price and carries them as open. A claim over features alone does
-not reach phrase content (checklist §2.13 is the precedent: feature
+not reach phrase content (the archived checklist faces §2.13 is
+the precedent: feature
 algebra over the then-current leaves was priced and closed in its
 exact scope, and new content, not combination, was what the surface
 needed). An exhaustion claim that does not meet this standard does
@@ -80,7 +83,8 @@ audit, held in the program's research area).
   NEAR(20) commitment; currency NEAR(20) notional). A quantity leg
   subordinate to an anchored head chain, or inside an amount phrase
   (width 1), is not the ruled shape. One credited-stack form carries
-  the defect on its face: D1-F12 (checklist §1.9) may not fire or
+  the defect on its face: D1-F12 (archived checklist faces §1.9) may
+  not fire or
   price as a clean leaf, only ever as a fenced form.
 - **S3: scale operands** (million/billion as NEAR operands): the
   same class as S1.
@@ -102,8 +106,8 @@ audit, held in the program's research area).
 ## 5. Mechanism traps of the EFTS surface
 
 Measured properties of the search surface; a count taken against
-one of these is unmeasured, not zero (checklist §3 carries the
-faces):
+one of these is unmeasured, not zero (the archived checklist
+faces §3 carries the faces):
 
 - A quoted phrase as an operand inside NEAR returns zero, always.
   Quoted phrases stand alone or as AND legs only.
@@ -138,8 +142,10 @@ question, owed item, or unresolved flag standing in them:
   answering verdict is the record, and the item does not ride into
   the checklist as live.
 - **closed**: events overtook it (a landing, a cure, a superseding
-  record); the closing record is named in §9 of the checklist.
-- **live**: genuinely still open; carried into CHECKLIST.md §8 as a
+  record); the closing record is named in §9 of the archived
+  checklist faces (archive/docs/CHECKLIST-FACES.md).
+- **live**: genuinely still open; carried into the checklist's
+  open-items record (§8, archive/docs/CHECKLIST-OPEN-ITEMS.md) as a
   live entry, with what it waits on.
 
 Nothing stale rides in as if live, and nothing genuinely open is

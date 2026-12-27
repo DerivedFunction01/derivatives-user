@@ -27,7 +27,7 @@ Pool discipline: hunt draws fill above drain fill; an idle reader thread while t
 ## Conditions — the goal is met only when all four hold
 
 1. **Volume**: the stage feed has run until the OpenRouter key is exhausted (its balance reported per batch account), band coverage stated per band; no numeric target binds the condition.
-2. **Floors**: every era × class cell stands at its §4 floor on the register census, or carries a staffed draw in flight against it (the checklist's Section 1 account).
+2. **Floors**: every era × class cell stands at its §4 floor on the register census, or carries a staffed draw in flight against it (the archived checklist faces' Section 1 account).
 3. **Verification**: the current store census's verification cycle is fully issued and its per-tier error rates reported.
 4. **No idle supply**: no reader lane stands idle for want of packets while conditions 1–3 are unmet.
 
