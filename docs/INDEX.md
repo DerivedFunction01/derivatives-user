@@ -35,6 +35,13 @@ in the tree; they stand in the preservation archive outside it.
   declared, headline deltas decomposed in the round, the ledger
   row's pre-check, the gate and export, the forced gate every
   fourth round, and the closing wrong-against-correct pass.
+- [LOOP-SPEC.md](LOOP-SPEC.md): the loop spec — the iteration's
+  form (price, test, tighten or combine, re-price), the
+  disposition order with write-off last, the conviction
+  classes and their field-level detection rules over the
+  standing registers, and the review rotation for this side's
+  landings, its scope stated against the watch's
+  fork-steering rotation.
 - [SUPPLY-SPEC.md](SUPPLY-SPEC.md): the supply spec — the combined
   goal for processed filings into gold: the CSV strategy's draw form,
   the drain pool's stocking discipline, the conditions that close the

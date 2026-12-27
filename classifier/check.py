@@ -984,6 +984,7 @@ from classifier.check_ledger_forms import (
     check_rounds_ledger_schema,
 )
 from classifier.check_jobs import check_jobs_contract
+from classifier.check_convictions import check_loop_convictions
 
 
 # name, owning step, callable or None (None = registered, unbuilt)
@@ -998,6 +999,7 @@ CHECKS = [
     ("forms-census-parity", 3, check_forms_census_parity),
     ("rounds-ledger-schema", 6, check_rounds_ledger_schema),
     ("jobs-contract", 6, check_jobs_contract),
+    ("loop-convictions", 6, check_loop_convictions),
     ("form-feature-usage", 3, check_form_feature_usage),
 ]
 
