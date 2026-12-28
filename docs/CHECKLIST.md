@@ -430,9 +430,9 @@ does not stand until re-priced under it.
   with its surviving form, a candidate with its price, or a
   mechanism defect with its specimen. A removal (prune,
   contraction, rebuild deletion) is never recorded as a
-  rejection, because no pricing occurred. Any standing claim
-  the retrospective changes is named as superseded in the same
-  record. Specimen: fork v225 contraction deleted the ASR
+  rejection, because no pricing occurred. Supersession naming
+  stands at the `retrospective_analysis` skill's governing
+  rules. Specimen: fork v225 contraction deleted the ASR
   family (a standing candidate, expanded at v223) with no
   per-form verdict. Carried in part: supersession naming (§9);
   reconciliation before novelty (SPEC §7).

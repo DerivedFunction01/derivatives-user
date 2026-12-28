@@ -190,8 +190,8 @@ cells and is never a further cell. A decision record carries:
 - `resolver` — the run id and the form-set version that decided
   the cell.
 
-A decision without its evidence does not fold, in the
-classifier's own output exactly as in an external leg's.
+The fold consequence of a decision record missing its evidence
+stands at `classifier/RULES.md` rule 6.
 
 ## 7. Result-file form and destination
 
