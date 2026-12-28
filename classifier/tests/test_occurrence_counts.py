@@ -1,4 +1,4 @@
-"""Unit tests for local span occurrence counting in classifier/core.py."""
+"""Unit tests for local span occurrence counting in classifier/quant_cues.py."""
 from __future__ import annotations
 
 import sys
@@ -6,12 +6,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from classifier.core import (
-    Match,
+from classifier.core import Match
+from classifier.formset import LexiconEntry
+from classifier.quant_cues import (
     compute_occurrence_counts,
     count_strict_quant_cues,
 )
-from classifier.formset import LexiconEntry
 
 
 def _make_match(
