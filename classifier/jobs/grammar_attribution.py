@@ -1,59 +1,7 @@
-"""The grammar attribution mode of the probe contract
-(SCHEMA.md §12): an element-level attribution diagnostic over a
-construction grammar, measuring each element's marginal
-contribution by ablation and by isolation against the register
-join.
-
-The grammar under test is authored as a family of form records
-(§3): one record per element — a glue word as its own phrase
-form, a glue set as a form whose or_series carries the set, a
-nested combination as its own chained form. The family compiles
-together once; per filing, core.capture_firings preserves every
-element's matches, and the decision layer re-runs over the
-recorded firings for three subsets per element — the whole
-family, the family with the element removed (ablation), and the
-element alone (isolation) — with every side priced by the
-ledger's price_round against the gold states the register join
-supplies. No element re-evaluates, and no second pricer stands
-here: the attributions are differences of price_round's own
-prices, on the batch mode's algebra (classifier/jobs/
-batch_pricing.py), extended from candidate-versus-baseline to
-element-versus-family.
-
-Per element the result reports the ablation delta (whole minus
-ablated, per TP/FP/FN), the isolation price (the element alone),
-and the sole/shared decomposition that reconciles them: a cell
-the element alone claims and the ablated family does not is
-the element's sole credit; a cell both claim is shared. The
-identities whole = ablated + sole and isolation = sole +
-shared hold per count field by construction, and the mode's
-fixture test proves them on fictional elements. Two bounds
-ride every result, stated on the result itself:
-
-- Ablation deltas over shared cells do not sum to the
-  family's joint movement, and isolation prices over shared
-  cells count those cells once per element that claims them;
-  the sole/shared fields carry the overlap explicitly, and
-  adoption or exhaustion reads the composed price, never the
-  sum of attributions.
-- The diagnostic certifies nothing. The family compiles
-  together, so its mention lexicons compile from the whole
-  family, and its mention path can move a claim-free cell
-  between UNSPLIT_MENTION and NON_MENTION where a subset run
-  would not; that channel cannot move TP, FP, or FN, but it
-  can move control prices and NON_MENTION certifications, so
-  an attribution result reports no control price and no
-  NON_MENTION certification.
-
-An attribution over gold is a price in this programme's
-terms. The mode's job formation binds its frame declaration —
-a drawn sample whose strata derive from the counts frame and
-whose states join from the register — into the job identity
-under the contract, so a formed job names the exact frame its
-first run would price; the run itself stands as a held
-deciding surface wherever the pricing hold stands, and this
-module's presence authorizes no run.
-"""
+"""The grammar attribution mode of the probe contract (SCHEMA.md §12):
+each element's marginal contribution by ablation and isolation, with
+the sole/shared decomposition reconciling them. The diagnostic
+certifies nothing, and its presence authorizes no run over gold."""
 
 from __future__ import annotations
 
@@ -95,12 +43,9 @@ _CERTIFICATION_EXCLUSION = (
 
 
 def element_manifest(element_records: list[dict], element_kinds: dict) -> dict:
-    """Freeze an attribution family: the batch freeze over the
-    element records, each entry extended with the element's
-    kind (a glue word, a glue set, or a nested combination).
-    An element id standing twice, or an element with no kind
-    named, is refused by name — an attribution prices each
-    element once, as the kind it stands as."""
+    """Freeze an attribution family: the batch freeze over the element
+    records, each entry extended with the element's kind; an id twice,
+    or an element with no kind named, is refused by name."""
     manifest = freeze_manifest(element_records)
     for entry in manifest["candidates"]:
         kind = element_kinds.get(entry["form_id"])
@@ -114,10 +59,9 @@ def element_manifest(element_records: list[dict], element_kinds: dict) -> dict:
 
 
 def attribution_id(manifest: dict) -> str:
-    """The attribution's identity over its element manifest:
-    the batch id over the manifest's canonical form. Any edit
-    to a frozen element record or its kind composes a
-    different attribution."""
+    """The attribution's identity over its element manifest: the batch
+    id over its canonical form; any edit to a frozen element record or
+    its kind composes a different attribution."""
     return candidate_batch_id(manifest)
 
 
@@ -129,16 +73,9 @@ def form_attribution_job(
     manifest: dict,
     runs_root: Path = contract.RUNS_HOME,
 ) -> dict:
-    """Form the attribution job under the contract: kind
-    grammar-attribution, the snapshot binding the family form
-    set's version, and the frame declaration carrying the
-    element manifest and its attribution_id — so the
-    declaration's hash, and with it the job identity, binds
-    the frozen family and the declared frame entire. The
-    frame declaration names the drawn sample and its strata;
-    the states an attribution prices join from the register
-    at run time. Resolution is the contract's: a standing job
-    for the same inputs is returned, never duplicated."""
+    """Form the attribution job: kind grammar-attribution, the snapshot
+    binding the family's version, the declaration carrying the element
+    manifest and its attribution_id, binding the frozen family."""
     snapshot = contract.snapshot_block(
         parent_commit, family.version, builder_version
     )
@@ -153,11 +90,9 @@ def form_attribution_job(
 
 
 def _totals(prices: dict) -> dict:
-    """A price's TP/FP/FN summed over its classes, eras, and
-    splits: the grain an attribution row reports its deltas
-    at. The per-class face stands in the whole-family price
-    the result carries; an element's own face is read at its
-    composed price, never off a differenced rate."""
+    """A price's TP/FP/FN summed over classes, eras, and splits: the
+    grain an attribution row reports; an element's own face is read at
+    its composed price, never off a differenced rate."""
     totals = {"tp": 0, "fp": 0, "fn": 0}
     for eras in prices.values():
         for splits in eras.values():
@@ -172,10 +107,9 @@ def _delta(whole: dict, side: dict) -> dict:
 
 
 def _claimed_cells(decisions: list[dict], gold_states: dict) -> dict:
-    """Per priced cell, the (tp, fp) the decision set claims
-    there under campaign counting — the cell algebra the
-    sole/shared decomposition reads. Gen records stand beside
-    the priced cells and carry none."""
+    """Per priced cell, the (tp, fp) the decision set claims there under
+    campaign counting: the cell algebra the sole/shared decomposition
+    reads. Gen records carry none."""
     decided = {
         (d["key"], d["class"]): d["state"]
         for d in decisions
@@ -198,17 +132,9 @@ def run_attribution(
     gold_states: dict,
     run_id: str,
 ) -> dict:
-    """Attribute a grammar family's elements over a frame, in
-    one combined evaluation per filing.
-
-    index_records are the frame's per-filing index records
-    (§2); element_records are the family's form records in §3
-    form, one per element, with element_kinds naming each
-    element's kind by form id; gold_states maps (key, class)
-    to the gold state on the frame, as the register join
-    supplies it; run_id names the run the decisions cite.
-    Returns the attribution result in its §7 reporting form
-    (write_attribution_result writes it into a run home)."""
+    """Attribute a grammar family's elements over a frame, in one
+    combined evaluation per filing. Returns the attribution result
+    in its §7 reporting form."""
     manifest = element_manifest(element_records, element_kinds)
     family = compile_form_set(element_records)
     element_ids = [entry["element_id"] for entry in manifest["elements"]]
@@ -278,10 +204,9 @@ def run_attribution(
 
 
 def write_attribution_result(run_home: Path, report: dict) -> Path:
-    """Write an attribution result into its run home as the
-    job's price accounting (§7): one JSON object, the report
-    entire, beside the run's frame and job record. Returns
-    the path written."""
+    """Write an attribution result into its run home as the job's price
+    accounting (§7): one JSON object, the report entire. Returns the
+    path written."""
     home = Path(run_home)
     home.mkdir(parents=True, exist_ok=True)
     path = home / ATTRIBUTION_RESULT_NAME
