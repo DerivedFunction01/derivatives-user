@@ -24,10 +24,12 @@ never live routing.
 
 ## Branch and landing discipline
 
-- `finalized` is the standing face. Work lands on it as gated
-  packets: one packet, one commit chain, ancestry verified
-  against the current tip before the push.
-- Scratch and transport branches fork from `finalized` and are
+- `master` is the standing face (the owner's 2026-12-26
+  promotion; `finalized` was deleted and is never recreated).
+  Work lands on it as gated packets: one packet, one commit
+  chain, ancestry verified against the current tip before
+  the push.
+- Scratch and transport branches fork from `master` and are
   deleted when their work lands. A branch is never the record
   of finished work; the landed tree is.
 - Data changes ride the data-rewrite machinery from a full
