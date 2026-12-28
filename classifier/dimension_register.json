@@ -42,68 +42,204 @@
  },
  "classes": [
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "battery (incl. crypto under cp, gen battery, core rule records)",
    "instances": 83,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 83 records (source prefix battery/); risk span cp/cr/eq/fx/gen/ir plus the core rule records; leaf leg kinds inside the enumerated leg_type values",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "generator2 families F1-F28 and G1, incl. 6j class-group records and the 6k catalog",
    "instances": 123,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 123 records (generator2 family, 6j, 6k and expansion-6j source families); risk span cp/cr/eq/fx/gen/ir; leaf leg kinds inside the enumerated leg_type values",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "generator2 6m mined constructions",
    "instances": 40,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 40 records (generator2 6m and expansion 6m source families); risk span cp/cr/eq/fx/ir; leaf leg kinds inside the enumerated leg_type values",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "prose-type-only constructions (no family counterpart)",
    "instances": 57,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 57 records (generator2 prose-type and census prose-type source families); risk span cp/cr/eq/fx/gen/ir; leaf leg kinds inside the enumerated leg_type values",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "defs/ residue",
    "instances": 41,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 41 records (defs/ source modules); the class is class-level exclusion machinery, its instances carrying no risk-class prefix of their own",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "non-use seeds authored from the register's read evidence",
    "instances": 12,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 12 records (the register read-evidence sources, incl. the STRATEGY-SPEC carriage-table seed); every instance an explicit non-use seed",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "production face rule inventory (archive/production/rules EFTSRule definitions)",
    "instances": 24,
    "kind": "source_family",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "membership partition reproduces the class at 24 records (production face rule inventory sources); risk span cp/cr/eq/fx/ir; leaf leg kinds inside the enumerated leg_type values",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "fork materialization stream (cue-registry clusters carried as loose records)",
    "instances": 3,
    "kind": "addition_stream",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "the class counts the fork materialization stream, not formset records: the three materialized records of the R130-134 reconciliation record (the collar, netting, and fx-forward near forms), each held with its surface; no formset record is a member",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   },
   {
-   "challenge_state": "stale-for-expansion",
+   "challenge_state": "challenged",
    "class": "boilerplate sentence-class table (classifier/boilerplate.py)",
    "instances": 38,
    "kind": "wiring_table",
-   "last_challenge": null
+   "last_challenge": {
+    "act": "balance plan step 5 founding challenge",
+    "challenger": "executor seat, adversarial_challenger instrument",
+    "outcome": "axes confirmed unchanged",
+    "evidence": "the class counts classifier/boilerplate.py BOILERPLATE_CLASSES, re-enumerated at 38 classes in the standing module; its instances are sentence classes, a different instance kind from form records",
+    "candidates": [
+     {
+      "axis": "provenance (source family)",
+      "disposition": "refused as an axis: it is the membership dimension itself, stated in cell_membership, not a variation axis"
+     },
+     {
+      "axis": "seed kind (from the seed register rows)",
+      "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
+     }
+    ]
+   }
   }
  ],
- "register": "dimension-challenge register for the classifier formset: the axes the formset's instances vary on, re-enumerated from the standing records, and the addition classes whose expansion requires a recorded dimension challenge (docs/LOOP-SPEC.md, Dimension challenge). Axis values are computed from the form records at the register's founding; a challenge pass re-enumerates them from the instances and the seed register's rows, and records its outcome per candidate axis on the class's row."
+ "register": "dimension-challenge register for the classifier formset: the axes the formset's instances vary on, re-enumerated from the standing records, and the addition classes whose expansion requires a recorded dimension challenge (docs/LOOP-SPEC.md, Dimension challenge). Axis values are computed from the form records at the register's founding; a challenge pass re-enumerates them from the instances and the seed register's rows, and records its outcome per candidate axis on the class's row.",
+ "cell_membership": "A form record belongs to exactly one formset class, assigned by the provenance its source field states, in this order: battery/ sources to the battery class; defs/ sources to the defs/ residue; production-face inventory sources to the production class; the register read-evidence sources (and the STRATEGY-SPEC carriage-table seed) to the non-use seeds; generator2 6m and expansion-6m sources to the 6m class; generator2 family, 6j, 6k and expansion-6j sources to the families class; generator2 prose-type and census prose-type sources to the prose-type class. Verification at the founding challenge: the partition reproduces the register class counts exactly (83, 123, 40, 57, 41, 12, 24), summing to the 380 standing records with no record in two classes and none unassigned. Two classes count other instance kinds and no formset records: the boilerplate class counts the sentence classes of classifier/boilerplate.py (38), and the fork materialization class counts the fork stream materialized records (3), which stand as held candidates, not formset records. A record whose source states no provenance in this list has no cell: it is an enumeration defect, recorded as a finding, never silently seated."
 }

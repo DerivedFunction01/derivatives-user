@@ -205,6 +205,38 @@ its class is convicted by the loop-convictions leg
 every class stands unchallenged; the founding convictions are
 the work list the first challenge passes discharge.
 
+The register's enumeration stands as a claim, not a premise:
+that the classes and axes enumerate the formset's variation
+is asserted by the register and tested by the challenges, not
+assumed by the loop that consumes it. The claim's two supports
+stand in the register: the cell-membership rule (the test by
+which a record takes its class, with its verification over the
+standing records) and a founding challenge recorded on every
+class row. A class row whose founding challenge does not
+stand carries the claim open for that class, and the
+convictions leg reads it in that form.
+
+## The measure
+
+The loop's yield is verified coverage of the declared space
+times within-cell verified quality, under the supervision
+rules' performance measure. The declared space is the
+dimension register's grid: its classes, under the
+cell-membership rule, and its axes. A cell counts toward
+coverage only at or over the per-cell support floor the
+adoption gate states for its contents, and only when its
+elite clears the standing bar, which survives in this form
+only, as the within-cell quality floor. A count of artifacts
+created (forms authored, bindings landed, queries run) is
+never the yield, and a score delta on a fixed frame is not
+the yield: a landing scores by covering a new cell, or by
+beating a filled cell's incumbent, and a near-duplicate
+scores zero. Every reported gain stands beside its priced
+remainder, the gain curve and the remainder estimate the
+measure's form prescribes, never as a bare count of items
+served. Readings taken by artifact count or by score delta
+stand superseded by this form wherever they were taken.
+
 ## The seed register and the draw policy
 
 The programme's seed sources stand in one register,

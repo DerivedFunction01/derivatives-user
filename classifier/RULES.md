@@ -136,7 +136,12 @@ of record, named in `classifier/SCHEMA.md` §10.
     costing more than the bar allows. A loss neither enumerated
     nor priced does not fold, it is recorded reverted or
     priced-not-adopted, never silently kept. A patch clearing
-    a single false positive does not ship.
+    a single false positive does not ship. The price is
+    split-protected: it states its sample, the frame it ran on
+    and its size; its per-form OOS support stands at or over
+    half the standing TP floor; and its basis is a declared
+    volume budget or a price taken on the unseen tranche. A
+    price stating none of these does not fold.
 20. Controls run inside every round, blind, under
     `classifier/SCHEMA.md` §9. A round below the control
     agreement floor folds nothing.
