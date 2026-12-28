@@ -1,6 +1,7 @@
 """Consumer wrapper over the published gold-register catalog.
 
-Reads the published bucket catalog (see register/PUBLISHED.md) and
+Reads the published bucket catalog (its publication record
+stands in the archive at archive/register/PUBLISHED.md) and
 stands one DuckDB view per catalog relation, plus its join edges.
 
 The published face is consumed from a local cache directory. The
