@@ -25,7 +25,7 @@ unenumerated corpus is not evidence.
 
 | ID | Class | Detector | Kind | Where it runs |
 |---|---|---|---|---|
-| FC-01 | Undeclared carry (a block carried with no declaration on the row's face) | The validator's proof-of-work block: GAP-001 dedup with the §11 declaration form (carried_from, carry_reason, prices_sha256), enforced in validate_ledger_file and append_entry for r87+ rows | code_check | rounds-ledger-schema leg, every run |
+| FC-01 | Undeclared carry (a block carried with no declaration on the row's face) | The validator's proof-of-work block: GAP-001 dedup with the §11 declaration form (carried_from, carry_reason, prices_sha256), enforced in validate_ledger_file and append_entry for r87+ rows. GAP-001 hashes the prices block only: a controls-only undeclared carry (fresh prices, a prior row's controls, no declaration) passes it silently — no instance stands (every post-r87 controls identity rides a row declaring its carry); the class text reads wider than the detector by exactly that block | code_check | rounds-ledger-schema leg, every run |
 | FC-02 | Duplicate frame.run_id across rows | verify_ledger_export (classifier/state_verify.py) and the telemetry read (classifier/telemetry.py): duplicate findings counted, standing at 16 | code_check | state-store analytics and telemetry, findings form |
 | FC-03 | Spliced prices block (bucket sums that do not reconcile; a repair that replaces a measured face with a carried total) | validate_entry's bucket reconciliation (fp and fn families against the prices the row claims) | code_check | rounds-ledger-schema leg, every run |
 | FC-04 | Mis-seated row (internally consistent; wrong parentage or another row's bookkeeping — the row 81 class) | The reconciliation gate read: every appended row's parentage and top-level bookkeeping read against the fork tree before the landing | judgment | Executor seat, every span landing; quota: every row, every landing (a census, not a sample) |
@@ -50,6 +50,7 @@ unenumerated corpus is not evidence.
 | FC-23 | Numbering collision (two rows for one ledger position on rival lines) | Lineage verification at reconciliation: the standing line identified on hash and content evidence before any append (the R108-114 / R135-138 / R139 precedents) | judgment | Executor seat, per span; quota: every span's lineage, whole |
 | FC-24 | Superseded value on a Drive face (a tasks payload or checklist carrying a value the repo has since ruled — the 0.8 first bar; the cue-registry surface this tree does not carry) | The Drive census (the fiesta-loop analysis's Item 7) as the founding pass; its re-run is the recurring form | judgment | Executor seat; quota: every tasks-surface description audited per census |
 | FC-25 | Undefined term in a deciding account (a verdict resting on a term no surface defines — the zL class) | The account read: every deciding term traced to a definition before a verdict rests on it | judgment | Executor and gen2 seats; quota: every deciding term, every account |
+| FC-26 | Silent scope miscompile (a negation scope outside the evaluator's two read values — sentence, section — compiles and is silently sentence-treated: the local_window class) | GAP — no detector stands. The compiler takes scope verbatim (classifier/formset.py) with no closed-set validation, and the evaluator branches only on the section value (classifier/core.py), so no surface reads a scope against the closed set. Interim: the reconciliation read names any bound form whose negation scope is not one of the two read values. Landing act: the machinery-validity line's cure — the evaluator branch for the window scope plus closed-vocabulary validation at compile, as that line's local_window verdict names it | judgment | Executor seat, per span; quota: every bound form's negation scopes, at each span read, until the validation lands |
 
 ## Rehearsal
 
@@ -66,4 +67,12 @@ ledger at the map's founding, and the outcome stands in the
 fiesta-loop analysis record, including the classes the
 rehearsal proves undetected (FC-04 and FC-05's gap is the
 expected result, recorded as such, not repaired in the
-telling).
+telling). The planted registers do not survive: the
+rehearsal's scratch home stands as a clean copy of the
+registers, its ledger byte-identical to the standing
+ledger, with no planted row in it. A re-read of the plants'
+construction decides only on a surviving planted register
+or the rehearsal's own run record; the FC-04 and FC-05
+conclusions stand on the code facts (the validator's
+round-number parse and parentage field set), which any
+re-read starts from.
