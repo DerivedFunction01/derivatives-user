@@ -2,14 +2,14 @@
 
 ## Purpose and when to use
 
-- Use to run a classifier probe — an index build over a frame
-  plus pricing over a form set — as an async job under the
+- Use to run a classifier probe, an index build over a frame
+  plus pricing over a form set, as an async job under the
   contract of `classifier/SCHEMA.md` §12: submit through the
   standing runner (`classifier/jobs/runner.py`), exit, poll on
   the loop's cadence, collect with digest verification, and fold
-  only through the stale check. A probe fired any other way —
+  only through the stale check. A probe fired any other way,
   a hand-authored packet driver, a blocking run in the seat's
-  own turn — is off the loop's form.
+  own turn, is off the loop's form.
 
 ## Governing rules
 

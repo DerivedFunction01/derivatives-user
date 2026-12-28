@@ -75,7 +75,7 @@ grounds:
     its living plan run the every-fourth cadence and record
     it as canonical. The pair therefore stands reconciled:
     one practiced cadence, each text governing its own
-    side's work, neither binding the other's — a fork gate
+    side's work, neither binding the other's, a fork gate
     falling off this cadence reconciles here as an ordinary
     round, its gate work read as the fork's record, and this
     cadence creates no obligation on the fork. The fork's
@@ -134,8 +134,8 @@ registers are the loop's work list.
 20. **Feature combination is considered before any
     discard.** Before an item is discarded, the round's
     record names the combination forms it was considered
-    under — conjunctions, context gates, class and era
-    scoping — and their prices or the reason each does not
+    under, conjunctions, context gates, class and era
+    scoping, and their prices or the reason each does not
     apply. Evidence: the combination consideration in the
     round's record, beside the discard it precedes.
 21. **An addition fires the dimension challenge on its
@@ -189,7 +189,7 @@ is what the round's evidence can move on this side.
     specimen of the second class: in the owner-commissioned
     era-by-class model test over the counts face, EQ was the
     weakest class in every configuration, and the unseen
-    tranche stands outside the counted frame entire —
+    tranche stands outside the counted frame entire,
     coverage the voting family cannot reach, priced by
     neither a span face nor a threshold.
 

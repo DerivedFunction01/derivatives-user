@@ -70,8 +70,8 @@
   features, and per-class control agreement with locked subsets)
   and the non-breaking `form-feature-usage` diagnostic output
   from `python3 -m classifier.check` on every audit pass.
-  (Spec-specific / cross-project audit-gate patterns — such as
+  (Spec-specific / cross-project audit-gate patterns, such as
   non-vacuous diagnostic counts, active-vs-inert surface ratios,
-  and per-class agreement alongside locked subsets — are flagged
+  and per-class agreement alongside locked subsets, are flagged
   for routing through the starter rather than folded
   silently into repo-only skills.)

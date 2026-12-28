@@ -3,15 +3,15 @@
 The operative checklist: §10's binding rules and §11's binding
 query procedure. Dispositions and rules: SPEC.md.
 
-The measured faces this checklist once carried (§§1–7, §9)
+The measured faces this checklist once carried (§§1-7, §9)
 stand as dated evidence records in the archive at
 archive/docs/CHECKLIST-FACES.md, in their original numbering;
 the retired lane programme's open-items register (§8) stands
 at archive/docs/CHECKLIST-OPEN-ITEMS.md. Open items of the
 standing programme live in the plan's workbench register and
 the reconciliation records, not here. A measured face is
-pointed at its owning record — the rounds ledger, the
-validation path's record, the archived faces — never restated
+pointed at its owning record, the rounds ledger, the
+validation path's record, the archived faces, never restated
 here, where it would rot.
 
 ## 10. Binding, derivation-standard, and scanner faces
@@ -24,7 +24,7 @@ behaviors are the program's). This section is the synced surface
 both lines check against: a behavior learned on either side lands
 here in the same movement it is learned. The deterministic gate
 over every entry in this section is the validation path
-(ir99-research/validation_path.py): scanners A–E (binding),
+(ir99-research/validation_path.py): scanners A-E (binding),
 L (leaf validity), R (positional root), S (strict core, product
 emissions), Y (fy-pin), G (undefined registry), O (specimen
 patch). A candidate form runs the path before it prices; a hard
@@ -34,7 +34,7 @@ verdict refuses it.
 
 - **10.1 The two-proximities compound (D3-F11)**: refuses by
   form. `(fv.value NEAR(10) zero.operand) AND (inst.ir_set
-  NEAR(10) fv.value)` — instrument and zero intersect only over
+  NEAR(10) fv.value)`, instrument and zero intersect only over
   the banned leaf; a zero fair-value statement about anything
   satisfies the shape beside any IR mention near "value."
   Its standing face and the bound re-derivation's price stand
@@ -42,7 +42,7 @@ verdict refuses it.
   shape survives in no variant.
 - **10.2 The list-form two-proximities (D4-F12)**:
   `(inst.ir_swap NEAR(10) amt.aggregate) AND amt.notional AND
-  amt.fair_value` — the 10.1 shape in list form; amt.aggregate is
+  amt.fair_value`, the 10.1 shape in list form; amt.aggregate is
   the bare words aggregate|total. Retired in current shape.
 - **10.3 Disjoint chains ANDed (D1-F20)**: the not-designated
   path binds to generic "this agreement as hedging instruments"
@@ -50,7 +50,7 @@ verdict refuses it.
   Two statements, no binding between them. Retired pending a
   pricing fire for the bound re-derivation.
 - **10.4 State evidence carried by presence (D1-F13 standing
-  form)**: the designation state — the form's claim element —
+  form)**: the designation state, the form's claim element,
   rode bare presence conjuncts (verb.designate, state.hedge_type)
   beside the instrument chain. The presence form's unbound mass
   and the bound re-derivation's at-bar prices stand in the
@@ -74,7 +74,7 @@ verdict refuses it.
 - **10.8 Presence legs are for co-presence context, never for
   the state claim; a bare value word is never a NEAR operand at
   width > 1** (the notional carve-back and width-1 adjacency
-  inside an ordered statement path aside — the D3-F12 shape,
+  inside an ordered statement path aside, the D3-F12 shape,
   instrument and immaterial/zero co-bound in one adjacency path,
   is the admitted form of a zero claim).
 
@@ -96,12 +96,12 @@ verdict refuses it.
   JUSTIFIED_LOOSE_PHRASES is referenced as a compliance
   condition ("every doc-scoped rule must stand in it") across
   the rebased versions and defined in none beyond an empty
-  assignment in two copies — compliance against an empty
+  assignment in two copies, compliance against an empty
   registry is vacuous. Scanner G refuses a form or rule whose
   validity condition names a registry no file defines. This
   side's battery: D4 records reference named sets the battery
   does not carry (NOTIONAL_SET, BORROWER_LOAN_SET,
-  FACILITY_PRICING_SET, DEBT_MIX_SET, BENCH_SET) — define
+  FACILITY_PRICING_SET, DEBT_MIX_SET, BENCH_SET), define
   them in the battery or inline them; none is a stack carrier.
   The census stands in the binding audit's record.
 - **10.11 Width ceilings are invariants, not tuning**: the
@@ -127,7 +127,7 @@ verdict refuses it.
   Findings stand in the battery's scan record.
 - **10.13 Paragraph-level year binding (eq_para_year_bind)**:
   their largest recurring EQ FP form across the fork's
-  censuses — a year bound at paragraph scope
+  censuses, a year bound at paragraph scope
   binds the wrong sentences. The rule: temporal legs bind
   three ways (class + verb + core) inside the statement's own
   span, or are absent.
@@ -138,20 +138,20 @@ verdict refuses it.
   matcher with family-specific semantics is homed to its owning
   form, never shared by reference across families.
 - **10.15 Verb-only fences (RE_USE_PRES)**: a use-verb matcher
-  firing on the noun phrase "with the use of" — part-of-speech
+  firing on the noun phrase "with the use of", part-of-speech
   is part of the leaf. The rule: a verb leaf matches the verb's
   forms only; a leaf that cannot state its part of speech does
   not carry a verb claim.
 - **10.16 sent_ends regression (as referenced)**: a whole
-  battery re-emitted on a retired span form — a form-class regression is a battery event, not
+  battery re-emitted on a retired span form, a form-class regression is a battery event, not
   a per-form one; the checklist is the anti-regression surface
   and a drop is checked against it before its deltas price.
 
 ### Overfit as a scanner class, and the targeting rules
 
 - **10.17 Specimen patches refuse (scanner O)**: a query that
-  patches a specimen — a proper-noun literal, a single contract
-  or commodity surface — without the class targeting rule
+  patches a specimen, a proper-noun literal, a single contract
+  or commodity surface, without the class targeting rule
   behind it fails the scan. The owner's specimen: futures and
   commodities patches accreting instrument by instrument on the
   Gemini line without deriving how to target the class.
@@ -165,10 +165,10 @@ verdict refuses it.
   slot is the measured instrument set (swap the one certified
   strict head; cap/floor/collar/lock/
   forward/fra carried as path forms until a glue extension
-  measures them — the glue measurement stands in the ledger);
+  measures them, the glue measurement stands in the ledger);
   the class anchor is the interest-rate prefix
   bound to the core in the statement path; state verbs bind in
-  the path (10.4–10.6), amounts bind as figures in the path,
+  the path (10.4-10.6), amounts bind as figures in the path,
   and no value word binds anything (10.1, 10.8).
 - **10.20 First application of the validation path**: the
   path's first application over the battery, its per-scanner
@@ -181,7 +181,7 @@ verdict refuses it.
   spill_limit stands in-tree with no production caller supplying
   it; the default (None) falls back to the coupled form, so the
   decoupled bound governs nothing. The check is the caller, not
-  the parameter's existence — the same vacuous-mechanism genus
+  the parameter's existence, the same vacuous-mechanism genus
   as 10.10's empty registry. A rule face claimed from a
   parameter's presence alone does not stand.
 - **10.22 Per-run reclamation is a partial cache form**:
@@ -204,7 +204,7 @@ verdict refuses it.
   claim inside a bound form or it does not count.
 - **10.24 A battery's metadata is not its pattern set**: a
   flattener that walks a structured battery's every string
-  counts its bookkeeping — the deleted layer's walk made the
+  counts its bookkeeping, the deleted layer's walk made the
   backing value "loose" a pattern, each textual occurrence multiplied by the duplication. A
   counting form reads entries' term fields only, with token
   boundaries on; a pattern set that contains the battery's own
@@ -220,27 +220,27 @@ verdict refuses it.
   sharing a bridge term (anchor ~ bridge, bridge ~ target),
   never by width growth on a single leg and never by
   doc-wide EAnd. Each hop stands within the width ceiling,
-  and the bridge term is instrument-bound — a bridge that
+  and the bridge term is instrument-bound, a bridge that
   carries no instrument anchor is a loose leg in two pieces.
   Specimen: the fork's bridging leaf, the shipped form
   of the rule.
 
-## 11. Query procedure — testing, modification, retrospective
+## 11. Query procedure: testing, modification, retrospective
 
 The binding instantiation of the query-procedure rules register
 (register of record: ir99-research/
 query-procedure-rules-register-20261214.md, Pole T pass;
 the generic procedure text lives in the
-retrospective_analysis skill, routed to the spec seat — this
+retrospective_analysis skill, routed to the spec seat, this
 section carries the programme's binding form and its specimens,
 and is cited from SPEC §7). Motivating defect, of record:
 unsteered, the work narrows to IR swaps and ever-narrower
 rules, discards queries instead of modifying them, and never
 decides on its own to try a different shape. A claim priced
-against §§1–10 that was produced in violation of this section
+against §§1-10 that was produced in violation of this section
 does not stand until re-priced under it.
 
-### Testing — a result counts only when all six hold
+### Testing: a result counts only when all six hold
 
 - **11.T1 Untouched partition**: the price is struck on
   material the mining did not touch (OOS, or ALL with the OOS
@@ -248,7 +248,7 @@ does not stand until re-priced under it.
   a hypothesis, never a result; a change selected for zero
   loss on the mining partition has that property by
   construction and it is inadmissible as the change's evidence.
-  Specimen: fork v80–v84 prune campaign — five versions
+  Specimen: fork v80-v84 prune campaign, five versions
   DEV-priced, EQ OOS R 0.5132→0.4787 against ALL precision
   gains ≤ +0.004; v82 EQ DEV P 0.9974 coexisting with OOS R
   0.4868.
@@ -272,12 +272,12 @@ does not stand until re-priced under it.
   with its unique contribution (uTP/uFP against the standing
   set) reported beside the aggregate delta; zero unique TPs is
   untested accretion regardless of the aggregate line.
-  Specimen: fork v178 deep audit — 155 of 451 active rules
+  Specimen: fork v178 deep audit, 155 of 451 active rules
   with zero unique TPs.
 - **11.T5 Coverage census**: before a class's test, the report
   carries the instrument-family coverage of the scoring path
   and names the blind set (instruments the path cannot see).
-  Specimen: fork r3 — act_ir checks 6 stems, missing floor,
+  Specimen: fork r3, act_ir checks 6 stems, missing floor,
   swaption, treasury lock, fra, irlc, basis swap, futures.
 - **11.T6 Independent form review before the run**: the
   query's exact form (question translation, operators and
@@ -287,7 +287,7 @@ does not stand until re-priced under it.
   strategies 90%+, recall-affecting 78.1%).
 - **11.T7 Slice faces (companion to 11.T4)**: a take-up
   price reports its uTP/uFP on the era slices (pre133
-  FY≤2000, fas133 2001–2008, modern 2009+) and on the
+  FY≤2000, fas133 2001-2008, modern 2009+) and on the
   lifecycle FP split (uFP_inactive against uFP_exited_ye)
   beside the aggregate, with fold balance inside the mining
   partition stated. A candidate whose aggregate passes
@@ -295,47 +295,47 @@ does not stand until re-priced under it.
   the aggregate does not carry it.
 - **Carried, as the gate's checklist form (not new rules)**:
   the anchor precondition (SPEC §7, retroactive); the decision
-  rule travels with the count (10.25); the three-legged test —
+  rule travels with the count (10.25); the three-legged test:
   counts + stored hit sets + scored readings (SPEC §7); the
   fixed drawn proof face (ir-nine-nine plan amendments).
 
-### Modification — before any write-off
+### Modification: before any write-off
 
 - **11.M1 Diagnose from the misses first**: no verdict on a
   failing query until its false negatives are read and its
   false positives classified by state and mechanism; candidate
   terms are harvested from the missed records themselves.
-  Specimen: fork v85 — tested cures targeted the EXITED
-  minority while INACTIVE boilerplate stood at 74–92% of DEV
+  Specimen: fork v85, tested cures targeted the EXITED
+  minority while INACTIVE boilerplate stood at 74-92% of DEV
   FPs by class.
 - **11.M2 The modification ladder**: write-off is permitted
   only after each rung has been tried and separately priced,
-  in order: (i) bind — presence legs carrying the claim's
-  state are bound into the path; (ii) re-leg — replace a leg,
-  keep the concept; (iii) re-scope — document to sentence
-  scope; (iv) re-gate — min_hits / quorum change with attached
+  in order: (i) bind: presence legs carrying the claim's
+  state are bound into the path; (ii) re-leg: replace a leg,
+  keep the concept; (iii) re-scope: document to sentence
+  scope; (iv) re-gate: min_hits / quorum change with attached
   negatives; (v) condition on the failing slice (era, form
   type, evidence location) where the failure census
-  concentrates; (vi) demote office — re-price as fence (both
+  concentrates; (vi) demote office: re-price as fence (both
   signs), context / population leaf, signal leaf;
-  (vii) combination price — in combination and as a
+  (vii) combination price: in combination and as a
   restriction inside its carriers. Each modification changes
   one coordinate and prices only that delta; a wholesale
   rewrite is a new query, not a modification attempt.
   Specimens: D1-F13 bound at W=2 prices P .9091 against
   standing .7249 (10.4); fork v123 re-legging; fork v150 scope
   conversion at zero DEV TP loss; D3-F15 demoted to context
-  office; packet-1 separators worthless standalone, .94–1.00
+  office; packet-1 separators worthless standalone, .94-1.00
   as restrictions.
 - **11.M3 Anti-narrowing step**: after two consecutive
   modifications that only narrow (tighten width, raise
   min_hits, add negation legs, prune), the next modification
-  must expand the space — a new anchor family, the slot's
+  must expand the space, a new anchor family, the slot's
   measured filler set, an era or class split, a scope change,
-  or an unpriced slot-product cell — and its price is recorded
+  or an unpriced slot-product cell, and its price is recorded
   before any further narrowing counts. A segment of
   narrowing-only moves is a stalled search, reported as such,
-  never as convergence. Specimens: fork v80–v84 (36 drops, 32
+  never as convergence. Specimens: fork v80-v84 (36 drops, 32
   tightenings, zero new leaves, recall down at every step)
   against fork v75 (the segment's entire IR gain from the one
   relaxation step); this side's binding-audit D-flag census
@@ -346,43 +346,43 @@ does not stand until re-priced under it.
   is a disguised write-off of everything it touches and is
   forbidden as a modification form; every shipped negative
   carries its TP:FP removal ratio measured on the untouched
-  partition. Specimen: fork v225 — sent_neg("settled") removes
+  partition. Specimen: fork v225, sent_neg("settled") removes
   9 IR FP at a cost of 26 IR TP; termination vetoes hit 12
   ACTIVE_YE TPs against 3 EXITED_YE FPs.
 - **11.M5 Binding before blame**: when a mechanism
   underperforms, its binding is inspected before its rules are
-  discarded — dead wiring (assigns or fires on nothing),
+  discarded, dead wiring (assigns or fires on nothing),
   self-neutralization (a guard firing on nearly everything),
   self-blocking (a fence blocking its own rule). Specimen:
-  fork v64–v69 register — 5-tier/S_conflict assigns 0 rules;
+  fork v64-v69 register, 5-tier/S_conflict assigns 0 rules;
   s_active_cls fires on ~95% of IR/FX DEV FPs, neutralizing
   S_zero; the v70 cure tightened the binding rather than
   dropping rules.
 - **11.M6 Progressive or degenerating**: a modification counts
   as progress only if it predicts something the prior form did
-  not — a novel capture or a priced frontier move —
+  not, a novel capture or a priced frontier move,
   corroborated on untouched material. Accommodation-only
   changes are recorded as degenerating steps and count toward
-  M3's narrowing tally. Specimen: fork v179 — the series'
+  M3's narrowing tally. Specimen: fork v179, the series'
   first P > 0.9 bought by trading R 0.8365→0.8009; motion
   along the frontier recorded as if it were frontier movement.
 - **11.M7 No rejection from a stripped fragment**: a query or
-  form family may not be rejected on a 1–2-leg fragment price
+  form family may not be rejected on a 1-2-leg fragment price
   alone. Rejection requires the ladder at 11.M2 priced over
-  the family's branches — the branch-and-expand forms the
-  ladder names, each tried and separately priced — with every
+  the family's branches, the branch-and-expand forms the
+  ladder names, each tried and separately priced, with every
   tested branch logged; the never-tried remainder stands
   under 11.R3, and an unlogged branch is an untried one. A
   fragment price is a candidate's first reading, never its
   verdict.
 - **11.M8 Neg-bloat budget**: a negation patch eliminating
   ≤1 DEV FP is not a cure at any TP cost and does not ship.
-  A negation set that clears the floor ships only factored —
+  A negation set that clears the floor ships only factored:
   shared legs factored out, per-rule negs_tot stated in the
-  rule's pricing beside its yield — and every change reports
+  rule's pricing beside its yield, and every change reports
   its negs_tot delta per class. A rule whose negation mass
   grows while its yield stands still is bloat, priced as a
-  degenerating step under 11.M6. Specimen: fork v146 — 45
+  degenerating step under 11.M6. Specimen: fork v146, 45
   rTP=0 neg patches bought −5 DEV IR and −4 DEV FX FPs.
 - **Carried, restated (not new)**: combination pricing
   precedes rejection, and single-feature rejections are
@@ -391,14 +391,14 @@ does not stand until re-priced under it.
   both-signs pricing before either sign is used (composition
   strike Act 2).
 
-### Retrospective — inspection and analysis
+### Retrospective: inspection and analysis
 
 - **11.R1 Anatomy before conclusion**: the retrospective
   decomposes the error and residue mass by prose type, state
   (ACTIVE_YE / EXITED_YE / INACTIVE), and kill mechanism
   before any conclusion; a cure aimed at a minority error
   class must be justified against the majority class's price.
-  Specimen: the FN heterogeneous-conjunction strike — 63 FN
+  Specimen: the FN heterogeneous-conjunction strike, 63 FN
   re-sorted (debt-type 52, trade-sector 50, tabular 26)
   changed the verdict from conjunction deficit to shared prose
   types.
@@ -411,18 +411,18 @@ does not stand until re-priced under it.
   figures (IR −10 pts, EQ −27 pts) as the correct form.
 - **11.R3 Never-tried inventory**: before any exhaustion or
   diminishing conclusion, the retrospective inventories what
-  was never tried — unwired mechanisms, uninspected sources,
+  was never tried, unwired mechanisms, uninspected sources,
   uncovered instruments, frozen modules. Exhaustion may be
-  claimed only over the tried set. Specimens: fork r3 —
+  claimed only over the tried set. Specimens: fork r3:
   generator2, SPEC, and CHECKLIST uninspected by the fork's
-  own sessions through v84; v225 gap audit — 341 frozen forms
+  own sessions through v84; v225 gap audit, 341 frozen forms
   never wired into the verifier.
 - **11.R4 Re-derive from the artifact**: counts are re-derived
   from the artifact (code face), never restated from the runs'
   own audits; where audit and code disagree, the disagreement
   is the finding and is settled by the artifact before any
   conclusion; the retrospective's own instrument is re-verified
-  in the same pass (joins 11.T3). Specimen: fork v59-r2 —
+  in the same pass (joins 11.T3). Specimen: fork v59-r2:
   audit EQ 101/399 against first-release code EQ 90/388,
   settled by the code read.
 - **11.R5 Register, not narrative; removals are not
@@ -444,7 +444,7 @@ does not stand until re-priced under it.
   after-action review form (intended / actual / why / next).
 - **11.R7 Series-level stopping**: a line is declared
   degenerating or exhausted only at series level, against a
-  target or gain-curve knee set in advance — never from a
+  target or gain-curve knee set in advance, never from a
   single result or a felt sense of diminishing returns.
   Precedent: Lakatos; Cormack & Grossman 2016 (knee method);
   Li & Kanoulas 2020 (pre-specified target, transparent stop).
@@ -580,7 +580,7 @@ does not stand until re-priced under it.
   rule per consumed class; a valid face compiles
   byte-identically under both modes). UNPINNED_FY admits
   one registered form: an unpinned-{fy} rule is allowed,
-  but it cannot be a shortcut for laziness — it stands
+  but it cannot be a shortcut for laziness, it stands
   exactly when it carries an entry in the exception
   registry (production/unpinned_fy_registry.py, the one
   home) whose content is its leakage pricing: the frame
@@ -595,8 +595,8 @@ does not stand until re-priced under it.
   a compiled face shows which rules stand on priced
   leakage. The registry is a pricing record, not an
   override: it alters no rule's behavior and exempts no
-  rule from any other validity class — every other class
-  applies to a registered rule in full — and its only
+  rule from any other validity class, every other class
+  applies to a registered rule in full, and its only
   effect is that UNPINNED_FY, specifically, reads the
   pricing record instead of convicting outright; it is
   therefore not the override-registry form 11.R10
@@ -604,9 +604,9 @@ does not stand until re-priced under it.
   structurally, never by a name allowlist: it convicts
   admission or exemption by presence under any name (a
   named exception table, a tolerance read, a presence
-  table of rule ids), while the pricing-record form —
+  table of rule ids), while the pricing-record form,
   entries carrying pricing content, consumers
-  validating — does not convict; both directions are
+  validating, does not convict; both directions are
   proven on fictional fixtures in
   tests/tools/test_sentence_level_scanner.py and
   tests/production/test_face_compiler.py. fx_v615

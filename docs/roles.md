@@ -15,8 +15,8 @@ and a role changes only when its pointers change.
 - The gate is `classifier/check.py`, governed by
   `classifier/RULES.md` and `classifier/SCHEMA.md`
   (AGENTS.md, The gate).
-- Two rotations run on disjoint scopes — this side's review
-  rotation and the watch's fork-steering rotation — stated in
+- Two rotations run on disjoint scopes, this side's review
+  rotation and the watch's fork-steering rotation, stated in
   [LOOP-SPEC.md](LOOP-SPEC.md), The review rotation.
 
 ## Producer
@@ -26,19 +26,19 @@ set.
 
 Skills:
 
-- `skills/rule-generation/` — form generation.
-- `skills/frame-pricing/` — face pricing.
-- `skills/async-probe-loop/` — probe jobs.
+- `skills/rule-generation/`: form generation.
+- `skills/frame-pricing/`: face pricing.
+- `skills/async-probe-loop/`: probe jobs.
 - `skills/coding/coding_implementation/`
 - `skills/coding/coding_plan/`
 - `skills/coding/coding_compaction/`
 
 Checklist:
 
-- [ITERATION.md](ITERATION.md) items 1–20 — the per-landing
+- [ITERATION.md](ITERATION.md) items 1-20: the per-landing
   light pass ([LOOP-SPEC.md](LOOP-SPEC.md), The review
   rotation).
-- [CHECKLIST.md](CHECKLIST.md) §11 — Query procedure
+- [CHECKLIST.md](CHECKLIST.md) §11: Query procedure
   (Testing; Modification, before any write-off).
 
 ## Verifier
@@ -57,7 +57,7 @@ Skills:
 Checklist:
 
 - The taken skill's own checklists, in the skill's home.
-- [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md) — the rows naming
+- [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the rows naming
   the rotation (FC-10).
 
 ## Chair / coordinator
@@ -68,18 +68,18 @@ disposition order; Lifecycle; The write-off gate).
 
 Skills:
 
-- `skills/review/correction_loop/` — register closure.
+- `skills/review/correction_loop/`: register closure.
 
 Register:
 
-- `classifier/writeoff_register.json` — the write-off gate's
+- `classifier/writeoff_register.json`: the write-off gate's
   register.
 
 Checklist:
 
-- [ITERATION.md](ITERATION.md) items 12–22 (Self-audit; Loop
+- [ITERATION.md](ITERATION.md) items 12-22 (Self-audit; Loop
   conviction).
-- [ITERATION.md](ITERATION.md) item 11 — the forced gate
+- [ITERATION.md](ITERATION.md) item 11: the forced gate
   every fourth round.
 
 ## Watch
@@ -96,7 +96,7 @@ Skills:
 
 Checklist:
 
-- [CHECKLIST.md](CHECKLIST.md) §10 — Binding,
+- [CHECKLIST.md](CHECKLIST.md) §10: Binding,
   derivation-standard, and scanner faces; Gemini-line
   behaviors.
 
@@ -112,7 +112,7 @@ Skills:
 
 Checklist:
 
-- [CHECKLIST.md](CHECKLIST.md) §11 — Retrospective.
+- [CHECKLIST.md](CHECKLIST.md) §11: Retrospective.
 
 ## Research roles
 
@@ -127,7 +127,7 @@ Skills:
 
 Checklist:
 
-- [CHECKLIST.md](CHECKLIST.md) §11 — Retrospective.
+- [CHECKLIST.md](CHECKLIST.md) §11: Retrospective.
 - The seed register's draw policy:
   [LOOP-SPEC.md](LOOP-SPEC.md), The seed register and the
   draw policy.
@@ -157,5 +157,5 @@ Skills:
 
 Checklist:
 
-- `classifier/LOOP_GUARDS.md` — the diagnostics.
+- `classifier/LOOP_GUARDS.md`: the diagnostics.
 - The check entry's findings legs (`classifier/check.py`).

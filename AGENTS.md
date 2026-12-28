@@ -4,18 +4,18 @@ This file is the repo's one instruction source. Any other
 harness's file (a bridge file, an editor-rules entry) is a thin
 pointer to this file, never a copy of its content.
 
-Read in order: `docs/STRATEGY-SPEC.md` (the adopted strategy —
+Read in order: `docs/STRATEGY-SPEC.md` (the adopted strategy,
 the lifecycle states and their semantics), `docs/INDEX.md`
 (the standing documents, each with its present role),
 `docs/SPEC.md` (the disposition and pricing rules), then
 `docs/CHECKLIST.md` (the binding rules and the binding query
-procedure; the measured entries stand in the archive). The classifier apparatus — `classifier/SCHEMA.md` (including
-§§14–15: `ENearChain`/`near_chain`, `EBetween`/`between`,
+procedure; the measured entries stand in the archive). The classifier apparatus: `classifier/SCHEMA.md` (including
+§§14-15: `ENearChain`/`near_chain`, `EBetween`/`between`,
 reusable boilerplate sentence-class tagging in
 `classifier/boilerplate.py`, and duration-vs-time checks in
 `classifier/temporal.py`), `classifier/RULES.md`, and
 `classifier/LOOP_GUARDS.md` (with the async job contract under
-`classifier/jobs/`) — is the home an executor runs from.
+`classifier/jobs/`), is the home an executor runs from.
 The register's own documents state the register's form; the
 goal and plan records live outside the tree. The archived
 system stands in `archive/` as record, under
@@ -108,7 +108,7 @@ never live routing.
   with no required dependency on agent-specific cloud drives.
 - The loop's roles stand in `docs/roles.md`: each role named
   with the skills it executes and the checklist sections it
-  runs, as pointers only — the doc restates no skill or
+  runs, as pointers only, the doc restates no skill or
   checklist content, and the roles are read there, not
   inferred from this section.
 - A skill states its present form: purpose, governing rules,

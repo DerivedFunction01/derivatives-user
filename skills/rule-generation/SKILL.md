@@ -16,7 +16,7 @@
   sentence-scoped negations. No EFTS cascade or cross-filing
   lookup stands in any generated rule.
 - Universal, entity-free phrasing: candidate leaves must express
-  reusable accounting, contract, or instrument language — zero
+  reusable accounting, contract, or instrument language, zero
   company names, firm-specific literals, or single-filing
   overfitting.
 - Every candidate carries its anchor: the error bucket and
@@ -32,7 +32,7 @@
   registry entry carrying its leakage pricing. Unpinned without
   the pricing is a shortcut and is invalid at compile time.
 - Default to structured trie primitives (`classifier/SCHEMA.md`
-  §§14–15, `classifier/RULES.md` rule 25) instead of literal
+  §§14-15, `classifier/RULES.md` rule 25) instead of literal
   per-form negations or bare `or_series`: use shared-anchor
   `ENearChain`/`near_chain` for chained proximity,
   `EBetween`/`between` for beacon-bounded regions,
@@ -46,7 +46,7 @@
   others), whereas `generator2` templates and rules are backed by
   fixtures and eras. Any pattern mined from `acct-CIK` is strictly
   an unverified candidate seed that must be priced and tested
-  against the fixture-and-era-backed gold set before adoption —
+  against the fixture-and-era-backed gold set before adoption,
   never treated as authoritative ground truth.
 - Cross-project patterns (`near_chain`, `between`, reusable
   boilerplate sentence-class tagging, duration-vs-time role

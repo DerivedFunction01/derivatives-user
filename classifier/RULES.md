@@ -1,4 +1,4 @@
-# Per-filing classifier — rules
+# Per-filing classifier: rules
 
 The standing rules of the apparatus. The record forms they govern
 stand in `classifier/SCHEMA.md`; the state semantics stand in
@@ -41,8 +41,8 @@ of record, named in `classifier/SCHEMA.md` §10.
    state claim, specimens, and price record stand on its record
    (`classifier/SCHEMA.md` §3); a form missing any of them is
    not a form.
-6. Evidence or nothing. Every decision carries its evidence —
-   deciding spans, basis, resolver — in the form of
+6. Evidence or nothing. Every decision carries its evidence,
+   deciding spans, basis, resolver, in the form of
    `classifier/SCHEMA.md` §6. A decision without its evidence
    does not fold, in the classifier's own output exactly as in
    an external leg's.
@@ -90,7 +90,7 @@ of record, named in `classifier/SCHEMA.md` §10.
     tags per (filing, class) cell; the decision layer reads the
     aggregated tag set, not raw firings.
 14. Dictionaries and slots are form content, priced like any
-    other form part. Instrument names are dictionary tries — the
+    other form part. Instrument names are dictionary tries, the
     standing lexicon plus the filing's own defined terms. Typed
     slots bind only when the token at the slot position
     satisfies the slot's type.
@@ -109,24 +109,24 @@ of record, named in `classifier/SCHEMA.md` §10.
     Both price per candidate, never per position. An unbounded
     lookbehind or lookahead is not a form.
 17. The matcher form is decided by probe, not by adoption. The
-    candidate form — forward token trie for the phrase
+    candidate form, forward token trie for the phrase
     inventory, reversed trie for lookbehinds with lookaheads as
     their mirror, two-pointer composition over sorted position
-    and span lists — prices against direct per-form evaluation
+    and span lists, prices against direct per-form evaluation
     on output identity and timing. The residue that does not
     convert to trie form (character-class and partial-word
     forms, variable-gap chains) is handled as trie segments
     joined by the same two-pointer composition under gap bounds,
-    or as predicates over trie-anchored candidates only — never
+    or as predicates over trie-anchored candidates only, never
     a return to full-text regex.
 
 ## The loop
 
 18. Precision first. Every price states precision before
-    recall. The bar is the standing bar — per-class precision
+    recall. The bar is the standing bar, per-class precision
     and recall at 0.9 on the drawn face under campaign
-    counting — and it does not move inside a round.
-19. The adoption gate. A change — a form, a scope, a threshold —
+    counting, and it does not move inside a round.
+19. The adoption gate. A change, a form, a scope, a threshold,
     folds into the standing form set only on its adoption price,
     in the M-b gate's form: per-form DEV and OOS precision at
     the bar's precision leg, with the standing TP floor. Its
@@ -134,14 +134,14 @@ of record, named in `classifier/SCHEMA.md` §10.
     zero: every remaining lost DEV true positive is enumerated
     and shown irreducible at the bar, its recovery priced as
     costing more than the bar allows. A loss neither enumerated
-    nor priced does not fold — it is recorded reverted or
+    nor priced does not fold, it is recorded reverted or
     priced-not-adopted, never silently kept. A patch clearing
     a single false positive does not ship.
 20. Controls run inside every round, blind, under
     `classifier/SCHEMA.md` §9. A round below the control
     agreement floor folds nothing.
-21. Probing before any full run. A space — a form family, an
-    era slice, a section scope, table spans, the matcher form —
+21. Probing before any full run. A space, a form family, an
+    era slice, a section scope, table spans, the matcher form,
     is priced by a probe, a drawn sample run under the loop's
     pricing, before any full run over it and before any build
     it might need. Each probe closes with its price and its
@@ -173,14 +173,14 @@ of record, named in `classifier/SCHEMA.md` §10.
 
 ## Loop guards
 
-25. The loop's guards — anti-no-op proof of work, plateau and
+25. The loop's guards: anti-no-op proof of work, plateau and
     starvation escalation, structural anti-regression guards
     (bound vs. inert form ratio and `loose -> adopted`/priced
     counts, literal-negation-only diffs, dead/silent no-op
     features including live counts for `near_chain`, `between`,
     `boilerplate`, and `temporal`, and per-class control
     agreement alongside locked subsets), and audit and
-    data-hygiene discipline for iterative rounds — stand in
+    data-hygiene discipline for iterative rounds, stand in
     `classifier/LOOP_GUARDS.md`, with live non-breaking
     diagnostics emitted by `classifier/check.py`
     (`form-feature-usage`). New authoring and pricing rounds
@@ -205,8 +205,8 @@ of record, named in `classifier/SCHEMA.md` §10.
 
 26. A verdict binds only what its price measured. Verdicts
     stand in three classes by what bound them. A verdict taken
-    on read evidence — a register read, a re-adjudication
-    control, a manual read — priced the idea itself; it is
+    on read evidence, a register read, a re-adjudication
+    control, a manual read, priced the idea itself; it is
     engine-independent and stands as-is, directly reusable. A
     verdict taken through an EFTS approximation priced the
     approximation, not the idea: a slack document-level NEAR
@@ -225,9 +225,9 @@ of record, named in `classifier/SCHEMA.md` §10.
     exhaustion claim stands until the discarded set is swept:
     every experiment or idea previously discarded under an
     EFTS limit stands either re-entered loose and priced under
-    this apparatus — in combination against the incumbent set
+    this apparatus, in combination against the incumbent set
     under rule 22, on the DEV/OOS split, with blind controls,
-    at the standing bar — or carried explicitly as unpriced,
+    at the standing bar, or carried explicitly as unpriced,
     its missing act named. The discarded set's sources are the
     seed census (`classifier/forms/census.json`, its named
     gaps and its grounded exclusions), the archive's held

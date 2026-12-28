@@ -1,4 +1,4 @@
-# Per-filing classifier — loop guards
+# Per-filing classifier: loop guards
 
 The operational guards for iterative rounds under `classifier/`:
 the anti-no-op discipline that keeps a round's claimed progress
@@ -23,7 +23,7 @@ that detects it, and the act it compels.
 
 **Isolated parent diff.** A round compared against a working
 tree, or against a re-export shim that imports the working tree,
-reports the tree's own drift as the round's delta — or reports
+reports the tree's own drift as the round's delta, or reports
 no delta because the comparison read the candidate itself. The
 measure: the round's accounting names the parent it diffed
 against and the isolated form the diff ran in, an archive or a
@@ -54,14 +54,14 @@ as reuse.
 **Live parity.** The apparatus's summaries drift from the
 records they summarize, and rounds price against the summary.
 The measure: the census reconciles against the live form
-records — the check entry's forms-census-parity check — and the
+records, the check entry's forms-census-parity check, and the
 ledger reconciles, a round's decisions equalling its frame's
 filings × classes with gen records counted beside, never
 inside (`classifier/SCHEMA.md` §11). The act: a parity failure
 is cured at its origin before the round's prices are read.
 
-**Handoff integrity.** An artifact handed across seats — a
-bundle, an archive, an export — is read as evidence for a base
+**Handoff integrity.** An artifact handed across seats, a
+bundle, an archive, an export, is read as evidence for a base
 it does not stand on. The measure: the artifact carries its
 base identity and verifies against that base before anything is
 read from it. The act: an artifact that does not verify against
@@ -70,17 +70,17 @@ its stated base is not evidence; the handoff is re-made.
 ## Plateau and starvation escalation
 
 **Saturated repetition.** Consecutive rounds repeat a saturated
-micro-move — the same family tightened, the same slice
-re-probed — while the named measures do not move, and rounds
+micro-move, the same family tightened, the same slice
+re-probed, while the named measures do not move, and rounds
 accumulate without the face moving. The measure is the ledger's
 own history, read across consecutive rounds: probe hit rates
 that stay at the floor, control recall that stays flat, a class
 that adds no surviving form, added true positives that land on
 one split only. The bounds that name saturation are the round's
 declared bounds, read from its accounting. The act: on
-saturation the next round is a structural pivot — a new form
+saturation the next round is a structural pivot, a new form
 family, a section or table scope, an era-coverage move, or a
-lexicon audit — not another turn of the saturated move.
+lexicon audit, not another turn of the saturated move.
 
 **Coverage balance.** Rounds over-anchor on one era branch or
 one class's example set, and the unworked branches and families
@@ -107,8 +107,8 @@ broad boilerplate negative converted wholesale into narrow
 local windows spikes false positives, and the spike is misread
 as the windows' own price. The measure: the error census keeps
 boilerplate and context prose apart from local span-scoped
-carve-outs — the false-positive buckets of
-`classifier/SCHEMA.md` §11 — so each family's price reads on
+carve-outs, the false-positive buckets of
+`classifier/SCHEMA.md` §11, so each family's price reads on
 its own. The act: a conversion between the families is priced
 as its own change, in combination, never folded as a by-product
 of a tightening. Negation itself is span-scoped or it does not
@@ -143,7 +143,7 @@ stand and are recomputed.
 
 **Hydration before gap attribution.** A false negative is
 attributed to a vocabulary or form gap when the filing's body
-never entered its index — empty or unhydrated text — and the
+never entered its index, empty or unhydrated text, and the
 lexicon grows to chase an ingestion defect. The measure: before
 a miss enters the false-negative buckets of
 `classifier/SCHEMA.md` §11, the round verifies the filing's body
@@ -158,8 +158,8 @@ gap.
 price carried from a summary headline, or a rate computed from
 other rates, drifts from the counts it claims; a check reported
 passed on its headline while its exit stood red. The measure:
-precision and recall recompute from integer TP/FP/FN counts —
-the ledger module's form in `classifier/rounds_ledger.py` — and
+precision and recall recompute from integer TP/FP/FN counts,
+the ledger module's form in `classifier/rounds_ledger.py`, and
 a check's verdict is its exit code and its returned problems,
 read directly. The act: a number that cannot be recomputed from
 its counts does not stand; a headline is never a verdict.
@@ -168,7 +168,7 @@ its counts does not stand; a headline is never a verdict.
 placeholder contact string hardcoded in the apparatus breaks on
 any other seat and can leak a placeholder to a live service.
 The act: configuration resolves from CLI flags or environment
-variables in the module that consumes it — the User-Agent
+variables in the module that consumes it, the User-Agent
 resolution in `classifier/build_run.py`, the cache resolution
 in `register/gold_catalog.py`. A placeholder standing in the
 apparatus is a defect, cured by replacing it with its
@@ -210,7 +210,7 @@ non-breaking `form-feature-usage` diagnostic reports live counts
 of `fy_window` set with `legs: []`, active uses of `sections`,
 `scope: "section"`, `slots`, `dictionary`, and `DEDESIGNATED`,
 live counts for `near_chain`, `between`, `boilerplate`, and
-`temporal` (`classifier/SCHEMA.md` §§14–15), and whether
+`temporal` (`classifier/SCHEMA.md` §§14-15), and whether
 `classifier/sections.py`'s `section_spans` preserves
 `table`/`prose` block kind labels. The act: any silent no-op or
 unused-primitive count is surfaced as a warning in the check output
@@ -224,7 +224,7 @@ form provenance names whether a pattern originated from a
 fixture-and-era-backed source or an unverified legacy seed. The act:
 any pattern mined from `acct-CIK` enters strictly as an unverified
 candidate seed and must be priced and tested against the
-fixture-and-era-backed gold set before adoption — never treated as
+fixture-and-era-backed gold set before adoption, never treated as
 authoritative ground truth.
 
 **Per-class control agreement alongside locked subsets.** Aggregate
@@ -234,7 +234,7 @@ control agreement rates alongside the locked control subset
 denominators and per-class certifying-direction disagreements
 (`classifier/SCHEMA.md` §9). The act: a round reports per-class
 agreement and certifying disagreements together with its locked
-subset counts — never an aggregate-only control headline.
+subset counts, never an aggregate-only control headline.
 
 **Non-vacuous diagnostic gates.** A check that runs without
 inspecting its standing input can report green while coverage is
@@ -249,9 +249,9 @@ liveness kept in a second heartbeat the classifier maintains
 beside the backend's run record gives the loop two faces for one
 fact, and they drift: the probe reads alive on the stale face
 while its run has settled, or dead while it advances. The
-measure: freshness is the run record's own evidence stamps —
+measure: freshness is the run record's own evidence stamps:
 its heartbeat and progress face, read through the runner's poll
-(`classifier/SCHEMA.md` §12) — and no other artifact is consulted
+(`classifier/SCHEMA.md` §12), and no other artifact is consulted
 for the fact. The act: a liveness claim sourced anywhere else
 does not stand; the poll is re-read.
 
@@ -259,7 +259,7 @@ does not stand; the poll is re-read.
 fresh evidence nor a terminal record carried as in flight holds
 the loop's accounting open on a run that may never settle, and
 its results are awaited as if they were coming. The measure:
-the poll's state — no fresh evidence stamp and no terminal
+the poll's state, no fresh evidence stamp and no terminal
 record is UNKNOWN by the contract's form (§12). The act: an
 UNKNOWN probe is decided on the backend's liveness window, by
 its machinery's verdict; it is never carried as in flight past
@@ -270,7 +270,7 @@ before any re-fire is framed.
 honestly computed against the form set and tip it fired on,
 fold into a round declaring a newer set, and the round's numbers
 silently mix two sets. The measure: the stale check at the fold
-(`classifier/SCHEMA.md` §12) — the result manifest's snapshot
+(`classifier/SCHEMA.md` §12), the result manifest's snapshot
 against the standing compiled version, the active tip, and the
 round's declared frame. The act: a mismatch refuses the fold by
 name and the refusal is recorded in the round's dispositions

@@ -10,32 +10,32 @@ in the tree; they stand in the preservation archive outside it.
 
 ## Standing documents
 
-- [AGENTS.md](../AGENTS.md): the repo's one instruction source —
+- [AGENTS.md](../AGENTS.md): the repo's one instruction source:
   the entry point, the branch and landing discipline, the gate,
   the content discipline, and the skills carriage.
-- [STRATEGY-SPEC.md](STRATEGY-SPEC.md): the adopted strategy spec —
+- [STRATEGY-SPEC.md](STRATEGY-SPEC.md): the adopted strategy spec:
   the lifecycle states, the harvest rule, the eras, the sampling
   floors, the scope calls, the sequence, and the execution discipline
   (§7) and staffing form (§8) the program runs under.
-- [SPEC.md](SPEC.md): the phrase-disposition rules — the disposition
+- [SPEC.md](SPEC.md): the phrase-disposition rules: the disposition
   vocabulary, the combination-pricing doctrine, the exhaustion-claim
   standard, the hard shapes ruled out by steering, the mechanism traps
   of the EFTS surface, the census join, and the reconciliation method.
-- [CHECKLIST.md](CHECKLIST.md): the operative checklist — the
+- [CHECKLIST.md](CHECKLIST.md): the operative checklist: the
   binding rules (§10) and the binding query procedure (§11). The
-  measured entries (§§1–7, §9) and the retired programme's
+  measured entries (§§1-7, §9) and the retired programme's
   open-items register (§8) stand in the archive at
   [archive/docs/CHECKLIST-FACES.md](../archive/docs/CHECKLIST-FACES.md)
   and [archive/docs/CHECKLIST-OPEN-ITEMS.md](../archive/docs/CHECKLIST-OPEN-ITEMS.md),
   in their original numbering.
-- [ITERATION.md](ITERATION.md): the round checklist — what one
+- [ITERATION.md](ITERATION.md): the round checklist: what one
   iteration of the classifier programme must contain, in checkable
   items: the base and change set stated, status changes priced on
   materialized faces under Rule 19 in full form, carried blocks
   declared, headline deltas decomposed in the round, the ledger
   row's pre-check, the gate and export, the forced gate every
   fourth round, and the closing wrong-against-correct pass.
-- [LOOP-SPEC.md](LOOP-SPEC.md): the loop spec — the iteration's
+- [LOOP-SPEC.md](LOOP-SPEC.md): the loop spec: the iteration's
   form (price, test, tighten or combine, re-price), the
   disposition order with write-off last, the conviction
   classes and their field-level detection rules over the
@@ -45,7 +45,7 @@ in the tree; they stand in the preservation archive outside it.
   write-off gate over the priced-debt and parked rows, and the
   review rotation for this side's landings, its scope stated
   against the watch's fork-steering rotation.
-- [roles.md](roles.md): the loop's roster — each role named
+- [roles.md](roles.md): the loop's roster: each role named
   with the skills it executes, at their paths under `skills/`,
   and the checklist sections it runs, as pointers only. The
   roles are read here; no other document states them.
@@ -58,34 +58,34 @@ in the tree; they stand in the preservation archive outside it.
   stands no settled persona set, stated there with its
   reason.
 - [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the checklist
-  completeness map — every failure class of record mapped to
+  completeness map: every failure class of record mapped to
   its named detecting instrument (a code check, a checklist
   item, or a judgment class with its judge and falsification
   quota), the gap rows with their landing acts, the analysis
   corpus at its pin, and the rehearsal form.
-- [SUPPLY-SPEC.md](SUPPLY-SPEC.md): the supply spec — the combined
+- [SUPPLY-SPEC.md](SUPPLY-SPEC.md): the supply spec: the combined
   goal for processed filings into gold: the CSV strategy's draw form,
   the drain pool's stocking discipline, the conditions that close the
   goal, and the watchdog test.
-- [CSV-RUN-PLAN.md](CSV-RUN-PLAN.md): the Phase-2 run plan — the
+- [CSV-RUN-PLAN.md](CSV-RUN-PLAN.md): the Phase-2 run plan: the
   accession join, the decision pipeline and its trigger, the fleet
   shape and single-instrument form, the budget tiers, and
   production-scale verification.
 - [QUERY-TREE-PLAN.md](../archive/docs/QUERY-TREE-PLAN.md): the
-  boolean query-tree plan — the tree over EFTS hit sets, its node
+  boolean query-tree plan: the tree over EFTS hit sets, its node
   types and passes, and the cascade discipline. Stands in the
   archive with the EFTS-service machinery it governed.
 - [DISAMBIGUATION-PLAN.md](../archive/docs/DISAMBIGUATION-PLAN.md):
-  the disambiguation plan — the anchor-attribute layer over the
+  the disambiguation plan: the anchor-attribute layer over the
   stored harvest, the approximation against the reference
   panel, and the knowns register's schema. Stands in the archive
   with the harvest it governed.
 - [PHRASE-LOCK-PLAN.md](../archive/docs/PHRASE-LOCK-PLAN.md): the
-  phrase-lock plan — high-precision phrase sets for the activity
+  phrase-lock plan: high-precision phrase sets for the activity
   boolean: the leaf grammar, the lock composition, and the
   remove-and-recover levels. Stands in the archive with the
   EFTS-service machinery it governed.
-- [TRACKING.md](TRACKING.md): what this repo tracks, and why — the
+- [TRACKING.md](TRACKING.md): what this repo tracks, and why: the
   tracked sources of record against the actual tree, the untracked
   regenerable classes, and the external homes.
 - The classifier apparatus, under [classifier/](../classifier/):

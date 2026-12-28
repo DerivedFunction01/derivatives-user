@@ -41,24 +41,24 @@ which governs the sequence.
 Dispositions are taken in this order; a later step stands
 only when the earlier steps stand recorded:
 
-1. **Combine features first** — conjunctions, context
+1. **Combine features first**: conjunctions, context
    gates, class and era scoping: the item prices in
    combination against the incumbent set.
-2. **Then tighten** — thresholds, windows, tiers: the
+2. **Then tighten**: thresholds, windows, tiers: the
    item's own shape is narrowed and it prices again.
-3. **Then re-price** — the combined or tightened item takes
+3. **Then re-price**: the combined or tightened item takes
    its price on the frame.
 4. **Write-off is the last resort.** A write-off stands only
    with the combination and tightening record behind it, or
    under a standing owner ruling. The specimen of a ruled
    write-off: the acct-cik instrument list, struck down to be
    reduced under the owner's ruling on the ground that few of
-   its instruments appear in the query surface at all — the
+   its instruments appear in the query surface at all, the
    reduction stands as its disposition, carried in the
    tagger enumeration, and is not re-opened. The gate that
-   enforces this clause's timing — a reprice before a
+   enforces this clause's timing, a reprice before a
    write-off where the register has outgrown the row's
-   price — stands at The write-off gate, under Lifecycle.
+   price, stands at The write-off gate, under Lifecycle.
 
 ## The conviction classes
 
@@ -107,7 +107,7 @@ over the named fields.
   writes an item off with no recorded tightening or
   combination attempt and no standing ruling cited. A census
   exclusion whose ground records no attempt and cites no
-  ruling, and does not state a structural classification —
+  ruling, and does not state a structural classification:
   that the item is not an instance of the priced kind: a
   component, a duplicate, an item attested in another cell
   only, an aggregator with no terms of its own. An
@@ -142,7 +142,7 @@ by class; the convictions stand as the loop's work list, and
 the leg fails only when a register it must read cannot be
 read. A conviction is cured by working the item or by
 amending its record so the record carries what the class
-requires — the surface, the combination price or re-entry,
+requires: the surface, the combination price or re-entry,
 the test, the attempt or the ruling. When a class's work
 list stands empty, graduating that class to a failing leg is
 a landing act of its own, taken in the open; no class is
@@ -153,12 +153,12 @@ a run read clean.
 
 A living contract of this programme does not restate an
 enum, a dynamic number, or a count that another surface
-owns — a module, a register, or a check's output. The prose
+owns: a module, a register, or a check's output. The prose
 names the owning surface; the value lives there alone. A
 value a sentence's reasoning cannot stand without is kept,
 with its need named in the record of the act that kept it;
-a value that is a contract's own operative content — a
-threshold, a cap, a cadence the contract itself sets — is
+a value that is a contract's own operative content, a
+threshold, a cap, a cadence the contract itself sets, is
 the contract's, and stands. Dated records keep their
 values: they are evidence, not contracts.
 
@@ -173,8 +173,8 @@ pointer in the landing that carries it.
 
 ## Dimension challenge
 
-An addition to a class — a new form, family, binding, or
-wiring in an existing family — fires a dimension-challenge
+An addition to a class, a new form, family, binding, or
+wiring in an existing family, fires a dimension-challenge
 pass on its class in the same dispatch, recorded on the
 class's row in the dimension-challenge register
 (`classifier/dimension_register.json`). The register
@@ -195,7 +195,7 @@ or refused with a reason. The row then carries the challenge
 record: the round, the challenger, and the outcome per
 candidate. A challenge that changes no axis is a result,
 recorded as axes confirmed unchanged with its enumeration
-evidence — an empty challenge is a result, not an omission.
+evidence, an empty challenge is a result, not an omission.
 
 A class whose row carries no challenge record is stale for
 expansion: additions to it dispatch only with the challenge
@@ -220,7 +220,7 @@ no standing remainder covers it, when the remainder a class
 draws on is exhausted, or on the discovery cadence (the
 review rotation's heavy pass). Do not draw when a remainder
 already covers the cell, or while any standing remainder row
-names an unextracted item covering the same cell — a new
+names an unextracted item covering the same cell, a new
 source is not a substitute for extracting the ones already
 held. The fork round stream is a pushed source, not a drawn
 one: its arrivals are recorded as draw events on its row as
@@ -235,14 +235,14 @@ here; the mode state is updated in place in this section.
 Finite classes can complete and are managed to completion.
 Open classes have no end by design and are managed by
 coverage and revisit state, never marked done. Work modes:
-**bounded** — worked to a declared close; reopens only on a
+**bounded**: worked to a declared close; reopens only on a
 named major-change trigger (a ruling that touches its
-surface, a landed fact it rests on moving). **MVP-parked** —
+surface, a landed fact it rests on moving). **MVP-parked**:
 built to a declared state and parked on purpose, carrying its
 remaining work as priced debt on its face, with a selection
-rule that names what draws it back. **Discovery** — its
+rule that names what draws it back. **Discovery**: its
 product is candidate items; it runs as a recurring mode under
-the draw policy. **Augmentation** — the item cycles open to
+the draw policy. **Augmentation**: the item cycles open to
 worked to open at a higher recorded state; it has no closing
 state.
 
@@ -264,7 +264,7 @@ idle draw over the parked and augmentation pools, weighted
 rising with inactivity, so no pool starves. Dispatch never
 idles while a dispatchable pool is non-empty. An item held
 under a standing owner ruling is not dispatchable while the
-hold stands — the hold is a ruling, not idleness, and the
+hold stands, the hold is a ruling, not idleness, and the
 idle draw does not reach it.
 
 ### The write-off gate
@@ -274,7 +274,7 @@ above), and its timing is gated on the evidence base the
 item was priced against. The register the loop prices
 against is the published gold register; its size is the row
 count of its cells relation, counted from the cache through
-`register/gold_catalog.py` — the cached parquet sha-verified
+`register/gold_catalog.py`: the cached parquet sha-verified
 against the catalog and counted with DuckDB, never the
 catalog's stated count.
 
@@ -282,7 +282,7 @@ Every queue in the table above that carries priced debt,
 and every queue standing parked, carries a row in the
 write-off register (`classifier/writeoff_register.json`):
 the register size it was priced at, and its named reprice
-condition — the growth form, an absolute delta or a
+condition, the growth form, an absolute delta or a
 proportion of the stamp, at which its price is stale. A row
 is stamped when its debt is priced. A row priced before the
 gate stood is stamped from its record where the record
@@ -299,7 +299,7 @@ unstamped row is not write-off-eligible until it is stamped:
 the absence of a stamp is named on the check's output, never
 silently eligible. Where the cache does not stand entire at
 its resolved home, the check reports that as a stated state
-and computes no flags; it never fetches — a cache sync is a
+and computes no flags; it never fetches, a cache sync is a
 separate act on the wrapper's own course.
 
 Under a standing pricing hold the gate still runs: a
@@ -315,18 +315,18 @@ round.
 
 - **This rotation** covers this side's own landings. Every
   landing takes the light pass: the round checklist priced
-  against the landing, docs/ITERATION.md items 1–20. Each
+  against the landing, docs/ITERATION.md items 1-20. Each
   cycle adds exactly one heavy review, rotating in order:
   adversarial_challenger, component_gap_detection,
   pillar_breadth_audit, correction_loop. A heavy review's
-  convicting findings enter as items — a todo, a register
-  entry, a checklist item — never as prose alone.
+  convicting findings enter as items, a todo, a register
+  entry, a checklist item, never as prose alone.
 - **The watch's fork-steering rotation** covers the fork's
   rounds: the reconciliation dispositions over the ledger.
   It does not review this side's landings, and this rotation
   does not steer the fork's rounds.
 
-Rotation state — the heavy review next in this rotation is
+Rotation state: the heavy review next in this rotation is
 **adversarial_challenger**. The state is updated in place in
 this section when a cycle's heavy review is taken, so the
 next cycle reads it here.
