@@ -692,7 +692,7 @@ treated as authoritative ground truth.
 ### 15.5 Cross-project spec patterns (candidate upstream promotions)
 
 The following patterns from §15 are domain-independent and flagged for
-promotion into `spec-driven-starter` rather than living only in
+promotion into the starter rather than living only in
 repo-specific skills:
 
 - Reusable sentence-class boilerplate tagging (`boilerplate.py`) over

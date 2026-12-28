@@ -1,6 +1,5 @@
 {
  "census": "Step 3 seed census \u2014 fan-in account (Lane CLS-3)",
- "plan": ".plans/2026-12-24-per-filing-classifier.md Step 3",
  "form_set": "every record stands loose (status loose, price {}), in the form of classifier/SCHEMA.md \u00a73; no record claims NON_MENTION",
  "records_total": 380,
  "records_by_class": {

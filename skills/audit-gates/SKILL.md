@@ -73,5 +73,5 @@
   (Spec-specific / cross-project audit-gate patterns — such as
   non-vacuous diagnostic counts, active-vs-inert surface ratios,
   and per-class agreement alongside locked subsets — are flagged
-  for routing through `spec-driven-starter` rather than folded
+  for routing through the starter rather than folded
   silently into repo-only skills.)

@@ -14,7 +14,7 @@ the leaf — with both sides priced by the ledger's price_round.
 No leaf re-evaluates, and no second pricer stands here: the
 marginals are differences of price_round's own prices. The
 pricing of record stands at
-~/workspace/ir99-research/trie-batch-pricing-20261225.md; it
+ir99-research/trie-batch-pricing-20261225.md; it
 convicted the batch and discharged the trie the fork's spec
 proposed — evaluation on this frame is postings-driven and
 there is no text scan for a trie pass to save, so this mode
