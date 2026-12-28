@@ -1,11 +1,6 @@
-"""Fictional-fixture tests for classifier/jobs/batch_pricing.py:
-the batch pricing mode of the §12 contract — one combined
-evaluation of baseline plus candidates, per-leaf marginal
-TP/FP/FN equal to the leaves' standalone prices, an overlapping
-pair in the conflict set with non-additive marginals, the
-lexicon channel moving a claim-free cell while the batch
-certifies nothing, and the candidate_batch_id binding the
-frozen manifest."""
+"""Fictional-fixture tests for jobs/batch_pricing.py: per-leaf marginals
+from one combined evaluation equal standalone prices, an overlapping
+pair's marginals are non-additive, and the id binds the manifest."""
 
 import sys
 from pathlib import Path

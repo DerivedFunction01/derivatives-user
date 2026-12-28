@@ -1,11 +1,6 @@
-"""Step 4's fixture proof: the index build's run form produces
-one verified index per built filing under the run's home, and a
-filing whose fetch fails stands named in the build ledger.
-
-Fictional in construction: the roster, its accessions, and every
-filing text are invented, and every assertion reads the built
-records against the fixtures' own texts, never a frozen count.
-"""
+"""Step 4's fixture proof: one verified index per built filing under
+the run's home; a failed fetch stands named in the build ledger.
+Fictional; assertions read built records against fixture texts."""
 
 import sys
 import tempfile

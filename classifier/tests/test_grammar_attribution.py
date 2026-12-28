@@ -1,13 +1,6 @@
-"""Fictional-fixture tests for classifier/jobs/grammar_attribution.py:
-the attribution arithmetic reconciles — for every element, the
-ablation delta taken by differencing price_round's prices
-equals the element's sole credit taken by the cell algebra, and
-the isolation price decomposes into sole plus shared — an
-element firing nowhere attributes zero, and the job identity
-binds the frozen element manifest. All forms, filings, and gold
-are fictional in construction; no standing register is read
-and no gold frame is priced.
-"""
+"""Fictional-fixture tests for jobs/grammar_attribution.py: ablation delta
+equals sole credit by two independent paths, isolation is sole plus
+shared, silence attributes zero, and identity binds the manifest."""
 
 import sys
 from pathlib import Path
@@ -96,12 +89,8 @@ def test_whole_family_face():
 
 
 def test_reconciliation_identities_for_every_element():
-    # The negative control proper: the ablation delta, computed
-    # by differencing two price_round prices, equals the sole
-    # credit, computed by the independent cell algebra; and the
-    # isolation price decomposes into sole plus shared. Two
-    # paths to the same numbers — a defect in either breaks the
-    # equality.
+    # The negative control: the ablation delta (price differencing) equals
+    # the sole credit (independent cell algebra); isolation is sole plus shared.
     for row in ROWS.values():
         assert row["ablation_delta"]["tp"] == row["sole"]["tp"], row
         assert row["ablation_delta"]["fp"] == row["sole"]["fp"], row
@@ -110,9 +99,8 @@ def test_reconciliation_identities_for_every_element():
 
 
 def test_shared_cell_attribution():
-    # Filing 1000031_2019 is claimed by both glue words: it is
-    # shared credit for each, sole credit for neither beyond
-    # the cell only one of them reaches.
+    # Filing 1000031_2019 is claimed by both glue words: shared credit
+    # for each, sole credit for neither beyond the cell only one reaches.
     waves = ROWS["attr-glue-amber-waves"]
     assert waves["sole"] == {"tp": 1, "fp": 0}
     assert waves["shared"] == {"tp": 1, "fp": 0}

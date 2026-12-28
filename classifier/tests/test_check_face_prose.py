@@ -1,10 +1,6 @@
-"""Fictional-fixture tests for classifier/check_face_prose.py:
-a face stated in a row's notes is clean when some row's prices
-block owns it (its own block, or another row's quoted face),
-and convicts exactly once when no row's block owns it. All
-rows are fictional in construction; the standing ledger is
-never read.
-"""
+"""Fictional-fixture tests for check_face_prose.py: a face in a row's
+notes is clean when some row's prices block owns it, and convicts
+exactly once when none does. The standing ledger is never read."""
 
 import sys
 from pathlib import Path

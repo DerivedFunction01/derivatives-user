@@ -1,10 +1,6 @@
-"""The test entry's own fixture test: the registry's shape.
-
-Fictional in construction; it asserts the entry's form — every
-check is named with its owning step, the Step-1 checks are built,
-and a registered check is either a callable or stands unbuilt,
-never anything between.
-"""
+"""The test entry's own fixture test: every check is named with its
+owning step, the Step-1 checks are built, and a registered check is
+either a callable or stands unbuilt. Fictional in construction."""
 
 import importlib.util
 from pathlib import Path

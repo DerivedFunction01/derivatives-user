@@ -1,7 +1,6 @@
-"""Fictional-fixture tests for classifier/jobs/: the §12 job
-contract (snapshot-bound identity, the output manifest, the stale
-checker), the runner against the local subprocess binding entire,
-and the ledger's §11 job provenance block both ways."""
+"""Fictional-fixture tests for classifier/jobs/: the §12 job contract
+(snapshot identity, the output manifest, the stale checker), the
+runner over the local subprocess binding, and §11 job provenance."""
 
 import json
 import sys
