@@ -187,6 +187,8 @@ def check_rounds_ledger_schema() -> list[str]:
     )
 
     problems = validate_ledger_file(DEFAULT_LEDGER_PATH)
+    from classifier.state_verify import verify_ledger_export
+    problems.extend(verify_ledger_export(DEFAULT_LEDGER_PATH))
 
     if dev_oos_split("10000017_1998") != "oos":
         problems.append("the standing split misplaces 10000017_1998")

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from classifier.core import era_branch, price_controls
@@ -464,11 +465,15 @@ def validate_entry(entry: dict) -> list[str]:
 POW_ENFORCE_FROM_ROUND = 87
 
 
+_ROUND_ID_RE = re.compile(r"^(?:r|round-)(\d+)[a-z]?(?:-|$)")
+
+
 def _round_number(round_id: object) -> int | None:
-    if not isinstance(round_id, str) or not round_id.startswith("r"):
+    """Extract numeric round id from short (r87) or long (round-126-...) forms."""
+    if not isinstance(round_id, str):
         return None
-    tail = round_id[1:]
-    return int(tail) if tail.isdigit() else None
+    match = _ROUND_ID_RE.match(round_id)
+    return int(match.group(1)) if match else None
 
 
 def prices_sha256(prices: object) -> str:

@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from classifier.rounds_ledger import prices_sha256, validate_proof_of_work
 
 
@@ -112,3 +117,47 @@ def test_gap001_accepts_origin_carry_aliases() -> None:
         }
         probs = validate_proof_of_work(entry, {h: "r85"}, {"r85-run": "r85"}, {"r85"})
         assert probs == [], (alias, probs)
+
+
+def test_fc05_long_form_round_ids_engage_pow() -> None:
+    prices = _sample_prices()
+    h = prices_sha256(prices)
+    entry = {
+        "round_id": "round-126-example-long-form",
+        "run_id": "r125-dup-run",
+        "parent_commit": "",
+        "frame": {"run_id": "r126-unique-frame", "n_filings": 8293},
+        "prices": prices,
+    }
+    probs = validate_proof_of_work(entry, {h: "r125"}, {"r125-dup-run": "r125"}, {"r125"})
+    assert any("GAP-001" in p for p in probs), probs
+    assert any("GAP-004" in p and "parent_commit" in p for p in probs), probs
+    assert any("GAP-004" in p and "duplicate run_id" in p for p in probs), probs
+
+
+def test_fc05_long_form_round_ids_below_r87_exempt() -> None:
+    prices = _sample_prices(oos_tp=0, oos_fp=0, oos_fn=0)
+    entry = {
+        "round_id": "round-055b-bp-matrix-example",
+        "run_id": "r54-dup",
+        "parent_commit": "",
+        "frame": {"run_id": "r54-dup", "n_filings": 8293},
+        "prices": prices,
+    }
+    probs = validate_proof_of_work(entry, {}, {"r54-dup": "r54"}, {"r54"})
+    assert probs == [], probs
+
+
+def test_fc05_long_form_r126_accepts_clean_unique_entry() -> None:
+    prices = _sample_prices()
+    h = prices_sha256(prices)
+    entry = {
+        "round_id": "round-126-clean-long-form",
+        "run_id": "r126-unique-run",
+        "parent_commit": "9d6ef22c7bcdacc50182c981bc0689b168c80426",
+        "carried_from": "r125",
+        "frame": {"run_id": "r126-unique-run", "n_filings": 8293},
+        "prices": prices,
+    }
+    probs = validate_proof_of_work(entry, {h: "r125"}, {"r125-run": "r125"}, {"r125"})
+    assert probs == [], probs
