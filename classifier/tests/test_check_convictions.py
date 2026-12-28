@@ -205,3 +205,47 @@ def test_absent_enumeration_is_a_state_not_a_conviction():
         )
     assert present is False
     assert findings == [], findings
+
+
+def _seed_with_register(tmp: Path, register):
+    forms = tmp / "forms"
+    forms.mkdir()
+    (forms / "census.json").write_text(
+        json.dumps({"named_gaps_and_granularity_limits": [], "exclusions": []})
+    )
+    ledger_path = tmp / "ledger.jsonl"
+    ledger_path.write_text("")
+    register_path = tmp / "dimension_register.json"
+    register_path.write_text(json.dumps(register))
+    return collect_convictions(
+        forms, forms / "census.json", ledger_path, tmp / "enumeration.md", register_path
+    )
+
+
+def test_dimension_register_convicts_only_unchallenged_classes():
+    register = {
+        "classes": [
+            {"class": "fictional challenged family", "instances": 12,
+             "last_challenge": "round-x"},
+            {"class": "fictional unchallenged family", "instances": 7,
+             "last_challenge": None},
+            {"class": "fictional empty family", "instances": 0,
+             "last_challenge": None},
+        ]
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        findings, _present = _seed_with_register(Path(tmp), register)
+    assert _classes(findings) == ["addition-without-challenge"], findings
+    assert "unchallenged" in findings[0][1], findings
+
+
+def test_dimension_register_all_challenged_convicts_nothing():
+    register = {
+        "classes": [
+            {"class": "fictional challenged family", "instances": 12,
+             "last_challenge": "round-x"},
+        ]
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        findings, _present = _seed_with_register(Path(tmp), register)
+    assert findings == [], findings

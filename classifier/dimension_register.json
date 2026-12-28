@@ -1,0 +1,109 @@
+{
+ "axes": {
+  "era_branch_coverage": {
+   "asu2017": 364,
+   "fas133": 360,
+   "fas161": 361,
+   "offsetting": 363,
+   "pre133": 333
+  },
+  "leg_type": {
+   "between": 99,
+   "fy_window": 111,
+   "near_chain": 4,
+   "near_phrase": 1,
+   "or_series": 129,
+   "plain_legs_only": 155
+  },
+  "negation_form": {
+   "exclude_boilerplate_wiring": 50,
+   "exclude_temporal_wiring": 6,
+   "literal_legs": 31,
+   "macro_reference": 0
+  },
+  "risk_class": {
+   "cp": 63,
+   "cr": 42,
+   "eq": 63,
+   "fx": 62,
+   "gen": 88,
+   "ir": 62
+  },
+  "scope": {
+   "section_bearing": 2,
+   "sentence": 225
+  },
+  "state_claim": {
+   "ACTIVE_YE": 120,
+   "EXITED_YE": 26,
+   "EXPLICIT_NONE": 28,
+   "UNSPLIT_MENTION": 206
+  }
+ },
+ "classes": [
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "battery (incl. crypto under cp, gen battery, core rule records)",
+   "instances": 83,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "generator2 families F1-F28 and G1, incl. 6j class-group records and the 6k catalog",
+   "instances": 123,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "generator2 6m mined constructions",
+   "instances": 40,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "prose-type-only constructions (no family counterpart)",
+   "instances": 57,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "defs/ residue",
+   "instances": 41,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "non-use seeds authored from the register's read evidence",
+   "instances": 12,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "production face rule inventory (archive/production/rules EFTSRule definitions)",
+   "instances": 24,
+   "kind": "source_family",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "fork materialization stream (cue-registry clusters carried as loose records)",
+   "instances": 3,
+   "kind": "addition_stream",
+   "last_challenge": null
+  },
+  {
+   "challenge_state": "stale-for-expansion",
+   "class": "boilerplate sentence-class table (classifier/boilerplate.py)",
+   "instances": 38,
+   "kind": "wiring_table",
+   "last_challenge": null
+  }
+ ],
+ "register": "dimension-challenge register for the classifier formset: the axes the formset's instances vary on, re-enumerated from the standing records, and the addition classes whose expansion requires a recorded dimension challenge (docs/LOOP-SPEC.md, Dimension challenge). Axis values are computed from the form records at the register's founding; a challenge pass re-enumerates them from the instances and the seed register's rows, and records its outcome per candidate axis on the class's row."
+}

@@ -120,6 +120,24 @@ registers are the loop's work list.
     scoping — and their prices or the reason each does not
     apply. Evidence: the combination consideration in the
     round's record, beside the discard it precedes.
+21. **An addition fires the dimension challenge on its
+    class.** A round that adds a form, family, binding, or
+    wiring records the dimension-challenge pass for its
+    class on the class's register row, in the form
+    docs/LOOP-SPEC.md states (Dimension challenge): axes
+    re-enumerated from the instances and the seed rows,
+    candidate axes adopted or refused with reasons. An
+    addition to a class whose row carries no challenge
+    record ships only with the challenge attached.
+    Evidence: the challenge record on the register row,
+    naming the round.
+22. **A face stated in prose is owned by a prices block.**
+    A face a round's record states in prose is its own
+    row's prices block's face, recomputed from the block,
+    or a named other row's face quoted as that row's. A
+    face owned by no row's block does not ship as the
+    round's face. Evidence: the `face-prose` leg's output
+    for the round's rows.
 
 ## Steering
 

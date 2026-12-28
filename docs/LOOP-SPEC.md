@@ -101,6 +101,21 @@ over the named fields.
   only, an aggregator with no terms of its own. An
   enumeration (D) disposition, read at disposition-block
   grain, recording no attempt and citing no ruling.
+- **Addition without a challenge**
+  (`addition-without-challenge`). An addition class on the
+  dimension-challenge register
+  (`classifier/dimension_register.json`) whose row carries
+  instances and no recorded dimension challenge. The class
+  stands stale for expansion until the challenge is recorded
+  on its row, under Dimension challenge below. One conviction
+  per class, at class grain.
+
+A companion findings leg, `face-prose`
+(`classifier/check_face_prose.py`), convicts a face stated
+in a ledger row's notes that no row's prices block owns:
+the shipped face is owned by the prices block, and a face
+standing in prose alone is a single-owner drift (docs/
+ITERATION.md item 22).
 
 The checker is a findings leg. Every conviction is named on
 the check's output with its class and its item, and counted
@@ -114,6 +129,104 @@ list stands empty, graduating that class to a failing leg is
 a landing act of its own, taken in the open; no class is
 silently exempted, and no standing item is exempted to make
 a run read clean.
+
+## Dimension challenge
+
+An addition to a class — a new form, family, binding, or
+wiring in an existing family — fires a dimension-challenge
+pass on its class in the same dispatch, recorded on the
+class's row in the dimension-challenge register
+(`classifier/dimension_register.json`). The register
+enumerates the axes the formset's instances vary on,
+re-enumerated from the standing records at its founding: risk
+class, state claim, leg type, negation form, scope, and era
+coverage, and one row per addition class (the seed census's
+source families, the fork materialization stream, the
+boilerplate wiring table).
+
+The challenge, in form: the class's existing axes are
+re-enumerated from its instances and from the seed register's
+rows (never copied from the register's previous state);
+candidate new axes are proposed from the seeds and from
+analogous classes, each named with its source; each candidate
+axis is adopted (the register updated, the candidate space
+extended) or refused with a reason recorded; axis values
+present in the seeds but absent from the register are added
+or refused with a reason. The row then carries the challenge
+record: the round, the challenger, and the outcome per
+candidate. A challenge that changes no axis is a result,
+recorded as axes confirmed unchanged with its enumeration
+evidence — an empty challenge is a result, not an omission.
+
+A class whose row carries no challenge record is stale for
+expansion: additions to it dispatch only with the challenge
+attached. An addition that lands with no challenge record for
+its class is convicted by the loop-convictions leg
+(`addition-without-challenge`). At the register's founding
+every class stands unchallenged; the founding convictions are
+the work list the first challenge passes discharge.
+
+## The seed register and the draw policy
+
+The programme's seed sources stand in one register,
+`classifier/seed_register.json`: one row per source, stating
+what it supplies in structural form, what has been extracted,
+its remainder as enumerable items, and its draw events. The
+register is the single owned face for seed state; a seed
+named anywhere else is a pointer to its row.
+
+Drawing a new seed is a priced decision, recorded as a draw
+event on the register. Draw when a coverage cell is empty and
+no standing remainder covers it, when the remainder a class
+draws on is exhausted, or on the discovery cadence (the
+review rotation's heavy pass). Do not draw when a remainder
+already covers the cell, or while any standing remainder row
+names an unextracted item covering the same cell — a new
+source is not a substitute for extracting the ones already
+held. The fork round stream is a pushed source, not a drawn
+one: its arrivals are recorded as draw events on its row as
+they land.
+
+## Lifecycle: finite and open classes
+
+The programme's queues are classed finite or open, and every
+standing item carries a work mode. The class register stands
+here; the mode state is updated in place in this section.
+
+Finite classes can complete and are managed to completion.
+Open classes have no end by design and are managed by
+coverage and revisit state, never marked done. Work modes:
+**bounded** — worked to a declared close; reopens only on a
+named major-change trigger (a ruling that touches its
+surface, a landed fact it rests on moving). **MVP-parked** —
+built to a declared state and parked on purpose, carrying its
+remaining work as priced debt on its face, with a selection
+rule that names what draws it back. **Discovery** — its
+product is candidate items; it runs as a recurring mode under
+the draw policy. **Augmentation** — the item cycles open to
+worked to open at a higher recorded state; it has no closing
+state.
+
+| Queue | Class | Mode | Debt / trigger |
+|---|---|---|---|
+| Fork reconciliation spans | finite per span | bounded | each span closes at its landing; the stream reopens on the next drop |
+| Conviction work list | open | augmentation | cycles the registers at every landing's light pass; never done |
+| Held deciding surfaces (the campaign condition set and the surfaces named held in the reconciliation records) | open | MVP-parked | priced debt: the first post-lift pricing pass, per surface; selection rule: the hold's lift (the fork's shipped face at the standing bar) draws the whole pool |
+| The batched pricing campaign | finite | bounded, parked under the owner's direction | reopen trigger: the hold's lift; the freeze stands formed |
+| Module-cap queue | finite | bounded | one item stands: the index-build verify family and the shared fixture helpers in classifier/check.py |
+| Seed remainders | open | discovery | drawn under the draw policy above |
+| Dimension-challenge register | open | augmentation | each addition cycles its class's row |
+| Gen2 stopped lines | finite | bounded, parked on that seat's stop | reopen trigger: the owner's word naming the stopped drop, on that seat's course |
+
+Dispatch: ready bounded work first; then due revisits (a
+landed ruling or fact that touches a parked item's surface
+reopens it by name); then the discovery cadence; then the
+idle draw over the parked and augmentation pools, weighted
+rising with inactivity, so no pool starves. Dispatch never
+idles while a dispatchable pool is non-empty. An item held
+under a standing owner ruling is not dispatchable while the
+hold stands — the hold is a ruling, not idleness, and the
+idle draw does not reach it.
 
 ## The review rotation
 

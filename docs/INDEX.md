@@ -39,9 +39,17 @@ in the tree; they stand in the preservation archive outside it.
   form (price, test, tighten or combine, re-price), the
   disposition order with write-off last, the conviction
   classes and their field-level detection rules over the
-  standing registers, and the review rotation for this side's
-  landings, its scope stated against the watch's
-  fork-steering rotation.
+  standing registers, the dimension-challenge register and its
+  rule, the seed register and the draw policy, the lifecycle
+  classes and work modes over the programme's queues, and the
+  review rotation for this side's landings, its scope stated
+  against the watch's fork-steering rotation.
+- [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the checklist
+  completeness map — every failure class of record mapped to
+  its named detecting instrument (a code check, a checklist
+  item, or a judgment class with its judge and falsification
+  quota), the gap rows with their landing acts, the analysis
+  corpus at its pin, and the rehearsal form.
 - [SUPPLY-SPEC.md](SUPPLY-SPEC.md): the supply spec — the combined
   goal for processed filings into gold: the CSV strategy's draw form,
   the drain pool's stocking discipline, the conditions that close the

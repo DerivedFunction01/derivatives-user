@@ -6,9 +6,10 @@ rounds ledger, and the tagger enumeration when it stands — and
 names, as a finding on its output, every item that stands
 unpriced with no deciding surface named, claimed exhausted
 without combination pricing and without rule 26 re-entry,
-dispositioned with no test or specimen behind it, or written
+dispositioned with no test or specimen behind it, written
 off with no recorded tightening or combination attempt and no
-standing ruling cited. The detection rules are field-level and
+standing ruling cited, or seated in an addition class that
+stands unchallenged on the dimension-challenge register. The detection rules are field-level and
 stand in docs/LOOP-SPEC.md; the marker vocabularies below are
 their definition. The check is a findings leg: convictions are
 named and counted on every run and stand as the loop's work
@@ -28,6 +29,7 @@ LEDGER = HOME / "rounds" / "ledger.jsonl"
 ENUMERATION = (
     HOME.parent.parent / "ir99-research" / "acct-cik-tagger-enumeration-20261227.md"
 )
+DIMENSION_REGISTER = HOME / "dimension_register.json"
 
 # The marker vocabularies. Each is a closed set of lowercase
 # substrings matched against the named fields of a register
@@ -413,12 +415,44 @@ def enumeration_convictions(text: str) -> list[tuple[str, str, str]]:
     return findings
 
 
+def dimension_register_convictions(
+    register: dict,
+) -> list[tuple[str, str, str]]:
+    """Class (e) over the dimension-challenge register.
+
+    (e) addition-without-challenge: an addition class whose
+    register row carries instances and no recorded dimension
+    challenge (last_challenge empty). The class stands stale
+    for expansion until a challenge pass is recorded on its
+    row, in the form docs/LOOP-SPEC.md states (Dimension
+    challenge). One conviction per class, at class grain.
+    """
+    findings = []
+    for row in register.get("classes") or []:
+        if row.get("instances") and not row.get("last_challenge"):
+            findings.append(
+                (
+                    "addition-without-challenge",
+                    f"dimension-class:{str(row.get('class'))[:60]}",
+                    "class stands unchallenged; stale for expansion",
+                )
+            )
+    return findings
+
+
 def collect_convictions(
-    forms_dir: Path, census_path: Path, ledger_path: Path, enumeration_path: Path
+    forms_dir: Path,
+    census_path: Path,
+    ledger_path: Path,
+    enumeration_path: Path,
+    register_path: Path | None = None,
 ) -> tuple[list[tuple[str, str, str]], bool]:
     """Read the four registers and return every conviction,
     with the enumeration's presence as the second value. A
     register that cannot be read raises; the caller names it.
+    The dimension-challenge register is read when a path is
+    given and the file stands; its absence is a stated state
+    on the caller's output, never a conviction.
     """
     records = []
     for path in sorted(forms_dir.glob("*.json")):
@@ -440,6 +474,10 @@ def collect_convictions(
         findings += enumeration_convictions(
             enumeration_path.read_text(encoding="utf-8")
         )
+    if register_path is not None and register_path.is_file():
+        findings += dimension_register_convictions(
+            json.loads(register_path.read_text(encoding="utf-8"))
+        )
     return findings, enumeration_present
 
 
@@ -457,7 +495,7 @@ def check_loop_convictions() -> list[str]:
     is reported as a stated state, never as a conviction."""
     try:
         findings, enumeration_present = collect_convictions(
-            FORMS_DIR, CENSUS, LEDGER, ENUMERATION
+            FORMS_DIR, CENSUS, LEDGER, ENUMERATION, DIMENSION_REGISTER
         )
     except (OSError, ValueError) as exc:
         return [f"a standing register cannot be read: {exc}"]
@@ -469,6 +507,11 @@ def check_loop_convictions() -> list[str]:
         print(
             "DIAG       loop-convictions: enumeration not landed; "
             "no convictions read from it"
+        )
+    if not DIMENSION_REGISTER.is_file():
+        print(
+            "DIAG       loop-convictions: dimension register not "
+            "landed; no convictions read from it"
         )
     summary = " ".join(f"{cls}={counts[cls]}" for cls in sorted(counts))
     print(
