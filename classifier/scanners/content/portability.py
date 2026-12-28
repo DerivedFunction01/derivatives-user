@@ -44,8 +44,8 @@ EXCLUDED_PREFIX = MIRROR_TEST_PREFIX
 
 # Files that may declare portability-exception directives;
 # add a path only with the directive it relies on, in that
-# file. No fiesta file declares one at the port.
-EXCEPTION_FILES: tuple[str, ...] = ()
+# file. One declares one: the venue binding in runner.py.
+EXCEPTION_FILES: tuple[str, ...] = ("classifier/jobs/runner.py",)
 
 _MARKER = "portability" + "-exception:"
 EXCEPTION_DIRECTIVE_RE = re.compile(re.escape(_MARKER) + r"\s*(\S+)\s+—\s*(\S.*)$")

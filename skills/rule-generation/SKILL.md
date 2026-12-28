@@ -51,7 +51,7 @@
 - Cross-project patterns (`near_chain`, `between`, reusable
   boilerplate sentence-class tagging, duration-vs-time role
   separation, source-provenance grading, and `form-feature-usage`
-  diagnostics) are flagged for `spec-driven-starter` rather than
+  diagnostics) are flagged for the starter rather than
   folded silently into repo-only skills.
 - Combination pricing via single-pass trie batches governs
   growth (`classifier/RULES.md` rule 22): pre-authored candidate

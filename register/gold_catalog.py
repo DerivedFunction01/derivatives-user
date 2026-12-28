@@ -6,7 +6,7 @@ stands one DuckDB view per catalog relation, plus its join edges.
 The published face is consumed from a local cache directory. The
 cache resolves portably: an explicit directory argument first,
 then the GOLD_REGISTER_DIR environment variable, then
-GOLD_REGISTER_CACHE, then ~/.cache/gold-register. A refresh act
+GOLD_REGISTER_CACHE, then the .cache/gold-register directory under the user's home directory. A refresh act
 (the --refresh CLI flag, or connect(refresh=True)) re-syncs the
 cache from the bucket: downloads resume by HTTP Range where the
 server honours it, land atomically, and verify against the

@@ -366,7 +366,7 @@ class LocalSubprocessBackend(ExecutionBackend):
 # from there. The venue machinery's heartbeat, progress, UNKNOWN,
 # and terminal-record semantics satisfy the interface's
 # obligations on this side, as the pricing of record states
-# (~/workspace/ir99-research/async-probe-pricing-20261225.md).
+# (ir99-research/async-probe-pricing-20261225.md).
 # ----------------------------------------------------------------
 
 _VENUE_MANIFEST_NAME = "venue-manifest.json"
@@ -384,6 +384,7 @@ def resolve_venue_run_bin(explicit: str | None = None) -> Path:
     env = os.environ.get("VENUE_RUN_BIN")
     if env:
         candidates.append(Path(env))
+    # portability-exception: supreme-octo-robot — the venue binding's self-location: the venue runner's repo stands beside this repo in this deployment's workspace, a deployment fact declared here rather than carried as portable content.
     candidates.append(
         Path(__file__).resolve().parents[3]
         / "supreme-octo-robot"
