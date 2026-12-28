@@ -51,15 +51,16 @@ never live routing.
   an unbuilt check reports by name, never as a pass. A red is
   cured by whoever owns its origin, never skipped for being
   unrelated.
-- The policy scanners stand in `archive/tools/scanners/` as
-  record, with their registry (`run_all`); they are not live
-  routing. On restoration under the manifest's rule, a new
-  scanner joins the registry with fictional-fixture tests in
-  the same landing.
+- The policy scanners live in `classifier/scanners/` and run
+  as legs of `classifier/check.py` through the registry in
+  `classifier/scanners/registry.py`; a new scanner joins the
+  registry with fictional-fixture tests in the same landing.
+  The archived registry in `archive/tools/scanners/` stands
+  as record of the earlier gate, never live routing.
 - File length: the structure scanner's cap and creep band bind
   every code file; the values stand in
-  `archive/tools/scanners/structure/length.py` as record. A
-  file approaching the cap is decomposed along its real seams,
+  `classifier/scanners/structure/length.py`. A file
+  approaching the cap is decomposed along its real seams,
   never routed around.
 - One home per recognizer or helper: extend the home module,
   never define a second copy. No reexports, no shims; import
