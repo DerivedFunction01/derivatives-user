@@ -55,8 +55,9 @@ of record, named in `classifier/SCHEMA.md` §10.
    Silence, absence, and boilerplate never carry a cell to it.
 9. Negation is span-scoped or it does not ship. Flat
    whole-document negatives never enter the form set; negation
-   composes as span-scoped subtraction bounded by sentence or
-   section scope.
+   composes as span-scoped subtraction bounded by sentence
+   scope, section scope, or a local window of token distance
+   around the negation's anchors.
 10. Each class's cell stands on its own evidence. A mention in
     another class's vocabulary has no effect on this class's
     certification, and a scoped non-use statement credits only
