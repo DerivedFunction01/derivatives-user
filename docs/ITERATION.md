@@ -66,6 +66,24 @@ grounds:
 11. **Forced gate every fourth round.** A full live reprice
     on the whole frame: controls recomputed, and the
     interval's headline movement decomposed under item 6.
+    This cadence governs this side's gate treatment: which
+    rounds in the reconciliation stream this side reads as
+    forced gates, and the evidence standard a gate round is
+    held to here. The fork's checklist carried a provisional
+    every-third-round election, flagged in the fork's own
+    record as needing reconciliation; the fork's rows and
+    its living plan run the every-fourth cadence and record
+    it as canonical. The pair therefore stands reconciled:
+    one practiced cadence, each text governing its own
+    side's work, neither binding the other's — a fork gate
+    falling off this cadence reconciles here as an ordinary
+    round, its gate work read as the fork's record, and this
+    cadence creates no obligation on the fork. The fork's
+    conforming of its checklist text is the fork's own act,
+    read through the feedback channel; no amendment here
+    waits on it. The reconciliation stands under the owner's
+    ruling that items of this class waiting on him are
+    agent-clearable.
 
 ## Self-audit
 
