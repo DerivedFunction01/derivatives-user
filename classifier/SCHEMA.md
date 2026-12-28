@@ -425,6 +425,45 @@ the backend's machinery is the binding's own.
   id in its job block (§11) and carries the winners'
   combination price as its own price; marginals never enter
   the ledger as prices.
+- Grammar attribution. A construction grammar authored as a
+  family of form records — one record per element, a glue
+  word as its own phrase form, a glue set as a form whose
+  or_series carries the set, a nested combination as its own
+  chained form — is attributed element by element as one job
+  of kind `grammar-attribution`: the snapshot binds the
+  family form set's version, and the frame declaration
+  carries the element manifest — each element id with its
+  record digest and its kind — and the `attribution_id`, the
+  digest over the manifest's canonical form; an element
+  record or kind edited after the freeze composes a
+  different attribution, and the stale rule applies to
+  attribution results unchanged. The attribution evaluates
+  the family in one combined pass per filing, preserving
+  every element's firings, and re-runs the decision layer
+  for three subsets per element — the whole family, the
+  family with the element removed, and the element alone —
+  with every side priced by the ledger's pricing (§11)
+  against the gold states the register join supplies. Its
+  result, standing in the run home as the job's price
+  accounting (§7), reports per element the ablation delta
+  (whole minus ablated), the isolation price, and the
+  sole/shared decomposition that reconciles them: a cell
+  the element alone claims and the ablated family does not
+  is the element's sole credit, a cell both claim is
+  shared, and whole = ablated + sole and isolation = sole
+  + shared hold per count field. Ablation deltas over
+  shared cells do not sum to the family's joint movement;
+  a composed price is read at the composition, never off
+  the sum of attributions. An attribution reports no
+  control price and no NON_MENTION certification, on the
+  batch mode's ground: the family compiles together, so
+  its mention path certifies nothing. The frame an
+  attribution prices is a drawn sample whose strata derive
+  from the counts frame and whose states join from the
+  register; the frame declaration binds that frame into
+  the job identity at formation, and the run stands as a
+  deciding surface wherever the pricing hold stands — the
+  mode's formation authorizes no run.
 
 Binding note (this side's binding, not the contract): this side
 binds the interface to its venue job machinery — submit is that
