@@ -10,10 +10,9 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent
 
 def check_fixture_index_build() -> list[str]:
-    """Step 2: a fictional-fixture filing set builds per-filing
-    indexes in the schema's form — postings, sentence ends, and
-    section spans over each filing's own document set — and the
-    restored leaf classes evaluate over a built index."""
+    """Step 2: a fictional-fixture filing set builds per-filing indexes
+    in the schema's form (postings, sentence ends, section spans), and
+    the restored leaf classes evaluate over a built index."""
     from classifier.check import (
         FIXTURE_A_EX13,
         FIXTURE_A_PRIMARY,

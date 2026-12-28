@@ -1,18 +1,7 @@
-"""The classifier apparatus's own test entry.
-
-The archived gate does not return; the apparatus carries its own
-gate in this entry. Checks register here as data — name, owning
-step, surface — and the runner executes the built ones, reports
-the unbuilt ones by name with their owning step, and exits
-nonzero on any built check's failure. An unbuilt check is never
-reported as a pass. Each later step's verify names the check it
-lands; when it lands, its entry here flips from NOT BUILT to a
-callable and the gate grows by exactly that check.
-
-Run: python3 -m classifier.check (from the repo root), or
-python3 classifier/check.py. Fixtures for the checks stand under
-classifier/tests/ and are fictional in construction.
-"""
+"""The classifier apparatus's own test entry: checks register here
+as data (name, owning step, surface); the runner executes the built
+ones, reports the unbuilt by name, and never reports one as a pass.
+Run: python3 -m classifier.check (repo root); fixtures are fictional."""
 
 from __future__ import annotations
 
@@ -167,15 +156,9 @@ FIXTURE_DOCS = {
 
 
 def check_restored_parts_verdicts() -> list[str]:
-    """Step 2: the restored parts' priced verdicts, transferred
-    from the archived production suites (archive transfer T2) and
-    re-aimed at the classifier modules — span_subtract's span
-    arithmetic, the sentence-ends store and the sentence leaves,
-    the dynamic fiscal-year operands in EPhrase, the section
-    splitter's block partition, and sentence-scope exactness over
-    a built index. The verdicts stand in
-    classifier/tests/test_restored_parts_verdicts.py; this check
-    runs them entire."""
+    """Step 2: the restored parts' priced verdicts (archive transfer T2),
+    re-aimed at the classifier modules; they stand in
+    classifier/tests/test_restored_parts_verdicts.py, run entire here."""
     import importlib.util
 
     path = HOME / "tests" / "test_restored_parts_verdicts.py"
@@ -214,11 +197,9 @@ def _fixture_fetcher(filing):
 
 
 def check_index_build_verify() -> list[str]:
-    """Step 4: the index build's run form, exercised on fictional
-    fixtures — a frame declaration produces one verified index per
-    built filing under the run's home, each index verified against
-    SCHEMA §2 from its filing's own texts, and a filing whose fetch
-    fails stands named in the build ledger, never silently absent."""
+    """Step 4: the index build's run form on fictional fixtures: one
+    verified index per built filing, each verified against SCHEMA §2
+    from its filing's own texts; a failed fetch stands named."""
     problems = []
     root = str(HOME.parent)
     if root not in sys.path:
@@ -365,11 +346,9 @@ FIXTURE_FETCH_SPECIMEN_FILING = {
     "cik": "10000021",
 }
 
-# The probe specimen's proportions under fictional names: the
-# complete submission text file stands type-less and larger than
-# the sequence-one document, and the standing max-by-size rule
-# selects it as the primary — the candidate-set behaviour the
-# cure's record prices rather than chooses silently.
+# The probe specimen's proportions: the complete submission text file
+# stands type-less and larger than the sequence-one document, so the
+# max-by-size rule selects it as the primary.
 FIXTURE_FETCH_SPECIMEN_FILES = [
     {"seq": 1, "type": "10-K", "doc": "seq-one.txt", "size": 43000},
     {"seq": 2, "type": "EX-27", "doc": "fds.txt", "size": 2000, "desc": "ARTICLE 5 FDS"},
@@ -384,14 +363,9 @@ FIXTURE_FETCH_VARIANT_FILING = {
     "cik": "10000035",
 }
 
-# The second filing-detail variant's forms, under fictional
-# names: a doc-less format entry whose name stands only in its
-# doc-href's path (the largest primary candidate, so the
-# href-named document is the selected primary); a directory
-# pointer entry carrying neither a doc nor a doc-href ending in
-# a name, passed over; and data-files entries wrapped under a
-# single file key, the wrapped EX-13 the largest exhibit, so
-# the unwrapped entry is the selected exhibit.
+# The second filing-detail variant's forms: a doc-less entry named only
+# in its doc-href's path (the selected primary), a directory pointer
+# passed over, and single-key-wrapped data-files entries.
 FIXTURE_FETCH_VARIANT_FILES = [
     (
         "format-files",
@@ -427,10 +401,9 @@ FIXTURE_FETCH_VARIANT_FILES = [
     ),
 ]
 
-# Every entry defeats both name routes — no doc field, and no
-# doc-href ending in a name — so the payload names no file
-# entry at all: the trigger of the filing-detail refusal by
-# name, distinct from a payload in neither shape.
+# Every entry defeats both name routes (no doc field, no doc-href
+# ending in a name), so the payload names no file entry at all: the
+# trigger of the filing-detail refusal by name.
 FIXTURE_FETCH_NAMELESS_FILES = [
     (
         "format-files",

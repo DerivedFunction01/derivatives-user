@@ -77,20 +77,9 @@ def _fetch_with_payload(build_run_module, filing, payload):
 
 
 def check_index_fetch_shapes() -> list[str]:
-    """Step 4: the Archives fetch reads the -index.json payload in
-    either of its two shapes — the filing-detail shape (filingDocs)
-    and the classic directory shape as fallback — through the one
-    normalization, so the standing document selection (the primary,
-    the EX-13 exhibit) is the same selection over either shape's
-    candidates, each document fetched at its own URL: the entry's
-    doc-href verbatim on the detail shape, the Archives base plus
-    name on the directory shape. The detail shape's variant forms
-    stand in the same normalization: a data-files entry wrapped
-    under a single file key is the entry itself, and an entry
-    with no doc field is named by the final segment of its
-    doc-href's path, an entry carrying neither passed over. A
-    payload in neither shape is refused by name, as is a detail
-    payload whose entries name no document at all."""
+    """Step 4: the Archives fetch reads the index payload in either shape
+    through one normalization, so document selection is the same over
+    either; a payload in neither shape is refused by name."""
     from classifier.check import FIXTURE_FETCH_DETAIL_FILES, FIXTURE_FETCH_FILING, FIXTURE_FETCH_NAMELESS_FILES, FIXTURE_FETCH_SPECIMEN_FILES, FIXTURE_FETCH_SPECIMEN_FILING, FIXTURE_FETCH_TEXTS, FIXTURE_FETCH_VARIANT_FILES, FIXTURE_FETCH_VARIANT_FILING
     problems = []
     root = str(HOME.parent)
