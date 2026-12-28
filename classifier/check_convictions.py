@@ -1,21 +1,7 @@
-"""Loop-conviction check extracted from classifier/check.py.
-
-The loop convicts what it has not worked. This check scans the
-standing registers — the form records, the seed census, the
-rounds ledger, and the tagger enumeration when it stands — and
-names, as a finding on its output, every item that stands
-unpriced with no deciding surface named, claimed exhausted
-without combination pricing and without rule 26 re-entry,
-dispositioned with no test or specimen behind it, written
-off with no recorded tightening or combination attempt and no
-standing ruling cited, or seated in an addition class that
-stands unchallenged on the dimension-challenge register. The detection rules are field-level and
-stand in docs/LOOP-SPEC.md; the marker vocabularies below are
-their definition. The check is a findings leg: convictions are
-named and counted on every run and stand as the loop's work
-list; the leg fails only when a register it must read cannot
-be read.
-"""
+"""Loop-conviction check: scans the standing registers and names
+every item the loop has not worked, under the five conviction
+classes whose detection rules stand in docs/LOOP-SPEC.md. A
+findings leg: it fails only when a register cannot be read."""
 
 from __future__ import annotations
 
@@ -31,11 +17,9 @@ ENUMERATION = (
 )
 DIMENSION_REGISTER = HOME / "dimension_register.json"
 
-# The marker vocabularies. Each is a closed set of lowercase
-# substrings matched against the named fields of a register
-# item. An item's record speaks in the vocabulary or the item
-# convicts; the vocabularies are the detection rule's
-# definition, and the seeded tests read them from here.
+# The marker vocabularies: closed sets of lowercase substrings
+# matched against a register item's named fields. An item speaks
+# in the vocabulary or it convicts; the seeded tests read them here.
 SURFACE_MARKERS = (
     "deciding surface",
     "missing act",
@@ -157,16 +141,9 @@ def _prose(*parts: object) -> str:
 
 
 def form_record_convictions(records: list[dict]) -> list[tuple[str, str, str]]:
-    """Classes (a) and (b) over the form records.
-
-    (a) unpriced-no-surface: the record's price is empty and
-    neither its source nor its caveats names a deciding surface
-    (SURFACE_MARKERS). (b) exhaustion-without-combination: the
-    record's source or caveats claims exhaustion
-    (EXHAUSTION_MARKERS) with no combination pricing
-    (COMBINATION_MARKERS) and no rule 26 re-entry form
-    (REENTRY_MARKERS) in the same text.
-    """
+    """Classes (a) and (b) over the form records: (a) price empty and
+    no deciding surface named; (b) exhaustion claimed with no
+    combination pricing and no rule 26 re-entry."""
     findings = []
     for record in records:
         text = _prose(record.get("source"), record.get("caveats"))
@@ -191,17 +168,9 @@ def form_record_convictions(records: list[dict]) -> list[tuple[str, str, str]]:
 
 
 def census_convictions(census: dict) -> list[tuple[str, str, str]]:
-    """Classes (a) and (d) over the seed census.
-
-    (a) each named gap convicts unless its text names the
-    missing act or a deciding surface (SURFACE_MARKERS or
-    REENTRY_MARKERS). (d) each exclusion convicts unless its
-    ground records a tightening or combination attempt
-    (ATTEMPT_MARKERS), cites a standing ruling
-    (RULING_MARKERS), or states a structural classification —
-    the item is not an instance of the priced kind
-    (STRUCTURAL_MARKERS).
-    """
+    """Classes (a) and (d) over the seed census: (a) a named gap with
+    no missing act or deciding surface named; (d) an exclusion whose
+    ground records no attempt, no ruling, no structural class."""
     findings = []
     for gap in census.get("named_gaps_and_granularity_limits") or []:
         text = _prose(gap)
@@ -240,20 +209,9 @@ def _entry_has_test(entry: dict) -> bool:
 
 
 def ledger_convictions(rows: list[dict]) -> list[tuple[str, str, str]]:
-    """Classes (a)-(d) over the rounds ledger's dispositions.
-
-    Every disposition entry of every row is one item, read over
-    the JSON text of the entry. (a) the entry carries an item as
-    unpriced with no deciding surface and no re-entry form
-    named. (b) the entry claims exhaustion with no combination
-    price and no rule 26 re-entry. (c) the entry carries an
-    action and no test or specimen behind it: no evidence
-    field, no payload digest, no measured face (FACE_KEYS).
-    (d) the entry writes an item off (WRITEOFF_MARKERS) with no
-    recorded tightening or combination attempt
-    (ATTEMPT_MARKERS) and no standing ruling cited
-    (RULING_MARKERS).
-    """
+    """Classes (a)-(d) over the rounds ledger's dispositions, one item per
+    entry: unpriced without a surface, exhaustion without combination,
+    action without evidence, write-off without attempt or ruling."""
     findings = []
     for row in rows:
         round_id = row.get("round_id")
@@ -316,23 +274,9 @@ ENUM_RULING_MARKERS = RULING_MARKERS + ("ruling r-",)
 
 
 def enumeration_convictions(text: str) -> list[tuple[str, str, str]]:
-    """Classes (a) and (d) over the tagger enumeration.
-
-    The enumeration states each item in a disposition block: a
-    blank-line-separated block, standing under a section
-    heading (the file's head, before its first ## heading,
-    states the file's own rules and is not an item register),
-    that carries a (C) or (D) token and names its item in a
-    code span. A block is read at block grain. A (C) block
-    convicts under (a) when it names no deciding surface
-    (SURFACE_MARKERS). A (D) block convicts under (d) when it
-    records no tightening or combination attempt
-    (ATTEMPT_MARKERS) and cites no standing ruling
-    (ENUM_RULING_MARKERS). A list bullet under a collected
-    heading naming a class — the Close's (C) candidates list —
-    is an item of that heading's class, read with its
-    continuation lines.
-    """
+    """Classes (a) and (d) over the tagger enumeration, read at block grain:
+    a (C) block convicts under (a) with no surface named; a (D) block
+    under (d) with no attempt and no ruling cited."""
     findings = []
     lines = text.splitlines()
     body_start = next(
@@ -418,15 +362,9 @@ def enumeration_convictions(text: str) -> list[tuple[str, str, str]]:
 def dimension_register_convictions(
     register: dict,
 ) -> list[tuple[str, str, str]]:
-    """Class (e) over the dimension-challenge register.
-
-    (e) addition-without-challenge: an addition class whose
-    register row carries instances and no recorded dimension
-    challenge (last_challenge empty). The class stands stale
-    for expansion until a challenge pass is recorded on its
-    row, in the form docs/LOOP-SPEC.md states (Dimension
-    challenge). One conviction per class, at class grain.
-    """
+    """Class (e) over the dimension-challenge register: an addition
+    class carrying instances and no recorded challenge convicts once,
+    at class grain; it stands stale for expansion until challenged."""
     findings = []
     for row in register.get("classes") or []:
         if row.get("instances") and not row.get("last_challenge"):
@@ -447,13 +385,9 @@ def collect_convictions(
     enumeration_path: Path,
     register_path: Path | None = None,
 ) -> tuple[list[tuple[str, str, str]], bool]:
-    """Read the four registers and return every conviction,
-    with the enumeration's presence as the second value. A
-    register that cannot be read raises; the caller names it.
-    The dimension-challenge register is read when a path is
-    given and the file stands; its absence is a stated state
-    on the caller's output, never a conviction.
-    """
+    """Read the registers and return every conviction, with the
+    enumeration's presence as the second value. An unreadable register
+    raises; the dimension register is read when its path stands."""
     records = []
     for path in sorted(forms_dir.glob("*.json")):
         if path.name == "census.json" or path.name.startswith("census-"):
@@ -482,17 +416,9 @@ def collect_convictions(
 
 
 def check_loop_convictions() -> list[str]:
-    """The loop convicts what it has not worked: every standing
-    item that is unpriced with no deciding surface named,
-    claimed exhausted without combination pricing and without
-    rule 26 re-entry, dispositioned with no test or specimen
-    behind it, or written off with no recorded tightening or
-    combination attempt and no standing ruling cited, is named
-    on this check's output as a conviction, counted by class.
-    The convictions stand as the loop's work list; this leg
-    fails only when a register it must read cannot be read.
-    The tagger enumeration is read when it stands; its absence
-    is reported as a stated state, never as a conviction."""
+    """Name every conviction over the standing registers, counted by
+    class, as the loop's work list; this leg fails only when a
+    register it must read cannot be read."""
     try:
         findings, enumeration_present = collect_convictions(
             FORMS_DIR, CENSUS, LEDGER, ENUMERATION, DIMENSION_REGISTER

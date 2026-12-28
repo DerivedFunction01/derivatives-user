@@ -11,14 +11,9 @@ HOME = Path(__file__).resolve().parent
 
 
 def check_core_fixture_decisions() -> list[str]:
-    """Step 5: the classifier core over fictional fixture filings
-    of known content — a use statement deciding ACTIVE_YE with its
-    span, an affirmative non-use statement deciding EXPLICIT_NONE
-    on a priced form, silence over a class deciding NON_MENTION
-    index-certified, a mention without a state claim standing
-    UNSPLIT_MENTION, a defined-term mention not carried as a bare
-    term — with control agreement priced over the fixture control
-    set, and the standing form set compiling beside the fixtures."""
+    """Step 5: the classifier core over fictional fixture filings of known
+    content: each state decided as its fixture prices it, with control
+    agreement priced over the fixture control set."""
     from classifier.check import FIXTURE_F1_PRIMARY, FIXTURE_F2_PRIMARY, FIXTURE_F3_PRIMARY, FIXTURE_FORMS
 
     problems = []
@@ -174,17 +169,9 @@ def check_core_fixture_decisions() -> list[str]:
 
 
 def check_rounds_ledger_schema() -> list[str]:
-    """Step 6: the rounds ledger stands in SCHEMA §11's form — the
-    standing ledger file validates; a fictional-fixture entry
-    validates and appends to a fixture ledger; a malformed entry
-    is refused by name, on validation and on append; a fixture
-    round prices to its hand-computed values under the standing
-    split and campaign counting; the round's misses populate the
-    FN bucket census skeleton (classified where the round carries
-    a classification, unclassified otherwise); and an entry whose
-    error buckets do not reconcile with its prices — fn_buckets
-    empty against false negatives standing, or sums off at any
-    grain — is refused by name, on validation and on append."""
+    """Step 6: the rounds ledger in SCHEMA §11's form: the standing file
+    validates, fixture entries validate and append, malformed entries
+    and non-reconciling buckets are refused by name."""
     import tempfile
 
     root = str(HOME.parent)
@@ -377,18 +364,9 @@ def check_rounds_ledger_schema() -> list[str]:
 
 
 def _census_source_buckets(census) -> dict | None:
-    """Resolve census.json's records_by_source keys to their roles.
-
-    The census's buckets are coarse provenance classes; a form
-    record's source field names the specific object it was drawn
-    from, so the by-source join is a classification of the record's
-    own string, stated once here: a battery/ or defs/ path opens
-    its bucket; the register's read evidence and the §1 carriage
-    record are the non-use seeds; a 6m mined construction names
-    itself; a prose-type construction names itself; a production
-    face rule inventory source names itself; any other
-    generator2 source is a family, 6j, or 6k record. The bucket
-    keys themselves are read from the census, never restated.
+    """Resolve census.json's records_by_source keys to their roles: a
+    battery/ or defs/ path opens its bucket; the non-use, mined, prose, and
+    production-face sources name themselves; other generator2 is family.
     """
     keys = list((census.get("records_by_source") or {}).keys())
     roles = {}
@@ -434,12 +412,9 @@ def _census_source_bucket(source, roles) -> str | None:
 
 
 def check_forms_census_parity() -> list[str]:
-    """Step 3: the standing form records reconcile against the
-    census record — every record accounted in census.json's counts
-    by class, by claim, and by source; every exclusion named in
-    both the census array and the per-class exclusion files, with
-    its ground; no record standing outside the census. A record's
-    id is its filename, the join the census was struck on."""
+    """Step 3: the standing form records reconcile against the census:
+    every record accounted by class, claim, and source; every exclusion
+    named in both directions with its ground; no record outside it."""
     from collections import Counter
 
     problems = []
@@ -534,11 +509,8 @@ def check_forms_census_parity() -> list[str]:
 
 def check_form_feature_usage() -> list[str]:
     """Non-breaking structural diagnostic (classifier/LOOP_GUARDS.md):
-    prints live bound/inert counts, adopted/priced counts,
-    fy_window+legs:[] no-ops, EXPLICIT_NONE/EXITED_YE bound counts,
-    section/slot/dictionary/DEDESIGNATED usage counts, and whether
-    sections.py preserves table/prose labels. Always exits 0 (returns
-    no failures) so live runs are never broken by warnings."""
+    prints live bound/inert, adopted/priced, and usage counts over the
+    form set. Always returns no failures."""
     root = str(HOME.parent)
     if root not in sys.path:
         sys.path.insert(0, root)

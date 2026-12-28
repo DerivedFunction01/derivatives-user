@@ -1,21 +1,7 @@
-"""Prose-face check: a face stated in prose must have an owner.
-
-A round's shipped face is owned by its ledger row's prices
-block. A face that stands only in a row's notes — stated in
-prose, owned by no row's prices block — is a single-owner
-drift: the prose can move and nothing downstream is required
-to read it, and the block that executes carries another
-row's values. This check scans every ledger row's notes for
-stated faces (a precision and a recall stated together, in
-the forms P=<p>, R=<r> and P <p> / R <r>) and convicts, as a
-finding, any stated face that matches no row's pooled face
-recomputed from its prices block, within rounding. A stated
-face that quotes another row's block is clean: the cross-row
-allowance is the whole ledger's pooled-face set. The check
-is a findings leg in the loop-convictions form: convictions
-are named and counted on every run and stand as a work list;
-the leg fails only when the ledger cannot be read.
-"""
+"""Prose-face check: a face stated in prose must have an owner. This leg
+scans every ledger row's notes for stated faces and convicts any that
+matches no row's pooled face recomputed from its prices block; a face
+quoting another row's block is clean. Fails only on an unreadable ledger."""
 
 from __future__ import annotations
 
@@ -93,11 +79,9 @@ def face_prose_convictions(
 
 
 def check_face_prose() -> list[str]:
-    """Every face stated in a ledger row's notes is owned by
-    some row's prices block, recomputed from the block itself.
-    A stated face with no owning block is named on this
-    check's output as a conviction and stands as a work-list
-    item; this leg fails only when the ledger cannot be read.
+    """Every face stated in a row's notes is owned by some row's prices
+    block, recomputed from the block itself; an unowned face is named
+    as a conviction. Fails only when the ledger cannot be read.
     """
     try:
         rows = [

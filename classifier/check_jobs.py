@@ -10,28 +10,9 @@ HOME = Path(__file__).resolve().parent
 
 
 def check_jobs_contract() -> list[str]:
-    """Step 6: the async job contract stands in SCHEMA §12's form —
-    a probe's identity derives from its snapshot and frame
-    (idempotent resolution, no collisions across any single input's
-    change); the contract module names no execution backend; the
-    local subprocess binding carries a fixture probe through
-    submit, poll, and collect entire, proving the contract
-    satisfiable with no job machinery; the output manifest binds
-    the collected outputs by digest (a tampered output and an
-    unlisted result file are each refused by name); the stale
-    checker refuses a result whose snapshot moved, by name, with
-    its disposition in form; this side's venue binding translates
-    the contract manifest into its own form against a fixture
-    executable; and the ledger's job provenance block validates
-    both ways — present in form, absent standing, malformed
-    refused by name; and the batch pricing mode prices a fixture
-    batch in one combined evaluation — per-leaf marginals equal
-    to the leaves' standalone prices, an overlapping pair in the
-    conflict set with its non-additivity priced, the lexicon
-    channel moving a claim-free cell while the batch certifies
-    nothing, and the batch identity binding the frozen manifest
-    (a post-freeze edit moving the batch id, a candidate
-    colliding with the baseline refused by name)."""
+    """Step 6: the §12 async job contract in SCHEMA §12's form: snapshot
+    identity, the backend-free contract module, the local binding end
+    to end, digest manifests, staleness, provenance, batch pricing."""
     import tempfile
     import time
     from classifier.check import _FIXTURE_ERAS
@@ -257,13 +238,9 @@ def check_jobs_contract() -> list[str]:
     if not any("job missing key: form_set_version" in p for p in bad_problems):
         problems.append("a job block missing its form-set version is not refused")
 
-    # -- the batch pricing mode (§12): a baseline and a candidate
-    # batch priced in one combined evaluation per filing, with
-    # per-leaf marginals equal to the leaves' standalone prices,
-    # an overlapping pair landing in the conflict set with its
-    # non-additivity priced, the lexicon channel moving a
-    # claim-free cell while the batch certifies nothing, and the
-    # batch identity binding the frozen manifest.
+    # -- the batch pricing mode (§12): baseline and candidates priced in
+    # one combined evaluation, per-leaf marginals equal to standalone
+    # prices, an overlapping pair non-additive in the conflict set.
     from classifier.core import classify_filing
     from classifier.formset import compile_form_set
     from classifier.index_builder import build_filing_index
