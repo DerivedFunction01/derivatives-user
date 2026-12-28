@@ -24,7 +24,7 @@ A filing is identified by:
 - `accession`: the filing's accession in the register bridge's
   stored form, read for the key from the register's published face
   through `register/gold_catalog.py` (its standing is described in
-  the publication record at `archive/register/PUBLISHED.md`).
+  the publication record on the archive branch at `archive/register/PUBLISHED.md`).
 
 The document set is the candidate unit of `docs/STRATEGY-SPEC.md`
 §5: the primary filing plus its EX-13 exhibit where the submission
@@ -577,7 +577,7 @@ Across `classifier/SCHEMA.md`, `classifier/core.py`,
 | Numbers & magnitudes | Normalization grammar in §4 (digits, scale words, currency, parens, percents, stated zero) | Runtime typed-number evaluator wired into `LeafEvaluator`, dollar/notional/bps magnitude thresholds, stated-zero (`$0`, `nil`, `none`, dash) checks in table cells |
 | Primary-leg accounting | `count_primary_leg` covers `ENear`, `ENearChain`, `EBetween`, phrases | Ensure `EToken` and `or_series` legs contribute uniformly to primary-leg counts |
 
-### 14.4 Recovered EFTS-discarded candidates (from `archive/`)
+### 14.4 Recovered EFTS-discarded candidates (from the archive branch)
 
 Patterns previously attempted or documented and discarded solely due to
 legacy EFTS limitations:

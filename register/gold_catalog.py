@@ -1,4 +1,4 @@
-"""Consumer wrapper over the published gold-register catalog (publication record in the archive at
+"""Consumer wrapper over the published gold-register catalog (publication record on the archive branch at
 archive/register/PUBLISHED.md): one DuckDB view per relation plus join edges, over a cache (argument,
 GOLD_REGISTER_DIR, GOLD_REGISTER_CACHE, or the .cache/gold-register directory under the user's home directory); sha256 mismatches are refused by name."""
 

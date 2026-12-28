@@ -1,7 +1,7 @@
 """Section splitting for one filing's document text: the filing's
 blocks located in its token stream as the section spans SCHEMA.md
 §2 names. Restored from the archived two-stage compiler under
-archive/MANIFEST.md, re-aimed per filing."""
+the archive branch's archive/MANIFEST.md, re-aimed per filing."""
 
 from __future__ import annotations
 

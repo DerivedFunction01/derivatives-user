@@ -24,9 +24,9 @@ in the tree; they stand in the preservation archive outside it.
 - [CHECKLIST.md](CHECKLIST.md): the operative checklist: the
   binding rules (§10) and the binding query procedure (§11). The
   measured entries (§§1-7, §9) and the retired programme's
-  open-items register (§8) stand in the archive at
-  [archive/docs/CHECKLIST-FACES.md](../archive/docs/CHECKLIST-FACES.md)
-  and [archive/docs/CHECKLIST-OPEN-ITEMS.md](../archive/docs/CHECKLIST-OPEN-ITEMS.md),
+  open-items register (§8) stand on the archive branch at
+  `archive/docs/CHECKLIST-FACES.md`
+  and `archive/docs/CHECKLIST-OPEN-ITEMS.md`,
   in their original numbering.
 - [ITERATION.md](ITERATION.md): the round checklist: what one
   iteration of the classifier programme must contain, in checkable
@@ -71,19 +71,19 @@ in the tree; they stand in the preservation archive outside it.
   accession join, the decision pipeline and its trigger, the fleet
   shape and single-instrument form, the budget tiers, and
   production-scale verification.
-- [QUERY-TREE-PLAN.md](../archive/docs/QUERY-TREE-PLAN.md): the
+- QUERY-TREE-PLAN.md (on the archive branch at `archive/docs/QUERY-TREE-PLAN.md`): the
   boolean query-tree plan: the tree over EFTS hit sets, its node
-  types and passes, and the cascade discipline. Stands in the
-  archive with the EFTS-service machinery it governed.
-- [DISAMBIGUATION-PLAN.md](../archive/docs/DISAMBIGUATION-PLAN.md):
+  types and passes, and the cascade discipline. Stands on the
+  archive branch with the EFTS-service machinery it governed.
+- DISAMBIGUATION-PLAN.md (on the archive branch at `archive/docs/DISAMBIGUATION-PLAN.md`):
   the disambiguation plan: the anchor-attribute layer over the
   stored harvest, the approximation against the reference
-  panel, and the knowns register's schema. Stands in the archive
+  panel, and the knowns register's schema. Stands on the archive branch
   with the harvest it governed.
-- [PHRASE-LOCK-PLAN.md](../archive/docs/PHRASE-LOCK-PLAN.md): the
+- PHRASE-LOCK-PLAN.md (on the archive branch at `archive/docs/PHRASE-LOCK-PLAN.md`): the
   phrase-lock plan: high-precision phrase sets for the activity
   boolean: the leaf grammar, the lock composition, and the
-  remove-and-recover levels. Stands in the archive with the
+  remove-and-recover levels. Stands on the archive branch with the
   EFTS-service machinery it governed.
 - [TRACKING.md](TRACKING.md): what this repo tracks, and why: the
   tracked sources of record against the actual tree, the untracked

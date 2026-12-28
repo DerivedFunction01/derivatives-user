@@ -1,8 +1,8 @@
 # SPEC: phrase dispositions, combination pricing, exhaustion claims
 
 This spec states the rules once. CHECKLIST.md carries the binding
-rules and the query procedure; the measured entries stand in the
-archive (archive/docs/CHECKLIST-FACES.md). Nothing in the checklist
+rules and the query procedure; the measured entries stand on the
+archive branch (archive/docs/CHECKLIST-FACES.md). Nothing in the checklist
 restates a rule from here, and nothing here restates an entry's
 measured face.
 
@@ -143,9 +143,9 @@ question, owed item, or unresolved flag standing in them:
   the checklist as live.
 - **closed**: events overtook it (a landing, a cure, a superseding
   record); the closing record is named in §9 of the archived
-  checklist faces (archive/docs/CHECKLIST-FACES.md).
+  checklist faces (on the archive branch at archive/docs/CHECKLIST-FACES.md).
 - **live**: genuinely still open; carried into the checklist's
-  open-items record (§8, archive/docs/CHECKLIST-OPEN-ITEMS.md) as a
+  open-items record (§8, on the archive branch at archive/docs/CHECKLIST-OPEN-ITEMS.md) as a
   live entry, with what it waits on.
 
 Nothing stale rides in as if live, and nothing genuinely open is

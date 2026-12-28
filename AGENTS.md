@@ -18,7 +18,7 @@ reusable boilerplate sentence-class tagging in
 `classifier/jobs/`), is the home an executor runs from.
 The register's own documents state the register's form; the
 goal and plan records live outside the tree. The archived
-system stands in `archive/` as record, under
+system stands on the archive branch as record, under its
 `archive/MANIFEST.md`: retrievable under its restoration rule,
 never live routing.
 
@@ -34,7 +34,7 @@ never live routing.
   of finished work; the landed tree is.
 - Data changes ride the data-rewrite machinery from a full
   clone, so a data act does not cost history. The machinery
-  stands in `archive/tools/data_rewrite.py` as record; it
+  stands on the archive branch at `archive/tools/data_rewrite.py` as record; it
   returns by restoration under the manifest's rule when a
   register write is commissioned. Authored data stays in the
   repo as tracked content.
@@ -55,7 +55,7 @@ never live routing.
   as legs of `classifier/check.py` through the registry in
   `classifier/scanners/registry.py`; a new scanner joins the
   registry with fictional-fixture tests in the same landing.
-  The archived registry in `archive/tools/scanners/` stands
+  The archived registry on the archive branch at `archive/tools/scanners/` stands
   as record of the earlier gate, never live routing.
 - File length: the structure scanner's cap and creep band bind
   every code file; the values stand in

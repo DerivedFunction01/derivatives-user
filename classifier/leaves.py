@@ -1,7 +1,7 @@
 """The typed leaf classes and their evaluation over one filing's index
 (SCHEMA.md §2): LeafEvaluator answers for one filing, and fiscal-year
 operands resolve against the filing's own year. Restored from the
-archived scorer under archive/MANIFEST.md, re-aimed per filing."""
+archived scorer under the archive branch's archive/MANIFEST.md, re-aimed per filing."""
 
 from __future__ import annotations
 

@@ -36,7 +36,7 @@ def _evaluator(tokens, fiscal_year):
     return LeafEvaluator(_postings(tokens), None, fiscal_year)
 
 
-# span_subtract (archive/tests/production/test_span_subtract.py)
+# span_subtract (archive branch: archive/tests/production/test_span_subtract.py)
 
 _SPAN_POS = EFTSQuery(legs=(ENear("interest", "rate", 2), EPhrase("rate swap")))
 _SPAN_NEGS = (EFTSQuery(legs=(EPhrase("no interest rate"),)),)
@@ -70,7 +70,7 @@ def test_span_subtract_contract_edges():
 
 
 # The sentence-ends store and the sentence leaves
-# (archive/tests/production/test_efts_sentence_leaf.py)
+# (archive branch: archive/tests/production/test_efts_sentence_leaf.py)
 
 FIXTURE_DOCS = [
     {
@@ -201,7 +201,7 @@ def test_storeless_evaluator_refuses_sentence_scope():
 
 
 # Dynamic EPhrase operands
-# (archive/tests/production/test_dynamic_ephrase.py)
+# (archive branch: archive/tests/production/test_dynamic_ephrase.py)
 
 _DYNAMIC_DOCS = [
     (2022, "as of december 31 2021 the swap notional was 50 million"),
@@ -240,7 +240,7 @@ def test_multi_token_dynamic_ephrase():
 
 
 # The section splitter's block partition (the splitter leg of
-# archive/tests/production/test_two_stage_html_tables.py)
+# archive branch: archive/tests/production/test_two_stage_html_tables.py)
 
 _SPLITTER_HTML = """
 <html><body>
@@ -264,7 +264,7 @@ def test_splitter_table_rows_carry_scale_and_column_years():
 
 
 # Sentence-scope exactness over a built index (the index-backend leg of
-# archive/tests/production/test_pseudo_sentence_translator.py)
+# archive branch: archive/tests/production/test_pseudo_sentence_translator.py)
 
 
 def test_index_backend_sentence_scope_is_exact():

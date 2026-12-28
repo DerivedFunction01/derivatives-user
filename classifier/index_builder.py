@@ -1,7 +1,7 @@
 """Build one filing's index (SCHEMA.md §2): positional postings,
 sentence ends, and section spans over the filing's document set
 alone, each document's text markup-stripped first. Restored from
-the archived corpus builder under archive/MANIFEST.md, per filing."""
+the archived corpus builder under the archive branch's archive/MANIFEST.md, per filing."""
 
 from __future__ import annotations
 

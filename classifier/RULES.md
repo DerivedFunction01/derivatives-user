@@ -16,7 +16,7 @@ of record, named in `classifier/SCHEMA.md` §10.
    returns as a cascade in any form.
 2. Machinery returns only by restoration, named and closed in
    the plan: the index builder, the typed leaf classes, and the
-   section splitter, restored under `archive/MANIFEST.md`'s
+   section splitter, restored under the archive branch's `archive/MANIFEST.md`'s
    restoration rule and re-homed in `classifier/`. Everything
    else archived stays archived.
 
@@ -230,7 +230,7 @@ of record, named in `classifier/SCHEMA.md` §10.
     at the standing bar, or carried explicitly as unpriced,
     its missing act named. The discarded set's sources are the
     seed census (`classifier/forms/census.json`, its named
-    gaps and its grounded exclusions), the archive's held
+    gaps and its grounded exclusions), the archive branch's held
     machinery (the archive transfer census's HOLD items, the
     trie matcher and the table stage among them), the
     capability matrix's missing-anchor rows, and the forms

@@ -4,10 +4,10 @@ The operative checklist: §10's binding rules and §11's binding
 query procedure. Dispositions and rules: SPEC.md.
 
 The measured faces this checklist once carried (§§1-7, §9)
-stand as dated evidence records in the archive at
+stand as dated evidence records on the archive branch at
 archive/docs/CHECKLIST-FACES.md, in their original numbering;
 the retired lane programme's open-items register (§8) stands
-at archive/docs/CHECKLIST-OPEN-ITEMS.md. Open items of the
+on the archive branch at archive/docs/CHECKLIST-OPEN-ITEMS.md. Open items of the
 standing programme live in the plan's workbench register and
 the reconciliation records, not here. A measured face is
 pointed at its owning record, the rounds ledger, the

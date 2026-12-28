@@ -1,6 +1,6 @@
 {
   "catalog": "register-knowns",
-  "home": "hf bucket derivatives-bridge, under the publishing org named in archive/register/PUBLISHED.md",
+  "home": "hf bucket derivatives-bridge, under the publishing org named in the publication record on the archive branch (archive/register/PUBLISHED.md)",
   "parts": [
     {
       "path": "register/knowns/base.parquet",
