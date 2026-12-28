@@ -243,7 +243,7 @@
       "dolphins?",
       "biodiesel",
       "biomass",
-      "(?:(?:(?:liquefied|liquid|bio))[- ])?(?:(?:(?:(?:air|aero)plane|helicopter|renewable|aviation|heating|natural|bunker|marine|coking|carbon|liquid|plane|crude|aero|jet))[- ])?(?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG))(?:[- ](?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG)|liquids?|power))?",
+      "(?:(?:(?:liquefied|liquid|bio))[- ])?(?:(?:(?:(?:air|aero)plane|helicopter|renewable|aviation|heating|natural|bunker|coking|carbon|liquid|plane|crude|aero|jet))[- ])?(?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG))(?:[- ](?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG)|liquids?|power))?",
       "condensate",
       "naphtha",
       "fertilizer",
