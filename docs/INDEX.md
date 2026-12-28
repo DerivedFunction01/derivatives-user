@@ -65,7 +65,7 @@ in the tree; they stand in the preservation archive outside it.
   archive with the EFTS-service machinery it governed.
 - [DISAMBIGUATION-PLAN.md](../archive/docs/DISAMBIGUATION-PLAN.md):
   the disambiguation plan — the anchor-attribute layer over the
-  stored harvest, the ≥20 approximation against the reference
+  stored harvest, the approximation against the reference
   panel, and the knowns register's schema. Stands in the archive
   with the harvest it governed.
 - [PHRASE-LOCK-PLAN.md](../archive/docs/PHRASE-LOCK-PLAN.md): the
