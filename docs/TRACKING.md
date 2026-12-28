@@ -5,7 +5,7 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 ## Tracked (sources of record)
 
 - **The docs set** — `docs/`: the adopted specs (STRATEGY-SPEC.md, SPEC.md, CHECKLIST.md, SUPPLY-SPEC.md), the plan document CSV-RUN-PLAN.md, and the index and this inventory (INDEX.md, TRACKING.md). Every lane's work cites them. The EFTS-service plan documents (QUERY-TREE-PLAN.md, DISAMBIGUATION-PLAN.md, PHRASE-LOCK-PLAN.md) stand in the archive at `archive/docs/`, with the machinery they governed.
-- **The register's in-repo faces** — `register/`: PUBLISHED.md (the gold register's published face), gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest), and the counts store in long form (counts_store.py over counts-long.csv, catalogued at counts-catalog.json). The register's store itself is an external home (below).
+- **The register's in-repo faces** — `register/`: gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest), and the counts store in long form (counts_store.py over counts-long.csv, catalogued at counts-catalog.json). The register's publication record stands in the archive at `archive/register/PUBLISHED.md`. The register's store itself is an external home (below).
 - **The classifier apparatus** — `classifier/`: the apparatus documents (SCHEMA.md, RULES.md, LOOP_GUARDS.md), the form records under `forms/`, the rounds ledger at `rounds/ledger.jsonl`, the evaluation and job code, and its tests. The standing face the programme's classification work runs from.
 - **The harvest leaf list** — `archive/harvest/leaves.json`: the leaf list of record the harvest and the counts tranches fire from; it stands in the archive with the harvest payload.
 - **The programme code** — `archive/derivative_user/`: the engine, domain, foundation, and infra packages, and the apps (generator2 with its stock, data, and surfaces). The consolidated machine stands in the archive there.
@@ -17,7 +17,7 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 
 ## External homes (pointers, not copies)
 
-- **The gold register store** — the programme's gold-register bucket on Hugging Face: the register's published relations and catalog. Pointer: `register/PUBLISHED.md`, which names the bucket.
+- **The gold register store** — the programme's gold-register bucket on Hugging Face (open-edgar-sec/derivative-gold-register): the register's published relations and catalog, read through the wrapper at `register/gold_catalog.py`. The store stands frozen at its published head: a change to it is a new publication act, taken on the owner's word. The publication record stands in the archive at `archive/register/PUBLISHED.md`.
 - **The knowns parts and the lane-03 packet binaries** — the programme's bridge bucket on Hugging Face: the knowns base and delta parts ride the catalog there, and the packet binaries are archived there. Pointer: `register/knowns-catalog.json`, which names the bucket.
 - **The oracle panel** — the imported reference panel inside the seed library (`main/derivatives_data.csv` in the supplier repo): the 20-hit lineage the programme validates against. This tree carries no copy; `archive/tools/convert_oracle.py` is its conversion path.
 - **Fixture copies** — the supplier-platform fixture bodies live in the supplier repo's artifact store; this repo references them, never copies them in.

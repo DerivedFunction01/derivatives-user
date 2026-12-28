@@ -24,7 +24,7 @@ A filing is identified by:
 - `accession` — the filing's accession in the register bridge's
   stored form, read for the key from the register's published face
   through `register/gold_catalog.py` (its standing is described in
-  `register/PUBLISHED.md`).
+  the publication record at `archive/register/PUBLISHED.md`).
 
 The document set is the candidate unit of `docs/STRATEGY-SPEC.md`
 §5: the primary filing plus its EX-13 exhibit where the submission

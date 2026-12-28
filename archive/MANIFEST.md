@@ -622,3 +622,27 @@ before and after.
 | --- | --- |
 | archive/docs/CHECKLIST-FACES.md | docs/CHECKLIST.md §§1–7, §9 |
 | archive/docs/CHECKLIST-OPEN-ITEMS.md | docs/CHECKLIST.md §8 |
+
+## Moved whole — the register publication record (2026-12-28)
+
+This act, on the scanner cure queue's disposition, re-homes the
+gold register's publication record as record. The file is a
+dated publication history entire: the publication heads, the
+accession fix, the counts restatement, the bucket-era cure, the
+store move, and the freeze face, each an act at its date with
+its verification record. Its operative facts stand in their
+living homes: the published bucket in the catalog wrapper's
+code (`register/gold_catalog.py`), and the register's faces
+with the store's frozen standing in `docs/TRACKING.md`. As
+record it stands here under this manifest, its text untouched.
+
+Restoration: reverse the path below (the archive path returns
+to its origin path), and re-point the live references (the
+catalog wrapper's docstring, `classifier/SCHEMA.md`,
+`register/knowns-catalog.json`, `docs/TRACKING.md`,
+`docs/SUPPLY-SPEC.md`, `docs/CSV-RUN-PLAN.md`) back to the
+origin path.
+
+| Archive path | Origin path |
+| --- | --- |
+| archive/register/PUBLISHED.md | register/PUBLISHED.md |
