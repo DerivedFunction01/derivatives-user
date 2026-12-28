@@ -45,7 +45,7 @@ DOCS = [
 
 
 def _record():
-    return build_filing_index("1000001_2021", "000100000121000001", DOCS)
+    return build_filing_index("10000017_2021", "1000001721000001", DOCS)
 
 
 def test_index_record_carries_the_schema_components():

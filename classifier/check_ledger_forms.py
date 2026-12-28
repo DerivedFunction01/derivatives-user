@@ -50,9 +50,9 @@ def check_core_fixture_decisions() -> list[str]:
                 d["class"]: d for d in classify_filing(rec, form_set, run_id)
             }
 
-        f1 = decide("1000010_2021", "000100001021000010", FIXTURE_F1_PRIMARY)
-        f2 = decide("1000011_2019", "000100001119000011", FIXTURE_F2_PRIMARY)
-        f3 = decide("1000012_2010", "000100001219000012", FIXTURE_F3_PRIMARY)
+        f1 = decide("10000102_2021", "1000010221000010", FIXTURE_F1_PRIMARY)
+        f2 = decide("10000116_2019", "1000011619000011", FIXTURE_F2_PRIMARY)
+        f3 = decide("10000120_2010", "1000012019000012", FIXTURE_F3_PRIMARY)
 
         if set(f1) != {"ir", "fx", "cp", "cr", "eq"}:
             problems.append("the fixture filing's decisions are not its five cells")
@@ -108,11 +108,11 @@ def check_core_fixture_decisions() -> list[str]:
                 }:
                     problems.append("a decision does not cite its resolver")
         controls = {
-            ("1000010_2021", "ir"): "ACTIVE_YE",
-            ("1000010_2021", "fx"): "EXPLICIT_NONE",
-            ("1000010_2021", "cr"): "NON_MENTION",
-            ("1000012_2010", "cp"): "UNSPLIT_MENTION",
-            ("1000012_2010", "cr"): "NON_MENTION",
+            ("10000102_2021", "ir"): "ACTIVE_YE",
+            ("10000102_2021", "fx"): "EXPLICIT_NONE",
+            ("10000102_2021", "cr"): "NON_MENTION",
+            ("10000120_2010", "cp"): "UNSPLIT_MENTION",
+            ("10000120_2010", "cr"): "NON_MENTION",
         }
         priced = price_controls(
             [d for decisions in (f1, f3) for d in decisions.values()], controls
@@ -123,13 +123,13 @@ def check_core_fixture_decisions() -> list[str]:
         fabricated = price_controls(
             [
                 {
-                    "key": "1000012_2010",
-                    "accession": "000100001219000012",
+                    "key": "10000120_2010",
+                    "accession": "1000012019000012",
                     "class": "eq",
                     "state": "NON_MENTION",
                 }
             ],
-            {("1000012_2010", "eq"): "ACTIVE_YE"},
+            {("10000120_2010", "eq"): "ACTIVE_YE"},
         )
         if fabricated["eq"]["certifying_disagreements"] != 1:
             problems.append("a certifying-direction disagreement is not priced")
@@ -146,8 +146,8 @@ def check_core_fixture_decisions() -> list[str]:
             )
         era_set = load_form_set(era_dir)
         rec = build_filing_index(
-            "1000010_2021",
-            "000100001021000010",
+            "10000102_2021",
+            "1000010221000010",
             [{"role": "primary", "name": "p.txt", "text": FIXTURE_F1_PRIMARY}],
         )
         gated = {d["class"]: d for d in classify_filing(rec, era_set, run_id)}
@@ -201,34 +201,34 @@ def check_rounds_ledger_schema() -> list[str]:
 
     problems = validate_ledger_file(DEFAULT_LEDGER_PATH)
 
-    if dev_oos_split("1000001_1998") != "oos":
-        problems.append("the standing split misplaces 1000001_1998")
-    if dev_oos_split("1000002_2005") != "dev":
-        problems.append("the standing split misplaces 1000002_2005")
+    if dev_oos_split("10000017_1998") != "oos":
+        problems.append("the standing split misplaces 10000017_1998")
+    if dev_oos_split("10000021_2005") != "dev":
+        problems.append("the standing split misplaces 10000021_2005")
 
     gold = {
-        ("1000001_1998", "ir"): "ACTIVE_YE",
-        ("1000001_1998", "fx"): "INACTIVE",
-        ("1000002_2005", "ir"): "EXITED_YE",
-        ("1000002_2005", "fx"): "ACTIVE_YE",
-        ("1000003_2015", "cp"): "NON_MENTION",
-        ("1000004_2021", "eq"): "ACTIVE_YE",
-        ("1000005_1998", "ir"): "INACTIVE",
+        ("10000017_1998", "ir"): "ACTIVE_YE",
+        ("10000017_1998", "fx"): "INACTIVE",
+        ("10000021_2005", "ir"): "EXITED_YE",
+        ("10000021_2005", "fx"): "ACTIVE_YE",
+        ("10000035_2015", "cp"): "NON_MENTION",
+        ("10000045_2021", "eq"): "ACTIVE_YE",
+        ("10000052_1998", "ir"): "INACTIVE",
     }
     decisions = [
-        {"key": "1000001_1998", "class": "ir", "state": "ACTIVE_YE"},
-        {"key": "1000001_1998", "class": "fx", "state": "ACTIVE_YE"},
-        {"key": "1000002_2005", "class": "fx", "state": "NON_MENTION"},
-        {"key": "1000003_2015", "class": "cp", "state": "ACTIVE_YE"},
-        {"key": "1000004_2021", "class": "eq", "state": "EXITED_YE"},
-        {"key": "1000005_1998", "class": "ir", "state": "NON_MENTION"},
-        {"key": "1000003_2015", "class": "cr", "state": "ACTIVE_YE"},
-        {"key": "1000001_1998", "class": "gen", "state": "EXPLICIT_NONE"},
+        {"key": "10000017_1998", "class": "ir", "state": "ACTIVE_YE"},
+        {"key": "10000017_1998", "class": "fx", "state": "ACTIVE_YE"},
+        {"key": "10000021_2005", "class": "fx", "state": "NON_MENTION"},
+        {"key": "10000035_2015", "class": "cp", "state": "ACTIVE_YE"},
+        {"key": "10000045_2021", "class": "eq", "state": "EXITED_YE"},
+        {"key": "10000052_1998", "class": "ir", "state": "NON_MENTION"},
+        {"key": "10000035_2015", "class": "cr", "state": "ACTIVE_YE"},
+        {"key": "10000017_1998", "class": "gen", "state": "EXPLICIT_NONE"},
     ]
     controls_in = {
-        ("1000001_1998", "ir"): "ACTIVE_YE",
-        ("1000001_1998", "fx"): "ACTIVE_YE",
-        ("1000002_2005", "fx"): "EXITED_YE",
+        ("10000017_1998", "ir"): "ACTIVE_YE",
+        ("10000017_1998", "fx"): "ACTIVE_YE",
+        ("10000021_2005", "fx"): "EXITED_YE",
     }
     priced = price_round(decisions, gold, controls_in)
     expected_prices = {
@@ -258,7 +258,7 @@ def check_rounds_ledger_schema() -> list[str]:
         problems.append(f"the fixture round's fx controls misprice: {priced['controls'].get('fx')}")
 
     try:
-        price_round([{"key": "1000001_1998", "class": "zz", "state": "ACTIVE_YE"}], gold)
+        price_round([{"key": "10000017_1998", "class": "zz", "state": "ACTIVE_YE"}], gold)
         problems.append("a decision record with an unknown class prices silently")
     except ValueError:
         pass
@@ -304,11 +304,11 @@ def check_rounds_ledger_schema() -> list[str]:
         )
     if priced["fn_census"] != expected_skeleton:
         problems.append("price_round does not emit the FN census skeleton")
-    classified = fn_census(decisions, gold, {("1000002_2005", "ir"): "vocabulary_gap"})
+    classified = fn_census(decisions, gold, {("10000021_2005", "ir"): "vocabulary_gap"})
     if classified.get("ir", {}).get("fas133") != {"vocabulary_gap": 1}:
         problems.append(f"a classified miss does not take its bucket: {classified}")
     try:
-        fn_census(decisions, gold, {("1000002_2005", "ir"): "not_a_bucket"})
+        fn_census(decisions, gold, {("10000021_2005", "ir"): "not_a_bucket"})
         problems.append("an FN classification naming an unnamed bucket prices silently")
     except ValueError:
         pass

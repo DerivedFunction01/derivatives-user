@@ -27,7 +27,7 @@ def _load(fname: str) -> dict:
 
 
 def _eval_text(text: str, fy: int = 2016) -> tuple[dict, LeafEvaluator]:
-    rec = build_filing_index("100001_2016", "acc_fictional", [{"name": "primary", "role": "primary", "text": text}])
+    rec = build_filing_index("10000111_2016", "acc_fictional", [{"name": "primary", "role": "primary", "text": text}])
     return rec, LeafEvaluator.from_record(rec, fy)
 
 

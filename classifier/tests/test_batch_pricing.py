@@ -74,19 +74,19 @@ CANDIDATES = [
     ),
 ]
 TEXTS = {
-    "1000020_2021": (
+    "10000200_2021": (
         "The company enters into interest rate swap agreements "
         "to hedge variable rate debt."
     ),
-    "1000021_2019": (
+    "10000211_2019": (
         "The company enters into foreign currency forwards to "
         "manage transaction exposure."
     ),
-    "1000022_1998": (
+    "10000224_1998": (
         "The company holds currency option contracts and reports "
         "a notional amount of 40 million."
     ),
-    "1000023_2020": "The company reviews its swaps portfolio quarterly.",
+    "10000230_2020": "The company reviews its swaps portfolio quarterly.",
 }
 RECORDS = [
     build_filing_index(
@@ -97,10 +97,10 @@ RECORDS = [
     for key, text in TEXTS.items()
 ]
 GOLD = {
-    ("1000020_2021", "ir"): "ACTIVE_YE",
-    ("1000021_2019", "fx"): "ACTIVE_YE",
-    ("1000022_1998", "ir"): "ACTIVE_YE",
-    ("1000023_2020", "ir"): "NON_MENTION",
+    ("10000200_2021", "ir"): "ACTIVE_YE",
+    ("10000211_2019", "fx"): "ACTIVE_YE",
+    ("10000224_1998", "ir"): "ACTIVE_YE",
+    ("10000230_2020", "ir"): "NON_MENTION",
 }
 REPORT = run_batch(RECORDS, BASELINE, CANDIDATES, GOLD, RUN_ID)
 LEAVES = {leaf["form_id"]: leaf for leaf in REPORT["leaves"]}
@@ -147,13 +147,13 @@ def test_conflict_set_names_the_shared_flip():
     fx = LEAVES["batch-cand-fx-forwards"]
     assert (_total(fx, "tp"), _total(fx, "fp"), _total(fx, "fn")) == (1, 0, -1)
     assert [(c["key"], c["class"]) for c in fx["flipped_cells"]] == [
-        ("1000021_2019", "fx")
+        ("10000211_2019", "fx")
     ]
     for fid in ("batch-cand-ir-options", "batch-cand-ir-notional"):
         leaf = LEAVES[fid]
         assert (_total(leaf, "tp"), _total(leaf, "fn")) == (1, -1)
         assert [(c["key"], c["class"]) for c in leaf["flipped_cells"]] == [
-            ("1000022_1998", "ir")
+            ("10000224_1998", "ir")
         ]
     assert len(REPORT["conflict_set"]) == 1
     conflict = REPORT["conflict_set"][0]
@@ -161,7 +161,7 @@ def test_conflict_set_names_the_shared_flip():
         "batch-cand-ir-options",
         "batch-cand-ir-notional",
     }
-    assert conflict["cells"] == [{"key": "1000022_1998", "class": "ir"}]
+    assert conflict["cells"] == [{"key": "10000224_1998", "class": "ir"}]
     # Non-additivity: the pair's marginals sum to 2 TP; the joint
     # price of the promoted pair is 1 TP.
     joint_set = compile_form_set(
@@ -194,7 +194,7 @@ def test_conflict_set_names_the_shared_flip():
 
 
 def test_lexicon_channel_certifies_nothing():
-    record_d = next(r for r in RECORDS if r["key"] == "1000023_2020")
+    record_d = next(r for r in RECORDS if r["key"] == "10000230_2020")
     base_set = compile_form_set(BASELINE)
     combined_set = compile_form_set([*BASELINE, *CANDIDATES])
     alone = {d["class"]: d for d in classify_filing(record_d, base_set, RUN_ID)}
@@ -207,7 +207,7 @@ def test_lexicon_channel_certifies_nothing():
     assert all(_total(gen, f) == 0 for f in ("tp", "fp", "fn"))
     assert gen["flipped_cells"] == []
     assert not any(
-        c["key"] == "1000023_2020"
+        c["key"] == "10000230_2020"
         for leaf in LEAVES.values()
         for c in leaf["flipped_cells"]
     )

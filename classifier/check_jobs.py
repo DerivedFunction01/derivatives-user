@@ -67,7 +67,7 @@ def check_jobs_contract() -> list[str]:
     declaration = {
         "run_id": "author-chosen-name",
         "source": "the fictional fixture roster standing in this check",
-        "selection": {"kind": "keys", "keys": ["1000001_1998"]},
+        "selection": {"kind": "keys", "keys": ["10000017_1998"]},
         "counts": {"frame_filings": {"value": 1, "read": "the fixture roster"}},
         "form_set": "fixture-set-v1",
     }
@@ -82,7 +82,7 @@ def check_jobs_contract() -> list[str]:
     for variant in variants:
         if job_id_for("probe", variant, declaration) == job_id:
             problems.append("a snapshot change does not move the job identity")
-    moved_frame = dict(declaration, selection={"kind": "keys", "keys": ["1000002_2005"]})
+    moved_frame = dict(declaration, selection={"kind": "keys", "keys": ["10000021_2005"]})
     if job_id_for("probe", snapshot, moved_frame) == job_id:
         problems.append("a frame change does not move the job identity")
     if frame_hash(declaration) == frame_hash(moved_frame):
@@ -93,8 +93,8 @@ def check_jobs_contract() -> list[str]:
         "frame = {'run_id': 'fixture', 'form_set': 'fixture-set-v1'}\n"
         "open('frame.json', 'w').write(json.dumps(frame))\n"
         "decisions = [\n"
-        "    {'key': '1000001_1998', 'class': 'ir', 'state': 'ACTIVE_YE'},\n"
-        "    {'key': '1000001_1998', 'class': 'fx', 'state': 'NON_MENTION'},\n"
+        "    {'key': '10000017_1998', 'class': 'ir', 'state': 'ACTIVE_YE'},\n"
+        "    {'key': '10000017_1998', 'class': 'fx', 'state': 'NON_MENTION'},\n"
         "]\n"
         "open('result-0.json', 'w').write(json.dumps(decisions))\n"
         "ledger = {'run_id': 'fixture', 'entries': [], 'totals': {}}\n"
@@ -322,19 +322,19 @@ def check_jobs_contract() -> list[str]:
         ),
     ]
     batch_texts = {
-        "1000020_2021": (
+        "10000200_2021": (
             "The company enters into interest rate swap agreements "
             "to hedge variable rate debt."
         ),
-        "1000021_2019": (
+        "10000211_2019": (
             "The company enters into foreign currency forwards to "
             "manage transaction exposure."
         ),
-        "1000022_1998": (
+        "10000224_1998": (
             "The company holds currency option contracts and reports "
             "a notional amount of 40 million."
         ),
-        "1000023_2020": "The company reviews its swaps portfolio quarterly.",
+        "10000230_2020": "The company reviews its swaps portfolio quarterly.",
     }
     batch_records = [
         build_filing_index(
@@ -345,10 +345,10 @@ def check_jobs_contract() -> list[str]:
         for key, text in batch_texts.items()
     ]
     batch_gold = {
-        ("1000020_2021", "ir"): "ACTIVE_YE",
-        ("1000021_2019", "fx"): "ACTIVE_YE",
-        ("1000022_1998", "ir"): "ACTIVE_YE",
-        ("1000023_2020", "ir"): "NON_MENTION",
+        ("10000200_2021", "ir"): "ACTIVE_YE",
+        ("10000211_2019", "fx"): "ACTIVE_YE",
+        ("10000224_1998", "ir"): "ACTIVE_YE",
+        ("10000230_2020", "ir"): "NON_MENTION",
     }
     batch_run_id = "fixture-batch-check"
     report = run_batch(
@@ -426,7 +426,7 @@ def check_jobs_contract() -> list[str]:
         problems.append("the independent leaf's marginal is not its flip")
     if [
         (c["key"], c["class"]) for c in fx_leaf["flipped_cells"]
-    ] != [("1000021_2019", "fx")]:
+    ] != [("10000211_2019", "fx")]:
         problems.append("the independent leaf's flipped cell is not its claim")
 
     options_leaf = leaves["batch-cand-ir-options"]
@@ -434,7 +434,7 @@ def check_jobs_contract() -> list[str]:
     for leaf in (options_leaf, notional_leaf):
         if [
             (c["key"], c["class"]) for c in leaf["flipped_cells"]
-        ] != [("1000022_1998", "ir")]:
+        ] != [("10000224_1998", "ir")]:
             problems.append("a conflicted leaf's flipped cell is not the shared claim")
     if len(report["conflict_set"]) != 1:
         problems.append("the batch's conflict set does not name the shared claim")
@@ -443,7 +443,7 @@ def check_jobs_contract() -> list[str]:
         if set(conflict["leaves"]) != {
             "batch-cand-ir-options",
             "batch-cand-ir-notional",
-        } or conflict["cells"] != [{"key": "1000022_1998", "class": "ir"}]:
+        } or conflict["cells"] != [{"key": "10000224_1998", "class": "ir"}]:
             problems.append("the conflict set names the wrong pair or cell")
     joint_set = compile_form_set(
         [
@@ -471,7 +471,7 @@ def check_jobs_contract() -> list[str]:
     if not report["additivity"]:
         problems.append("the batch result does not state its additivity bound")
 
-    record_d = next(r for r in batch_records if r["key"] == "1000023_2020")
+    record_d = next(r for r in batch_records if r["key"] == "10000230_2020")
     combined_set = compile_form_set([*batch_baseline, *batch_candidates])
     alone = {d["class"]: d for d in classify_filing(record_d, base_set, batch_run_id)}
     combined = {
@@ -488,7 +488,7 @@ def check_jobs_contract() -> list[str]:
     ) or gen_leaf["flipped_cells"]:
         problems.append("the lexicon-channel leaf prices a claim it does not make")
     if any(
-        c["key"] == "1000023_2020"
+        c["key"] == "10000230_2020"
         for leaf in leaves.values()
         for c in leaf["flipped_cells"]
     ):

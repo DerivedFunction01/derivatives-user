@@ -73,7 +73,7 @@ def test_failed_filing_stands_named_in_the_ledger():
         ledger = _run(tmp)
         entries = {e["key"]: e for e in ledger["entries"]}
         assert set(entries) == {f["key"] for f in FIXTURE_ROSTER}
-        failed = entries["1000003_2020"]
+        failed = entries["10000035_2020"]
         assert failed["status"] == "failed"
         assert "fixture fetch failure" in failed["error"]
         assert "address" not in failed

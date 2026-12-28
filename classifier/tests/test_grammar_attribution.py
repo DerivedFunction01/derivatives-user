@@ -69,16 +69,16 @@ KINDS = {
 }
 
 TEXTS = {
-    "1000030_2021": "The company reports amber waves across its book.",
-    "1000031_2019": "The company reports amber waves and amber grain in its book.",
-    "1000032_2020": "The company lists a copper kettle among its assets.",
-    "1000033_1998": "The company describes its warehousing arrangements.",
+    "10000300_2021": "The company reports amber waves across its book.",
+    "10000310_2019": "The company reports amber waves and amber grain in its book.",
+    "10000320_2020": "The company lists a copper kettle among its assets.",
+    "10000330_1998": "The company describes its warehousing arrangements.",
 }
 GOLD = {
-    ("1000030_2021", "ir"): "ACTIVE_YE",
-    ("1000031_2019", "ir"): "ACTIVE_YE",
-    ("1000032_2020", "fx"): "NON_MENTION",
-    ("1000033_1998", "ir"): "ACTIVE_YE",
+    ("10000300_2021", "ir"): "ACTIVE_YE",
+    ("10000310_2019", "ir"): "ACTIVE_YE",
+    ("10000320_2020", "fx"): "NON_MENTION",
+    ("10000330_1998", "ir"): "ACTIVE_YE",
 }
 RECORDS = [
     build_filing_index(
@@ -110,7 +110,7 @@ def test_reconciliation_identities_for_every_element():
 
 
 def test_shared_cell_attribution():
-    # Filing 1000031_2019 is claimed by both glue words: it is
+    # Filing 10000310_2019 is claimed by both glue words: it is
     # shared credit for each, sole credit for neither beyond
     # the cell only one of them reaches.
     waves = ROWS["attr-glue-amber-waves"]
