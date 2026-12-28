@@ -45,10 +45,18 @@ in the tree; they stand in the preservation archive outside it.
   write-off gate over the priced-debt and parked rows, and the
   review rotation for this side's landings, its scope stated
   against the watch's fork-steering rotation.
-- [ROLES.md](ROLES.md): the loop's roster — each role named
+- [roles.md](roles.md): the loop's roster — each role named
   with the skills it executes, at their paths under `skills/`,
   and the checklist sections it runs, as pointers only. The
   roles are read here; no other document states them.
+- [loop-flow.md](loop-flow.md): the loop-flow place: the
+  classifier iteration loop's sequence and branching in one
+  diagram, with pointers to its governing surfaces. The
+  diagram governs the sequence; the governing prose keeps
+  its rules and points at it for the order.
+- [personas.md](personas.md): the personas place: this repo
+  stands no settled persona set, stated there with its
+  reason.
 - [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the checklist
   completeness map — every failure class of record mapped to
   its named detecting instrument (a code check, a checklist

@@ -136,7 +136,7 @@ Checklist:
 
 Skills:
 
-- `skills/skill_authoring/`
+- `skills/review/skill_authoring/`
 - `skills/_template/`
 
 Checklist:
