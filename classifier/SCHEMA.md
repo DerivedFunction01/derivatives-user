@@ -78,9 +78,19 @@ the form-set version every decision cites. A form record carries:
 - `pattern` — the pattern form over the leaf classes: token and
   phrase operands, NEAR composition with its width, sentence
   scope over the index's sentence ends, section scope over its
-  section spans, span-scoped negation bounded by sentence or
-  section scope. Flat whole-document negation is not a pattern
-  form.
+  section spans, span-scoped negation bounded by sentence,
+  section, or local window scope. A negation's `scope` names
+  one of the three: `sentence` and `section` subtract the
+  negation's sentences and sections entire, and `local_window`
+  subtracts a positive anchor standing within a token window
+  of a negation anchor (the span-subtract rule of
+  `classifier/RULES.md` rule 9), the window the negation's
+  `window` field declares or the compiler's default where it
+  declares none. The scope vocabulary is closed: the compiler
+  admits exactly the three values, and any other scope is a
+  compile error naming the record, never a silent sentence
+  treatment of a scope no evaluator branch reads. Flat
+  whole-document negation is not a pattern form.
 - `tags` — the tag set the form's matches emit (§5). A match
   surfaces as (span, form id, tags); a form with no tag set emits
   nothing and decides nothing.

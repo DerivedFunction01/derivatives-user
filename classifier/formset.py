@@ -18,8 +18,8 @@ A form is bound when its pattern stands in the leaf form below —
 the pattern form over the leaf classes that SCHEMA.md §3 names:
 token and phrase operands, NEAR composition with its width,
 sentence scope over the index's sentence ends, section scope over
-its section spans, span-scoped negation bounded by sentence or
-section scope. A record whose pattern stands in another source
+its section spans, span-scoped negation bounded by sentence,
+section, or local window scope. A record whose pattern stands in another source
 form compiles unbound, with its disposition named on the artifact:
 a regex source form does not execute (classifier/RULES.md rule
 17 — the matcher form is the probing step's to price, never a
@@ -90,10 +90,22 @@ CARRIAGE_RECORD_ID = "seed-nonuse-carriage-bare-term"
 _WITHHELD_LEXICON_TERMS = {"warrant", "warrants"}
 
 
+# The closed vocabulary of negation scopes (SCHEMA.md §3):
+# each value carries its evaluator branch in core.py, and any
+# other value is a compile error naming the record.
+NEGATION_SCOPES = ("sentence", "section", "local_window")
+
+# The token window a local_window negation subtracts under when
+# its record declares none: the span-subtract rule's own window
+# (classifier/leaves.py, LeafEvaluator.span_subtract).
+LOCAL_WINDOW_DEFAULT = 12
+
+
 @dataclass(frozen=True)
 class NegationBinding:
     query: EFTSQuery
-    scope: str  # "sentence" or "section"
+    scope: str  # a member of NEGATION_SCOPES
+    window: int = LOCAL_WINDOW_DEFAULT  # read only by the local_window scope
 
 
 @dataclass(frozen=True)
@@ -191,7 +203,42 @@ def _query(spec: dict) -> EFTSQuery:
     )
 
 
-def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
+def _bind_negations(leaf: dict, record_id: str) -> tuple[NegationBinding, ...]:
+    """Compile a leaf's negations against the closed scope
+    vocabulary: an unknown scope or a misplaced or malformed
+    window is a compile error naming the record."""
+    negations = []
+    for neg in leaf.get("negations", ()):
+        scope = str(neg.get("scope", "sentence"))
+        if scope not in NEGATION_SCOPES:
+            raise ValueError(
+                f"form {record_id}: unknown negation scope {scope!r} "
+                f"(the closed vocabulary is {', '.join(NEGATION_SCOPES)})"
+            )
+        if scope == "local_window":
+            window = neg.get("window", LOCAL_WINDOW_DEFAULT)
+            if isinstance(window, bool) or not isinstance(window, int) or window < 1:
+                raise ValueError(
+                    f"form {record_id}: a local_window negation's window "
+                    f"must be a positive integer, got {window!r}"
+                )
+        elif "window" in neg:
+            raise ValueError(
+                f"form {record_id}: a window stands declared on a "
+                f"{scope!r}-scope negation, where no evaluator branch "
+                "reads it; the window belongs to the local_window scope"
+            )
+        else:
+            window = LOCAL_WINDOW_DEFAULT
+        negations.append(
+            NegationBinding(query=_query(neg), scope=scope, window=int(window))
+        )
+    return tuple(negations)
+
+
+def _bind_pattern(
+    pattern: object, record_id: str = "<unnamed>"
+) -> tuple[BoundPattern | None, str]:
     """Translate a record's pattern into a leaf binding, or name
     why it stands unbound."""
     if not isinstance(pattern, dict) or "leaf" not in pattern:
@@ -210,10 +257,7 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
             "when the loop authors its leaf form"
         )
     leaf = pattern["leaf"]
-    negations = tuple(
-        NegationBinding(query=_query(neg), scope=str(neg.get("scope", "sentence")))
-        for neg in leaf.get("negations", ())
-    )
+    negations = _bind_negations(leaf, record_id)
     sections = leaf.get("sections")
     bound_sections = tuple(str(s) for s in sections) if sections else None
     raw_bp = leaf.get("exclude_boilerplate") or ()
@@ -288,6 +332,19 @@ def _query_form(legs, or_series) -> dict:
     }
 
 
+def _negation_form(neg: NegationBinding) -> dict:
+    """The canonical artifact form of one compiled negation:
+    its query, its scope, and its window where the local_window
+    scope reads one; the other scopes carry no window key."""
+    form = {
+        "query": _query_form(neg.query.legs, neg.query.or_series),
+        "scope": neg.scope,
+    }
+    if neg.scope == "local_window":
+        form["window"] = neg.window
+    return form
+
+
 def _binding_form(binding: BoundPattern | None) -> dict | None:
     """The canonical artifact form of a form's compiled binding:
     its query or sentence query entire (legs, or_series, and the
@@ -299,13 +356,7 @@ def _binding_form(binding: BoundPattern | None) -> dict | None:
     if binding is None:
         return None
     form: dict = {
-        "negations": [
-            {
-                "query": _query_form(neg.query.legs, neg.query.or_series),
-                "scope": neg.scope,
-            }
-            for neg in binding.negations
-        ],
+        "negations": [_negation_form(neg) for neg in binding.negations],
         "sections": (
             [str(s) for s in binding.sections]
             if binding.sections is not None
@@ -382,7 +433,9 @@ def compile_form_set(records: list[dict]) -> FormSet:
     the same terms as a standing set's."""
     forms: list[CompiledForm] = []
     for record in records:
-        binding, disposition = _bind_pattern(record.get("pattern"))
+        binding, disposition = _bind_pattern(
+            record.get("pattern"), str(record.get("id", "<unnamed>"))
+        )
         forms.append(
             CompiledForm(
                 id=str(record["id"]),

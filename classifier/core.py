@@ -402,6 +402,10 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
                 for p in anchors
                 if str(filing.section_of(p)["section_key"]) not in neg_sections
             ]
+        elif negation.scope == "local_window":
+            anchors = evaluator.span_subtract_positions(
+                anchors, neg_anchors, negation.window
+            )
         else:
             neg_sentences = {filing.sentence_index(p) for p in neg_anchors}
             anchors = [

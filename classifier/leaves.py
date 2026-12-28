@@ -246,6 +246,17 @@ def _between_anchor_positions(
     return out
 
 
+def _window_survivors(anchors, neg_positions, window: int) -> list[int]:
+    """The anchors standing further than window from every
+    negative position: the span-subtract predicate (RULES.md
+    rule 9) at anchor grain, its one home."""
+    if not neg_positions:
+        return list(anchors)
+    return [
+        p for p in anchors if all(abs(p - np) > window for np in neg_positions)
+    ]
+
+
 def _count_near_pairs(pl, pr, width: int, ordered: bool = False) -> int:
     """Count left positions with a right position within width,
     consuming matched right positions in order."""
@@ -550,8 +561,12 @@ class LeafEvaluator:
         npos: set[int] = set()
         for nq in negs:
             npos.update(self.query_anchor_positions(nq))
-        if not npos:
-            return True
-        return any(
-            all(abs(p - np) > window for np in npos) for p in ppos
-        )
+        return bool(_window_survivors(ppos, npos, window))
+
+    def span_subtract_positions(
+        self, anchors: list[int], neg_anchors: list[int], window: int = 12
+    ) -> list[int]:
+        """Span_subtract's predicate applied per anchor, for an
+        evaluator (classifier/core.py) that subtracts anchors
+        from a standing set rather than deciding a query whole."""
+        return _window_survivors(anchors, neg_anchors, window)
