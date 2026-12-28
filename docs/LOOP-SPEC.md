@@ -46,7 +46,10 @@ only when the earlier steps stand recorded:
    reduced under the owner's ruling on the ground that few of
    its instruments appear in the query surface at all — the
    reduction stands as its disposition, carried in the
-   tagger enumeration, and is not re-opened.
+   tagger enumeration, and is not re-opened. The gate that
+   enforces this clause's timing — a reprice before a
+   write-off where the register has outgrown the row's
+   price — stands at The write-off gate, under Lifecycle.
 
 ## The conviction classes
 
@@ -116,6 +119,13 @@ in a ledger row's notes that no row's prices block owns:
 the shipped face is owned by the prices block, and a face
 standing in prose alone is a single-owner drift (docs/
 ITERATION.md item 22).
+
+A second companion findings leg, `writeoff-gate`
+(`classifier/check_writeoff_gate.py`), flags a priced-debt
+or parked lifecycle row REPRICE-DUE where the register's
+growth since the row's stamp crosses its named condition,
+and names any such row carrying no stamp (The write-off
+gate, under Lifecycle below).
 
 The checker is a findings leg. Every conviction is named on
 the check's output with its class and its item, and counted
@@ -227,6 +237,47 @@ idles while a dispatchable pool is non-empty. An item held
 under a standing owner ruling is not dispatchable while the
 hold stands — the hold is a ruling, not idleness, and the
 idle draw does not reach it.
+
+### The write-off gate
+
+A write-off is the last disposition (the disposition order,
+above), and its timing is gated on the evidence base the
+item was priced against. The register the loop prices
+against is the published gold register; its size is the row
+count of its cells relation, counted from the cache through
+`register/gold_catalog.py` — the cached parquet sha-verified
+against the catalog and counted with DuckDB, never the
+catalog's stated count.
+
+Every queue in the table above that carries priced debt,
+and every queue standing parked, carries a row in the
+write-off register (`classifier/writeoff_register.json`):
+the register size it was priced at, and its named reprice
+condition — the growth form, an absolute delta or a
+proportion of the stamp, at which its price is stale. A row
+is stamped when its debt is priced. A row priced before the
+gate stood is stamped from its record where the record
+carries its pricing-time size; where it does not, the row
+stands unstamped with its reason recorded in the register.
+
+The deciding check (`classifier/check_writeoff_gate.py`,
+registered in the check entry as `writeoff-gate`) counts the
+register's current size at every run and flags a row
+REPRICE-DUE where the growth since its stamp crosses its
+named condition. A flagged row is not write-off-eligible
+until the reprice runs or the condition is re-ruled. An
+unstamped row is not write-off-eligible until it is stamped:
+the absence of a stamp is named on the check's output, never
+silently eligible. Where the cache does not stand entire at
+its resolved home, the check reports that as a stated state
+and computes no flags; it never fetches — a cache sync is a
+separate act on the wrapper's own course.
+
+Under a standing pricing hold the gate still runs: a
+REPRICE-DUE flag stands on the row's face as held pricing
+work, and no reprice fires until the hold lifts. The gate
+enforces the write-off clause's timing; it reprices
+nothing.
 
 ## The review rotation
 

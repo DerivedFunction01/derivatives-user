@@ -557,6 +557,7 @@ from classifier.check_ledger_forms import (
 from classifier.check_jobs import check_jobs_contract
 from classifier.check_convictions import check_loop_convictions
 from classifier.check_face_prose import check_face_prose
+from classifier.check_writeoff_gate import check_writeoff_gate
 from classifier.check_fetch_shapes import check_index_fetch_shapes
 from classifier.check_index_fixtures import check_fixture_index_build
 
@@ -576,6 +577,7 @@ CHECKS = [
     ("loop-convictions", 6, check_loop_convictions),
     ("face-prose", 6, check_face_prose),
     ("form-feature-usage", 3, check_form_feature_usage),
+    ("writeoff-gate", 6, check_writeoff_gate),
 ]
 
 

@@ -41,7 +41,8 @@ in the tree; they stand in the preservation archive outside it.
   classes and their field-level detection rules over the
   standing registers, the dimension-challenge register and its
   rule, the seed register and the draw policy, the lifecycle
-  classes and work modes over the programme's queues, and the
+  classes and work modes over the programme's queues, the
+  write-off gate over the priced-debt and parked rows, and the
   review rotation for this side's landings, its scope stated
   against the watch's fork-steering rotation.
 - [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the checklist
