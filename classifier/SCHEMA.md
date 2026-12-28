@@ -66,15 +66,13 @@ form, and compile to one form-set artifact whose header carries
 the form-set version every decision cites. A form record carries:
 
 - `id` — the form's stable name.
-- `class` — one of the five register classes, or `gen` for a form
+- `class` — one of the register classes, or `gen` for a form
   whose claim stands on the gen record.
 - `era_branches` — the era branches the form is admitted in, from
-  the register's five (pre133, fas133, fas161, offsetting,
-  asu2017, per `docs/STRATEGY-SPEC.md` §3); a form admitted in no
-  branch is not a form.
+  the register's era branches (`docs/STRATEGY-SPEC.md` §3);
+  a form admitted in no branch is not a form.
 - `state_claim` — the state the form's decision supports, from the
-  register's states: `ACTIVE_YE`, `EXITED_YE`, `INACTIVE`, and the
-  split states `NON_MENTION`, `EXPLICIT_NONE`, `UNSPLIT_MENTION`.
+  register's states (`docs/STRATEGY-SPEC.md` §1).
   A form claiming `NON_MENTION` is not a form: that state
   certifies index-side only, and no form record carries it.
 - `pattern` — the pattern form over the leaf classes: token and
@@ -171,8 +169,8 @@ tag set, not raw firings.
 ## 6. The decision record
 
 One decision record per (filing, class) cell, plus the gen record
-where one applies — the gen record stands beside the five class
-cells and is never a sixth cell. A decision record carries:
+where one applies — the gen record stands beside the class
+cells and is never a further cell. A decision record carries:
 
 - `key`, `accession` — the filing identity of §1.
 - `class` — the cell's class, or `gen` on the gen record.
@@ -279,11 +277,10 @@ per round, appended by the round itself. A round's entry carries:
 - `controls` — the control set's agreement per class, read
   against §9's floor;
 - `errors` — the round's error census, per class × era branch,
-  in the named buckets: false positives by boundary family
-  (boilerplate and context prose; false-friend prose; residue
-  shapes; carriage error; scope error) and false negatives by
-  miss family (vocabulary gap; scope miss; section miss;
-  table-form miss; unpromoted seed). A miss the round cannot
+  in the named buckets: the false-positive boundary families
+  and false-negative miss families of
+  `classifier/rounds_ledger.py` (its FP_BOUNDARY_BUCKETS and
+  FN_MISS_BUCKETS constants). A miss the round cannot
   classify stands in the census's unclassified bucket, never
   dropped. Each family's bucket counts reconcile with the
   round's prices at the grain the census carries — per class

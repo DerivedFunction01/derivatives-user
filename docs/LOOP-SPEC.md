@@ -53,7 +53,7 @@ only when the earlier steps stand recorded:
 
 ## The conviction classes
 
-The checker scans four registers: the form records
+The checker scans the form records
 (`classifier/forms/`, the census file apart), the seed census
 (`classifier/forms/census.json`: its named gaps and its
 exclusions), the rounds ledger's dispositions
@@ -140,6 +140,28 @@ a landing act of its own, taken in the open; no class is
 silently exempted, and no standing item is exempted to make
 a run read clean.
 
+## Prose counts point at their owners
+
+A living contract of this programme does not restate an
+enum, a dynamic number, or a count that another surface
+owns — a module, a register, or a check's output. The prose
+names the owning surface; the value lives there alone. A
+value a sentence's reasoning cannot stand without is kept,
+with its need named in the record of the act that kept it;
+a value that is a contract's own operative content — a
+threshold, a cap, a cadence the contract itself sets — is
+the contract's, and stands. Dated records keep their
+values: they are evidence, not contracts.
+
+No check leg holds this rule. A numeral or a value name in
+prose cannot be told from an operative constant, a
+specimen, or a cross-reference by form, and a leg strict
+enough to catch the restatements would convict the kept
+instances on every run. The rule stands as a review
+discipline: the light pass reads a landing's prose against
+it, and a restatement found is cured by conversion to a
+pointer in the landing that carries it.
+
 ## Dimension challenge
 
 An addition to a class — a new form, family, binding, or
@@ -148,11 +170,9 @@ pass on its class in the same dispatch, recorded on the
 class's row in the dimension-challenge register
 (`classifier/dimension_register.json`). The register
 enumerates the axes the formset's instances vary on,
-re-enumerated from the standing records at its founding: risk
-class, state claim, leg type, negation form, scope, and era
-coverage, and one row per addition class (the seed census's
-source families, the fork materialization stream, the
-boilerplate wiring table).
+re-enumerated from the standing records at its founding, and
+one row per addition class; the axes and the class rows
+stand in the register, not here.
 
 The challenge, in form: the class's existing axes are
 re-enumerated from its instances and from the seed register's
@@ -223,7 +243,7 @@ state.
 | Conviction work list | open | augmentation | cycles the registers at every landing's light pass; never done |
 | Held deciding surfaces (the campaign condition set and the surfaces named held in the reconciliation records) | open | MVP-parked | priced debt: the first post-lift pricing pass, per surface; selection rule: the hold's lift (the fork's shipped face at the standing bar) draws the whole pool |
 | The batched pricing campaign | finite | bounded, parked under the owner's direction | reopen trigger: the hold's lift; the freeze stands formed |
-| Module-cap queue | finite | bounded | one item stands: the index-build verify family and the shared fixture helpers in classifier/check.py |
+| Module-cap queue | finite | bounded | the index-build verify family and the shared fixture helpers in classifier/check.py stand open |
 | Seed remainders | open | discovery | drawn under the draw policy above |
 | Dimension-challenge register | open | augmentation | each addition cycles its class's row |
 | Gen2 stopped lines | finite | bounded, parked on that seat's stop | reopen trigger: the owner's word naming the stopped drop, on that seat's course |

@@ -154,7 +154,8 @@ is what the round's evidence can move on this side.
     Guard-6 membership expansions, and occurrence counting
     as a decision input reconcile as ledger records, their
     prices held, unless the round carries a full-frame
-    (n=8,330) face. A partial-span face does not steer an
+    face (the whole frame, at the standing rows' frame
+    size). A partial-span face does not steer an
     adoption, a promotion, or a disposition change on this
     side, whatever it shows on its span.
 14. **Single-constant lowerings are the named tail of that
