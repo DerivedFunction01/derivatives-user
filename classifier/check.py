@@ -145,22 +145,22 @@ FIXTURE_C_PRIMARY = (
     "can fail standing in the ledger; its text is never read."
 )
 FIXTURE_ROSTER = [
-    {"key": "1000001_2021", "accession": "0001000001-21-000001",
-     "cik": "1000001", "fiscal_year": 2021},
-    {"key": "1000002_2019", "accession": "0001000002-19-000002",
-     "cik": "1000002", "fiscal_year": 2019},
-    {"key": "1000003_2020", "accession": "0001000003-20-000003",
-     "cik": "1000003", "fiscal_year": 2020},
+    {"key": "10000017_2021", "accession": "10000017-21-000001",
+     "cik": "10000017", "fiscal_year": 2021},
+    {"key": "10000021_2019", "accession": "10000021-19-000002",
+     "cik": "10000021", "fiscal_year": 2019},
+    {"key": "10000035_2020", "accession": "10000035-20-000003",
+     "cik": "10000035", "fiscal_year": 2020},
 ]
 FIXTURE_DOCS = {
-    "1000001_2021": [
+    "10000017_2021": [
         {"role": "primary", "name": "a-primary.txt", "text": FIXTURE_A_PRIMARY},
         {"role": "ex13", "name": "a-ex13.txt", "text": FIXTURE_A_EX13},
     ],
-    "1000002_2019": [
+    "10000021_2019": [
         {"role": "primary", "name": "b-primary.txt", "text": FIXTURE_B_PRIMARY},
     ],
-    "1000003_2020": [
+    "10000035_2020": [
         {"role": "primary", "name": "c-primary.txt", "text": FIXTURE_C_PRIMARY},
     ],
 }
@@ -208,7 +208,7 @@ def _fixture_frame_source(declaration):
 
 
 def _fixture_fetcher(filing):
-    if filing["key"] == "1000003_2020":
+    if filing["key"] == "10000035_2020":
         raise RuntimeError("fixture fetch failure")
     return FIXTURE_DOCS[filing["key"]]
 
@@ -261,7 +261,7 @@ def check_index_build_verify() -> list[str]:
             "failed": 1,
         }:
             problems.append("the build ledger's totals do not reconcile")
-        failed = entries.get("1000003_2020", {})
+        failed = entries.get("10000035_2020", {})
         if failed.get("status") != "failed" or "fixture fetch failure" not in (
             failed.get("error") or ""
         ):
@@ -321,9 +321,9 @@ def check_index_build_verify() -> list[str]:
 
 
 FIXTURE_FETCH_FILING = {
-    "key": "1000001_2021",
-    "accession": "0001000001-21-000001",
-    "cik": "1000001",
+    "key": "10000017_2021",
+    "accession": "10000017-21-000001",
+    "cik": "10000017",
 }
 
 FIXTURE_FETCH_TEXTS = {
@@ -333,12 +333,12 @@ FIXTURE_FETCH_TEXTS = {
     "filing-ex13-data.htm": "Fixture data-group EX-13 exhibit text.",
     "filing-ex27.txt": "Fixture EX-27 exhibit text.",
     "filing-graphic.jpg": "Fixture graphic bytes.",
-    "0001000001-21-000001-index.htm": "Fixture index page text.",
+    "10000017-21-000001-index.htm": "Fixture index page text.",
     "filing-data.xml": "Fixture financial data text.",
     "seq-one.txt": "Fixture sequence-one document text.",
     "fds.txt": "Fixture financial data schedule text.",
-    "0001000002-19-000004.txt": "Fixture complete submission text.",
-    "0001000002-19-000004.zip": "Fixture submission archive bytes.",
+    "10000021-19-000004.txt": "Fixture complete submission text.",
+    "10000021-19-000004.zip": "Fixture submission archive bytes.",
     "variant-primary.htm": "Fixture variant primary document text.",
     "variant-ex13.htm": "Fixture variant EX-13 exhibit text.",
     "variant-ex13-data.htm": "Fixture variant data-group EX-13 exhibit text.",
@@ -354,15 +354,15 @@ FIXTURE_FETCH_DETAIL_FILES = [
     ("format-files", {"seq": 3, "type": "EX-13", "doc": "filing-ex13b.htm", "size": 900}),
     ("format-files", {"seq": 4, "type": "EX-27", "doc": "filing-ex27.txt", "size": 700}),
     ("format-files", {"seq": 5, "type": "GRAPHIC", "doc": "filing-graphic.jpg", "size": 300}),
-    ("format-files", {"seq": 6, "type": "", "doc": "0001000001-21-000001-index.htm", "size": 800}),
+    ("format-files", {"seq": 6, "type": "", "doc": "10000017-21-000001-index.htm", "size": 800}),
     ("data-files", {"seq": 1, "type": "EX-101.INS", "doc": "filing-data.xml", "size": 2000}),
     ("data-files", {"seq": 2, "type": "EX-13", "doc": "filing-ex13-data.htm", "size": 1500}),
 ]
 
 FIXTURE_FETCH_SPECIMEN_FILING = {
-    "key": "1000002_2019",
-    "accession": "0001000002-19-000004",
-    "cik": "1000002",
+    "key": "10000021_2019",
+    "accession": "10000021-19-000004",
+    "cik": "10000021",
 }
 
 # The probe specimen's proportions under fictional names: the
@@ -373,15 +373,15 @@ FIXTURE_FETCH_SPECIMEN_FILING = {
 FIXTURE_FETCH_SPECIMEN_FILES = [
     {"seq": 1, "type": "10-K", "doc": "seq-one.txt", "size": 43000},
     {"seq": 2, "type": "EX-27", "doc": "fds.txt", "size": 2000, "desc": "ARTICLE 5 FDS"},
-    {"doc": "0001000002-19-000004.txt", "size": 47000, "desc": "Complete submission text file"},
-    {"doc": "0001000002-19-000004.zip", "size": 27000, "desc": "Complete submission files archive"},
+    {"doc": "10000021-19-000004.txt", "size": 47000, "desc": "Complete submission text file"},
+    {"doc": "10000021-19-000004.zip", "size": 27000, "desc": "Complete submission files archive"},
 ]
 
 
 FIXTURE_FETCH_VARIANT_FILING = {
-    "key": "1000003_2020",
-    "accession": "0001000003-20-000007",
-    "cik": "1000003",
+    "key": "10000035_2020",
+    "accession": "10000035-20-000007",
+    "cik": "10000035",
 }
 
 # The second filing-detail variant's forms, under fictional
@@ -401,8 +401,8 @@ FIXTURE_FETCH_VARIANT_FILES = [
             "size": 6000,
             "desc": "Annual report",
             "doc-href": (
-                "https://www.sec.gov/Archives/edgar/data/0001000003/"
-                "000100000320000007/variant-primary.htm"
+                "https://www.sec.gov/Archives/edgar/data/0010000035/"
+                "1000003520000007/variant-primary.htm"
             ),
         },
     ),
@@ -414,7 +414,7 @@ FIXTURE_FETCH_VARIANT_FILES = [
             "type": "",
             "size": 100,
             "desc": "Archives directory",
-            "doc-href": "https://www.sec.gov/Archives/edgar/data/0001000003/",
+            "doc-href": "https://www.sec.gov/Archives/edgar/data/0010000035/",
         },
     ),
     (
@@ -438,7 +438,7 @@ FIXTURE_FETCH_NAMELESS_FILES = [
             "seq": 1,
             "type": "",
             "size": 100,
-            "doc-href": "https://www.sec.gov/Archives/edgar/data/0001000003/",
+            "doc-href": "https://www.sec.gov/Archives/edgar/data/0010000035/",
         },
     ),
     (
@@ -449,8 +449,8 @@ FIXTURE_FETCH_NAMELESS_FILES = [
                 "type": "EX-101.INS",
                 "size": 50,
                 "doc-href": (
-                    "https://www.sec.gov/Archives/edgar/data/0001000003/"
-                    "000100000320000007/"
+                    "https://www.sec.gov/Archives/edgar/data/0010000035/"
+                    "1000003520000007/"
                 ),
             }
         },

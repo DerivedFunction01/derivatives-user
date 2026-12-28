@@ -81,7 +81,7 @@ def test_boilerplate_tags_adapted_generator2_noise_classes():
         "The company evaluated reference rate reform and sofr transition provisions. "
         "Any derivative position had an immaterial effect on earnings."
     )
-    rec = build_filing_index("9990001_2022", "000999000122000001", [{"role": "primary", "name": "p.txt", "text": text}])
+    rec = build_filing_index("99900010_2022", "9990001022000001", [{"role": "primary", "name": "p.txt", "text": text}])
     tagged = {row["sentence_idx"]: row["labels"] for row in tag_boilerplate_sentences(rec)}
     assert "filing_furniture" in tagged[0]
     assert "cross_reference_pointer" in tagged[1]

@@ -29,7 +29,7 @@ SNAPSHOT = snapshot_block("fixtureparent0001", "fixture-set-v1", "index-builder/
 DECLARATION = {
     "run_id": "author-chosen-name",
     "source": "the fictional fixture roster standing in this test",
-    "selection": {"kind": "keys", "keys": ["1000001_1998"]},
+    "selection": {"kind": "keys", "keys": ["10000017_1998"]},
     "counts": {"frame_filings": {"value": 1, "read": "the fixture roster"}},
     "form_set": "fixture-set-v1",
 }
@@ -37,7 +37,7 @@ DECLARATION = {
 ENTRY_SCRIPT = (
     "import json\n"
     "open('frame.json', 'w').write(json.dumps({'run_id': 'fixture'}))\n"
-    "decisions = [{'key': '1000001_1998', 'class': 'ir', 'state': 'ACTIVE_YE'}]\n"
+    "decisions = [{'key': '10000017_1998', 'class': 'ir', 'state': 'ACTIVE_YE'}]\n"
     "open('result-0.json', 'w').write(json.dumps(decisions))\n"
     "open('build-ledger.json', 'w').write(json.dumps({'entries': []}))\n"
 )
@@ -55,7 +55,7 @@ def test_identity_derives_from_snapshot_and_frame():
     moved = snapshot_block("fixtureparent0002", "fixture-set-v1", "index-builder/1")
     assert job_id_for("probe", moved, DECLARATION) != job_id
     assert frame_hash(DECLARATION) != frame_hash(
-        dict(DECLARATION, selection={"kind": "keys", "keys": ["1000002_2005"]})
+        dict(DECLARATION, selection={"kind": "keys", "keys": ["10000021_2005"]})
     )
 
 

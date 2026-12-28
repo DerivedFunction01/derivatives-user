@@ -52,8 +52,8 @@ def test_detail_shape_selects_primary_and_largest_ex13():
     for document in documents:
         assert document["text"] == FIXTURE_FETCH_TEXTS[document["name"]]
     assert (
-        "https://www.sec.gov/Archives/edgar/data/0001000001/"
-        "000100000121000001/filing-primary.htm" in requested
+        "https://www.sec.gov/Archives/edgar/data/0010000017/"
+        "1000001721000001/filing-primary.htm" in requested
     )
 
 
@@ -80,7 +80,7 @@ def test_specimen_proportions_select_the_complete_submission():
         build_run_module, FIXTURE_FETCH_SPECIMEN_FILING, payload
     )
     assert [(d["role"], d["name"]) for d in documents] == [
-        ("primary", "0001000002-19-000004.txt")
+        ("primary", "10000021-19-000004.txt")
     ]
 
 
@@ -98,8 +98,8 @@ def test_variant_entries_unwrapped_and_named_from_href():
     for document in documents:
         assert document["text"] == FIXTURE_FETCH_TEXTS[document["name"]]
     assert (
-        "https://www.sec.gov/Archives/edgar/data/0001000003/"
-        "000100000320000007/variant-primary.htm" in requested
+        "https://www.sec.gov/Archives/edgar/data/0010000035/"
+        "1000003520000007/variant-primary.htm" in requested
     )
 
 
@@ -112,7 +112,7 @@ def test_directory_pointer_entry_is_passed_over():
     )
     assert documents
     assert (
-        "https://www.sec.gov/Archives/edgar/data/0001000003/"
+        "https://www.sec.gov/Archives/edgar/data/0010000035/"
         not in requested
     )
 

@@ -51,15 +51,15 @@ def check_fixture_index_build() -> list[str]:
         {"role": "primary", "name": "a-primary.txt", "text": FIXTURE_A_PRIMARY},
         {"role": "ex13", "name": "a-ex13.txt", "text": FIXTURE_A_EX13},
     ]
-    rec_a = build_filing_index("1000001_2021", "000100000121000001", docs_a)
+    rec_a = build_filing_index("10000017_2021", "1000001721000001", docs_a)
     rec_b = build_filing_index(
-        "1000002_2019",
-        "000100000219000002",
+        "10000021_2019",
+        "1000002119000002",
         [{"role": "primary", "name": "b-primary.txt", "text": FIXTURE_B_PRIMARY}],
     )
     rec_tagged = build_filing_index(
-        "1000004_2020",
-        "000100000420000004",
+        "10000045_2020",
+        "1000004520000004",
         [
             {
                 "role": "primary",
@@ -69,7 +69,7 @@ def check_fixture_index_build() -> list[str]:
         ],
     )
 
-    if rec_a["key"] != "1000001_2021" or rec_a["accession"] != "000100000121000001":
+    if rec_a["key"] != "10000017_2021" or rec_a["accession"] != "1000001721000001":
         problems.append("index record does not carry the filing identity")
     if rec_a["builder_version"] != BUILDER_VERSION:
         problems.append("index record does not carry the builder version")
@@ -136,8 +136,8 @@ def check_fixture_index_build() -> list[str]:
             problems.append("the markup strip is not identity on plain text")
 
     rec_ix = build_filing_index(
-        "1000005_2021",
-        "000100000521000005",
+        "10000052_2021",
+        "1000005221000005",
         [
             {
                 "role": "primary",
@@ -182,7 +182,7 @@ def check_fixture_index_build() -> list[str]:
             problems.append("no section span carries the markup table's row")
 
     if index_address(rec_a) != index_address(
-        build_filing_index("1000001_2021", "000100000121000001", docs_a)
+        build_filing_index("10000017_2021", "1000001721000001", docs_a)
     ):
         problems.append("the content address is not stable across builds")
     if index_address(rec_a) == index_address(rec_b):

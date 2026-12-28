@@ -119,8 +119,8 @@ def check_index_fetch_shapes() -> list[str]:
                 f"{document['name']}: the fetched text is not its own"
             )
     href = (
-        "https://www.sec.gov/Archives/edgar/data/0001000001/"
-        "000100000121000001/filing-primary.htm"
+        "https://www.sec.gov/Archives/edgar/data/0010000017/"
+        "1000001721000001/filing-primary.htm"
     )
     if href not in requested:
         problems.append("the detail shape's doc-href is not fetched verbatim")
@@ -143,7 +143,7 @@ def check_index_fetch_shapes() -> list[str]:
         build_run_module, FIXTURE_FETCH_SPECIMEN_FILING, specimen
     )
     if [(d["role"], d["name"]) for d in specimen_documents] != [
-        ("primary", "0001000002-19-000004.txt")
+        ("primary", "10000021-19-000004.txt")
     ]:
         problems.append(
             "the specimen-proportioned payload does not select the "
@@ -170,7 +170,7 @@ def check_index_fetch_shapes() -> list[str]:
             problems.append(
                 f"{document['name']}: the fetched text is not its own"
             )
-    if "https://www.sec.gov/Archives/edgar/data/0001000003/" in variant_requested:
+    if "https://www.sec.gov/Archives/edgar/data/0010000035/" in variant_requested:
         problems.append("the directory pointer entry is fetched as a document")
 
     try:

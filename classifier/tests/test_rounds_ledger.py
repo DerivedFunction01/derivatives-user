@@ -18,24 +18,24 @@ from classifier.rounds_ledger import (
 )
 
 GOLD = {
-    ("1000001_1998", "ir"): "ACTIVE_YE",
-    ("1000001_1998", "fx"): "INACTIVE",
-    ("1000002_2005", "ir"): "EXITED_YE",
-    ("1000002_2005", "fx"): "ACTIVE_YE",
-    ("1000003_2015", "cp"): "NON_MENTION",
-    ("1000004_2021", "eq"): "ACTIVE_YE",
-    ("1000005_1998", "ir"): "INACTIVE",
+    ("10000017_1998", "ir"): "ACTIVE_YE",
+    ("10000017_1998", "fx"): "INACTIVE",
+    ("10000021_2005", "ir"): "EXITED_YE",
+    ("10000021_2005", "fx"): "ACTIVE_YE",
+    ("10000035_2015", "cp"): "NON_MENTION",
+    ("10000045_2021", "eq"): "ACTIVE_YE",
+    ("10000052_1998", "ir"): "INACTIVE",
 }
 
 DECISIONS = [
-    {"key": "1000001_1998", "class": "ir", "state": "ACTIVE_YE"},
-    {"key": "1000001_1998", "class": "fx", "state": "ACTIVE_YE"},
-    {"key": "1000002_2005", "class": "fx", "state": "NON_MENTION"},
-    {"key": "1000003_2015", "class": "cp", "state": "ACTIVE_YE"},
-    {"key": "1000004_2021", "class": "eq", "state": "EXITED_YE"},
-    {"key": "1000005_1998", "class": "ir", "state": "NON_MENTION"},
-    {"key": "1000003_2015", "class": "cr", "state": "ACTIVE_YE"},
-    {"key": "1000001_1998", "class": "gen", "state": "EXPLICIT_NONE"},
+    {"key": "10000017_1998", "class": "ir", "state": "ACTIVE_YE"},
+    {"key": "10000017_1998", "class": "fx", "state": "ACTIVE_YE"},
+    {"key": "10000021_2005", "class": "fx", "state": "NON_MENTION"},
+    {"key": "10000035_2015", "class": "cp", "state": "ACTIVE_YE"},
+    {"key": "10000045_2021", "class": "eq", "state": "EXITED_YE"},
+    {"key": "10000052_1998", "class": "ir", "state": "NON_MENTION"},
+    {"key": "10000035_2015", "class": "cr", "state": "ACTIVE_YE"},
+    {"key": "10000017_1998", "class": "gen", "state": "EXPLICIT_NONE"},
 ]
 
 
@@ -68,8 +68,8 @@ def _entry(priced):
 
 
 def test_standing_split():
-    assert dev_oos_split("1000001_1998") == "oos"
-    assert dev_oos_split("1000002_2005") == "dev"
+    assert dev_oos_split("10000017_1998") == "oos"
+    assert dev_oos_split("10000021_2005") == "dev"
 
 
 def test_price_round_hand_computed():
@@ -92,11 +92,11 @@ def test_fn_census_populates_every_miss():
     }
     # price_round emits the same skeleton with its prices
     assert price_round(DECISIONS, GOLD)["fn_census"] == skeleton
-    classified = fn_census(DECISIONS, GOLD, {("1000002_2005", "ir"): "vocabulary_gap"})
+    classified = fn_census(DECISIONS, GOLD, {("10000021_2005", "ir"): "vocabulary_gap"})
     assert classified["ir"]["fas133"] == {"vocabulary_gap": 1}
     assert classified["fx"]["fas133"] == {UNCLASSIFIED_FN_BUCKET: 1}
     try:
-        fn_census(DECISIONS, GOLD, {("1000002_2005", "ir"): "not_a_bucket"})
+        fn_census(DECISIONS, GOLD, {("10000021_2005", "ir"): "not_a_bucket"})
     except ValueError:
         pass
     else:
