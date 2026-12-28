@@ -24,8 +24,8 @@ never live routing.
 
 ## Branch and landing discipline
 
-- `master` is the standing face (the owner's 2026-12-26
-  promotion; `finalized` was deleted and is never recreated).
+- `master` is the standing face (the owner's promotion;
+  `finalized` was deleted and is never recreated).
   Work lands on it as gated packets: one packet, one commit
   chain, ancestry verified against the current tip before
   the push.

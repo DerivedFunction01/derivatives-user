@@ -1,6 +1,5 @@
 """The restored parts' priced verdicts, re-aimed at the classifier
-modules (archive transfer T2, priced in the archive transfer census
-of 2026-12-25).
+modules (archive transfer T2, priced in the archive transfer census).
 
 The archived production suites priced the evaluator and splitter
 behavior the classifier's restoration carried over; their verdicts
