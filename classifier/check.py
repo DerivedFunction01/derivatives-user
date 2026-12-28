@@ -559,6 +559,20 @@ from classifier.check_convictions import check_loop_convictions
 from classifier.check_face_prose import check_face_prose
 from classifier.check_writeoff_gate import check_writeoff_gate
 from classifier.check_fetch_shapes import check_index_fetch_shapes
+from classifier.check_scanners import (
+    check_policy_denylist,
+    check_policy_infra_paths,
+    check_policy_length,
+    check_policy_literal,
+    check_policy_live_specifics,
+    check_policy_living_dates,
+    check_policy_path_discipline,
+    check_policy_portability,
+    check_policy_prose_length,
+    check_policy_restatement,
+    check_policy_tracking,
+    check_policy_typographic_separators,
+)
 from classifier.check_index_fixtures import check_fixture_index_build
 
 
@@ -578,6 +592,18 @@ CHECKS = [
     ("face-prose", 6, check_face_prose),
     ("form-feature-usage", 3, check_form_feature_usage),
     ("writeoff-gate", 6, check_writeoff_gate),
+    ("policy-denylist", 6, check_policy_denylist),
+    ("policy-literal", 6, check_policy_literal),
+    ("policy-living-dates", 6, check_policy_living_dates),
+    ("policy-portability", 6, check_policy_portability),
+    ("policy-prose-length", 6, check_policy_prose_length),
+    ("policy-restatement", 6, check_policy_restatement),
+    ("policy-tracking", 6, check_policy_tracking),
+    ("policy-live-specifics", 6, check_policy_live_specifics),
+    ("policy-infra-paths", 6, check_policy_infra_paths),
+    ("policy-typographic-separators", 6, check_policy_typographic_separators),
+    ("policy-path-discipline", 6, check_policy_path_discipline),
+    ("policy-length", 6, check_policy_length),
 ]
 
 
