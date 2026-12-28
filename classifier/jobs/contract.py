@@ -1,44 +1,7 @@
-"""The async probe job contract: identity, output manifest, and
-the stale-result checker (SCHEMA.md §12).
-
-A probe — an index build over a frame plus core pricing over a
-form set, fired against an execution backend — is identified by
-what it runs, never by an author-chosen name: its job identity derives from a
-snapshot block {parent_commit, form_set_version, builder_version}
-and the hash of its frame declaration. The same inputs resolve
-to the same job, so a re-submission returns the standing job
-instead of firing a duplicate; different inputs never collide
-into one run home, so two probes over different form sets can no
-longer stand indistinguishable under one run id.
-
-The output manifest binds a run's semantic outputs — the shard
-result files of §7 and the run's price accounting — by digest to
-the snapshot and frame that produced them, so a stale or
-mismatched result file is distinguishable from a fresh one on
-the classifier's own evidence at any later read. Index records
-carry no entry: they are already content-addressed (§2).
-
-The stale checker stands at the fold: before a result folds into
-a round, its manifest's snapshot is compared against the standing
-compiled form-set version, the active tip, and the frame the
-round declares; a mismatch refuses the fold by name and the
-refusal is recorded in the round's dispositions (§11) — never a
-silent drop, never an overwrite of the newer set's numbers.
-
-These helpers are pure: they compute over their arguments and
-read or write only the run home they are handed. No bound stands
-here as a literal — shard counts, timeouts, and cadences are
-declarations in the job manifest at fire time (RULES rule 3).
-
-The contract is backend-neutral. Execution stands behind the
-ExecutionBackend interface below: submit, poll, and collect as
-obligations any backend can satisfy — a run-record face with
-evidence stamps and a terminal record on every exit path, a
-bounded poll, a verified landing of the declared outputs. The
-contract names no backend's commands, components, or setup; a
-binding of the interface is a local act, recorded where it
-stands, and is never a contract requirement.
-"""
+"""The async probe job contract (SCHEMA.md §12): identity, the output
+manifest, and the stale-result checker. A probe's identity derives
+from its snapshot block and frame hash, never an author-chosen name;
+the manifest binds outputs by digest; staleness refuses the fold."""
 
 from __future__ import annotations
 
@@ -68,9 +31,8 @@ def snapshot_block(
     parent_commit: str, form_set_version: str, builder_version: str
 ) -> dict:
     """The snapshot a probe executes against: the code commit, the
-    compiled form set's own version (classifier/formset.py), and
-    the index builder's version (classifier/index_builder.py's
-    BUILDER_VERSION)."""
+    compiled form set's own version (formset.py), and the index
+    builder's version (index_builder.py's BUILDER_VERSION)."""
     return {
         "parent_commit": parent_commit,
         "form_set_version": form_set_version,
@@ -84,21 +46,17 @@ def snapshot_digest(snapshot: dict) -> str:
 
 
 def frame_hash(declaration: dict) -> str:
-    """SHA-256 over the frame declaration's canonical form (§8).
-
-    The declaration's run_id is excluded: it is an author-chosen
-    name, and identity derives from the frame's content — its
-    source, selection, counts as read, and form set — never from
-    the name it was filed under."""
+    """SHA-256 over the frame declaration's canonical form (§8); the
+    run_id is excluded, identity deriving from the frame's content,
+    never from the name it was filed under."""
     content = {k: v for k, v in declaration.items() if k != "run_id"}
     return _sha256_text(canonical_json(content))
 
 
 def job_id_for(kind: str, snapshot: dict, declaration: dict) -> str:
-    """The deterministic job id for a probe: the job kind and a
-    digest over the snapshot digest and the frame hash. The same
-    (kind, snapshot, frame) always composes the same id; any
-    difference in the snapshot or the frame composes another."""
+    """The deterministic job id for a probe: the job kind and a digest
+    over the snapshot digest and the frame hash; the same inputs
+    compose the same id, any difference another."""
     if not isinstance(kind, str) or not kind:
         raise ValueError("job kind must be a non-empty string")
     digest = _sha256_text(snapshot_digest(snapshot) + frame_hash(declaration))
@@ -124,12 +82,9 @@ def resolve_job(
     declaration: dict,
     runs_root: Path = RUNS_HOME,
 ) -> dict:
-    """Resolve a probe submission to its job. When a job record
-    already stands in the resolved run home, the standing job is
-    returned (marked standing) instead of a duplicate being
-    formed; otherwise a fresh job record is returned, unwritten —
-    the runner writes it at submit. Resolution is the only read
-    this function makes."""
+    """Resolve a probe submission to its job: a standing job record in
+    the resolved run home is returned marked standing; otherwise a
+    fresh record is returned unwritten, for the runner to write."""
     job_id = job_id_for(kind, snapshot, declaration)
     home = job_home(runs_root, job_id)
     standing = read_job_record(home)
@@ -193,13 +148,9 @@ def write_output_manifest(
 
 
 def validate_output_manifest(run_home: Path) -> list[str]:
-    """Validate a run home's output manifest against the files as
-    they stand: the manifest stands and is in form; every listed
-    output stands with its bytes and digest matching; and every
-    shard result file standing in the home is listed — an
-    unlisted result file is a problem by name, so a stale file
-    cannot stand beside the manifest unnoticed. Returns the
-    problems by name, empty when the manifest verifies."""
+    """Validate a run home's output manifest against the files as they
+    stand: every listed output matches its bytes and digest, and every
+    shard result file in the home is listed. Problems by name."""
     home = Path(run_home)
     path = home / OUTPUT_MANIFEST_NAME
     if not path.is_file():
@@ -253,30 +204,9 @@ def validate_output_manifest(run_home: Path) -> list[str]:
 
 
 class ExecutionBackend:
-    """The execution backend interface: the obligations a backend
-    satisfies to carry a probe under this contract. A binding is
-    any class implementing these three acts in its own machinery;
-    the contract's runner (classifier/jobs/runner.py) is written
-    against this interface only.
-
-    - submit(manifest, run_home) -> run_id: fire the job the
-      manifest declares, non-blocking, and return the backend's
-      run identity at once. The run executes the manifest's entry
-      against the manifest's snapshot, writes the declared outputs,
-      keeps a run record carrying evidence stamps (a heartbeat and
-      a monotonic progress face), and writes a terminal record on
-      every exit path — completion, cap, or failure.
-    - poll(run_id, run_home) -> record: one bounded read of the run record,
-      returned in the contract's record form: {state,
-      last_evidence_at, progress_units} — the backend's own state
-      vocabulary translated at the binding, the evidence stamp and
-      progress counter carried as they stand. No sleeping loop.
-    - collect(run_id, run_home) -> None: land the run's declared
-      outputs in the run home, verified by the backend's own
-      integrity form where it has one. After collect, the outputs
-      stand in the run home for the contract's own verification
-      (the output manifest) to read.
-    """
+    """The execution backend interface (SCHEMA.md §12): submit fires the
+    manifest's job non-blocking, poll returns one bounded record read,
+    collect lands the declared outputs in the run home."""
 
     def submit(self, manifest: dict, run_home: Path) -> str:
         raise NotImplementedError
@@ -295,14 +225,9 @@ def check_stale(
     active_tip: str,
     declared_frame_hash: str,
 ) -> dict:
-    """The stale check at the fold. The result manifest's snapshot
-    is compared against the standing compiled form-set version,
-    the active tip, and the frame hash the round declares. Returns
-    {stale, mismatches, disposition}: on any mismatch the result
-    is stale, each mismatched field is named with the value the
-    job ran against and the value standing, and the disposition is
-    the record the round carries into its §11 dispositions —
-    the result stands as evidence and does not fold."""
+    """The stale check at the fold: the manifest's snapshot is compared
+    against the standing form-set version, the active tip, and the
+    declared frame hash. Returns {stale, mismatches, disposition}."""
     snapshot = manifest.get("snapshot") if isinstance(manifest, dict) else None
     snapshot = snapshot if isinstance(snapshot, dict) else {}
     comparisons = (
