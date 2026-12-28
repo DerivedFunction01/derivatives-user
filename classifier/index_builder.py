@@ -1,26 +1,7 @@
-"""Build one filing's index: positional postings, sentence ends, and
-section spans over the filing's document set alone.
-
-Restored from archive/production/efts_index_builder.py (build_index
-and sentence_ends, with the tokenizer they are defined over) under
-archive/MANIFEST.md's restoration rule, and re-aimed per filing:
-the archived builder wrote one corpus-wide DuckDB over a frame's
-documents; here each build is one filing's document set (primary
-plus EX-13, per classifier/SCHEMA.md §1), positions are token
-ordinals over the whole document set in document order, sentence
-ends stand over the same stream, and the section spans come from
-the restored splitter (classifier/sections.py). Each document's
-text is stripped of its HTML/iXBRL markup first
-(classifier/sections.py strip_markup), so the tokens, the
-sentence ends, and the blocks all derive from one markup-free
-text. The record the
-build emits is the per-filing index record of classifier/SCHEMA.md
-§2; its canonical form's hash is its content address under the
-run's home.
-
-The DuckDB corpus store, the frame declaration, and the cohort
-guard do not return: a per-filing build has no cohort to guard.
-"""
+"""Build one filing's index (SCHEMA.md §2): positional postings,
+sentence ends, and section spans over the filing's document set
+alone, each document's text markup-stripped first. Restored from
+the archived corpus builder under archive/MANIFEST.md, per filing."""
 
 from __future__ import annotations
 
@@ -110,12 +91,9 @@ def build_filing_index(
     accession: str,
     documents: list[dict],
 ) -> dict:
-    """Build the per-filing index record of classifier/SCHEMA.md §2
-    over one filing's document set. Each document is a dict carrying
-    its role ("primary" or "ex13"), its stored name, and its text.
-    Positions run over the whole document set in document order;
-    each document's sentence ends are offset into the stream, so the
-    record's last sentence end is the stream's token count."""
+    """Build the per-filing index record (SCHEMA.md §2) over one filing's
+    document set; each document carries its role, stored name, and text.
+    Positions run over the whole set in document order."""
     postings: dict[str, array] = {}
     ends_all = array("I")
     spans_all: list[dict] = []
@@ -178,10 +156,9 @@ def dump_index(record: dict, path: Path) -> None:
 
 
 def load_index(path: Path) -> dict:
-    """Read a dumped index record, restoring its position arrays.
-    An index built by another builder version is a different record
-    (classifier/SCHEMA.md §2) and is refused, never read across
-    versions."""
+    """Read a dumped index record, restoring its position arrays; an
+    index built by another builder version is refused, never read
+    across versions (SCHEMA.md §2)."""
     payload = json.loads(path.read_text(encoding="utf-8"))
     if payload["builder_version"] != BUILDER_VERSION:
         raise ValueError(

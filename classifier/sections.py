@@ -1,17 +1,7 @@
-"""Section splitting for one filing's document text.
-
-Restored from archive/production/two_stage_compiler.py —
-split_sections_and_blocks and its dependency closure — under
-archive/MANIFEST.md's restoration rule, and re-aimed per filing:
-the archived splitter parsed a document into its ordered blocks
-(paragraphs and table rows); here those blocks are the filing's
-section partition, and section_spans locates them in the filing's
-token stream as the section spans classifier/SCHEMA.md §2 names
-(section_key, start and end token positions, document).
-
-Nothing else of the two-stage compiler returns: Stage A, the span
-matcher, and the class disambiguation rules stay archived.
-"""
+"""Section splitting for one filing's document text: the filing's
+blocks located in its token stream as the section spans SCHEMA.md
+§2 names. Restored from the archived two-stage compiler under
+archive/MANIFEST.md, re-aimed per filing."""
 
 from __future__ import annotations
 
@@ -29,16 +19,9 @@ _BLOCK_END_RE = re.compile(
 
 
 def strip_markup(text: str) -> str:
-    """The document text with its HTML/iXBRL markup removed: script
-    and style bodies dropped entire, block-level tags turned into
-    line breaks, every remaining tag into a space, and character
-    entities decoded. The index builder tokenizes this form, so a
-    filing's postings, sentence ends, and blocks all derive from
-    one markup-free text and no tag name, attribute, taxonomy
-    fragment, or entity leftover enters the token stream as a
-    spurious token. A text carrying neither '<' nor '&' is
-    returned unchanged, so a plain-text filing's build is
-    untouched."""
+    """The document text with its HTML/iXBRL markup removed: script and
+    style bodies dropped, block tags as line breaks, other tags as
+    spaces, entities decoded; plain text is returned unchanged."""
     if "<" not in text and "&" not in text:
         return text
     cleaned = html.unescape(text)
@@ -464,10 +447,9 @@ def split_sections_and_blocks(text: str) -> list[dict[str, object]]:
 
 
 def _collapse_consecutive(tokens: list[str]) -> list[str]:
-    """The token sequence with consecutive duplicates collapsed. The
-    HTML table path pads a year cell across its colspan in the block
-    text where the stream carries it once; the collapsed sequence is
-    the fallback alignment for such a block."""
+    """The token sequence with consecutive duplicates collapsed: the
+    fallback alignment for table blocks whose year cells the HTML path
+    pads across a colspan while the stream carries them once."""
     out: list[str] = []
     for tok in tokens:
         if not out or out[-1] != tok:
@@ -499,9 +481,8 @@ def _match_start(
     tokens: list[str], needle: list[str], start: int
 ) -> int | None:
     """The first position at or after start where needle occurs as a
-    contiguous run of tokens, or None. Uses C-speed list.index for
-    exact and duplicate-collapsed needles, then a bounded window for
-    leading anchors when inline SGML/HTML tags split a block."""
+    contiguous run, or None: exact and collapsed needles by list.index,
+    then a bounded window for tag-split leading anchors."""
     n = len(tokens)
     for cand in (needle, _collapse_consecutive(needle)):
         hit = _find_subseq(tokens, cand, start, n)
@@ -523,23 +504,9 @@ def section_spans(
     document: str,
     stream_offset: int = 0,
 ) -> list[dict[str, object]]:
-    """Locate each block in the document's token stream, in order, and
-    return the section partition of classifier/SCHEMA.md §2: one span
-    per locatable block, carrying its section_key, its start and end
-    token positions in the filing's stream, and the document it
-    stands in.
-
-    The spans partition the document's stream range entire: a span
-    runs from its block's first token to the next block's first
-    token, the first from the document's start and the last to the
-    document's end, so tokens the splitter sets aside (a pure
-    header-year row) fall inside the neighbouring span's territory
-    rather than outside the partition. A block that cannot be
-    located in the stream — its tokens split by stripped inline
-    SGML/HTML tags beyond the anchor window's repair — is skipped
-    rather than raised on, so one damaged block does not fail the
-    filing's whole build; a document in which no block locates
-    stands as a single whole-document span.
+    """Locate each block in the token stream and return the section
+    partition of SCHEMA.md §2: spans run block-start to next block-start;
+    unlocatable blocks skipped, none located means one whole-document span.
     """
     starts: list[tuple[int, str, bool]] = []
     cursor = 0

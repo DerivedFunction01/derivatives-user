@@ -1,11 +1,7 @@
-"""Duration vs. time temporal classification for token spans.
-
-Separates three distinct temporal roles so contract tenors and remaining
-terms are never conflated with reporting-period `{fy}` anchors:
-- duration: contract tenor, remaining term, and payment frequency phrases
-- maturity: forward-looking maturity/expiration cues
-- point_in_time: fiscal-year and reporting-period boundary cues
-"""
+"""Duration vs. time temporal classification for token spans: three
+roles kept distinct (duration: tenor and frequency phrases;
+maturity: forward-looking cues; point_in_time: fiscal-year and
+reporting-period cues), never conflated with {fy} anchors."""
 
 from __future__ import annotations
 
@@ -99,12 +95,9 @@ def temporal_sentence_indices(
     index_record: dict,
     modes: Sequence[str],
 ) -> set[int]:
-    """Return sentence ordinals excluded by any temporal mode in `modes`.
-
-    Uses postings-driven phrase lookup (same sentence index mapping as
-    `classifier.boilerplate`) so contract durations and forward-looking
-    maturity disclosures without reporting-period point-in-time cues can
-    be excluded cleanly without literal sentence negations.
+    """Return sentence ordinals excluded by any temporal mode in `modes`,
+    by postings-driven phrase lookup, so durations and maturities
+    without point-in-time cues exclude without literal negations.
     """
     from classifier.boilerplate import _phrase_positions, _sentence_index_for_pos
 

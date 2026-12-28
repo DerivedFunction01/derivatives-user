@@ -1,10 +1,7 @@
-"""Read-only computed telemetry from the rounds ledger and form set.
-
-Provides deterministic, non-narrated counts required by RULE[16](b):
-ledger row counts, carry lineage, forced-gate counts, duplicate frame.run_id
-findings (via state_verify.verify_ledger_export), and per-class form-binding
-ratios across classifier/forms/.
-"""
+"""Read-only computed telemetry from the rounds ledger and form set:
+the deterministic counts RULE[16](b) requires (ledger rows, carry
+lineage, forced gates, duplicate frame.run_id findings, per-class
+form-binding ratios)."""
 from __future__ import annotations
 
 import json

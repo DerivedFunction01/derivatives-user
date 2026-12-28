@@ -1,11 +1,7 @@
-"""Primary transactional state store (SQLite WAL mode) for Fiesta (SCHEMA.md §13).
-
-Uses SQLite in WAL mode (var/state/state.db) as the primary transactional store
-with DB-controlled monotonic integer IDs and UNIQUE constraints on round_id,
-frame.run_id, and disposition payload_sha256. The git-tracked JSONL ledger
-(classifier/rounds/ledger.jsonl) is strictly a deterministic export artifact
-generated from SQLite via ``--export-jsonl`` / ``export_snapshot()``.
-"""
+"""Primary transactional state store (SQLite WAL, SCHEMA.md §13) at
+var/state/state.db, with monotonic IDs and UNIQUE constraints on
+round_id, frame.run_id, and disposition payload_sha256. The JSONL
+ledger is a deterministic export of this store, never its source."""
 
 from __future__ import annotations
 
