@@ -1,21 +1,6 @@
-"""Consumer wrapper over the published gold-register catalog.
-
-Reads the published bucket catalog (its publication record
-stands in the archive at archive/register/PUBLISHED.md) and
-stands one DuckDB view per catalog relation, plus its join edges.
-
-The published face is consumed from a local cache directory. The
-cache resolves portably: an explicit directory argument first,
-then the GOLD_REGISTER_DIR environment variable, then
-GOLD_REGISTER_CACHE, then the .cache/gold-register directory under the user's home directory. A refresh act
-(the --refresh CLI flag, or connect(refresh=True)) re-syncs the
-cache from the bucket: downloads resume by HTTP Range where the
-server honours it, land atomically, and verify against the
-catalog's own sha256 before they are installed. A cached file
-whose bytes do not match the catalog's sha256 is refused by name
-on the read path, never silently accepted or silently replaced;
-the refresh act is its cure.
-"""
+"""Consumer wrapper over the published gold-register catalog (publication record in the archive at
+archive/register/PUBLISHED.md): one DuckDB view per relation plus join edges, over a cache (argument,
+GOLD_REGISTER_DIR, GOLD_REGISTER_CACHE, or the .cache/gold-register directory under the user's home directory); sha256 mismatches are refused by name."""
 
 import argparse
 import hashlib
@@ -52,11 +37,9 @@ def _sha256_file(path):
 
 
 def _download(url, dest, expected_sha256=None, retries=3):
-    """Download url to dest atomically, resuming by Range where the
-    server honours it, and verify the landed bytes against
-    expected_sha256 where one is given. A download that cannot be
-    completed or verified is refused: dest is never left holding
-    partial or mismatched bytes."""
+    """Download url to dest atomically (Range resume where honoured),
+    verifying against expected_sha256 where given; an incomplete or
+    unverifiable download is refused, never left in dest."""
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     ua = os.environ.get("HF_USER_AGENT") or DEFAULT_USER_AGENT
@@ -138,11 +121,9 @@ def _dataset_dir(local_dir=None, refresh=False):
 
 
 def refresh_cache(local_dir=None):
-    """Re-sync the cache from the bucket and return its directory.
-
-    The catalog is re-fetched first; every relation file is then
-    re-downloaded and verified against the fresh catalog's sha256
-    before it is installed."""
+    """Re-sync the cache from the bucket and return its directory:
+    re-fetch the catalog, then re-download and sha256-verify every
+    relation file against it before installing."""
     base = _dataset_dir(local_dir, refresh=True)
     with open(Path(base) / "catalog.json") as fh:
         catalog = json.load(fh)

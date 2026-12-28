@@ -1,34 +1,7 @@
-"""Counts store: the counts register in long form.
-
-The wide face (one row per filing, per-class hit columns and an
-ngram-counts JSON payload) is melted to one row per hit fact:
-
-    cik, fiscal_year, battery_version, measure, item, value
-
-measure "class" carries the six hit columns (items total, ir, fx, cp,
-cr, eq); measure "ngram" carries one row per ngram term in the payload.
-Measured zeros are facts and are carried as rows, so every value in the
-wide face is recoverable from the long store exactly. The ngram payload
-is a flat term-to-count map with a uniform key set per battery version,
-so it melts into the same relation rather than a nested payload column;
-no information rides in the payload beyond term, count pairs.
-
-Verbs:
-    melt    build the long store from a wide face (the migration act)
-    pivot   write the wide face back from the long store (the view
-            wide-form consumers read)
-    append  append a wide-form deposit to the long store; append-only,
-            a deposit never rewrites existing rows, and a filing key
-            already present under the same battery version is refused
-    verify  pivot the long store and compare it against a wide face
-            cell-for-cell (scalars as strings, ngram payloads as parsed
-            maps; the wide face itself carries two JSON separator
-            dialects from two deposit generations, so payload identity
-            is value identity, not byte identity)
-
-Read: materialize the long store's rows in file order; the pivot verb
-is the wide-form read. Deposits append; nothing edits in place.
-"""
+"""Counts store: the counts register in long form — one row per hit fact:
+(cik, fiscal_year, battery_version, measure, item, value); "class" carries
+the six hit columns, "ngram" one row per term. Verbs: melt, pivot (the wide
+read), append (append-only; duplicate keys refused), verify."""
 
 from __future__ import annotations
 
