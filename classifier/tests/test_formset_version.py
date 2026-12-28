@@ -1,8 +1,6 @@
-"""Fictional-fixture tests for classifier/formset.py: the form-set
-version identifies the compiled binding entire — two sets differing
-in any part of a binding (a query leg, a sentence window, a
-negation, a section scope) compile to different versions, and
-identical sets compile to the same version."""
+"""Fictional-fixture tests for classifier/formset.py: the version
+identifies the compiled binding entire; sets differing in any part
+of a binding compile differently, identical sets compile alike."""
 
 import json
 import sys

@@ -1,11 +1,6 @@
-"""Fictional-fixture tests for classifier/check_convictions.py:
-the loop-conviction checker's detection rules — a seeded
-register state carrying one item of each conviction class
-convicts on exactly that class, and a clean seeded state
-convicts on nothing. All registers are fictional in
-construction and stand in a temporary directory; the standing
-registers are never read.
-"""
+"""Fictional-fixture tests for check_convictions.py: one seeded item
+of each conviction class convicts on exactly that class, a clean
+seeded state on nothing. The standing registers are never read."""
 
 import json
 import sys

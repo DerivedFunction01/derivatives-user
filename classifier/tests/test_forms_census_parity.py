@@ -1,12 +1,6 @@
-"""The census-parity test: the Step-3 check built, and its legs
-over the standing census exercised one by one.
-
-Fictional in construction where it builds its own census; over
-the standing census it asserts the reconciliation legs that
-hold — records total, counts by class and by source, the
-exclusion naming in both directions, and the id join — by
-calling the check's own helpers, never by restating its counts.
-"""
+"""The census-parity test: the Step-3 check built, its legs over the
+standing census exercised one by one through the check's own
+helpers, never by restating its counts. Fictional where it builds."""
 
 import importlib.util
 import json

@@ -1,10 +1,6 @@
-"""The core's fixture test: the Step-5 check built and passing,
-and the registry fully built at the core's close.
-
-Fictional in construction; it asserts the entry's form — the
-core-fixture-decisions check is built over the core's fixture
-filings, and no registered check stands unbuilt.
-"""
+"""The core's fixture test: the Step-5 check built and passing, the
+registry fully built at the core's close; every registered check
+is built over the core's fixture filings. Fictional in construction."""
 
 import importlib.util
 from pathlib import Path

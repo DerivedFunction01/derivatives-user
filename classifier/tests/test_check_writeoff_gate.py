@@ -1,12 +1,6 @@
-"""Fictional-fixture tests for classifier/check_writeoff_gate.py:
-a row priced at the current register size does not flag (the
-negative control); a row whose named condition the growth
-crosses flags exactly once (the positive control, in both
-condition forms); a row with no stamp, or a stamp with no
-readable condition, is named rather than silent. All rows are
-fictional in construction; the standing register is never
-read.
-"""
+"""Fictional-fixture tests for check_writeoff_gate.py: a row priced
+at the current register size does not flag; a crossed condition
+flags exactly once; an unstamped or unreadable row is named."""
 
 import sys
 from pathlib import Path

@@ -1,50 +1,6 @@
 """The restored parts' priced verdicts, re-aimed at the classifier
-modules (archive transfer T2, priced in the archive transfer census).
-
-The archived production suites priced the evaluator and splitter
-behavior the classifier's restoration carried over; their verdicts
-stood as one-time build proofs while the standing gate carried
-only fixture-level checks over the restored parts. This suite
-re-aims those verdicts at classifier.leaves, classifier.sections,
-and classifier.index_builder, in the per-filing form the
-restoration gave them: the archived corpus evaluator returned
-document sets over a DuckDB store; LeafEvaluator answers for one
-filing, and each archived document-set verdict stands here as the
-per-filing verdicts it decomposes into.
-
-Subjects, by archived suite:
-
-- archive/tests/production/test_span_subtract.py —
-  LeafEvaluator.span_subtract's span arithmetic: a positive anchor
-  inside the negation window is subtracted, a distant one survives.
-- archive/tests/production/test_efts_sentence_leaf.py — the
-  builder's sentence-ends store (sentence_ends segmentation, the
-  per-filing store the build emits, sentence_index), the
-  phrase-operand NEAR leaf (ENearPhrase), sentence-scope evaluation
-  (ESentenceQuery co-occurrence and the fiscal-year window), and
-  the refusal on a store-less evaluator.
-- archive/tests/production/test_dynamic_ephrase.py — the dynamic
-  {fy}/{fy_m1}/{fy_p1} operands inside EPhrase, resolved against
-  the filing's own fiscal year.
-- The section-splitter leg of
-  archive/tests/production/test_two_stage_html_tables.py —
-  split_sections_and_blocks' block partition of an HTML table
-  document (colspan header, inherited scale, column years). The
-  archived file's table Stage B and chainspec legs price machinery
-  that stays archived (census H3 and the T1 inventory) and do not
-  transfer.
-- The index-backend leg of
-  archive/tests/production/test_pseudo_sentence_translator.py —
-  sentence-scope evaluation exactness over a built index: legs
-  that co-occur only across sentences do not claim the filing at
-  sentence scope. The archived file's NEAR-emission and refusal
-  legs price the translator itself, which was not restored, and
-  do not transfer.
-
-Fictional in construction: every filing text and token stream here
-is invented, and the fixture rows carried over from the archived
-suites are the invented rows those suites were written over.
-"""
+modules (archive transfer T2, priced in the archive transfer census): each archived suite's verdicts stand
+here in per-filing form, under the section banner naming its suite."""
 
 import sys
 from array import array
@@ -80,9 +36,7 @@ def _evaluator(tokens, fiscal_year):
     return LeafEvaluator(_postings(tokens), None, fiscal_year)
 
 
-# ---------------------------------------------------------------------------
 # span_subtract (archive/tests/production/test_span_subtract.py)
-# ---------------------------------------------------------------------------
 
 _SPAN_POS = EFTSQuery(legs=(ENear("interest", "rate", 2), EPhrase("rate swap")))
 _SPAN_NEGS = (EFTSQuery(legs=(EPhrase("no interest rate"),)),)
@@ -115,10 +69,8 @@ def test_span_subtract_contract_edges():
     assert not ev.span_subtract(absent, _SPAN_NEGS, window=12)
 
 
-# ---------------------------------------------------------------------------
 # The sentence-ends store and the sentence leaves
 # (archive/tests/production/test_efts_sentence_leaf.py)
-# ---------------------------------------------------------------------------
 
 FIXTURE_DOCS = [
     {
@@ -248,10 +200,8 @@ def test_storeless_evaluator_refuses_sentence_scope():
         raise AssertionError("a store-less evaluator evaluated a sentence query")
 
 
-# ---------------------------------------------------------------------------
 # Dynamic EPhrase operands
 # (archive/tests/production/test_dynamic_ephrase.py)
-# ---------------------------------------------------------------------------
 
 _DYNAMIC_DOCS = [
     (2022, "as of december 31 2021 the swap notional was 50 million"),
@@ -289,10 +239,8 @@ def test_multi_token_dynamic_ephrase():
     assert verdicts("december 31 {fy_p1}") == [False, False, True, False]
 
 
-# ---------------------------------------------------------------------------
 # The section splitter's block partition (the splitter leg of
 # archive/tests/production/test_two_stage_html_tables.py)
-# ---------------------------------------------------------------------------
 
 _SPLITTER_HTML = """
 <html><body>
@@ -315,10 +263,8 @@ def test_splitter_table_rows_carry_scale_and_column_years():
     assert "2022" in rows[0]["col_years"]
 
 
-# ---------------------------------------------------------------------------
 # Sentence-scope exactness over a built index (the index-backend leg of
 # archive/tests/production/test_pseudo_sentence_translator.py)
-# ---------------------------------------------------------------------------
 
 
 def test_index_backend_sentence_scope_is_exact():
@@ -338,9 +284,7 @@ def test_index_backend_sentence_scope_is_exact():
     ]
 
 
-# ---------------------------------------------------------------------------
 # The runner the check entry calls
-# ---------------------------------------------------------------------------
 
 
 def run_verdicts() -> list[str]:

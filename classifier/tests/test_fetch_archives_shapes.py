@@ -1,19 +1,6 @@
-"""Step 4's fetch-shape proof: the Archives fetch reads the
--index.json payload in either of its two shapes — the
-filing-detail shape (filingDocs) and the classic directory shape
-as fallback — through the one normalization, so the standing
-document selection is the same selection over either shape's
-candidates, each document fetched at its own URL. The detail
-shape's variant forms stand in the same normalization: a
-data-files entry wrapped under a single file key is the entry
-itself, and an entry with no doc field is named by the final
-segment of its doc-href's path, an entry carrying neither
-passed over.
-
-Fictional in construction: the filings, their accessions, and
-every document text are invented, and every assertion reads the
-selected documents against the fixtures' own texts.
-"""
+"""Step 4's fetch-shape proof: the Archives fetch reads the index payload
+in either shape through one normalization, so selection is the same
+over either. Fictional; assertions read selections against fixtures."""
 
 import sys
 from pathlib import Path

@@ -1,11 +1,6 @@
-"""Step 2's fixture proof: the restored machinery builds a
-per-filing index in the schema's form, and the leaf classes
-evaluate over it.
-
-Fictional in construction: both filings are invented, and every
-assertion reads the built record against the fixture's own text,
-never a frozen count.
-"""
+"""Step 2's fixture proof: the restored machinery builds a per-filing
+index in the schema's form, and the leaf classes evaluate over it.
+Fictional; assertions read the record against the fixture's text."""
 
 import sys
 from pathlib import Path
