@@ -67,7 +67,7 @@ def _record(scope=None, window=None):
 
 def _index(text):
     return build_filing_index(
-        "100001_2016",
+        "fictional_2016",
         "acc_fictional",
         [{"name": "primary", "role": "primary", "text": text}],
     )
