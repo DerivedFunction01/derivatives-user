@@ -105,6 +105,11 @@ never live routing.
   breadth and cross-lane integration audits before milestone
   gates or promotions. Repo state and skills are agent-agnostic
   with no required dependency on agent-specific cloud drives.
+- The loop's roles stand in `docs/ROLES.md`: each role named
+  with the skills it executes and the checklist sections it
+  runs, as pointers only — the doc restates no skill or
+  checklist content, and the roles are read there, not
+  inferred from this section.
 - A skill states its present form: purpose, governing rules,
   procedure, verification. No dates, no changelogs, no trial
   narrative.

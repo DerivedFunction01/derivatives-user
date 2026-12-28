@@ -45,6 +45,10 @@ in the tree; they stand in the preservation archive outside it.
   write-off gate over the priced-debt and parked rows, and the
   review rotation for this side's landings, its scope stated
   against the watch's fork-steering rotation.
+- [ROLES.md](ROLES.md): the loop's roster — each role named
+  with the skills it executes, at their paths under `skills/`,
+  and the checklist sections it runs, as pointers only. The
+  roles are read here; no other document states them.
 - [COMPLETENESS-MAP.md](COMPLETENESS-MAP.md): the checklist
   completeness map — every failure class of record mapped to
   its named detecting instrument (a code check, a checklist
