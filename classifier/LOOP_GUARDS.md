@@ -10,7 +10,11 @@ duplicates a standing rule, the guard names the rule and the
 rule governs; the guard states the failure and the measure, and
 points at the rule for the act. A guard's thresholds are
 declared in the round's own accounting at fire time; no
-threshold stands as a literal here.
+threshold stands as a literal here. The loop these guards
+govern turns in the order stated at
+[loop-flow.md](../docs/loop-flow.md) (The classifier iteration
+loop); the diagram governs the sequence, and the guards state
+the failures, measures, and acts on it.
 
 Each guard is stated as the failure it prevents, the measure
 that detects it, and the act it compels.

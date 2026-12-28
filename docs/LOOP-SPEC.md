@@ -13,6 +13,11 @@ the checker's definition.
 
 ## The iteration
 
+The loop's sequence and branching stand in one diagram at
+[loop-flow.md](loop-flow.md) (The classifier iteration loop);
+the diagram governs the sequence, and this spec states the
+rules, classes, and doctrine the sequence runs under.
+
 One iteration is four movements, in order:
 
 1. **Price.** The item is priced on its frame, at the
@@ -28,6 +33,10 @@ One iteration is four movements, in order:
    adopted, or is written off under the write-off clause.
 
 ## The disposition order
+
+Its place in the loop's order stands in the diagram at
+[loop-flow.md](loop-flow.md) (The classifier iteration loop),
+which governs the sequence.
 
 Dispositions are taken in this order; a later step stands
 only when the earlier steps stand recorded:
