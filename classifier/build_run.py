@@ -1,26 +1,7 @@
-"""The per-filing index build as a run form.
-
-Given a run's frame declaration (classifier/SCHEMA.md §8), this
-driver draws the frame's roster from its source of record, fetches
-each filing's document set from EDGAR Archives (the primary filing
-plus its EX-13 exhibit where the submission carries one, per
-docs/STRATEGY-SPEC.md §5), builds each filing's index with the
-restored builder (classifier/index_builder.py), and writes the
-run's outputs under the run's home (classifier/SCHEMA.md §7): the
-frame declaration as written at the run's start, the per-filing
-index records stored content-addressed under indexes/, and the
-build ledger naming every filing's outcome — a filing whose fetch
-or build fails stands in the ledger by name with its error, never
-silently absent.
-
-The frame's counts are read at fire time from the source of
-record, never carried as literals (classifier/RULES.md rule 3):
-the standing source reads the register's published face through
-register/gold_catalog.py. Filing fetch and index builds are venue
-work at frame scale (rule 24); this module is the run form those
-fires execute, and its checks exercise it on fictional fixtures
-only.
-"""
+"""The per-filing index build as a run form: given a frame declaration
+(SCHEMA.md §8), draw the roster, fetch each filing's document set from
+EDGAR Archives, build its index, and write the run's outputs under
+its home (SCHEMA.md §7); a failed filing stands named in the ledger."""
 
 from __future__ import annotations
 
@@ -49,10 +30,9 @@ RUNS_HOME = Path(__file__).resolve().parent / "runs"
 
 
 def apply_selection(roster: list[dict], selection: dict) -> list[dict]:
-    """Apply a frame declaration's selection rule to a source
-    roster. The rule is stated so the frame can be re-drawn from
-    it: an explicit key list, or a deterministic md5 draw over
-    the roster's keys."""
+    """Apply a frame declaration's selection rule to a source roster:
+    an explicit key list, or a deterministic md5 draw over the roster's
+    keys, so the frame can be re-drawn from the rule."""
     kind = selection["kind"]
     if kind == "keys":
         wanted = set(selection["keys"])
@@ -71,11 +51,9 @@ def apply_selection(roster: list[dict], selection: dict) -> list[dict]:
 
 
 def register_frame_source(local_dir: str | None = None):
-    """The standing frame source: the register's published face,
-    read through register/gold_catalog.py. The roster is the
-    published accession bridge (one canonical accession per
-    filing, in the bridge's stored form); the frame's counts are
-    read from that face as the source is drawn."""
+    """The standing frame source: the register's published face, read
+    through register/gold_catalog.py; the roster is the published
+    accession bridge, and counts are read as the source is drawn."""
 
     def source(declaration: dict) -> tuple[list[dict], dict]:
         root = str(Path(__file__).resolve().parent.parent)
@@ -132,14 +110,9 @@ def _document_text(url: str) -> str:
 
 
 def _detail_entry(entry: dict) -> dict | None:
-    """Normalize one filing-detail entry to {name, type, size,
-    url}, or None where the entry names no document. A data-files
-    entry may arrive wrapped, its real entry nested under a
-    single file key; the entry is the file object, wrapped or
-    not. An entry's name stands in its doc field where present,
-    else in the final segment of its doc-href's path; an entry
-    carrying neither — a pointer at the Archives directory
-    itself — names no document and is passed over."""
+    """Normalize one filing-detail entry to {name, type, size, url}, or
+    None where it names no document; a wrapped entry's real entry stands
+    nested under its file key, and the name is its doc or doc-href tail."""
     if isinstance(entry.get("file"), dict):
         entry = entry["file"]
     name = entry.get("doc")
@@ -157,17 +130,9 @@ def _detail_entry(entry: dict) -> dict | None:
 
 
 def _index_items(index: dict, base: str) -> list[dict]:
-    """Normalize an Archives -index.json payload to the candidate
-    items the document selection reads — {name, type, size, url} —
-    from whichever response shape the payload carries. The
-    filing-detail shape names its files under filingDocs (the
-    format-files group, then the data-files group), each entry
-    carrying its own absolute Archives URL as doc-href and its
-    document name as doc or in the doc-href's path alone; the
-    classic shape names them under directory.item, each fetched
-    under the filing's Archives base. A payload carrying neither
-    shape is refused by name, as is a filing-detail payload whose
-    entries name no document at all."""
+    """Normalize an Archives -index.json payload to {name, type, size,
+    url} candidates from either response shape (filing-detail filingDocs
+    or classic directory.item); a payload carrying neither is refused."""
     if "directory" in index:
         return [
             {
@@ -200,14 +165,9 @@ def _index_items(index: dict, base: str) -> list[dict]:
 
 
 def fetch_archives(filing: dict) -> list[dict]:
-    """Fetch one filing's document set from EDGAR Archives: the
-    primary document plus the EX-13 exhibit where the submission
-    carries one. The accession stands in the bridge's stored
-    (dashed) form; the Archives directory names it undashed. The
-    -index.json payload is read in either of its two shapes (the
-    filing-detail shape, the directory shape as fallback) through
-    the one normalization in _index_items, so the selection below
-    is the standing selection over either shape's candidates."""
+    """Fetch one filing's document set from EDGAR Archives: the primary
+    document plus the EX-13 exhibit where carried. The accession stands
+    dashed in the bridge and undashed in the Archives directory."""
     accession = str(filing["accession"])
     compact = accession.replace("-", "")
     base = (
@@ -259,9 +219,8 @@ def run_build(
     fetcher,
     runs_root: Path = RUNS_HOME,
 ) -> dict:
-    """Run one frame's index build. The frame declaration is
-    written at the run's start, before any filing is fetched;
-    each filing then builds or stands named as failed in the
+    """Run one frame's index build: the frame declaration is written
+    first, then each filing builds or stands named as failed in the
     build ledger. Returns the ledger."""
     roster, counts = source(declaration)
     run_home = Path(runs_root) / declaration["run_id"]

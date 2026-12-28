@@ -1,21 +1,7 @@
-"""Reusable boilerplate sentence classification over per-filing index records.
-
-Tags boilerplate sentences once by reusable semantic class using posting
-lookups over the filing's existing token stream and sentence boundaries
-(no regex scanning over raw text), so forms can exclude boilerplate classes
-consistently instead of duplicating literal negation strings across records.
-
-All patterns are derived generically from accounting disclosure structure:
-- hedge_documentation: inception documentation & effectiveness policy prose
-- aoci_reclassification_policy: generic AOCI reclassification policy prose
-- designation_definition: generic definitional prose for hedge types
-- policy_may_use: hypothetical/permissible "may use" policy statements
-- equity_comp_plan: stock-based / equity incentive compensation plans
-- filing_furniture: table-of-contents, signature-block, and caption prose
-- cross_reference_pointer: pointers to other notes, exhibits, or disclosures
-- libor_transition: LIBOR fallback / SOFR / ARRC transition disclosure prose
-- immaterial_dismissal: immaterial-effect / immaterial-fair-value dismissals
-"""
+"""Reusable boilerplate sentence classification over per-filing index
+records: sentences are tagged once by semantic class (the classes
+stand in BOILERPLATE_CLASSES below) using posting lookups over the
+filing's token stream, so forms exclude classes consistently."""
 
 from __future__ import annotations
 

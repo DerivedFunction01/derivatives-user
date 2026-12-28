@@ -1,49 +1,7 @@
-"""The classifier core: one filing's index plus the form set,
-decided into per-class states under docs/STRATEGY-SPEC.md §1.
-
-The composition runs in three movements, and the decision layer
-reads only the third's product:
-
-1. Evaluation. Each bound form admitted in the filing's era
-   branch evaluates over the filing's index through the leaf
-   classes (classifier/leaves.py). A match surfaces as (span,
-   form id, tags) — the span is the sentence the match's anchors
-   stand in, with its section key and document — never as a bare
-   boolean (classifier/RULES.md rule 13).
-2. The mention scan. The class's compiled mention lexicon
-   (classifier/formset.py) is scanned over the same index, under
-   strict carriage (RULES.md rule 11): a bare prefix-less term
-   counts as a bare mention only where no scoped phrase and no
-   defined term consumes its occurrence — a class-prefixed phrase
-   match consumes its tokens for every class, and a term the
-   filing itself defines (the "the <term> means" construction)
-   counts only for the classes its definition sentence scopes it
-   to. A bare mention the scan does not consume defeats
-   NON_MENTION for every class the term can denote.
-3. Aggregation and decision. Matches aggregate per (filing,
-   class) cell; the decision layer reads the aggregated tag set,
-   never raw firings, and decides under §1's semantics: a held
-   position claim (ACTIVE_YE) over an exited claim (EXITED_YE)
-   over an affirmative non-use claim (EXPLICIT_NONE) over a
-   mention (UNSPLIT_MENTION); a cell no form decides stands
-   UNSPLIT_MENTION on its lexicon mention, or NON_MENTION where
-   the scan found zero hits over the class's full mention
-   lexicon — the index-certified absence, and the only decision
-   the scan certifies. A form's matches credit the cell of the
-   form's own class; the gen record stands beside the five class
-   cells and is emitted only where a gen form fires or the gen
-   lexicon is hit.
-
-Every decision carries its evidence in the form of
-classifier/SCHEMA.md §6: the deciding spans (section key,
-sentence text, the form id that took the span), or, for an
-index-certified absence, the lexicon identity it certified over.
-The sentence text is the index's own token stream over the
-sentence's range — the text the index holds. Form-taken states
-carry the basis pattern-priced, the taxonomy's basis for a state
-taken by a form of the compiled set; the form's own record
-carries its status and price as they stand.
-"""
+"""The classifier core: one filing's index plus the form set, decided
+into per-class states under docs/STRATEGY-SPEC.md §1: forms evaluate
+over the index, the mention scan runs under strict carriage, and the
+decision layer decides from aggregated tags, never raw firings."""
 
 from __future__ import annotations
 
@@ -188,14 +146,9 @@ class _Filing:
 def _defined_terms(
     filing: _Filing, occurrences: dict[str, list[tuple[LexiconEntry, int]]]
 ) -> list[tuple[tuple[str, ...], int, frozenset, tuple[str, ...]]]:
-    """The filing's own defined terms, harvested from its token
-    stream: a sequence standing in the construction "the <term>
-    means" (or "shall mean") inside one sentence. Each term's
-    scope is the set of classes whose scoped (non-bare) lexicon
-    entries hit inside the definition sentence — the surrounding
-    evidence that scopes the term (RULES.md rule 11) — and its
-    citation is those entries' source forms, which its mention
-    evidence cites."""
+    """The filing's own defined terms, harvested from its token stream:
+    terms standing in "the <term> means" (or "shall mean") in one
+    sentence, scoped to the classes whose lexicon entries hit there."""
     found: list[tuple[tuple[str, ...], int, frozenset, tuple[str, ...]]] = []
     stream = filing.stream
     for s_idx, (start, end) in enumerate(filing.sentence_ranges):
@@ -286,11 +239,9 @@ def _mention_scan(
 
 
 def _sentence_query_sentences(filing: _Filing, query) -> list[int]:
-    """The sentences a sentence-scope leaf holds in: every
-    co-occurrence leg and the or_series group share a sentence,
-    and a fiscal-year leg binds within the query's window when it
-    sets one (the leaf evaluator's own semantics, read over its
-    public anchors)."""
+    """The sentences a sentence-scope leaf holds in: every co-occurrence
+    leg and the or_series group share a sentence, and a fiscal-year leg
+    binds within the query's window when it sets one."""
     evaluator = filing.evaluator
     window_legs = []
     cooc_legs = []
@@ -527,23 +478,9 @@ def classify_filing(index_record: dict, form_set: FormSet, run_id: str) -> list[
 
 @dataclass
 class FiringCapture:
-    """One filing's evaluation over a form set, captured once:
-    the filing read, the mention scan's standing hits, and every
-    form's matches preserved per form id. decide() re-runs the
-    decision layer over the capture for any admitted subset of
-    the set's forms — the subset's decisions are the ones
-    classify_filing would decide for a set of exactly those
-    forms, claim for claim, because forms evaluate independently
-    and the decision layer is per-cell algebra over the matches
-    it is handed. The one channel that is not subset-stable is
-    the mention scan: the lexicons compile from the whole set the
-    capture was taken over, so a subset decision's mention-path
-    states (UNSPLIT_MENTION, NON_MENTION) are the capture set's,
-    not the subset's own. Decisions read off a capture are
-    pricing inputs; a NON_MENTION standing among them certifies
-    nothing, and certification is read only from a run of the
-    decided set itself (classifier/jobs/batch_pricing.py states
-    the exclusion where it prices from captures)."""
+    """One filing's evaluation captured once, matches per form id;
+    decide() re-runs the decision layer over any admitted subset, but
+    the mention scan is not subset-stable and certifies nothing."""
 
     filing: _Filing
     form_set: FormSet
@@ -578,12 +515,9 @@ class FiringCapture:
 
 
 def capture_firings(index_record: dict, form_set: FormSet, run_id: str) -> FiringCapture:
-    """Evaluate one filing once over a form set, preserving every
-    form's matches per form id, beside classify_filing: the same
-    filing read, the same mention scan, the same per-form
-    evaluation — with the firing record retained so the decision
-    layer can be re-run over subsets of the set without
-    re-evaluating any form."""
+    """Evaluate one filing once over a form set, preserving every form's
+    matches per form id, so the decision layer can re-run over subsets
+    without re-evaluating any form."""
     filing = _Filing(index_record)
     hits = _mention_scan(filing, form_set)
     matches_by_form = {
@@ -599,13 +533,9 @@ def capture_firings(index_record: dict, form_set: FormSet, run_id: str) -> Firin
 
 
 def price_controls(decisions: list[dict], control_states: dict) -> dict:
-    """Price a run's decisions against the control set's decided
-    states (classifier/SCHEMA.md §9): per class, the agreement
-    rate over the control cells the run decided, and the count of
-    certifying-direction disagreements — a control cell the run
-    certifies NON_MENTION or EXPLICIT_NONE against its decided
-    state. control_states maps (key, class) to the decided
-    state."""
+    """Price a run's decisions against the control set's decided states
+    (SCHEMA.md §9): per class, the agreement rate over decided control
+    cells and the count of certifying-direction disagreements."""
     decided = {(d["key"], d["class"]): d["state"] for d in decisions}
     per_class: dict[str, dict] = {}
     for (key, cls), want in control_states.items():

@@ -1,13 +1,6 @@
-"""Thin read-only DuckDB analytical query helper for Fiesta (SCHEMA.md §13).
-
-DuckDB is single-writer and therefore is never used for concurrent transactional
-state mutations — SQLite WAL (classifier/state_store.py) remains the primary
-transactional store for rounds, jobs, proposals, and slice metrics.
-
-This module exposes read-only analytical helpers over:
-- Parquet shards (gold register, EDGAR shards, screening tables)
-- Exported JSONL ledger snapshots (classifier/rounds/ledger.jsonl)
-"""
+"""Thin read-only DuckDB analytical query helper (SCHEMA.md §13) over
+Parquet shards and exported JSONL ledger snapshots. DuckDB is never
+the transactional store; SQLite WAL (state_store.py) is primary."""
 
 from __future__ import annotations
 
@@ -59,14 +52,9 @@ def _canonicalize_case_variant_keys(
     seen_case: Dict[Tuple[str, ...], str],
     collisions: List[str],
 ) -> Any:
-    """Normalize cross-row case-variant JSON object keys without dropping data.
-
-    DuckDB's JSON struct auto-detector treats field names case-insensitively.
-    When two JSONL rows emit e.g. ``explicit_none_bound`` and
-    ``EXPLICIT_NONE_bound`` at the same nested dict path, ``read_json_auto``
-    raises ``NotImplementedException: Duplicate name ...``. This helper maps
-    later cross-row variants to the first-seen casing at that path, and
-    disambiguates same-object case collisions with a deterministic suffix.
+    """Normalize cross-row case-variant JSON object keys without dropping
+    data: later variants map to the first-seen casing at their path, and
+    same-object collisions take a deterministic suffix.
     """
     if isinstance(obj, dict):
         out: Dict[str, Any] = {}

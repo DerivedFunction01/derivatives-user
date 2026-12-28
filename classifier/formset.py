@@ -1,43 +1,7 @@
-"""Compile the standing form records into the form-set artifact.
-
-The form records stand under classifier/forms/ in the form of
-classifier/SCHEMA.md §3. Compilation (SCHEMA.md §3, §10) reads them
-at load and produces one form-set artifact: its header carries the
-form-set version every decision cites, each form's price record as
-it stands, each form's compiled binding in canonical form, and the
-per-class mention lexicons the index-side certification scans. The
-artifact's version is the hash of its canonical form, as the index
-record's content address is the hash of its own
-(classifier/index_builder.py) — and because the binding stands in
-the artifact, the version identifies the compiled set entire: an
-edit to any part of a binding (a query leg, a sentence window, a
-negation, a section scope) compiles to a different version, so a
-decision's cited version names the set that produced it.
-
-A form is bound when its pattern stands in the leaf form below —
-the pattern form over the leaf classes that SCHEMA.md §3 names:
-token and phrase operands, NEAR composition with its width,
-sentence scope over the index's sentence ends, section scope over
-its section spans, span-scoped negation bounded by sentence,
-section, or local window scope. A record whose pattern stands in another source
-form compiles unbound, with its disposition named on the artifact:
-a regex source form does not execute (classifier/RULES.md rule
-17 — the matcher form is the probing step's to price, never a
-return to full-text regex), and a prose source form is a
-construction description, not a leaf pattern, until the loop
-authors its leaf form. An unbound form emits nothing and decides
-nothing; the loop binds forms and prices them.
-
-The mention lexicon of a class compiles from the machine-readable
-vocabulary the records carry: the instrument tags of the class's
-forms (each entry citing the forms that carry it) and the
-prefix-less bare terms of the carriage table of
-docs/STRATEGY-SPEC.md §1 in the certification direction (each
-entry citing the carriage record). Warrant vocabulary stands in
-no class's lexicon: the carriage table withholds warrants for
-every class, and the boundary table gives compensation and
-ownership warrant mentions no effect on a class's NON_MENTION.
-"""
+"""Compile the standing form records (SCHEMA.md §3) into the form-set
+artifact: the version every decision cites (the hash of the canonical
+form, binding included), each form's binding or named unbound
+disposition, and the lexicons; warrants stand in no class's lexicon."""
 
 from __future__ import annotations
 
@@ -63,11 +27,9 @@ from classifier.leaves import (
 CLASSES = ("ir", "fx", "cp", "cr", "eq")
 CELLS = CLASSES + ("gen",)
 
-# The prefix-less carriage table of docs/STRATEGY-SPEC.md §1,
-# certification direction: the classes a bare term's mention
-# defeats NON_MENTION for. The credit direction stands on the
-# carriage record (seed-nonuse-carriage-bare-term) and prices per
-# class at the loop; it is not compiled here.
+# The prefix-less carriage table of docs/STRATEGY-SPEC.md §1: the
+# classes a bare term's mention defeats NON_MENTION for. The credit
+# direction stands on the carriage record and is not compiled here.
 CARRIAGE_BARE_TERMS: dict[str, tuple[str, ...]] = {
     "swaps": CLASSES,
     "options": ("ir", "fx", "cp", "eq"),
@@ -110,10 +72,9 @@ class NegationBinding:
 
 @dataclass(frozen=True)
 class BoundPattern:
-    """A form's pattern in leaf form: a doc-level query or a
-    sentence-scope query, its span-scoped negations, and its
-    section scope (section keys of the index record it stands
-    in, or None for no section restriction)."""
+    """A form's pattern in leaf form: a doc-level or sentence-scope
+    query, its span-scoped negations, and its section scope (section
+    keys, or None for no restriction)."""
 
     query: EFTSQuery | None
     sentence_query: ESentenceQuery | None
@@ -151,10 +112,9 @@ class FormSet:
     artifact: dict = field(repr=False)
 
     def lexicon_identity(self, cls: str) -> str:
-        """The identity an index-certified absence cites for the
-        class's lexicon (classifier/SCHEMA.md §6): the lexicon as
-        compiled in this artifact, cited by the artifact's
-        version."""
+        """The identity an index-certified absence cites for the class's
+        lexicon (SCHEMA.md §6): the lexicon as compiled in this artifact,
+        cited by the artifact's version."""
         return f"form-set {self.version}:{cls}"
 
 
@@ -346,13 +306,9 @@ def _negation_form(neg: NegationBinding) -> dict:
 
 
 def _binding_form(binding: BoundPattern | None) -> dict | None:
-    """The canonical artifact form of a form's compiled binding:
-    its query or sentence query entire (legs, or_series, and the
-    sentence query's fiscal-year window), its span-scoped
-    negations with their scopes, and its section scope. The
-    version hashes the artifact, so the binding stands in it —
-    a version that omitted the binding would not identify the
-    set that produced a decision."""
+    """The canonical artifact form of a form's compiled binding: query,
+    negations with scopes, and section scope entire. The version hashes
+    the artifact, so the binding stands in what a version identifies."""
     if binding is None:
         return None
     form: dict = {
@@ -425,12 +381,8 @@ def _compile_lexicons(forms: list[CompiledForm]) -> dict[str, tuple[LexiconEntry
 
 def compile_form_set(records: list[dict]) -> FormSet:
     """Compile form records (their §3 dict form) into the form-set
-    artifact. This is the compile every set is built by: the
-    standing set reads its records from its directory
-    (load_form_set), and a composed set — a baseline with a
-    candidate batch frozen over it — compiles from the records in
-    hand by the same path, so a composed set's version is read on
-    the same terms as a standing set's."""
+    artifact: the one compile path for the standing set and for a
+    composed set frozen over a baseline alike."""
     forms: list[CompiledForm] = []
     for record in records:
         binding, disposition = _bind_pattern(

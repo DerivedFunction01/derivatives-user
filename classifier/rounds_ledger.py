@@ -1,36 +1,7 @@
 """The rounds ledger: validation, pricing, and append (SCHEMA.md §11).
-
 The ledger stands at classifier/rounds/ledger.jsonl, one entry per
-round, appended by the round itself. This module is the entry's one
-home: it validates an entry against §11's form, appends a validated
-entry, and prices a round's decision records into the entry's
-prices and controls.
-
-Pricing is on the drawn face, per class x era branch, with the
-DEV/OOS split in its standing md5 form — the campaign split key
-md5('lane14-sep-split:' + doc) over the doc id, DEV on the even
-half — and under campaign counting: a claimed doc is a true
-positive when its gold state is ACTIVE_YE or EXITED_YE, a false
-positive when its gold state is any other state or it is absent
-from gold, and a gold positive the round did not claim — by a
-non-positive decision or by no decision at all — is a false
-negative. Precision is stated before recall in every price cell.
-Era branches and control pricing are classifier.core's (era_branch,
-price_controls); this module composes them, never redefines them.
-Gen records are counted beside the class cells, never inside them.
-
-The error census is populated, never left to stand empty against
-the counts it must account for: fn_census emits the FN bucket
-census skeleton from a round's own misses — every missed gold
-positive in exactly one named miss bucket, or in the unclassified
-bucket when the round carries no classification for the miss — and
-price_round returns that skeleton with its prices. validate_entry
-reconciles each family's bucket counts against the round's prices
-at the grain the census carries (per class and era branch where
-it carries them, and in total) and refuses an entry whose buckets
-do not reconcile: an entry with false negatives standing and
-fn_buckets empty is refused by name.
-"""
+round; this module validates an entry against §11's form, appends a
+validated entry, and prices a round's records into prices/controls."""
 
 from __future__ import annotations
 
@@ -77,8 +48,7 @@ FN_MISS_BUCKETS = (
 
 # The census's residue bucket: a miss the round carries no
 # classification for stands here, counted and named, never dropped.
-# It is not one of §11's miss families; it is where a miss waits
-# for the round's census pass to name its family.
+# It is not one of §11's miss families.
 UNCLASSIFIED_FN_BUCKET = "unclassified_miss"
 
 _POSITIVE_STATES = ("ACTIVE_YE", "EXITED_YE")
@@ -87,14 +57,9 @@ _PRICE_CELL_KEYS = ("precision", "recall", "tp", "fp", "fn")
 
 _CONTROL_KEYS = ("agreed", "total", "certifying_disagreements", "agreement")
 
-# The optional job provenance block (§11): the run that produced
-# the round's numbers — its job identity and the backend's run
-# identity, the parent commit and form-set version it ran
-# against, and its submitted/completed stamps. Written by the
-# probe runner's collect (classifier/jobs/runner.py), never by
-# hand; validated for shape and vocabulary only when present.
-# Entries without the block stand as they are — the block is
-# additive, never required retroactively.
+# The optional job provenance block (§11), written by the probe
+# runner's collect, never by hand; validated for shape and
+# vocabulary only when present, and additive, never required.
 JOB_KEYS = (
     "job_id",
     "run_id",
@@ -127,20 +92,9 @@ def fn_census(
     gold_states: dict[tuple[str, str], str],
     classifications: dict[tuple[str, str], str] | None = None,
 ) -> dict:
-    """The round's FN bucket census skeleton, per class x era branch.
-
-    Every missed gold positive in the round — a gold positive the
-    round claimed with a non-positive decision, or did not decide
-    at all — stands in exactly one bucket: the miss family a
-    classification names for it, or the unclassified bucket when
-    the round carries no classification for the miss. A miss is
-    never dropped: the census's counts reconcile with the FN counts
-    price_round states over the same records, and validate_entry
-    refuses an entry whose buckets do not reconcile with its
-    prices. classifications maps (key, class) to a bucket name; a
-    name outside §11's miss families raises ValueError naming it.
-    A decision record carrying an unknown class, or missing a key
-    it must carry, raises ValueError naming it, as in price_round.
+    """The round's FN bucket census skeleton, per class x era branch:
+    every missed gold positive stands in exactly one named bucket (or
+    unclassified), and the counts reconcile with price_round's prices.
     """
     classifications = classifications or {}
     for cell_key, bucket in classifications.items():
@@ -185,20 +139,9 @@ def price_round(
     gold_states: dict[tuple[str, str], str],
     control_states: dict[tuple[str, str], str] | None = None,
 ) -> dict:
-    """Price a round's decision records against gold and controls.
-
-    decisions are decision records (key, class, state); gold_states
-    maps (key, class) to the gold state on the drawn face;
-    control_states maps (key, class) to the control set's decided
-    states and may be omitted. Returns the ledger entry's prices
-    and controls, plus the round's counts — decided class cells
-    and gen records, counted beside the cells, so the entry
-    reconciles against its frame (SCHEMA.md §11) — and the round's
-    FN bucket census skeleton (fn_census over the same records,
-    unclassified where the round carries no classification). A
-    decision record carrying an unknown class, or missing a key
-    it must carry, raises ValueError naming it — a record is never
-    silently skipped.
+    """Price a round's decision records against gold and controls,
+    returning prices, controls, counts, and the FN census skeleton.
+    An unknown class or missing key raises ValueError naming it.
     """
     buckets: dict[str, dict[str, dict[str, dict[str, int]]]] = {}
     decided_cells = 0
@@ -380,10 +323,9 @@ def _bucket_leaf_sum(node: object) -> int:
 
 
 def _price_totals(prices: dict, field: str):
-    """Per-class and per-(class, era) totals of one count field
-    (fp or fn) over a prices object, at the census's grain: splits
-    summed, classes and era branches outside the named sets left
-    to _validate_prices to refuse."""
+    """Per-class and per-(class, era) totals of one count field (fp or
+    fn) over a prices object, at the census's grain; out-of-set classes
+    and eras are left to _validate_prices to refuse."""
     per_class: dict[str, int] = {}
     per_era: dict[tuple[str, str], int] = {}
     for cls, eras in prices.items():
@@ -404,13 +346,9 @@ def _price_totals(prices: dict, field: str):
 
 
 def _validate_census_reconciliation(errors: object, prices: object) -> list[str]:
-    """The error census reconciles with the prices it stands
-    beside: each family's bucket counts sum to the family's total
-    in the prices, and at every grain the census carries — per
-    class, and per era branch within a class — its sums equal the
-    prices' counts at that grain. A family whose prices stand
-    above zero with its buckets absent or empty does not
-    reconcile, and is refused by name."""
+    """The error census reconciles with the prices beside it: bucket
+    counts sum to the prices' totals at every grain the census carries,
+    and a family above zero with empty buckets is refused by name."""
     problems: list[str] = []
     if not isinstance(errors, dict) or not isinstance(prices, dict):
         return problems
@@ -462,13 +400,9 @@ def _validate_census_reconciliation(errors: object, prices: object) -> list[str]
 
 
 def _validate_job(job: object) -> list[str]:
-    """Validate an entry's optional job provenance block: every
-    named key present, the identities and versions non-empty
-    strings, the run identity and the stamps strings or null (a
-    round may fold a job whose record carries no run identity
-    yet, and a stamp lands when its act lands). Shape and
-    vocabulary only — the census reconciliation owns the numbers,
-    and no check against prices stands here."""
+    """Validate an entry's optional job provenance block: every key
+    present, identities and versions non-empty strings, run identity
+    and stamps strings or null. Shape and vocabulary only."""
     problems: list[str] = []
     if not isinstance(job, dict):
         return ["job must be a JSON object"]
@@ -635,10 +569,9 @@ def validate_proof_of_work(
 
 
 def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
-    """Validate every non-empty line of the ledger at path. A
-    round_id standing on more than one line is a problem by name:
-    round identity is unique over the whole ledger. For r87+,
-    forward-only proof-of-work checks (GAP-001..GAP-004) also run."""
+    """Validate every non-empty line of the ledger at path; a round_id
+    on more than one line is a problem by name. For r87+, forward-only
+    proof-of-work checks (GAP-001..GAP-004) also run."""
     if not path.is_file():
         return [f"missing rounds ledger: {path.name}"]
     problems: list[str] = []
@@ -683,12 +616,9 @@ def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
 
 
 def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
-    """Validate and append one round entry to the ledger. An entry
-    that does not stand in §11's form raises ValueError naming its
-    problems and is not appended; an entry whose round_id already
-    stands in the ledger is refused the same way, so round identity
-    stays unique over the whole ledger. For r87+, proof-of-work
-    checks (GAP-001..GAP-004) are enforced before appending."""
+    """Validate and append one round entry; an invalid entry or a
+    round_id already standing raises ValueError and is not appended.
+    For r87+, proof-of-work checks run before appending."""
     problems = validate_entry(entry)
     if problems:
         raise ValueError("invalid round ledger entry: " + "; ".join(problems))
@@ -727,7 +657,6 @@ def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         # The canonical line form is state_verify.verify_ledger_export's
-        # definition (sorted keys, compact separators); the writer
-        # writes that form so an append stands canonical by
-        # construction, not by a later re-export.
+        # definition (sorted keys, compact separators); the writer writes
+        # that form so an append stands canonical by construction.
         fh.write(json.dumps(entry, sort_keys=True, separators=(",", ":")) + "\n")

@@ -1,18 +1,7 @@
-"""The typed leaf classes and their evaluation over one filing's index.
-
-Restored from archive/production/efts_pure_scorer.py — the leaf
-dataclasses (EToken, EPhrase, ENear, ENearPhrase, ESentenceQuery,
-EFTSQuery) and the per-document evaluation cores behind EFTSIndex —
-under archive/MANIFEST.md's restoration rule, and re-aimed per
-filing: the archived evaluator ranged over a corpus store and
-returned document sets; LeafEvaluator stands over one filing's
-index record (classifier/SCHEMA.md §2) and answers for that filing.
-The fiscal-year operands resolve against the filing's own fiscal
-year, the schema's year slot in its standing form.
-
-The rule face (EFTSRule and its tier machinery), the corpus store,
-and the lifecycle machinery stay archived.
-"""
+"""The typed leaf classes and their evaluation over one filing's index
+(SCHEMA.md §2): LeafEvaluator answers for one filing, and fiscal-year
+operands resolve against the filing's own year. Restored from the
+archived scorer under archive/MANIFEST.md, re-aimed per filing."""
 
 from __future__ import annotations
 
@@ -53,15 +42,9 @@ class ENearPhrase:
 
 @dataclass(frozen=True)
 class ENearChain:
-    """Anchored proximity chain: operands[0] --(widths[0])-- operands[1]
-    --(widths[1])-- ... where the exact same occurrence of each interior
-    operand links its left and right neighbors.
-
-    Unlike independent pairwise ENear legs (where Y in 'X near Y' and Y
-    in 'Y near Z' may match different occurrences in separate paragraphs),
-    ENearChain propagates valid positions forward and backward through the
-    shared interior anchor(s) and returns the surviving positions of the
-    primary linking anchor (operands[1] for chains of length >= 3).
+    """Anchored proximity chain: each interior operand's same occurrence
+    links its left and right neighbors, unlike independent pairwise
+    ENear legs; returns the primary linking anchor's survivors.
     """
 
     operands: tuple[str, ...]
@@ -506,12 +489,9 @@ class LeafEvaluator:
         return {bisect_right(ends, p) for p in self.operand_positions(item)}
 
     def eval_sentence_query(self, q: ESentenceQuery) -> bool:
-        """Whether one sentence of the filing carries every leg (a
-        phrase counts at its first token, a NEAR at its left token
-        where the pair fires) and the or_series group, with the
-        fiscal-year window applied when the query sets one. A
-        fiscal-year leg with no window binds at document level only
-        and takes no part in the sentence evaluation."""
+        """Whether one sentence carries every leg and the or_series group,
+        with the fiscal-year window applied when the query sets one; a
+        fiscal-year leg with no window binds at document level only."""
         self._require_sentence_ends()
         if not q.legs and not q.or_series:
             raise ValueError("a sentence-scope leaf carries no legs")
@@ -549,10 +529,9 @@ class LeafEvaluator:
     def span_subtract(
         self, pos: EFTSQuery, negs: Sequence[EFTSQuery], window: int = 12
     ) -> bool:
-        """Span-scoped negation (classifier/RULES.md rule 9): the
-        positive query's anchors survive subtraction when at least
-        one anchor stands further than window from every negative
-        anchor. False when the positive query does not hold."""
+        """Span-scoped negation (RULES.md rule 9): the positive query's
+        anchors survive when at least one stands further than window from
+        every negative anchor. False when the positive does not hold."""
         if not self.eval_query(pos):
             return False
         ppos = self.query_anchor_positions(pos)
