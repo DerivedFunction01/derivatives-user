@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-var/
-.denylist.local
-.fixtures-pin.local
