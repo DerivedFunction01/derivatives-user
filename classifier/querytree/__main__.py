@@ -10,7 +10,6 @@ import os
 import pathlib
 import shutil
 
-from . import build as build_mod
 from . import derive as derive_mod
 from . import fixturetest as fixturetest_mod
 from . import inputs_check
@@ -29,28 +28,15 @@ SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
               "width_vocabularies.json", "manifest.json")
 
 
-def init(store, verifier, producer, fixtures_slice="", from_tree=""):
+def init(store, verifier, producer, fixtures_slice=""):
     """Initialize a working store from the bundled seed.
-    --from-tree re-derives the tree-derived files from a tree."""
+    The fixed seed is the start input set, and nothing else."""
     store = pathlib.Path(store)
     store.mkdir(parents=True, exist_ok=True)
     for name in SEED_FILES:
         shutil.copy(SEED / name, store / name)
     seed_basis = {"mode": "bundled",
                   "provenance": "the engine's initial seeding"}
-    if from_tree:
-        forms = pathlib.Path(from_tree) / "classifier" / "forms"
-        nodes, quarantined, total = build_mod.derive_nodes(forms)
-        atomic_write(store / "nodes.jsonl",
-                     build_mod.chain_lines(nodes))
-        atomic_write(store / "width_vocabularies.json",
-                     json.dumps(build_mod.derive_widths(nodes),
-                                indent=1, sort_keys=True) + "\n")
-        seed_basis = {"mode": "from-tree", "tree": str(from_tree),
-                      "formset_records": total,
-                      "formset_bound": sum(1 for n in nodes
-                                           if n["bound"]),
-                      "formset_quarantined": quarantined}
     manifest = json.loads((SEED / "manifest.json").read_text())
     nodes = [e["node"] for e in read_chain(store / "nodes.jsonl")]
     if fixtures_slice:
@@ -122,15 +108,13 @@ def main():
     ap.add_argument("--budget", type=int, default=0)
     ap.add_argument("--truth", default="")
     ap.add_argument("--round", default="")
-    ap.add_argument("--from-tree", default="")
     ap.add_argument("--hit-cache", default="")
     ap.add_argument("--set", default="")
     ap.add_argument("--clear", action="store_true")
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
-        out = init(store, args.verifier, args.producer, args.fixtures,
-                   args.from_tree)
+        out = init(store, args.verifier, args.producer, args.fixtures)
     elif args.command == "hold":
         if args.clear:
             target = store / "hold.json"

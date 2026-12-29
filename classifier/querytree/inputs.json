@@ -67,10 +67,6 @@
    "role": "hit-cache store in extracts-store form; the mine stage's named source"
   },
   {
-   "flag": "--from-tree",
-   "role": "init override: re-derive the tree-derived seed files from a tree's forms"
-  },
-  {
    "flag": "--set",
    "role": "hold verb: set the store's operator hold with this basis"
   },

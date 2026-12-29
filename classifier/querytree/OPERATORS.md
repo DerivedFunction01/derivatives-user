@@ -162,10 +162,13 @@ nodes.jsonl and width_vocabularies.json, were derived from the
 standing formset at that basis; the remaining seed files are
 package data, the constructions and frontier derived from the
 census basis the seed ships as census_basis.json). The derivation
-stands in the package as classifier/querytree/build.py, and
-`init --from-tree <path>` is the named explicit override that
-re-derives the tree-derived files from that tree's forms; it is
-never the default. The strictness ordering stands in the store as
+stands in the package as classifier/querytree/build.py: it is
+the seed-authoring machinery, how the fixed seed was made, not
+an operator start path. Init takes no tree argument; the
+engine's start input set is the fixed seed and nothing else, and
+the inputs manifest's classification is what verifies that (a
+tree read at init is an unclassified read, and the leg convicts
+it). The strictness ordering stands in the store as
 authored data, which is what enables proxy decisions. The
 currency slot stands open in the store, with its exception set
 standing open; the censused lists that stand as its candidate

@@ -1,5 +1,5 @@
-"""Seed derivation: NORMALIZE + BUILD over a forms tree.
-Tree-derived outputs: nodes.jsonl and width_vocabularies.json.
+"""Seed authoring: the derivation the fixed seed was made by.
+Its outputs ship as the seed; it is not an operator start path.
 Deterministic entire: no timestamps, byte-identical replays."""
 import hashlib
 import json

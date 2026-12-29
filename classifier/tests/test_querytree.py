@@ -590,41 +590,37 @@ def test_default_init_identical_on_any_tree():
             assert (a / name).read_bytes() == (b / name).read_bytes(), name
 
 
-def test_from_tree_reproduces_bundled_tree_derived_files():
+def test_seed_authoring_reproduces_bundled_files():
+    """The authoring derivation reproduces the shipped seed."""
+    import json as _json
+
     from classifier.querytree import __main__ as main_mod
+    from classifier.querytree import build as build_mod
 
     repo = pathlib.Path(__file__).resolve().parents[2]
-    with tempfile.TemporaryDirectory() as td:
-        store = pathlib.Path(td) / "s"
-        main_mod.init(store, "v", "p", "", str(repo))
-        assert (store / "nodes.jsonl").read_bytes() == \
-            (main_mod.SEED / "nodes.jsonl").read_bytes()
-        assert (store / "width_vocabularies.json").read_bytes() == \
-            (main_mod.SEED / "width_vocabularies.json").read_bytes()
-        config = json.loads((store / "config.json").read_text())
-        assert config["seed_basis"]["mode"] == "from-tree"
-        assert config["seed_basis"]["formset_bound"] == 225
+    nodes, quarantined, total = build_mod.derive_nodes(
+        repo / "classifier" / "forms")
+    assert total == 380 and quarantined == []
+    assert build_mod.chain_lines(nodes) == \
+        (main_mod.SEED / "nodes.jsonl").read_text()
+    widths = _json.dumps(build_mod.derive_widths(nodes),
+                         indent=1, sort_keys=True) + "\n"
+    assert widths == (main_mod.SEED / "width_vocabularies.json").read_text()
+    again, _, _ = build_mod.derive_nodes(repo / "classifier" / "forms")
+    assert build_mod.chain_lines(again) == build_mod.chain_lines(nodes)
 
 
-def test_from_tree_twice_identical_and_mutation_moves_count():
+def test_seed_authoring_mutation_moves_count():
     import shutil
 
-    from classifier.querytree import __main__ as main_mod
+    from classifier.querytree import build as build_mod
 
     repo = pathlib.Path(__file__).resolve().parents[2]
     with tempfile.TemporaryDirectory() as td:
-        s1, s2 = pathlib.Path(td) / "s1", pathlib.Path(td) / "s2"
-        main_mod.init(s1, "v", "p", "", str(repo))
-        main_mod.init(s2, "v", "p", "", str(repo))
-        assert (s1 / "nodes.jsonl").read_bytes() == \
-            (s2 / "nodes.jsonl").read_bytes()
-        tree = pathlib.Path(td) / "tree"
-        (tree / "classifier").mkdir(parents=True)
-        shutil.copytree(repo / "classifier" / "forms",
-                        tree / "classifier" / "forms")
+        forms = pathlib.Path(td) / "forms"
+        shutil.copytree(repo / "classifier" / "forms", forms)
         target, rec = None, None
-        for candidate in sorted(
-                (tree / "classifier" / "forms").glob("*.json")):
+        for candidate in sorted(forms.glob("*.json")):
             data = json.loads(candidate.read_text())
             leaf = (data.get("pattern") or {}).get("leaf") \
                 if isinstance(data, dict) else None
@@ -635,18 +631,16 @@ def test_from_tree_twice_identical_and_mutation_moves_count():
         assert target is not None
         rec["pattern"] = {}
         target.write_text(json.dumps(rec))
-        s3 = pathlib.Path(td) / "s3"
-        main_mod.init(s3, "v", "p", "", str(tree))
-        config = json.loads((s3 / "config.json").read_text())
-        assert config["seed_basis"]["formset_bound"] == 224
+        nodes, _, _ = build_mod.derive_nodes(forms)
+        assert sum(1 for n in nodes if n["bound"]) == 224
 
 
-def test_from_tree_forced_bad_glob_order():
+def test_seed_authoring_forced_bad_glob_order():
     """A forms set whose first entry lacks an id cannot hang."""
-    from classifier.querytree import __main__ as main_mod
+    from classifier.querytree import build as build_mod
 
     with tempfile.TemporaryDirectory() as td:
-        forms = pathlib.Path(td) / "tree" / "classifier" / "forms"
+        forms = pathlib.Path(td) / "forms"
         forms.mkdir(parents=True)
         (forms / "00-notaform.json").write_text(json.dumps([1, 2, 3]))
         (forms / "zz-form.json").write_text(json.dumps({
@@ -656,12 +650,29 @@ def test_from_tree_forced_bad_glob_order():
             "pattern": {"leaf": {"legs": [
                 {"phrase": "interest rate swaps"}]}},
         }))
+        nodes, _, total = build_mod.derive_nodes(forms)
+        assert total == 1
+        assert sum(1 for n in nodes if n["bound"]) == 1
+
+
+def test_init_takes_no_tree_input():
+    """The start input set is the fixed seed and nothing else."""
+    from classifier.querytree import __main__ as main_mod
+    from classifier.querytree import inputs_check
+
+    pkg = pathlib.Path(__file__).resolve().parents[1] / "querytree"
+    declared = {e["flag"] for e in
+                json.loads((pkg / "inputs.json").read_text())["intake"]}
+    assert "--from-tree" not in declared
+    assert inputs_check.check_inputs(pkg)["problems"] == []
+    with tempfile.TemporaryDirectory() as td:
         store = pathlib.Path(td) / "s"
-        main_mod.init(store, "v", "p", "",
-                      str(pathlib.Path(td) / "tree"))
+        main_mod.init(store, "v", "p")
+        for name in main_mod.SEED_FILES:
+            assert (store / name).read_bytes() == \
+                (main_mod.SEED / name).read_bytes(), name
         config = json.loads((store / "config.json").read_text())
-        assert config["seed_basis"]["formset_records"] == 1
-        assert config["seed_basis"]["formset_bound"] == 1
+        assert config["seed_basis"]["mode"] == "bundled"
 
 
 def test_hold_state_non_dict_is_stated_state():
