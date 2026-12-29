@@ -49,13 +49,8 @@ def _field(instance, *names):
 
 
 def sentence_of(instance) -> str:
-    """The firing's sentence, from its actual carrier.
-
-    A capture_firings Match (or its evidence dict) carries the
-    sentence as sentence_text; a span-carried instance resolves
-    through its sentence_start / sentence_end over the source
-    document text it carries; the legacy sentence key stands last.
-    """
+    """The firing's sentence, from its actual carrier: the Match's
+    sentence_text, else its span over the source document text."""
     text = _field(instance, "sentence_text", "sentence")
     if text:
         return str(text)
