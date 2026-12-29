@@ -32,6 +32,42 @@ def test_fp_cluster_groups_shared_boilerplate_sentences():
     assert tagged and "policy_may_use" in tagged[0]["boilerplate_classes"]
 
 
+def test_fp_cluster_reads_the_firings_actual_carriers():
+    from classifier.core import Match
+
+    doc_text = ("Open market purchases settled in the quarter. "
+                "The Company may enter into derivative contracts "
+                "under this policy.")
+    span_start = doc_text.index("The Company may")
+    instances = [
+        # the evidence-dict shape: sentence_text, form_id, document
+        {"form_id": "fx-fictional-1", "document": "100001_2010",
+         "sentence_text": "From time to time the Company will enter "
+                          "into forward exchange contracts."},
+        # a Match object, as capture_firings returns it
+        Match(form_id="fx-fictional-2", cls="fx",
+              state_claim="ACTIVE_YE", tags=(),
+              document="100002_2011", section_key="s",
+              sentence_start=0, sentence_end=41,
+              sentence_text="Open market purchases settled in "
+                            "the quarter."),
+        # a span-carried instance: offsets over the source document
+        {"form_id": "ir-fictional-3", "document": "100003_2012",
+         "sentence_start": span_start, "sentence_end": len(doc_text),
+         "text": doc_text},
+    ]
+    artifact = cluster(instances)
+    assert artifact["instances"] == 3
+    assert len(artifact["clusters"]) == 3
+    assert all(c["signature"] for c in artifact["clusters"])
+    tagged = [c for c in artifact["clusters"]
+              if "policy_may_use" in c["boilerplate_classes"]]
+    assert len(tagged) == 2
+    forms = {f for c in artifact["clusters"] for f in c["forms"]}
+    assert forms == {"fx-fictional-1", "fx-fictional-2",
+                     "ir-fictional-3"}
+
+
 def test_width_tune_picks_clearing_width_of_highest_f1():
     rows = [
         {"form": "fictional", "width": 3, "tp": 8, "fp": 4, "fn": 2},

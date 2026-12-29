@@ -39,15 +39,43 @@ def signature(sentence: str) -> str:
     return " ".join(tokens[:6])
 
 
+def _field(instance, *names):
+    for name in names:
+        value = instance.get(name) if isinstance(instance, dict) \
+            else getattr(instance, name, None)
+        if value is not None:
+            return value
+    return None
+
+
+def sentence_of(instance) -> str:
+    """The firing's sentence, from its actual carrier.
+
+    A capture_firings Match (or its evidence dict) carries the
+    sentence as sentence_text; a span-carried instance resolves
+    through its sentence_start / sentence_end over the source
+    document text it carries; the legacy sentence key stands last.
+    """
+    text = _field(instance, "sentence_text", "sentence")
+    if text:
+        return str(text)
+    start = _field(instance, "sentence_start")
+    end = _field(instance, "sentence_end")
+    doc = _field(instance, "text", "body", "document_text")
+    if start is not None and end is not None and doc:
+        return str(doc)[int(start):int(end)]
+    return ""
+
+
 def cluster(instances: list[dict]) -> dict:
-    groups: dict[tuple, list[dict]] = defaultdict(list)
+    groups: dict[tuple, list] = defaultdict(list)
     for instance in instances:
-        sentence = str(instance.get("sentence", ""))
+        sentence = sentence_of(instance)
         key = (
             tuple(sentence_classes(sentence)),
             signature(sentence),
         )
-        groups[key].append(instance)
+        groups[key].append((instance, sentence))
     clusters = []
     for (classes, sig), members in groups.items():
         clusters.append(
@@ -55,9 +83,11 @@ def cluster(instances: list[dict]) -> dict:
                 "boilerplate_classes": list(classes),
                 "signature": sig,
                 "count": len(members),
-                "forms": sorted({str(m.get("form")) for m in members}),
-                "docs": sorted({str(m.get("doc")) for m in members}),
-                "example": str(members[0].get("sentence", ""))[:160],
+                "forms": sorted({str(_field(m, "form", "form_id"))
+                                 for m, _ in members}),
+                "docs": sorted({str(_field(m, "doc", "document"))
+                                for m, _ in members}),
+                "example": members[0][1][:160],
             }
         )
     clusters.sort(key=lambda c: (-c["count"], c["signature"]))
