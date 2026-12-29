@@ -297,6 +297,74 @@ def test_fixturetest_recovers_planted_pairs():
         assert face["false_discovery"] > 0
 
 
+def test_torn_tail_truncated_and_mid_tear_convicts():
+    from classifier.querytree.store import Writer, read_chain
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        path = store / "frontier.jsonl"
+        with open(path, "a") as fh:
+            fh.write('{"hash": "abc", "prev": ')
+        with Writer(store) as writer:
+            assert writer.torn_dropped == 1
+        assert read_chain(path)
+        lines = path.read_text().splitlines()
+        lines.insert(1, '{"hash": "x", "prev": ')
+        path.write_text("\n".join(lines) + "\n")
+        try:
+            read_chain(path)
+            raise AssertionError("mid-file tear must convict")
+        except ValueError:
+            pass
+
+
+def test_writer_lock_dead_holder_taken_over_live_refused():
+    import os
+
+    from classifier.querytree.store import Writer
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        lock = store / ".writer.lock"
+        lock.write_text("999999\n")
+        with Writer(store):
+            pass
+        lock.write_text(f"{os.getpid()}\n")
+        try:
+            Writer(store)
+            raise AssertionError("a live holder must refuse")
+        except SystemExit:
+            pass
+        lock.unlink()
+
+
+def test_folded_round_resumes_without_double_counting():
+    from classifier.querytree import pairs as pairs_mod
+    from classifier.querytree.store import Writer, read_chain
+
+    rows = [
+        {"doc": 0, "text": "The company entered into interest rate "
+                           "swaps and foreign currency forwards."},
+        {"doc": 1, "text": "Credit default swaps were not designated "
+                           "as hedges during the period."},
+    ]
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        writer = Writer(store)
+        gen = pairs_mod.fold_round(writer, store, rows, 500, "r1")
+        next(gen)
+        writer.lock.write_text("999999\n")
+        del writer, gen
+        face = pairs_mod.extract_folded(store, rows, 500, "r1")
+        assert face["anchors_resumed"] >= 1
+        folded = [e["node"] for e in read_chain(store / "frontier.jsonl")
+                  if e["node"].get("kind") == "pair"]
+        ids = [p["pair_id"] for p in folded]
+        assert len(ids) == len(set(ids))
+        whole = pairs_mod.extract(store, rows, 500)
+        assert {p["pair_id"] for p in whole["pairs"]} == set(ids)
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
