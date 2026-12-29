@@ -104,8 +104,8 @@ behavior is stated, not assumed. The writer lock is an flock held
 on an open file descriptor for the writer's life: the OS releases
 it on any death, SIGKILL included, and a successor acquires it
 with no human hands (a live holder still refuses). Every append
-fsyncs before close. A torn line in a chain file — the tail of an
-interrupted append — reads as the chain's verified prefix with the
+fsyncs before close. A torn line in a chain file, the tail of an
+interrupted append, reads as the chain's verified prefix with the
 tear's position: reads return the prefix, verify reports the tear
 as a conviction with its prefix count, and the writer's next open
 truncates the file to the prefix and records the repair on the
