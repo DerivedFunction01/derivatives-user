@@ -31,7 +31,8 @@ def run_round(store, config):
     writer = Writer(store)
     counts = expand_mod.expand(writer, nodes, budget, existing)
     cands = [e["node"] for e in _entries(store, "candidates.jsonl")][-counts["expanded"]:] if counts["expanded"] else []
-    artifacts = screen_mod.screen(cands, screen_mod.load_fixtures())
+    artifacts = screen_mod.screen(cands, screen_mod.load_fixtures(),
+                                  seed_nodes=nodes)
     invalid = sum(1 for a in artifacts if a["compile"] == "INVALID")
     debt_after = _debt(store)
     stop = "bound reached" if counts["expanded"] >= budget else "frontier drained"

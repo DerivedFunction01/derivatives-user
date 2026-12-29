@@ -16,17 +16,36 @@ NEAR_WIDTHS = {6, 8, 10, 15, 20, 35}
 BETWEEN_CEILING = 8
 
 
-def compile_check(node):
+def attested_widths(seed_nodes):
+    """Widths the seed's standing forms attest, read from the store.
+
+    The ceiling and the priced set bind generated widths; standing
+    attested widths are data, admitted beside them.
+    """
+    between, near = set(), set()
+    for node in seed_nodes:
+        for leg in node.get("legs") or []:
+            if leg["kind"] == "between" and leg.get("between_width"):
+                between.add(leg["between_width"])
+            if leg["kind"] == "near_chain":
+                near.update(leg.get("near_widths") or [])
+    return {"between": between, "near": near}
+
+
+def compile_check(node, attested=None):
     """Closed-vocabulary compile; returns a list of defect strings."""
+    attested = attested or {"between": set(), "near": set()}
     defects = []
     for leg in node.get("legs") or []:
         if leg["kind"] not in LEG_KINDS:
             defects.append(f"leg kind {leg['kind']}")
-        if leg["kind"] == "between" and not (
-                1 <= (leg.get("between_width") or 0) <= BETWEEN_CEILING):
-            defects.append("between_width outside its ceiling")
+        if leg["kind"] == "between":
+            w = leg.get("between_width") or 0
+            if not (1 <= w <= BETWEEN_CEILING or w in attested["between"]):
+                defects.append("between_width outside its ceiling")
         if leg["kind"] == "near_chain" and not (
-                set(leg.get("near_widths") or []) <= NEAR_WIDTHS):
+                set(leg.get("near_widths") or [])
+                <= NEAR_WIDTHS | attested["near"]):
             defects.append("near width outside the priced set")
     for neg in node.get("negations") or []:
         if neg.get("scope") not in SCOPES:
@@ -55,12 +74,13 @@ def fire(node, sentence):
     return None
 
 
-def screen(nodes, fixtures):
+def screen(nodes, fixtures, seed_nodes=()):
     """Screen candidate nodes; returns artifacts keyed by fingerprint."""
     fingerprint = sha(json.dumps(fixtures, sort_keys=True))
+    attested = attested_widths(seed_nodes)
     artifacts = []
     for node in nodes:
-        defects = compile_check(node)
+        defects = compile_check(node, attested)
         hits = [h for h in (fire(node, s) for s in fixtures) if h]
         artifacts.append({
             "node": node.get("form_id") or node.get("parent"),

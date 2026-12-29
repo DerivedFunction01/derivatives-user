@@ -24,6 +24,8 @@ def price(store, hits_path, node_ids):
         return {"state": "refused-held", "basis": hold.get("basis")}
     rows = [json.loads(l) for l in
             pathlib.Path(hits_path).read_text().splitlines() if l.strip()]
+    if not node_ids:
+        node_ids = sorted({r["form_id"] for r in rows if r.get("form_id")})
     fingerprint = sha(pathlib.Path(hits_path).read_text())
     degenerate = sum(1 for r in rows if not r.get("body"))
     faces = {}
