@@ -145,6 +145,17 @@ def test_proxy_decides_from_ordering_data():
         assert decision["property"] and decision["proxy"]
 
 
+def test_round_disposition_and_execution_form():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        record = iterate_mod.run_round(store, config)
+        assert record["execution"] == "in-process serial"
+        assert record["mode"] == "parallel"
+        assert record["invalid"] == 0
+        assert record["disposition"] == "completed"
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)

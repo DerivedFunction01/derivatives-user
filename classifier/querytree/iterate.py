@@ -46,6 +46,7 @@ def run_round(store, config):
         record = {
             "round": len(_entries(store, "rounds.jsonl")) + 1,
             "mode": config.get("mode", "parallel"),
+            "execution": "in-process serial",
             "producer": producer,
             "verifier": verifier,
             "basis_set": ["seed"],
@@ -59,6 +60,7 @@ def run_round(store, config):
             "stop": stop,
             "disposition": "defect-stopped"
                            if invalid and counts["expanded"] == 0
+                           else "completed-with-invalid" if invalid
                            else "completed",
             "telemetry": {
                 "store_files": verify_store(store),
