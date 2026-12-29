@@ -14,13 +14,13 @@ from classifier.tools.width_tune import tune
 
 def test_fp_cluster_groups_shared_boilerplate_sentences():
     instances = [
-        {"form": "fx-fictional-1", "doc": "100001_2010",
+        {"form": "fx-fictional-1", "doc": "fictional_2010",
          "sentence": "From time to time the Company will enter "
                      "into forward exchange contracts."},
-        {"form": "fx-fictional-2", "doc": "100002_2011",
+        {"form": "fx-fictional-2", "doc": "fictional_2011",
          "sentence": "The Company may enter into derivative "
                      "contracts under this policy."},
-        {"form": "ir-fictional-3", "doc": "100003_2012",
+        {"form": "ir-fictional-3", "doc": "fictional_2012",
          "sentence": "Open market purchases settled in the quarter."},
     ]
     artifact = cluster(instances)
@@ -41,18 +41,18 @@ def test_fp_cluster_reads_the_firings_actual_carriers():
     span_start = doc_text.index("The Company may")
     instances = [
         # the evidence-dict shape: sentence_text, form_id, document
-        {"form_id": "fx-fictional-1", "document": "100001_2010",
+        {"form_id": "fx-fictional-1", "document": "fictional_2010",
          "sentence_text": "From time to time the Company will enter "
                           "into forward exchange contracts."},
         # a Match object, as capture_firings returns it
         Match(form_id="fx-fictional-2", cls="fx",
               state_claim="ACTIVE_YE", tags=(),
-              document="100002_2011", section_key="s",
+              document="fictional_2011", section_key="s",
               sentence_start=0, sentence_end=41,
               sentence_text="Open market purchases settled in "
                             "the quarter."),
         # a span-carried instance: offsets over the source document
-        {"form_id": "ir-fictional-3", "document": "100003_2012",
+        {"form_id": "ir-fictional-3", "document": "fictional_2012",
          "sentence_start": span_start, "sentence_end": len(doc_text),
          "text": doc_text},
     ]
