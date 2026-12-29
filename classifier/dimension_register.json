@@ -60,7 +60,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 83,
+     "leaf_bound": 0
+    }
    }
   },
   {
@@ -82,7 +86,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 123,
+     "leaf_bound": 108
+    }
    }
   },
   {
@@ -104,7 +112,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 40,
+     "leaf_bound": 40
+    }
    }
   },
   {
@@ -126,7 +138,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 57,
+     "leaf_bound": 42
+    }
    }
   },
   {
@@ -148,7 +164,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 41,
+     "leaf_bound": 0
+    }
    }
   },
   {
@@ -170,7 +190,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 12,
+     "leaf_bound": 11
+    }
    }
   },
   {
@@ -192,7 +216,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 24,
+     "leaf_bound": 24
+    }
    }
   },
   {
@@ -214,7 +242,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 3,
+     "leaf_bound": null
+    }
    }
   },
   {
@@ -236,7 +268,11 @@
       "axis": "seed kind (from the seed register rows)",
       "disposition": "refused as an axis: seeds feed the classes; a seed kind is a source property, not a formset variation axis"
      }
-    ]
+    ],
+    "restated_counts": {
+     "instances": 38,
+     "leaf_bound": null
+    }
    }
   }
  ],

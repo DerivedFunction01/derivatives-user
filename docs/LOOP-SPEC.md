@@ -32,6 +32,16 @@ One iteration is four movements, in order:
    frame. The loop turns until the item clears the bar, is
    adopted, or is written off under the write-off clause.
 
+The loop dispatches in parallel by construction. A serial
+run is an exception, never a fallback: it stands only as a
+named exception on the run's own record, stating the run,
+the reason, and the span it covers. A schedules or dispatch
+surface that declares a serial mode without the exception
+record (a run that is fast, a helper that is absent) is a
+defect of the surface, convicted by the reference-resolution
+leg; silence about the mode is the parallel default and
+needs no record.
+
 ## The disposition order
 
 Its place in the loop's order stands in the diagram at
@@ -120,6 +130,20 @@ over the named fields.
   instances and no recorded dimension challenge. The class
   stands stale for expansion until the challenge is recorded
   on its row, under Dimension challenge below. One conviction
+  per class, at class grain. The same class convicts at drift
+  grain: a challenged class whose recomputed counts stand
+  above the counts its last challenge restated, where the
+  landing that moved them carried no challenge restatement
+  on the row.
+- **Removal without a challenge**
+  (`removal-without-challenge`). The symmetric form: a class
+  whose recomputed counts (instances, or the records carrying
+  a leaf) stand below the counts its last challenge restated,
+  where the landing that moved them carried no challenge
+  restatement on the row. A leaf removal, a record removal,
+  and a status flip off a binding face the same
+  challenge-and-restatement act as an addition; the gate
+  friction is symmetric or it is not a gate. One conviction
   per class, at class grain.
 
 A companion findings leg, `face-prose`
@@ -215,6 +239,22 @@ standing records) and a founding challenge recorded on every
 class row. A class row whose founding challenge does not
 stand carries the claim open for that class, and the
 convictions leg reads it in that form.
+
+The challenge discipline is symmetric. A removal from a
+class (a leaf removed from a record, a record removed, a
+status flipped off a binding) fires the same
+dimension-challenge pass on its class in the same dispatch
+as an addition, and the class row's challenge record
+restates the class's counts (its instances and the records
+carrying a leaf) in the act. A landing that moves a class's
+counts without restating them in its challenge record is
+convicted by the convictions leg in the direction of the
+move, as an addition or as a removal. The fork's unbindings
+across the fanout lines stand as the standing specimen of
+the asymmetric form this rule closes: leaves removed with
+no challenge event on any class, each recorded on this side
+as a held candidate for the post-lift pricing pass, which
+prices them under this discipline when it takes them up.
 
 ## The measure
 

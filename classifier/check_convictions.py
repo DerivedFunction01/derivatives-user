@@ -1,5 +1,5 @@
 """Loop-conviction check: scans the standing registers and names
-every item the loop has not worked, under the five conviction
+every item the loop has not worked, under the six conviction
 classes whose detection rules stand in docs/LOOP-SPEC.md. A
 findings leg: it fails only when a register cannot be read."""
 
@@ -378,6 +378,132 @@ def dimension_register_convictions(
     return findings
 
 
+# The register's formset classes, in register order, keyed by the
+# membership rule the register states (cell_membership): a record
+# takes its class from the provenance its source field states.
+_FORMSET_CLASS_KEYS = (
+    "battery",
+    "generator2 families",
+    "generator2 6m",
+    "prose-type-only",
+    "defs/ residue",
+    "non-use seeds",
+    "production face",
+)
+
+
+def _membership_key(record: dict) -> str | None:
+    source = str(record.get("source", ""))
+    if source.startswith("battery/"):
+        return "battery"
+    if source.startswith("defs/"):
+        return "defs/ residue"
+    if source.startswith("production face"):
+        return "production face"
+    if source.startswith("the register's read") or record.get(
+        "id"
+    ) == "seed-nonuse-carriage-bare-term":
+        return "non-use seeds"
+    if source.startswith("generator2 6m") or source.startswith(
+        "generator2 expansion 6m"
+    ):
+        return "generator2 6m"
+    if source.startswith(
+        ("generator2 family", "generator2 6j", "generator2 6k",
+         "generator2 expansion 6j")
+    ):
+        return "generator2 families"
+    if source.startswith("generator2 prose-type") or source.startswith(
+        "prose-type "
+    ):
+        return "prose-type-only"
+    return None
+
+
+def _flat_records(records: list) -> list[dict]:
+    flat = []
+    for value in records:
+        if isinstance(value, list):
+            flat.extend(r for r in value if isinstance(r, dict))
+        elif isinstance(value, dict):
+            flat.append(value)
+    return [r for r in flat if "id" in r]
+
+
+def register_drift_convictions(
+    register: dict, records: list,
+) -> list[tuple[str, str, str]]:
+    """The symmetric drift classes over the dimension register:
+    counts off the last challenge's restated counts convict in
+    the move's direction; the fork class is not recomputed."""
+    findings = []
+    flat = _flat_records(records)
+    counts: dict[str, list[int]] = {}
+    for record in flat:
+        key = _membership_key(record)
+        if key is None:
+            continue
+        entry = counts.setdefault(key, [0, 0])
+        entry[0] += 1
+        pattern = record.get("pattern")
+        if isinstance(pattern, dict) and "leaf" in pattern:
+            entry[1] += 1
+    for row in register.get("classes") or []:
+        challenge = row.get("last_challenge")
+        if not isinstance(challenge, dict):
+            continue
+        restated = challenge.get("restated_counts")
+        if not isinstance(restated, dict):
+            continue
+        name = str(row.get("class"))
+        item = f"dimension-class:{name[:60]}"
+        if name.startswith("boilerplate sentence-class"):
+            from classifier.boilerplate import BOILERPLATE_CLASSES
+
+            current = [len(BOILERPLATE_CLASSES), None]
+        elif name.startswith("fork materialization"):
+            continue
+        else:
+            key = next(
+                (k for k in _FORMSET_CLASS_KEYS if name.startswith(k)),
+                None,
+            )
+            if key is None:
+                continue
+            current = counts.get(key, [0, 0])
+        rose = current[0] > restated.get("instances", current[0]) or (
+            current[1] is not None
+            and restated.get("leaf_bound") is not None
+            and current[1] > restated["leaf_bound"]
+        )
+        fell = current[0] < restated.get("instances", current[0]) or (
+            current[1] is not None
+            and restated.get("leaf_bound") is not None
+            and current[1] < restated["leaf_bound"]
+        )
+        if rose:
+            findings.append(
+                (
+                    "addition-without-challenge",
+                    item,
+                    "class counts rose since the last restated "
+                    "challenge record; the landing carried no "
+                    "challenge restatement",
+                )
+            )
+        if fell:
+            findings.append(
+                (
+                    "removal-without-challenge",
+                    item,
+                    "class counts fell since the last restated "
+                    "challenge record; a removal faces the same "
+                    "challenge restatement as an addition",
+                )
+            )
+    return findings
+
+
 def collect_convictions(
     forms_dir: Path,
     census_path: Path,
@@ -409,9 +535,9 @@ def collect_convictions(
             enumeration_path.read_text(encoding="utf-8")
         )
     if register_path is not None and register_path.is_file():
-        findings += dimension_register_convictions(
-            json.loads(register_path.read_text(encoding="utf-8"))
-        )
+        register = json.loads(register_path.read_text(encoding="utf-8"))
+        findings += dimension_register_convictions(register)
+        findings += register_drift_convictions(register, records)
     return findings, enumeration_present
 
 
