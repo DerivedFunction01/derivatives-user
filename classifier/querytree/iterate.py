@@ -19,8 +19,22 @@ def _debt(store):
                if e["node"].get("state") == "FRONTIER")
 
 
-def run_round(store, config):
-    """One round: verify, dispatch, expand, screen, record."""
+class SimulatedKill(Exception):
+    """Raised by the kill controls to interrupt a round mid-screen."""
+
+
+def unscreened(store):
+    """Candidates lacking a screen artifact, as (hash, node) pairs."""
+    screened = {e["node"].get("candidate")
+                for e in _entries(store, "screens.jsonl")}
+    return [(e["hash"], e["node"])
+            for e in _entries(store, "candidates.jsonl")
+            if e["hash"] not in screened]
+
+
+def run_round(store, config, screen_limit=None):
+    """One round: open the record, expand, screen the unscreened.
+    Screen artifacts fold per candidate; the record opens first."""
     producer = config.get("producer", "engine")
     verifier = config.get("verifier", "not-yet-named")
     if producer == verifier:
@@ -33,19 +47,37 @@ def run_round(store, config):
     existing |= {node_hash(n) for n in nodes}
     budget = config.get("round_node_budget", 50)
     vocab = screen_mod.load_vocabularies(store)
+    opens = sum(1 for e in _entries(store, "rounds.jsonl")
+                if e["node"].get("state") == "in-progress")
+    round_no = opens + 1
     with Writer(store) as writer:
+        writer.append("rounds.jsonl", {
+            "round": round_no, "state": "in-progress",
+            "mode": config.get("mode", "parallel"),
+            "execution": "in-process serial",
+            "producer": producer, "verifier": verifier})
+        pre_existing = set(existing)
         counts = expand_mod.expand(writer, nodes, budget, existing, vocab)
-        fresh = [e["node"] for e in
-                 _entries(store, "candidates.jsonl")][-counts["expanded"]:] \
-            if counts["expanded"] else []
-        artifacts = screen_mod.screen(fresh, screen_mod.load_fixtures(store),
-                                      vocab)
-        invalid = sum(1 for a in artifacts if a["compile"] == "INVALID")
+        fresh = {e["hash"] for e in
+                 _entries(store, "candidates.jsonl")} - pre_existing
+        fixtures = screen_mod.load_fixtures(store)
+        screened = invalid = resumed = 0
+        for cand_hash, node in unscreened(store):
+            artifact = screen_mod.screen([node], fixtures, vocab)[0]
+            writer.append("screens.jsonl", {
+                "candidate": cand_hash, "round": round_no,
+                "compile": artifact["compile"],
+                "leg_outcomes": artifact["leg_outcomes"]})
+            screened += 1
+            invalid += artifact["compile"] == "INVALID"
+            resumed += cand_hash not in fresh
+            if screen_limit is not None and screened >= screen_limit:
+                raise SimulatedKill(f"screen limit {screen_limit}")
         debt_after = _debt(store)
         stop = "bound reached" if counts["expanded"] >= budget \
             else "frontier drained"
         record = {
-            "round": len(_entries(store, "rounds.jsonl")) + 1,
+            "round": round_no,
             "mode": config.get("mode", "parallel"),
             "execution": "in-process serial",
             "producer": producer,
@@ -53,12 +85,17 @@ def run_round(store, config):
             "basis_set": ["seed"],
             "expanded": counts["expanded"],
             "duplicates": counts["duplicates"],
-            "screened": len(artifacts),
+            "screened": screened,
+            "resumed_screened": resumed,
             "invalid": invalid,
             "debt_before": debt_before,
             "debt_after": debt_after,
             "plateau": debt_after >= debt_before and counts["expanded"] == 0,
             "stop": stop,
+            "state": "defect-stopped"
+                     if invalid and counts["expanded"] == 0
+                     else "completed-with-invalid" if invalid
+                     else "completed",
             "disposition": "defect-stopped"
                            if invalid and counts["expanded"] == 0
                            else "completed-with-invalid" if invalid

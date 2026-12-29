@@ -113,7 +113,6 @@ def test_writer_lock_released_on_exception():
                 raise RuntimeError("boom")
         except RuntimeError:
             pass
-        assert not (store / ".writer.lock").exists()
         with Writer(store):
             pass
 
@@ -297,45 +296,92 @@ def test_fixturetest_recovers_planted_pairs():
         assert face["false_discovery"] > 0
 
 
-def test_torn_tail_truncated_and_mid_tear_convicts():
-    from classifier.querytree.store import Writer, read_chain
+def test_torn_tail_convicted_repaired_and_resumed():
+    from classifier.querytree.store import (Writer, read_chain,
+                                            read_chain_status,
+                                            verify_store)
 
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
         path = store / "frontier.jsonl"
+        before = len(read_chain(path))
         with open(path, "a") as fh:
             fh.write('{"hash": "abc", "prev": ')
+        entries, tear = read_chain_status(path)
+        assert len(entries) == before and tear == before
+        tears = verify_store(store)["tears"]
+        assert tears["frontier.jsonl"] == {"tear_at": before,
+                                           "prefix": before}
         with Writer(store) as writer:
-            assert writer.torn_dropped == 1
-        assert read_chain(path)
+            assert len(writer.repairs) == 1
+        assert "tears" not in verify_store(store)
+        repairs = [e["node"] for e in read_chain(store / "dispatch.jsonl")
+                   if e["node"].get("kind") == "repair"]
+        assert repairs and repairs[0]["file"] == "frontier.jsonl"
         lines = path.read_text().splitlines()
         lines.insert(1, '{"hash": "x", "prev": ')
         path.write_text("\n".join(lines) + "\n")
-        try:
-            read_chain(path)
-            raise AssertionError("mid-file tear must convict")
-        except ValueError:
-            pass
+        entries, tear = read_chain_status(path)
+        assert tear == 1 and len(entries) == 1
 
 
-def test_writer_lock_dead_holder_taken_over_live_refused():
-    import os
+def test_flock_lock_released_on_sigkill():
+    import subprocess
+    import sys
+    import time
 
     from classifier.querytree.store import Writer
 
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
-        lock = store / ".writer.lock"
-        lock.write_text("999999\n")
         with Writer(store):
-            pass
-        lock.write_text(f"{os.getpid()}\n")
+            try:
+                Writer(store)
+                raise AssertionError("a held flock must refuse")
+            except SystemExit:
+                pass
+        holder = subprocess.Popen(
+            [sys.executable, "-c",
+             "import sys, time; sys.path.insert(0, '.');"
+             "from classifier.querytree.store import Writer;"
+             f"w = Writer({str(store)!r}); time.sleep(60)"],
+            cwd=str(pathlib.Path(__file__).resolve().parents[2]))
         try:
-            Writer(store)
-            raise AssertionError("a live holder must refuse")
-        except SystemExit:
+            time.sleep(1.5)
+            holder.kill()
+            holder.wait()
+            with Writer(store):
+                pass
+        finally:
+            if holder.poll() is None:
+                holder.kill()
+
+
+def test_round_opens_in_progress_and_screen_resumes_orphans():
+    from classifier.querytree import iterate as iterate_mod
+    from classifier.querytree.store import read_chain
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = {"producer": "p", "verifier": "v",
+                  "round_node_budget": 50, "mode": "parallel"}
+        try:
+            iterate_mod.run_round(store, config, screen_limit=1)
+            raise AssertionError("the kill seam must interrupt")
+        except iterate_mod.SimulatedKill:
             pass
-        lock.unlink()
+        rounds = [e["node"] for e in read_chain(store / "rounds.jsonl")]
+        assert [r["state"] for r in rounds] == ["in-progress"]
+        assert len(read_chain(store / "screens.jsonl")) == 1
+        orphans = len(iterate_mod.unscreened(store))
+        assert orphans > 0
+        face = iterate_mod.run_round(store, config)
+        assert face["resumed_screened"] == orphans
+        assert iterate_mod.unscreened(store) == []
+        rounds = [e["node"] for e in read_chain(store / "rounds.jsonl")]
+        assert rounds[0]["state"] == "in-progress"
+        assert rounds[-1]["state"] in (
+            "completed", "completed-with-invalid", "defect-stopped")
 
 
 def test_folded_round_resumes_without_double_counting():
@@ -353,7 +399,6 @@ def test_folded_round_resumes_without_double_counting():
         writer = Writer(store)
         gen = pairs_mod.fold_round(writer, store, rows, 500, "r1")
         next(gen)
-        writer.lock.write_text("999999\n")
         del writer, gen
         face = pairs_mod.extract_folded(store, rows, 500, "r1")
         assert face["anchors_resumed"] >= 1

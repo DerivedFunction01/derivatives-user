@@ -6,6 +6,7 @@ bundled seed; nothing outside the engine's tree is required.
 """
 import argparse
 import json
+import os
 import pathlib
 import shutil
 
@@ -63,6 +64,10 @@ def init(store, verifier, producer, fixtures_slice=""):
         "declared_bounds": manifest["declared_bounds"],
     }
     (store / "config.json").write_text(json.dumps(config, indent=1) + "\n")
+    for path in store.iterdir():
+        if path.is_file():
+            with open(path, "r+b") as fh:
+                os.fsync(fh.fileno())
     return {"initialized": str(store), "counts": verify_store(store),
             "fixtures": len(sentences), "fixture_source": fixture_source}
 
@@ -83,6 +88,7 @@ def verify(store):
     pkg = pathlib.Path(__file__).parent
     out["inputs"] = inputs_check.check_inputs(pkg)
     out["word_list_scan"] = inputs_check.scan_word_lists(pkg)
+    out["unscreened"] = len(iterate_mod.unscreened(store))
     return out
 
 
