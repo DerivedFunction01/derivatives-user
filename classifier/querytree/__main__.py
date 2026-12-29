@@ -10,6 +10,7 @@ import pathlib
 import shutil
 
 from . import derive as derive_mod
+from . import fixturetest as fixturetest_mod
 from . import inputs_check
 from . import iterate as iterate_mod
 from . import measure as measure_mod
@@ -90,7 +91,7 @@ def main():
     ap.add_argument("command", choices=["init", "expand", "screen",
                                         "price", "mine", "iterate",
                                         "verify", "proxy", "measure",
-                                        "pairs"])
+                                        "pairs", "fixturetest"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -99,10 +100,17 @@ def main():
     ap.add_argument("--fixtures", default="")
     ap.add_argument("--fillers", default="")
     ap.add_argument("--budget", type=int, default=0)
+    ap.add_argument("--truth", default="")
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
         out = init(store, args.verifier, args.producer, args.fixtures)
+    elif args.command == "fixturetest":
+        rows = [json.loads(l) for l in
+                pathlib.Path(args.input).read_text().splitlines()
+                if l.strip()]
+        truth = json.loads(pathlib.Path(args.truth).read_text())
+        out = fixturetest_mod.run(store, rows, truth["planted"])
     elif args.command == "measure":
         rows = [json.loads(l) for l in
                 pathlib.Path(args.input).read_text().splitlines()

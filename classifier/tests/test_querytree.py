@@ -275,6 +275,28 @@ def test_measure_and_pair_extraction_faces():
         assert stopped["anchors_served"] < stopped["anchors_total"]
 
 
+def test_fixturetest_recovers_planted_pairs():
+    from classifier.querytree import fixturetest as fixturetest_mod
+    from classifier.querytree import pairs as pairs_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        rows = [{"doc": 0, "family": "synthetic",
+                 "text": "The company entered into interest rate swaps "
+                         "and foreign currency forwards to manage "
+                         "exposure."}]
+        emitted = pairs_mod.extract(store, rows, 500)["pairs"]
+        assert emitted
+        first = emitted[0]
+        planted = [{"doc": 0, "family": "synthetic",
+                    "anchor": first["anchor"], "form": first["form"],
+                    "width": first["width"]}]
+        face = fixturetest_mod.run(store, rows, planted)
+        assert face["recovered"] == 1 and face["recovery"] == 1.0
+        assert face["per_family"][0]["planted"] == 1
+        assert face["false_discovery"] > 0
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
