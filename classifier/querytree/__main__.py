@@ -25,7 +25,8 @@ from .store import Writer, atomic_write, read_chain, verify_store
 SEED = pathlib.Path(__file__).with_name("seed")
 SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
               "open_slots.json", "strictness_ordering.json",
-              "width_vocabularies.json", "manifest.json")
+              "width_vocabularies.json", "manifest.json",
+              "era_bands.json")
 
 
 def init(store, verifier, producer, fixtures_slice=""):
@@ -57,6 +58,7 @@ def init(store, verifier, producer, fixtures_slice=""):
     }, indent=1, sort_keys=True) + "\n")
     config = {
         "round_node_budget": 50,
+        "ceiling_budget": 10000,
         "mode": "in-process serial",
         "producer": producer or "engine",
         "verifier": verifier or "not-yet-named",
@@ -97,7 +99,8 @@ def main():
     ap.add_argument("command", choices=["init", "expand", "screen",
                                         "price", "mine", "iterate",
                                         "verify", "proxy", "measure",
-                                        "pairs", "fixturetest", "hold"])
+                                        "pairs", "fixturetest", "hold",
+                                        "tick"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -149,6 +152,9 @@ def main():
                                        args.round or None)
     elif args.command == "verify":
         out = verify(store)
+    elif args.command == "tick":
+        from . import driver as driver_mod
+        out = driver_mod.tick(store, args.input or None)
     elif args.command in ("iterate", "expand"):
         config = json.loads((store / "config.json").read_text())
         out = iterate_mod.run_round(store, config)

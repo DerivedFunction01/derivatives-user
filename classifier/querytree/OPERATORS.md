@@ -178,6 +178,25 @@ derived at init from the seed's attested surface forms, under the
 rule the manifest's provenance states, and stand in the store's
 `name_sets.json` as derived data.
 
+## The tick
+
+`tick` is the loop's continuation policy inside the engine: it
+recomputes what is owed from the store's state (the per-cell
+faces on cells.jsonl and the frontier), serves cells in
+allocation order (unpriced first, longest-unserved next, then
+deficit round-robin weighted by remaining priced space), runs
+one round over the served cells' nodes, and folds the new cell
+faces when a hits slice is supplied and the hold is open. Its
+record on dispatch.jsonl carries the served cells, each cell's
+ticks-since-served, and the owed set as a cache of the
+recomputation, never as state. The cadence is the operator's
+cron; the engine carries the policy, not a daemon, and a killed
+tick continues from the store's checkpoint at the next launch.
+A cell reads AT_CEILING only through the ceiling computation
+(ceiling.py: the greedy priced path over the cell's neighbours,
+bounded by the store config's ceiling budget), never by
+inference from the aggregate face.
+
 ## Reading a round's outcome
 
 Every command prints its face as JSON and exits 0, including a

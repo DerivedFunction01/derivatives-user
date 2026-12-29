@@ -96,6 +96,9 @@ def check_inputs(pkg):
                      - set(manifest.get("package_data", [])))]
     if "hold.json" in seed_on_disk or "hold.json" in seed_files:
         problems.append("hold.json in seed: operator-local, never seed")
+    computed = {e["name"] for e in manifest.get("computed_state", [])}
+    if "tick work list" not in computed:
+        problems.append("computed state undeclared: tick work list")
     return {"files": sorted(files), "imports": sorted(imports),
             "intake_flags": sorted(declared), "problems": problems}
 

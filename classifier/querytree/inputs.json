@@ -1,4 +1,10 @@
 {
+ "computed_state": [
+  {
+   "basis": "recomputed at tick open from cells.jsonl and the frontier; the tick record carries it as a cache, never as state",
+   "name": "tick work list"
+  }
+ ],
  "declared_string_exceptions": [
   {
    "class": "output vocabulary: the mine stage's grounding statement",
@@ -82,25 +88,27 @@
   "census_basis.json"
  ],
  "seed_bundled": [
-  "nodes.jsonl",
   "constructions.jsonl",
+  "era_bands.json",
   "frontier.jsonl",
-  "width_vocabularies.json",
-  "strictness_ordering.json",
+  "manifest.json",
+  "nodes.jsonl",
   "open_slots.json",
-  "manifest.json"
+  "strictness_ordering.json",
+  "width_vocabularies.json"
  ],
  "shared_machinery": [
   "classifier.boilerplate:BOILERPLATE_CLASSES"
  ],
  "store_state": [
-  "candidates.jsonl",
-  "rounds.jsonl",
-  "dispatch.jsonl",
-  "config.json",
   ".writer.lock",
-  "screens.jsonl",
+  "candidates.jsonl",
+  "cells.jsonl",
+  "config.json",
+  "dispatch.jsonl",
+  "hit-cache-candidates.jsonl",
   "hold.json",
-  "hit-cache-candidates.jsonl"
+  "rounds.jsonl",
+  "screens.jsonl"
  ]
 }

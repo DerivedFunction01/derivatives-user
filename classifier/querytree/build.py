@@ -9,7 +9,24 @@ ERA_MAP = {
     "pre133": "pre2001", "fas133": "fas133", "fas161": "fas161",
     "offsetting": "offsetting_asu", "asu2017": "offsetting_asu",
 }
-GEN4 = ["pre2001", "fas133", "fas161", "offsetting_asu"]
+
+
+def load_era_bands():
+    """The era bands from their single home, the seed's table."""
+    seed = pathlib.Path(__file__).parent / "seed"
+    return json.loads((seed / "era_bands.json").read_text())["bands"]
+
+
+def era_of_year(year, bands=None):
+    """The era a filing year stands in, or None outside the bands."""
+    for band in (bands or load_era_bands()):
+        if band.get("min_year", -10**9) <= year \
+                <= band.get("max_year", 10**9):
+            return band["era"]
+    return None
+
+
+GEN4 = [b["era"] for b in load_era_bands()]
 CLAIMS = ["ACTIVE_YE", "EXITED_YE", "EXPLICIT_NONE", "UNSPLIT_MENTION"]
 NEAR_WIDTHS = [6, 8, 10, 15, 20, 35]
 BETWEEN_CEILING = 8

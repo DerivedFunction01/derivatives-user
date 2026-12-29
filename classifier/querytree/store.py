@@ -11,7 +11,7 @@ import pathlib
 
 CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
            "candidates.jsonl", "rounds.jsonl", "dispatch.jsonl",
-           "screens.jsonl")
+           "screens.jsonl", "cells.jsonl")
 
 
 def canon(obj):
