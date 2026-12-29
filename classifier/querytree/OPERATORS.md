@@ -154,14 +154,51 @@ and only in-sentence specimens ground a construction.
 
 ## The seed and its provenance
 
-The seed tree was built by the loop's NORMALIZE + BUILD step from the
-standing formset and the generator2 census: the seed manifest inside
-the store carries the build's counts and the frontier computation,
-and the strictness ordering stands in the store as data, which is
-what enables proxy decisions. The currency slot stands open in the
-store, with its exception set standing open; the censused lists
-that stand as its candidate sources are provenance in the manifest,
-never the slot's boundary, and fillers intake at mine time. Class
-name sets are derived at init from the seed's attested surface
-forms, under the rule the manifest's provenance states, and stand
-in the store's `name_sets.json` as derived data.
+The bundled seed is the engine's own initial seeding: plain `init`
+copies it, identically on an empty tree and on a tree as of now,
+and its provenance is the engine, not any tree. The seed manifest
+records the build basis as history (the tree-derived files,
+nodes.jsonl and width_vocabularies.json, were derived from the
+standing formset at that basis; the remaining seed files are
+package data, the constructions and frontier derived from the
+census basis the seed ships as census_basis.json). The derivation
+stands in the package as classifier/querytree/build.py, and
+`init --from-tree <path>` is the named explicit override that
+re-derives the tree-derived files from that tree's forms; it is
+never the default. The strictness ordering stands in the store as
+authored data, which is what enables proxy decisions. The
+currency slot stands open in the store, with its exception set
+standing open; the censused lists that stand as its candidate
+sources are provenance in the manifest, never the slot's
+boundary, and fillers intake at mine time. Class name sets are
+derived at init from the seed's attested surface forms, under the
+rule the manifest's provenance states, and stand in the store's
+`name_sets.json` as derived data.
+
+## The operator hold
+
+PRICE and MINE read the store's hold state at fire time. The hold
+is operator-local state, never seed data: a store with no
+hold.json stands open. `hold --set "<basis>"` writes the store's
+hold.json atomically with the operator's basis; `hold --clear`
+removes it (and is the clearing path for stores initialized
+before the hold left the seed). A malformed hold file reads as a
+stated state (held, basis named), never an error.
+
+## The mine stage's source
+
+`mine --hit-cache <extracts cache file>` is the named source:
+records in the extracts-store form convert to candidates in the
+candidate contract, one per extract window with boundary form
+"window", and the round's face states the source, the record
+count, and the candidate count. `mine --input <candidates.jsonl>`
+stands as the named override. Window candidates intake and
+count; only in-sentence specimens ground a construction.
+
+## The engine's tests
+
+The engine's test entry is the gate: `python3 -m
+classifier.check` runs the querytree-engine leg over the engine's
+controls. The standalone path is direct invocation,
+`python3 -m classifier.check_querytree`, whose exit code carries
+the verdict.

@@ -1,7 +1,7 @@
-"""PRICE (held): the interlock reads the hold state at fire time.
+"""PRICE: the interlock reads the operator's hold at fire time.
 
-Under the delivery hold the stage refuses and the refusal is a round
-state; past the hold it prices per label over a named basis.
+Under an operator-set hold the stage refuses and the refusal is a
+round state; past it, it prices per label over a named basis.
 """
 import json
 import pathlib
@@ -12,11 +12,16 @@ LABELS = ("ACTIVE_YE", "EXITED_YE", "EXPLICIT_NONE", "NON_MENTION")
 
 
 def hold_state(store):
-    """The engine's delivery hold state, read at fire time."""
+    """The operator's hold state for a store, read at fire time.
+    Absent means open; a malformed file is a stated state."""
     path = pathlib.Path(store) / "hold.json"
     if not path.exists():
-        return {"price_mine_hold": True, "basis": "no hold file: held"}
-    return json.loads(path.read_text())
+        return {"price_mine_hold": False, "basis": "no operator hold set"}
+    try:
+        return json.loads(path.read_text())
+    except Exception:
+        return {"price_mine_hold": True, "state": "unreadable-hold",
+                "basis": "operator hold file unreadable"}
 
 
 def store_population(store):

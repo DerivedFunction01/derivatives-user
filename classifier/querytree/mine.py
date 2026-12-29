@@ -1,4 +1,4 @@
-"""MINE (held): specimen intake under the same fire-time interlock.
+"""MINE: specimen intake under the same fire-time interlock.
 
 Candidates lacking a filing key, a span, or a boundary form are
 rejected at intake and the rejection count stands on the round face.
@@ -42,6 +42,26 @@ def intake_fillers(store, slice_path):
     return {"fillers_accepted": accepted, "fillers_rejected": rejected,
             "filler_budget": budget, "budget_stopped": stopped,
             "fillers_total": total}
+
+
+def extracts_to_candidates(records):
+    """Convert hit-cache store records to mine candidates.
+    One candidate per extract window, boundary form "window"."""
+    out = []
+    for rec in records:
+        period = rec.get("cover_period") or rec.get("file_date") or ""
+        key = f"{int(rec['cik'])}_{period[:4]}"
+        for stem, windows in (rec.get("extracts") or {}).items():
+            for window in windows:
+                out.append({
+                    "body": window,
+                    "filing_key": key,
+                    "span": [0, len(window)],
+                    "boundary_form": "window",
+                    "source_family": rec.get("family"),
+                    "source_stem": stem,
+                })
+    return out
 
 
 def mine(store, candidates_path):

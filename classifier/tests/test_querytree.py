@@ -80,6 +80,9 @@ def test_fire_legs_report_every_kind():
 def test_price_labels_and_population_face():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
+        assert not (store / "hold.json").exists()
+        (store / "hold.json").write_text(json.dumps(
+            {"price_mine_hold": True, "basis": "operator test hold"}))
         assert price_mod.price(store, "unused")["state"] == "refused-held"
         (store / "hold.json").write_text(json.dumps(
             {"price_mine_hold": False, "basis": "test"}))
@@ -164,8 +167,7 @@ def test_init_derives_fixtures_and_name_sets():
         names = json.loads((store / "name_sets.json").read_text())
         assert names["sets"]["fx"] == ["cross", "currency", "foreign"]
         assert names["sets"]["ir"] == ["interest"]
-        hold = json.loads((store / "hold.json").read_text())
-        assert hold["price_mine_hold"] is True
+        assert not (store / "hold.json").exists()
         slots = json.loads((store / "open_slots.json").read_text())
         slot = slots["underlier.currencies"]
         assert "candidate_sources" not in slot and slot["state"] == "open"
@@ -533,7 +535,137 @@ def test_pair_round_resumes_by_default():
         assert third["round"] == "pair-round-2"
 
 
-def test_mine_refuses_held():
+def test_mine_refuses_operator_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)
+        (store / "hold.json").write_text(json.dumps(
+            {"price_mine_hold": True, "basis": "operator test hold"}))
         assert mine_mod.mine(store, "unused")["state"] == "refused-held"
+
+
+def test_seed_carries_no_hold_and_default_open():
+    from classifier.querytree import __main__ as main_mod
+    from classifier.querytree import price as price_mod
+
+    assert not (main_mod.SEED / "hold.json").exists()
+    assert "hold.json" not in main_mod.SEED_FILES
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        assert price_mod.hold_state(store)["price_mine_hold"] is False
+
+
+def test_torn_hold_reads_as_stated_state():
+    from classifier.querytree import price as price_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        (store / "hold.json").write_text('{"price_mine_hold": tr')
+        state = price_mod.hold_state(store)
+        assert state["price_mine_hold"] is True
+        assert state["state"] == "unreadable-hold"
+
+
+def test_default_init_identical_on_any_tree():
+    import os
+
+    from classifier.querytree import __main__ as main_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        a = pathlib.Path(td) / "a"
+        b = pathlib.Path(td) / "b"
+        empty = pathlib.Path(td) / "empty"
+        empty.mkdir()
+        cwd = os.getcwd()
+        try:
+            os.chdir(empty)
+            main_mod.init(a, "v", "p")
+            os.chdir(pathlib.Path(__file__).resolve().parents[2])
+            main_mod.init(b, "v", "p")
+        finally:
+            os.chdir(cwd)
+        names_a = sorted(p.name for p in a.iterdir())
+        names_b = sorted(p.name for p in b.iterdir())
+        assert names_a == names_b
+        for name in names_a:
+            assert (a / name).read_bytes() == (b / name).read_bytes(), name
+
+
+def test_from_tree_reproduces_bundled_tree_derived_files():
+    from classifier.querytree import __main__ as main_mod
+
+    repo = pathlib.Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory() as td:
+        store = pathlib.Path(td) / "s"
+        main_mod.init(store, "v", "p", "", str(repo))
+        assert (store / "nodes.jsonl").read_bytes() == \
+            (main_mod.SEED / "nodes.jsonl").read_bytes()
+        assert (store / "width_vocabularies.json").read_bytes() == \
+            (main_mod.SEED / "width_vocabularies.json").read_bytes()
+        config = json.loads((store / "config.json").read_text())
+        assert config["seed_basis"]["mode"] == "from-tree"
+        assert config["seed_basis"]["formset_bound"] == 225
+
+
+def test_from_tree_twice_identical_and_mutation_moves_count():
+    import shutil
+
+    from classifier.querytree import __main__ as main_mod
+
+    repo = pathlib.Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory() as td:
+        s1, s2 = pathlib.Path(td) / "s1", pathlib.Path(td) / "s2"
+        main_mod.init(s1, "v", "p", "", str(repo))
+        main_mod.init(s2, "v", "p", "", str(repo))
+        assert (s1 / "nodes.jsonl").read_bytes() == \
+            (s2 / "nodes.jsonl").read_bytes()
+        tree = pathlib.Path(td) / "tree"
+        (tree / "classifier").mkdir(parents=True)
+        shutil.copytree(repo / "classifier" / "forms",
+                        tree / "classifier" / "forms")
+        target = next((tree / "classifier" / "forms").glob("*.json"))
+        rec = json.loads(target.read_text())
+        while not isinstance(rec, dict) or "id" not in rec:
+            target = next((tree / "classifier" / "forms").glob("*.json"))
+            rec = json.loads(target.read_text())
+        rec["pattern"] = {}
+        target.write_text(json.dumps(rec))
+        s3 = pathlib.Path(td) / "s3"
+        main_mod.init(s3, "v", "p", "", str(tree))
+        config = json.loads((s3 / "config.json").read_text())
+        assert config["seed_basis"]["formset_bound"] == 224
+
+
+def test_census_basis_reproduces_package_data_chains():
+    from classifier.querytree import build as build_mod
+
+    pkg = pathlib.Path(__file__).resolve().parents[1] / "querytree"
+    census = json.loads((pkg / "seed" / "census_basis.json").read_text())
+    constructions, frontier = build_mod.constructions_and_frontier(census)
+    assert build_mod.chain_lines(constructions) == \
+        (pkg / "seed" / "constructions.jsonl").read_text()
+    assert build_mod.chain_lines(frontier) == \
+        (pkg / "seed" / "frontier.jsonl").read_text()
+
+
+def test_hit_store_conversion_matches_hand_fed_candidates():
+    from classifier.querytree import mine as mine_mod
+
+    records = [{
+        "cik": "12345", "cover_period": "2015-12-31",
+        "family": "fictional-family",
+        "extracts": {"swap": ["The Company holds interest rate swaps.",
+                              "No derivatives were outstanding."]},
+    }]
+    candidates = mine_mod.extracts_to_candidates(records)
+    assert len(candidates) == 2
+    assert candidates[0]["filing_key"].split("_") == ["12345", "2015"]
+    assert candidates[0]["boundary_form"] == "window"
+    assert candidates[0]["span"] == [0, len(candidates[0]["body"])]
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        hand = pathlib.Path(td) / "hand.jsonl"
+        hand.write_text("".join(json.dumps(c) + "\n" for c in candidates))
+        face = mine_mod.mine(store, hand)
+        assert face["state"] == "mined"
+        assert len(face["accepted"]) == 2
+        assert face["rejected_at_intake"] == 0

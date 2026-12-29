@@ -56,14 +56,12 @@ def read_chain(path):
     return read_chain_status(path)[0]
 
 
-def truncate_to_prefix(path, tear):
-    """Truncate a chain file to its verified prefix at a tear.
-    The repair writes atomically: staged, fsynced, renamed over."""
+def atomic_write(path, text):
+    """Write a file atomically: staged, fsynced, renamed over."""
     path = pathlib.Path(path)
-    lines = _lines(path)
-    staged = path.with_name(path.name + ".repair")
+    staged = path.with_name(path.name + ".staged")
     with open(staged, "w") as fh:
-        fh.write("".join(l + "\n" for l in lines[:tear]))
+        fh.write(text)
         fh.flush()
         os.fsync(fh.fileno())
     os.replace(staged, path)
@@ -72,6 +70,14 @@ def truncate_to_prefix(path, tear):
         os.fsync(dir_fh)
     finally:
         os.close(dir_fh)
+
+
+def truncate_to_prefix(path, tear):
+    """Truncate a chain file to its verified prefix at a tear.
+    The repair writes atomically: staged, fsynced, renamed over."""
+    path = pathlib.Path(path)
+    lines = _lines(path)
+    atomic_write(path, "".join(l + "\n" for l in lines[:tear]))
 
 
 def verify_store(store):
