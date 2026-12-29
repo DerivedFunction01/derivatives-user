@@ -106,7 +106,8 @@ def tick(store, hits_path=None):
             written = cells_mod.append_cell_records(
                 store, priced["faces"], tick_no, new_deltas)
             ceiling_owed = [r["cell"] for r in written
-                            if r["stall_servings"] >= 2]
+                            if r["stall_servings"] >= 2
+                            and r["state"] != "AT_CEILING"]
             budget = config.get("ceiling_budget", 10000)
             for cell in ceiling_owed:
                 result = ceiling_mod.greedy_ceiling(

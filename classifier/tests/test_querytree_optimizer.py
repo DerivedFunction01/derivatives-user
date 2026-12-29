@@ -277,3 +277,55 @@ def test_driver_ticks_owed_and_hold():
         assert lines == cells_after_first.count("\n") + 1
 
 
+
+
+def test_at_ceiling_survives_later_ticks_without_refiring():
+    from classifier.querytree import ceiling as ceiling_mod
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import driver as driver_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        f1 = _bound_node(store, "ir", "fas133")
+        hits = pathlib.Path(td) / "hits.jsonl"
+        hits.write_text("\n".join(json.dumps(r) for r in [
+            {"doc": "fictional_2005", "form_id": f1,
+             "gold": "NON_MENTION", "body": "interest rate swaps"},
+            {"doc": "fictional_2006", "form_id": f1,
+             "gold": "ACTIVE_YE", "body": "unrelated text"},
+        ]) + "\n")
+        face = {"precision": 0.5, "recall": 0.5, "tp": 1,
+                "claimed": 2, "gold_positive": 2}
+        for t in (0, 1, 2):
+            cells_mod.append_cell_records(
+                store, {"ir|fas133": face}, t, {})
+        first = driver_mod.tick(store, str(hits))
+        assert first["ceiling_results"].get("ir|fas133") == "at-ceiling"
+        calls = []
+        real = ceiling_mod.greedy_ceiling
+
+        def counting(*args):
+            calls.append(args[1])
+            return real(*args)
+
+        ceiling_mod.greedy_ceiling = counting
+        try:
+            second = driver_mod.tick(store, str(hits))
+            third = driver_mod.tick(store, str(hits))
+        finally:
+            ceiling_mod.greedy_ceiling = real
+        assert "ir|fas133" not in calls
+        assert "ir|fas133" not in second["ceiling_owed"]
+        assert "ir|fas133" not in third["ceiling_owed"]
+        latest = cells_mod.latest_cells(store)
+        assert latest["ir|fas133"]["state"] == "AT_CEILING"
+        assert latest["ir|fas133"].get("ceiling", {}).get(
+            "state") == "at-ceiling"
+        assert all(r["cell"] != "ir|fas133"
+                   for r in driver_mod.owed_set(store))
+        at_target = {"precision": 0.95, "recall": 0.95, "tp": 19,
+                     "claimed": 20, "gold_positive": 20}
+        cells_mod.append_cell_records(
+            store, {"ir|fas133": at_target}, 9, {})
+        latest = cells_mod.latest_cells(store)
+        assert latest["ir|fas133"]["state"] == "AT_TARGET"

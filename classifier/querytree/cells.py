@@ -189,22 +189,35 @@ def latest_cells(store):
 def append_cell_records(store, faces, tick, new_deltas):
     """Fold one priced round's cell faces into cells.jsonl.
     A stall serving folds no new generated delta for its cell in
-    that serving; the count is computed here from the records."""
+    that serving; the count is computed here from the records.
+    A cell standing AT_CEILING keeps that state across folds
+    until a fold's face reaches target: the ceiling verdict is
+    terminal, and a fold below target never re-opens it."""
     latest = latest_cells(store)
     written = []
     with Writer(store) as writer:
         for cell, face in sorted(faces.items()):
             prev = latest.get(cell)
             deltas = new_deltas.get(cell, 0)
+            state = cell_state(face)
+            stall = bool(prev) and deltas == 0
+            servings = (
+                (prev.get("stall_servings", 0) + 1)
+                if prev and deltas == 0 and prev.get("tick") != tick
+                else 0)
             record = {
                 "cell": cell, "tick": tick, "face": face,
-                "state": cell_state(face), "new_deltas": deltas,
-                "stall": bool(prev) and deltas == 0,
-                "stall_servings": (
-                    (prev.get("stall_servings", 0) + 1)
-                    if prev and deltas == 0 and prev.get("tick") != tick
-                    else 0),
+                "state": state, "new_deltas": deltas,
+                "stall": stall, "stall_servings": servings,
             }
+            if prev and prev.get("state") == "AT_CEILING" \
+                    and state != "AT_TARGET":
+                record["state"] = "AT_CEILING"
+                record["stall"] = False
+                record["stall_servings"] = prev.get(
+                    "stall_servings", 0)
+                if prev.get("ceiling"):
+                    record["ceiling"] = prev["ceiling"]
             writer.append("cells.jsonl", record)
             written.append(record)
     return written
