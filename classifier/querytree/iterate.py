@@ -14,9 +14,14 @@ def _entries(store, name):
 
 
 def _debt(store):
-    """Open weighted debt: frontier entries still standing FRONTIER."""
+    """Open tree debt: frontier node entries standing FRONTIER.
+
+    Pair records ride the same chain but are the mining stage's
+    output, not tree debt; they never count here.
+    """
     return sum(1 for e in _entries(store, "frontier.jsonl")
-               if e["node"].get("state") == "FRONTIER")
+               if e["node"].get("state") == "FRONTIER"
+               and e["node"].get("kind") != "pair")
 
 
 class SimulatedKill(Exception):

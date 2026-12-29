@@ -129,15 +129,8 @@ def main():
                 if l.strip()]
         config = json.loads((store / "config.json").read_text())
         budget = args.budget or config["round_node_budget"]
-        if args.round:
-            out = pairs_mod.extract_folded(store, rows, budget,
-                                           args.round)
-        else:
-            result = pairs_mod.extract(store, rows, budget)
-            with Writer(store) as writer:
-                emitted = pairs_mod.emit_frontier(writer, result)
-            out = {k: v for k, v in result.items() if k != "pairs"}
-            out["frontier_emitted"] = emitted
+        out = pairs_mod.extract_folded(store, rows, budget,
+                                       args.round or None)
     elif args.command == "verify":
         out = verify(store)
     elif args.command in ("iterate", "expand"):

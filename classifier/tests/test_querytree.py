@@ -410,6 +410,129 @@ def test_folded_round_resumes_without_double_counting():
         assert {p["pair_id"] for p in whole["pairs"]} == set(ids)
 
 
+def test_barrier_writers_exactly_one_acquires():
+    import subprocess
+    import sys
+    import time
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        root = str(pathlib.Path(__file__).resolve().parents[2])
+        go = pathlib.Path(td) / "go"
+        helper = pathlib.Path(td) / "racer.py"
+        helper.write_text(
+            "import os, pathlib, sys, time\n"
+            "sys.path.insert(0, '.')\n"
+            "from classifier.querytree.store import Writer\n"
+            f"while not pathlib.Path({str(go)!r}).exists():\n"
+            "    time.sleep(0.02)\n"
+            "try:\n"
+            f"    w = Writer({str(store)!r})\n"
+            f"    pathlib.Path({str(pathlib.Path(td))!r},\n"
+            "                 'won-' + str(os.getpid())).write_text('x')\n"
+            "    time.sleep(1.0)\n"
+            "except SystemExit:\n"
+            "    pass\n")
+        procs = [subprocess.Popen([sys.executable, str(helper)],
+                                  cwd=root)
+                 for _ in range(8)]
+        time.sleep(0.6)
+        go.write_text("go")
+        for p in procs:
+            p.wait()
+        won = list(pathlib.Path(td).glob("won-*"))
+        assert len(won) == 1
+        from classifier.querytree.store import verify_store
+        assert "tears" not in verify_store(store)
+
+
+def test_stale_lock_file_content_is_ignored():
+    import os
+
+    from classifier.querytree.store import Writer
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        (store / ".writer.lock").write_text(f"{os.getpid()}\n")
+        with Writer(store):
+            pass
+
+
+def test_fold_window_kill_resumes_chain_exact():
+    from classifier.querytree import pairs as pairs_mod
+    from classifier.querytree.store import Writer, read_chain
+
+    rows = [
+        {"doc": 0, "text": "The company entered into interest rate "
+                           "swaps and foreign currency forwards."},
+        {"doc": 1, "text": "Credit default swaps were not designated "
+                           "as hedges during the period."},
+    ]
+
+    class KillAfter:
+        def __init__(self, writer, limit):
+            self.writer, self.limit, self.count = writer, limit, 0
+
+        def append(self, name, node):
+            self.count += 1
+            if self.count > self.limit:
+                raise RuntimeError("kill inside the fold window")
+            return self.writer.append(name, node)
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        writer = Writer(store)
+        proxy = KillAfter(writer, 3)
+        gen = pairs_mod.fold_round(proxy, store, rows, 500, "r1")
+        try:
+            while True:
+                next(gen)
+        except RuntimeError:
+            pass
+        writer.close()
+        face = pairs_mod.extract_folded(store, rows, 500, "r1")
+        folded = [e["node"] for e in read_chain(store / "frontier.jsonl")
+                  if e["node"].get("kind") == "pair"]
+        ids = [p["pair_id"] for p in folded]
+        assert len(ids) == len(set(ids))
+        whole = pairs_mod.extract(store, rows, 500)
+        assert {p["pair_id"] for p in whole["pairs"]} == set(ids)
+        assert face["pairs_folded"] == len(ids)
+
+
+def test_debt_excludes_pair_records():
+    from classifier.querytree import iterate as iterate_mod
+    from classifier.querytree.store import Writer
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        before = iterate_mod._debt(store)
+        with Writer(store) as writer:
+            writer.append("frontier.jsonl", {
+                "kind": "pair", "state": "FRONTIER",
+                "pair_id": "x", "anchor": "a", "form": "f",
+                "width": 3, "hits": 1, "spread": 1, "variants": []})
+        assert iterate_mod._debt(store) == before
+
+
+def test_pair_round_resumes_by_default():
+    from classifier.querytree import pairs as pairs_mod
+
+    rows = [{"doc": 0, "text": "The company entered into interest "
+                              "rate swaps and foreign currency "
+                              "forwards to manage exposure."}]
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        first = pairs_mod.extract_folded(store, rows, 1)
+        assert first["budget_stopped"] and first["round"] == "pair-round-1"
+        assert pairs_mod.open_round(store) == "pair-round-1"
+        second = pairs_mod.extract_folded(store, rows, 500)
+        assert second["round"] == "pair-round-1"
+        assert pairs_mod.open_round(store) is None
+        third = pairs_mod.extract_folded(store, rows, 500)
+        assert third["round"] == "pair-round-2"
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)

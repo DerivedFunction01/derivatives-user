@@ -127,6 +127,37 @@ def folded_anchors(store, round_id):
     return folded, count
 
 
+def frontier_pair_ids(store, round_id):
+    """Pair ids already in the frontier chain for a round."""
+    ids = set()
+    path = pathlib.Path(store) / "frontier.jsonl"
+    if path.exists():
+        for entry in read_chain(path):
+            node = entry["node"]
+            if node.get("kind") == "pair" \
+                    and node.get("round") == round_id:
+                ids.add(node["pair_id"])
+    return ids
+
+
+def open_round(store):
+    """The store's in-progress pair round, if one stands open."""
+    path = pathlib.Path(store) / "dispatch.jsonl"
+    opened, closed = [], set()
+    if path.exists():
+        for entry in read_chain(path):
+            node = entry["node"]
+            if node.get("kind") == "pair-round":
+                if node.get("state") == "open":
+                    opened.append(node["round"])
+                elif node.get("state") == "closed":
+                    closed.add(node["round"])
+    for round_id in reversed(opened):
+        if round_id not in closed:
+            return round_id
+    return None
+
+
 def _scan(store, rows):
     nodes = [e["node"] for e in read_chain(
         pathlib.Path(store) / "nodes.jsonl")]
@@ -172,11 +203,13 @@ def fold_round(writer, store, rows, budget, round_id):
     """Fold a pair round per exhausted anchor, resuming by progress.
     Service is deficit round-robin; folded anchors never re-serve."""
     anchors, forms, widths, occurrences, docs = _scan(store, rows)
-    folded, total = folded_anchors(store, round_id)
+    folded, _progress_pairs = folded_anchors(store, round_id)
     resumed = len(folded)
+    emitted = frontier_pair_ids(store, round_id)
+    total = len(emitted)
     cursors = {a: 0 for a in anchors}
     pending = {a: {} for a in anchors}
-    active = [a for a in anchors if occurrences[a] and a not in folded]
+    active = [a for a in anchors if occurrences[a]]
     stopped = total >= budget
     while active and not stopped:
         remaining = []
@@ -195,10 +228,16 @@ def fold_round(writer, store, rows, budget, round_id):
                 rec["variants"] = sorted(rec["variants"])
                 new.append(rec)
             new.sort(key=lambda r: r["pair_id"])
-            if total + len(new) > budget:
+            missing = [r for r in new if r["pair_id"] not in emitted]
+            if total + len(missing) > budget:
                 stopped = True
                 break
-            for rec in new:
+            if anchor not in folded:
+                writer.append("dispatch.jsonl", {
+                    "kind": "pair-fold", "round": round_id,
+                    "anchor": anchor, "pairs": len(new)})
+                folded[anchor] = len(new)
+            for rec in missing:
                 writer.append("frontier.jsonl", {
                     "kind": "pair", "state": "FRONTIER",
                     "round": round_id, "pair_id": rec["pair_id"],
@@ -206,12 +245,10 @@ def fold_round(writer, store, rows, budget, round_id):
                     "width": rec["width"], "hits": rec["hits"],
                     "spread": rec["spread"],
                     "variants": rec["variants"]})
-            total += len(new)
-            writer.append("dispatch.jsonl", {
-                "kind": "pair-fold", "round": round_id,
-                "anchor": anchor, "pairs": len(new)})
-            folded[anchor] = len(new)
-            yield {"anchor": anchor, "pairs": len(new), "total": total}
+                emitted.add(rec["pair_id"])
+            total += len(missing)
+            yield {"anchor": anchor, "pairs": len(missing),
+                   "total": total}
         active = remaining
     return {"round": round_id, "anchors_total": len(anchors),
             "anchors_folded": len(folded), "anchors_resumed": resumed,
@@ -220,10 +257,27 @@ def fold_round(writer, store, rows, budget, round_id):
             "statistics_face": "span" if stopped else "frame"}
 
 
-def extract_folded(store, rows, budget, round_id):
-    """Run a folded pair round to completion (or its budget stop)."""
+def extract_folded(store, rows, budget, round_id=None):
+    """Run a folded pair round to completion (or its budget stop).
+    Without a round id, the store's open round resumes by default."""
     from .store import Writer
     with Writer(store) as writer:
+        if round_id is None:
+            round_id = open_round(store)
+            if round_id is None:
+                dispatch = pathlib.Path(store) / "dispatch.jsonl"
+                opens = sum(1 for e in read_chain(dispatch)
+                            if e["node"].get("kind") == "pair-round"
+                            and e["node"].get("state") == "open") \
+                    if dispatch.exists() else 0
+                round_id = f"pair-round-{opens + 1}"
+                writer.append("dispatch.jsonl", {
+                    "kind": "pair-round", "round": round_id,
+                    "state": "open"})
+        elif open_round(store) != round_id:
+            writer.append("dispatch.jsonl", {
+                "kind": "pair-round", "round": round_id,
+                "state": "open"})
         gen = fold_round(writer, store, rows, budget, round_id)
         face = None
         while True:
@@ -232,4 +286,8 @@ def extract_folded(store, rows, budget, round_id):
             except StopIteration as done:
                 face = done.value
                 break
+        if not face["budget_stopped"]:
+            writer.append("dispatch.jsonl", {
+                "kind": "pair-round", "round": round_id,
+                "state": "closed"})
     return face
