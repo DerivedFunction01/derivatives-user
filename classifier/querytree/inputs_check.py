@@ -59,8 +59,21 @@ def check_inputs(pkg):
             continue
         if name.startswith("classifier.") and name not in shared:
             problems.append(f"undeclared shared import {name}")
+    declared = {e["flag"] for e in manifest["intake"]}
+    in_code = set()
+    for path in _modules(pkg):
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.Constant) \
+                    and isinstance(node.value, str) \
+                    and node.value.startswith("--") \
+                    and len(node.value) > 2:
+                in_code.add(node.value)
+    problems += [f"intake flag undeclared {f}"
+                 for f in sorted(in_code - declared)]
+    problems += [f"intake flag absent from code {f}"
+                 for f in sorted(declared - in_code)]
     return {"files": sorted(files), "imports": sorted(imports),
-            "problems": problems}
+            "intake_flags": sorted(declared), "problems": problems}
 
 
 def scan_word_lists(pkg):
@@ -88,6 +101,16 @@ def scan_word_lists(pkg):
                 if len(words) >= 5:
                     problems.append(
                         f"{path.name}: phrase inventory of {len(words)}")
+            if isinstance(node, ast.Dict):
+                words = [v for pair in zip(node.keys, node.values)
+                         for v in pair
+                         if isinstance(v, ast.Constant)
+                         and isinstance(v.value, str)
+                         and len(v.value.split()) >= 2]
+                if len(words) >= 5:
+                    problems.append(
+                        f"{path.name}: dict phrase inventory of "
+                        f"{len(words)}")
             if isinstance(node, ast.Constant) and isinstance(node.value, str) \
                     and id(node) not in docstrings:
                 if len(node.value.split()) >= 8 \

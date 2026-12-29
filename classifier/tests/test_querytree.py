@@ -191,10 +191,56 @@ def test_inputs_leg_and_scan():
     pkg = pathlib.Path(engine_main.__file__).parent
     result = inputs_check.check_inputs(pkg)
     assert result["problems"] == [], result
+    assert "--fixtures" in result["intake_flags"]
+    assert "--fillers" in result["intake_flags"]
     assert inputs_check.scan_word_lists(pkg) == []
     out = engine_main.verify(_store(tempfile.mkdtemp()))
     assert out["inputs"]["problems"] == []
     assert out["word_list_scan"] == []
+
+
+def test_scan_convicts_a_dict_carried_inventory():
+    from classifier.querytree import inputs_check
+
+    with tempfile.TemporaryDirectory() as td:
+        pkg = pathlib.Path(td)
+        (pkg / "inputs.json").write_text(json.dumps({
+            "seed_bundled": [], "derived_at_intake": [],
+            "store_state": [], "manifest": [], "intake": [],
+            "shared_machinery": [], "declared_string_exceptions": []}))
+        (pkg / "planted.py").write_text(
+            "X = {'a': 'interest rate swaps', 'b': 'foreign currency "
+            "forwards', 'c': 'credit default swaps', 'd': 'commodity "
+            "price contracts', 'e': 'equity index futures', "
+            "'f': 'basis swap agreements'}\n")
+        problems = inputs_check.scan_word_lists(pkg)
+        assert any("dict phrase inventory" in p for p in problems)
+
+
+def test_filler_intake_marks_budget_and_counts():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        config["declared_bounds"]["filler_budget"] = 2
+        (store / "config.json").write_text(json.dumps(config))
+        slice_path = pathlib.Path(td) / "fillers.jsonl"
+        rows = [
+            {"slot": "underlier.currencies", "value": "yen"},
+            {"slot": "underlier.currencies", "value": "yen"},
+            {"slot": "underlier.currencies", "value": "franc"},
+            {"slot": "underlier.currencies", "value": "krona"},
+            {"slot": "nope", "value": "x"},
+        ]
+        slice_path.write_text(
+            "\n".join(json.dumps(r) for r in rows) + "\n")
+        out = mine_mod.intake_fillers(store, slice_path)
+        assert out["fillers_accepted"] == 2
+        assert out["fillers_rejected"] == 3
+        assert out["budget_stopped"] is True
+        slots = json.loads((store / "open_slots.json").read_text())
+        fillers = slots["underlier.currencies"]["fillers"]
+        assert [f["value"] for f in fillers] == ["yen", "franc"]
+        assert all(f["standing"] == "UNTESTED" for f in fillers)
 
 
 def test_mine_refuses_held():

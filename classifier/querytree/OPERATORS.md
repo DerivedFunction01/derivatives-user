@@ -31,13 +31,24 @@ the manifest's provenance states. The fixture set comes from the
 intake slice when `init --fixtures <slice.jsonl>` supplies one, and
 otherwise from the seed nodes' own attested surface forms. The class
 name sets are derived from the seed's attested surface forms per
-class. `open_slots.json` in the store is operator input (the open
+class. The derived name set is a use-attestation face, not a
+generation vocabulary: it carries the heads the seed's use forms
+attest, and a head the use forms do not attest (the design's
+"exchange" is the standing example) is absent from it, so a
+generation act that drew from the derived set would find such
+constructions unreachable; consume the set as attestation, and read
+the manifest's floor sensitivity before relying on its edge.
+`open_slots.json` in the store is operator input (the open
 slots and their exception sets); the censused candidate lists stand
 as provenance in the manifest, and operative fillers intake from
-cache slices at mine time, entering UNTESTED. The package's
-`inputs.json` names every initial input and its provenance class
-(seed-bundled, derived-at-intake, or shared-machinery dependency:
-the boilerplate registry is the one such dependency), and `verify`
+cache slices at mine time (`mine --fillers <slice.jsonl>`),
+entering the store's copy as UNTESTED under the declared filler
+budget, counted on the act's face. The package's
+`inputs.json` names every initial input and its provenance class:
+the named files (seed-bundled, derived-at-intake, store state, the
+manifest itself, or shared-machinery dependency: the boilerplate
+registry is the one such dependency) plus the intake class, the
+argv-carried inputs named by role. `verify`
 enumerates the inputs the code actually reads against it, scans the
 package for word-list literals beyond the closed type vocabularies,
 checks the operator inputs' presence, and states the seed-compile

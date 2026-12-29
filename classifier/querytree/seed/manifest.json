@@ -12,6 +12,7 @@
  },
  "declared_bounds": {
   "derivation": "seed nodes (formset + construction + frontier) plus the full one-property neighbourhood of the seed formset",
+  "filler_budget": 500,
   "node_budget_total": 18973,
   "seed_nodes": 418
  },
@@ -25,7 +26,86 @@
  },
  "provenance": {
   "fixture_derivation": "at init: sentences from the intake slice when one is supplied, else the seed nodes' distinct attested surface forms (phrase legs and or_series alternates)",
-  "name_set_derivation": "at init, per class: the distinct head tokens of phrase legs and or_series alternates over the class's bound ACTIVE_YE / EXITED_YE nodes, attested in at least 3 distinct forms; provenance is this entry, the sets are derived data",
+  "name_set_derivation": "at init, per class: the distinct head tokens of phrase legs and or_series alternates over the class's bound ACTIVE_YE / EXITED_YE nodes, attested in at least 3 distinct forms (the floor). On this seed the attestation is alternate-driven in substance: phrase-leg heads attest almost nothing, and the sets stand as alternate-attestation sets. The floor is load-bearing and its sensitivity stands in name_set_floor_sensitivity.",
+  "name_set_floor_sensitivity": {
+   "floor": 3,
+   "reading": "floor 2 gains fx forward and broadens cp/cr/eq/ir with lifecycle and instrument heads; floor 4 loses fx cross (attested in exactly 3 forms) and eq accelerated. The standing floor 3 keeps the class-name heads and the cross-currency head, and excludes the lifecycle heads floor 2 admits.",
+   "sets_at_floor_2": {
+    "cp": [
+     "aluminum",
+     "commodity",
+     "copper",
+     "corn",
+     "crude",
+     "energy",
+     "expired",
+     "fuel",
+     "gas",
+     "jet",
+     "metal",
+     "natural",
+     "oil",
+     "settled",
+     "soybean",
+     "terminated",
+     "wheat"
+    ],
+    "cr": [
+     "basket",
+     "credit",
+     "risk",
+     "settled",
+     "terminated",
+     "total",
+     "unwound"
+    ],
+    "eq": [
+     "accelerated",
+     "bifurcated",
+     "capped",
+     "derivative",
+     "embedded",
+     "equity",
+     "expired",
+     "stock",
+     "warrant"
+    ],
+    "fx": [
+     "cross",
+     "currency",
+     "foreign",
+     "forward"
+    ],
+    "gen": [],
+    "ir": [
+     "interest",
+     "swaption",
+     "swaptions",
+     "terminated"
+    ]
+   },
+   "sets_at_floor_4": {
+    "cp": [
+     "commodity",
+     "fuel"
+    ],
+    "cr": [
+     "credit"
+    ],
+    "eq": [
+     "derivative",
+     "equity"
+    ],
+    "fx": [
+     "currency",
+     "foreign"
+    ],
+    "gen": [],
+    "ir": [
+     "interest"
+    ]
+   }
+  },
   "open_slot_candidate_sources": {
    "standing": "censused lists are fixture evidence and the exception set's candidate source, never the slot's boundary",
    "underlier.currencies": [

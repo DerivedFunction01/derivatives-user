@@ -11,6 +11,39 @@ from .price import hold_state
 BOUNDARY_FORMS = {"in-sentence", "window", "bleed"}
 
 
+def intake_fillers(store, slice_path):
+    """Intake slot fillers from a cache slice, in the N-5 form.
+    Fillers enter the store's open_slots copy marked UNTESTED,
+    deduplicated, bounded by the declared budget, counted here."""
+    store = pathlib.Path(store)
+    config = json.loads((store / "config.json").read_text())
+    budget = config["declared_bounds"]["filler_budget"]
+    slots = json.loads((store / "open_slots.json").read_text())
+    rows = [json.loads(l) for l in
+            pathlib.Path(slice_path).read_text().splitlines() if l.strip()]
+    accepted, rejected, stopped = 0, 0, False
+    total = sum(len(s.get("fillers", [])) for s in slots.values())
+    for row in rows:
+        slot, value = row.get("slot"), row.get("value")
+        if slot not in slots or not isinstance(value, str) or not value:
+            rejected += 1
+            continue
+        have = {f["value"] for f in slots[slot].get("fillers", [])}
+        if value in have or total >= budget:
+            stopped = stopped or total >= budget
+            rejected += 1
+            continue
+        slots[slot].setdefault("fillers", []).append(
+            {"value": value, "standing": "UNTESTED"})
+        total += 1
+        accepted += 1
+    (store / "open_slots.json").write_text(
+        json.dumps(slots, indent=1, sort_keys=True) + "\n")
+    return {"fillers_accepted": accepted, "fillers_rejected": rejected,
+            "filler_budget": budget, "budget_stopped": stopped,
+            "fillers_total": total}
+
+
 def mine(store, candidates_path):
     """Validate specimen candidates from a slice, or refuse held."""
     hold = hold_state(store)

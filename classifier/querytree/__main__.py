@@ -94,6 +94,7 @@ def main():
     ap.add_argument("--input", default="")
     ap.add_argument("--node-ids", default="")
     ap.add_argument("--fixtures", default="")
+    ap.add_argument("--fillers", default="")
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
@@ -108,6 +109,8 @@ def main():
     elif args.command == "price":
         ids = [s for s in args.node_ids.split(",") if s] or None
         out = price_mod.price(store, args.input, ids)
+    elif args.command == "mine" and args.fillers:
+        out = mine_mod.intake_fillers(store, args.fillers)
     elif args.command == "mine":
         out = mine_mod.mine(store, args.input)
     elif args.command == "proxy":
