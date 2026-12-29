@@ -116,7 +116,9 @@ def tick(store, hits_path=None):
                 ceiling_results[cell] = result["state"]
                 cells_mod.append_ceiling_record(
                     store, cell, tick_no, result)
+    from .store import read_budgets
     out = {"kind": "tick", "tick": tick_no,
+           "budgets": read_budgets(store),
            "served": ordered,
            "reached": sorted(c for c, d in new_deltas.items() if d),
            "new_deltas": new_deltas,

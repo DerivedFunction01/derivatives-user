@@ -216,6 +216,31 @@ def test_round_subset_is_an_order():
         assert parents <= {last}
 
 
+def test_operator_budgets_raise_without_reinit():
+    from classifier.querytree import driver as driver_mod
+    from classifier.querytree import iterate as iterate_mod
+    from classifier.querytree.store import read_budgets, set_budget
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        assert read_budgets(store)["round_node_budget"] == 50
+        first = iterate_mod.run_round(store, config)
+        assert first["expanded"] == 50
+        set_budget(store, "round_node_budget", 5)
+        config = json.loads((store / "config.json").read_text())
+        second = iterate_mod.run_round(store, config)
+        assert second["expanded"] == 5
+        set_budget(store, "round_node_budget", 500)
+        out = driver_mod.tick(store)
+        assert out["budgets"]["round_node_budget"] == 500
+        try:
+            set_budget(store, "not_a_budget", 1)
+            raise AssertionError("unknown budget accepted")
+        except ValueError:
+            pass
+
+
 def test_driver_ticks_owed_and_hold():
     from classifier.querytree import cells as cells_mod
     from classifier.querytree import driver as driver_mod

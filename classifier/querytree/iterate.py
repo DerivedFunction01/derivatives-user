@@ -39,9 +39,7 @@ def unscreened(store):
 
 def run_round(store, config, screen_limit=None, nodes_subset=None):
     """One round: open the record, expand, screen the unscreened.
-    Screen artifacts fold per candidate; the record opens first.
-    A node subset, when the driver supplies one, is an ORDER:
-    expansion iterates it in the order supplied, deduplicated."""
+    A supplied node subset is an ORDER, iterated as supplied."""
     producer = config.get("producer", "engine")
     verifier = config.get("verifier", "not-yet-named")
     if producer == verifier:

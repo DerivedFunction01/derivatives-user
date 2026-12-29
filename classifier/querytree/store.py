@@ -13,6 +13,39 @@ CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
            "candidates.jsonl", "rounds.jsonl", "dispatch.jsonl",
            "screens.jsonl", "cells.jsonl")
 
+BUDGET_KEYS = ("round_node_budget", "ceiling_budget", "pairs_budget",
+               "filler_budget")
+
+
+def set_budget(store, key, value):
+    """Set one operator budget in the store's config, atomically.
+    Budgets are operator state: the verbs read them at fire time,
+    so a raised bound serves from the next launch, no re-init."""
+    if key not in BUDGET_KEYS:
+        raise ValueError(f"unknown budget: {key}")
+    path = pathlib.Path(store) / "config.json"
+    config = json.loads(path.read_text())
+    if key == "filler_budget":
+        config.setdefault("declared_bounds", {})[key] = int(value)
+    else:
+        config[key] = int(value)
+    atomic_write(path, json.dumps(config, indent=1) + "\n")
+    return read_budgets(store)
+
+
+def read_budgets(store):
+    """Every budget the engine reads, at its standing value."""
+    path = pathlib.Path(store) / "config.json"
+    config = json.loads(path.read_text()) if path.exists() else {}
+    return {
+        "round_node_budget": config.get("round_node_budget", 50),
+        "ceiling_budget": config.get("ceiling_budget", 10000),
+        "pairs_budget": config.get("pairs_budget")
+                        or config.get("round_node_budget", 50),
+        "filler_budget": (config.get("declared_bounds") or {}).get(
+            "filler_budget", 500),
+    }
+
 
 def canon(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))

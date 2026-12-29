@@ -203,6 +203,23 @@ seed file existed reads the package's bundled copy of that
 file at read time; the seed of record is the package's, and
 the store's copy is its cache.
 
+## Budgets
+
+Every bound the engine reads is operator state in the store's
+config, set with the budget verb and read at fire time:
+round_node_budget (a round's expansion bound, default 50),
+ceiling_budget (a ceiling computation's priced combinations,
+default 10000), pairs_budget (an extraction round's bound,
+default 1000), filler_budget (the filler intake bound, default
+500, carried in declared_bounds). The seed's declared values
+are the defaults a fresh store opens with. Precedence: an
+explicit run-time value (a command's --budget) over the store
+config over the seed default. Raising a budget takes effect on
+the next launch with no code change and no re-init; the tick
+record carries the budgets it read on its face. A run stopping
+at its bound is correct behaviour; the bound is the operator's
+to raise from where they sit.
+
 ## Reading a round's outcome
 
 Every command prints its face as JSON and exits 0, including a

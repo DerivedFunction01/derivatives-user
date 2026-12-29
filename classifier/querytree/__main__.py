@@ -59,6 +59,7 @@ def init(store, verifier, producer, fixtures_slice=""):
     config = {
         "round_node_budget": 50,
         "ceiling_budget": 10000,
+        "pairs_budget": 1000,
         "mode": "in-process serial",
         "producer": producer or "engine",
         "verifier": verifier or "not-yet-named",
@@ -100,7 +101,7 @@ def main():
                                         "price", "mine", "iterate",
                                         "verify", "proxy", "measure",
                                         "pairs", "fixturetest", "hold",
-                                        "tick"])
+                                        "tick", "budget"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -131,6 +132,13 @@ def main():
             out = {"hold": "set", "basis": args.set}
         else:
             out = {"hold": price_mod.hold_state(store)}
+    elif args.command == "budget":
+        from .store import read_budgets, set_budget
+        if args.set:
+            key, _, value = args.set.partition("=")
+            out = {"budgets": set_budget(store, key, int(value))}
+        else:
+            out = {"budgets": read_budgets(store)}
     elif args.command == "fixturetest":
         rows = [json.loads(l) for l in
                 pathlib.Path(args.input).read_text().splitlines()
@@ -147,7 +155,8 @@ def main():
                 pathlib.Path(args.input).read_text().splitlines()
                 if l.strip()]
         config = json.loads((store / "config.json").read_text())
-        budget = args.budget or config["round_node_budget"]
+        budget = args.budget or config.get("pairs_budget") \
+            or config["round_node_budget"]
         out = pairs_mod.extract_folded(store, rows, budget,
                                        args.round or None)
     elif args.command == "verify":
