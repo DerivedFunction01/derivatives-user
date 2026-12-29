@@ -18,10 +18,13 @@ def hold_state(store):
     if not path.exists():
         return {"price_mine_hold": False, "basis": "no operator hold set"}
     try:
-        return json.loads(path.read_text())
+        data = json.loads(path.read_text())
     except Exception:
+        data = None
+    if not isinstance(data, dict):
         return {"price_mine_hold": True, "state": "unreadable-hold",
                 "basis": "operator hold file unreadable"}
+    return data
 
 
 def store_population(store):

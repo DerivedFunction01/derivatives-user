@@ -15,6 +15,9 @@ def intake_fillers(store, slice_path):
     """Intake slot fillers from a cache slice, in the N-5 form.
     Fillers enter the store's open_slots copy marked UNTESTED,
     deduplicated, bounded by the declared budget, counted here."""
+    hold = hold_state(store)
+    if hold.get("price_mine_hold"):
+        return {"state": "refused-held", "basis": hold.get("basis")}
     store = pathlib.Path(store)
     config = json.loads((store / "config.json").read_text())
     budget = config["declared_bounds"]["filler_budget"]
@@ -46,11 +49,17 @@ def intake_fillers(store, slice_path):
 
 def extracts_to_candidates(records):
     """Convert hit-cache store records to mine candidates.
-    One candidate per extract window, boundary form "window"."""
-    out = []
+    A record that cannot form a filing key is rejected, counted."""
+    out, rejected = [], 0
     for rec in records:
         period = rec.get("cover_period") or rec.get("file_date") or ""
-        key = f"{int(rec['cik'])}_{period[:4]}"
+        try:
+            key = f"{int(rec['cik'])}_{period[:4]}"
+            if len(period) < 4:
+                raise ValueError("period")
+        except (KeyError, TypeError, ValueError):
+            rejected += 1
+            continue
         for stem, windows in (rec.get("extracts") or {}).items():
             for window in windows:
                 out.append({
@@ -61,7 +70,7 @@ def extracts_to_candidates(records):
                     "source_family": rec.get("family"),
                     "source_stem": stem,
                 })
-    return out
+    return out, rejected
 
 
 def mine(store, candidates_path):

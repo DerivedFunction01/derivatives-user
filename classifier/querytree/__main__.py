@@ -71,7 +71,7 @@ def init(store, verifier, producer, fixtures_slice="", from_tree=""):
     }, indent=1, sort_keys=True) + "\n")
     config = {
         "round_node_budget": 50,
-        "mode": "parallel",
+        "mode": "in-process serial",
         "producer": producer or "engine",
         "verifier": verifier or "not-yet-named",
         "declared_bounds": manifest["declared_bounds"],
@@ -176,18 +176,23 @@ def main():
     elif args.command == "mine" and args.fillers:
         out = mine_mod.intake_fillers(store, args.fillers)
     elif args.command == "mine" and args.hit_cache:
-        records = [json.loads(l) for l in
-                   pathlib.Path(args.hit_cache).read_text().splitlines()
-                   if l.strip()]
-        candidates = mine_mod.extracts_to_candidates(records)
-        slice_path = store / "hit-cache-candidates.jsonl"
-        atomic_write(slice_path, "".join(
-            json.dumps(c, sort_keys=True) + "\n" for c in candidates))
-        out = mine_mod.mine(store, str(slice_path))
-        out["source"] = {"hit_cache": args.hit_cache,
-                         "records": len(records),
-                         "candidates": len(candidates),
-                         "key_basis": "cik + period-end calendar year"}
+        hold = price_mod.hold_state(store)
+        if hold.get("price_mine_hold"):
+            out = {"state": "refused-held", "basis": hold.get("basis")}
+        else:
+            records = [json.loads(l) for l in
+                       pathlib.Path(args.hit_cache).read_text().splitlines()
+                       if l.strip()]
+            candidates, rejected = mine_mod.extracts_to_candidates(records)
+            slice_path = store / "hit-cache-candidates.jsonl"
+            atomic_write(slice_path, "".join(
+                json.dumps(c, sort_keys=True) + "\n" for c in candidates))
+            out = mine_mod.mine(store, str(slice_path))
+            out["source"] = {"hit_cache": args.hit_cache,
+                             "records": len(records),
+                             "records_rejected": rejected,
+                             "candidates": len(candidates),
+                             "key_basis": "cik + period-end calendar year"}
     elif args.command == "mine":
         out = mine_mod.mine(store, args.input)
     elif args.command == "proxy":

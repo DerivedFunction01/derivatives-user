@@ -43,6 +43,10 @@ def read_chain_status(path):
         except json.JSONDecodeError:
             tear = i
             break
+        if not isinstance(entry, dict) or not all(
+                k in entry for k in ("prev", "hash", "node")):
+            tear = i
+            break
         if entry["prev"] != prev or entry["hash"] != node_hash(entry["node"]):
             tear = i
             break

@@ -175,6 +175,13 @@ derived at init from the seed's attested surface forms, under the
 rule the manifest's provenance states, and stand in the store's
 `name_sets.json` as derived data.
 
+## Reading a round's outcome
+
+Every command prints its face as JSON and exits 0, including a
+refused or unreadable state: the outcome stands in the face's
+state and disposition fields, and a monitor reads those, never
+the exit code.
+
 ## The operator hold
 
 PRICE and MINE read the store's hold state at fire time. The hold

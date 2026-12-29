@@ -153,7 +153,7 @@ def test_round_disposition_and_execution_form():
         config = json.loads((store / "config.json").read_text())
         record = iterate_mod.run_round(store, config)
         assert record["execution"] == "in-process serial"
-        assert record["mode"] == "parallel"
+        assert record["mode"] == "in-process serial"
         assert record["invalid"] == 0
         assert record["disposition"] == "completed"
 
@@ -622,17 +622,114 @@ def test_from_tree_twice_identical_and_mutation_moves_count():
         (tree / "classifier").mkdir(parents=True)
         shutil.copytree(repo / "classifier" / "forms",
                         tree / "classifier" / "forms")
-        target = next((tree / "classifier" / "forms").glob("*.json"))
-        rec = json.loads(target.read_text())
-        while not isinstance(rec, dict) or "id" not in rec:
-            target = next((tree / "classifier" / "forms").glob("*.json"))
-            rec = json.loads(target.read_text())
+        target, rec = None, None
+        for candidate in sorted(
+                (tree / "classifier" / "forms").glob("*.json")):
+            data = json.loads(candidate.read_text())
+            leaf = (data.get("pattern") or {}).get("leaf") \
+                if isinstance(data, dict) else None
+            if isinstance(data, dict) and "id" in data \
+                    and isinstance(leaf, dict):
+                target, rec = candidate, data
+                break
+        assert target is not None
         rec["pattern"] = {}
         target.write_text(json.dumps(rec))
         s3 = pathlib.Path(td) / "s3"
         main_mod.init(s3, "v", "p", "", str(tree))
         config = json.loads((s3 / "config.json").read_text())
         assert config["seed_basis"]["formset_bound"] == 224
+
+
+def test_from_tree_forced_bad_glob_order():
+    """A forms set whose first entry lacks an id cannot hang."""
+    from classifier.querytree import __main__ as main_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        forms = pathlib.Path(td) / "tree" / "classifier" / "forms"
+        forms.mkdir(parents=True)
+        (forms / "00-notaform.json").write_text(json.dumps([1, 2, 3]))
+        (forms / "zz-form.json").write_text(json.dumps({
+            "id": "fictional-f1", "class": "ir",
+            "state_claim": "ACTIVE_YE", "era_branches": [],
+            "source": "control",
+            "pattern": {"leaf": {"legs": [
+                {"phrase": "interest rate swaps"}]}},
+        }))
+        store = pathlib.Path(td) / "s"
+        main_mod.init(store, "v", "p", "",
+                      str(pathlib.Path(td) / "tree"))
+        config = json.loads((store / "config.json").read_text())
+        assert config["seed_basis"]["formset_records"] == 1
+        assert config["seed_basis"]["formset_bound"] == 1
+
+
+def test_hold_state_non_dict_is_stated_state():
+    from classifier.querytree import price as price_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        for payload in ("[]", '"held"', "null", "42"):
+            (store / "hold.json").write_text(payload)
+            state = price_mod.hold_state(store)
+            assert state["price_mine_hold"] is True, payload
+            assert state["state"] == "unreadable-hold", payload
+
+
+def test_extracts_conversion_rejects_malformed_records():
+    from classifier.querytree import mine as mine_mod
+
+    records = [
+        {"cover_period": "2015-12-31", "extracts": {"s": ["x"]}},
+        {"cik": "not-a-number", "cover_period": "2015-12-31",
+         "extracts": {"s": ["x"]}},
+        {"cik": "12345", "cover_period": "", "extracts": {"s": ["x"]}},
+        {"cik": "12345", "cover_period": "2015-12-31",
+         "family": "fictional", "extracts": {"s": ["body"]}},
+    ]
+    candidates, rejected = mine_mod.extracts_to_candidates(records)
+    assert rejected == 3
+    assert len(candidates) == 1
+
+
+def test_read_chain_status_convicts_non_chain_line():
+    from classifier.querytree.store import canon, node_hash, \
+        read_chain_status
+
+    with tempfile.TemporaryDirectory() as td:
+        path = pathlib.Path(td) / "c.jsonl"
+        node = {"a": 1}
+        good = canon({"hash": node_hash(node), "prev": "", "node": node})
+        path.write_text(good + "\n" + json.dumps({"not": "a chain"})
+                        + "\n")
+        entries, tear = read_chain_status(path)
+        assert len(entries) == 1 and tear == 1
+        path.write_text(good + "\n" + json.dumps([1, 2]) + "\n")
+        entries, tear = read_chain_status(path)
+        assert len(entries) == 1 and tear == 1
+
+
+def test_mine_paths_write_nothing_when_held():
+    from classifier.querytree import mine as mine_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        (store / "hold.json").write_text(json.dumps(
+            {"price_mine_hold": True, "basis": "operator test hold"}))
+        fillers = pathlib.Path(td) / "f.jsonl"
+        fillers.write_text(json.dumps(
+            {"slot": "underlier.currencies", "value": "euro"}) + "\n")
+        out = mine_mod.intake_fillers(store, fillers)
+        assert out["state"] == "refused-held"
+        slots = json.loads((store / "open_slots.json").read_text())
+        assert slots["underlier.currencies"]["fillers"] == []
+
+
+def test_config_mode_label_is_honest():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        assert config["mode"] == "in-process serial"
 
 
 def test_census_basis_reproduces_package_data_chains():
@@ -656,7 +753,8 @@ def test_hit_store_conversion_matches_hand_fed_candidates():
         "extracts": {"swap": ["The Company holds interest rate swaps.",
                               "No derivatives were outstanding."]},
     }]
-    candidates = mine_mod.extracts_to_candidates(records)
+    candidates, rejected = mine_mod.extracts_to_candidates(records)
+    assert rejected == 0
     assert len(candidates) == 2
     assert candidates[0]["filing_key"].split("_") == ["12345", "2015"]
     assert candidates[0]["boundary_form"] == "window"
