@@ -1,0 +1,1 @@
+{"underlier.currencies":{"candidate_sources":["generator2 underlyings/currencies stock (7 records)","the acct-cik tagger's censused currency list (39)"],"exception_set":[],"fillers":[],"note":"censused lists are fixture evidence and the exception set's candidate source, never the slot's boundary","state":"open"}}
