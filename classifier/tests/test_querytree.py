@@ -4,10 +4,18 @@ import pathlib
 import tempfile
 
 from classifier.querytree import __main__ as engine_main
+from classifier.querytree import iterate as iterate_mod
 from classifier.querytree import mine as mine_mod
 from classifier.querytree import price as price_mod
+from classifier.querytree import proxy as proxy_mod
 from classifier.querytree import screen as screen_mod
-from classifier.querytree.store import read_chain, verify_store
+from classifier.querytree.store import Writer, node_hash, read_chain
+
+
+def _store(td):
+    store = pathlib.Path(td) / "store"
+    engine_main.init(store, "verifier-seat", "producer-seat")
+    return store
 
 
 def _seed_node(**over):
@@ -20,51 +28,124 @@ def _seed_node(**over):
     return node
 
 
-def test_writer_chain_and_init():
+def test_seed_compiles_clean_under_attested_vocabularies():
     with tempfile.TemporaryDirectory() as td:
-        store = pathlib.Path(td) / "store"
-        out = engine_main.init(store, "test")
-        assert out["counts"]["nodes.jsonl"] == 380
-        entries = read_chain(store / "nodes.jsonl")
-        assert len(entries) == 380 and verify_store(store)
+        store = _store(td)
+        vocab = screen_mod.load_vocabularies(store)
+        nodes = [e["node"] for e in read_chain(store / "nodes.jsonl")]
+        assert len(nodes) == 380
+        bad = [n["form_id"] for n in nodes
+               if screen_mod.compile_check(n, vocab)]
+        assert bad == []
+        out = engine_main.verify(store)
+        assert out["seed_compile"]["invalid"] == []
 
 
-def test_attested_width_admitted_generated_ceiling_binds():
-    seed = [_seed_node()]
-    cand = _seed_node(state_claim="EXITED_YE")
-    assert screen_mod.compile_check(cand, screen_mod.attested_widths(seed)) == []
-    fresh = _seed_node(legs=[{"kind": "between", "between": ["a", "b"],
-                              "between_width": 12}])
-    assert screen_mod.compile_check(fresh, screen_mod.attested_widths(seed))
-
-
-def test_compile_convicts_unattested_forms():
-    bad_scope = _seed_node(negations=[{"legs": [], "or_series": [],
-                                       "scope": "document"}])
-    assert screen_mod.compile_check(bad_scope, screen_mod.attested_widths([]))
-    bad_class = _seed_node(exclude_boilerplate=["no_such_class"])
-    assert screen_mod.compile_check(bad_class, screen_mod.attested_widths([]))
-
-
-def test_price_and_mine_refuse_held():
+def test_width_outside_attestation_is_the_defect():
     with tempfile.TemporaryDirectory() as td:
-        store = pathlib.Path(td) / "store"
-        engine_main.init(store, "test")
-        assert price_mod.price(store, "unused", [])["state"] == "refused-held"
-        assert mine_mod.mine(store, "unused")["state"] == "refused-held"
+        store = _store(td)
+        vocab = screen_mod.load_vocabularies(store)
+        fresh = _seed_node(legs=[{"kind": "between", "between": ["a", "b"],
+                                  "between_width": 12}])
+        assert screen_mod.compile_check(fresh, vocab)
+        near = _seed_node(legs=[{"kind": "near_chain", "near_chain": ["a"],
+                                 "near_widths": [7]}])
+        assert screen_mod.compile_check(near, vocab)
 
 
-def test_price_defaults_to_slice_nodes():
+def test_local_window_scope_compiles():
     with tempfile.TemporaryDirectory() as td:
-        store = pathlib.Path(td) / "store"
-        engine_main.init(store, "test")
+        store = _store(td)
+        vocab = screen_mod.load_vocabularies(store)
+        node = _seed_node(negations=[{"legs": [], "or_series": [],
+                                      "scope": "local_window"}])
+        assert screen_mod.compile_check(node, vocab) == []
+        bad = _seed_node(negations=[{"legs": [], "or_series": [],
+                                     "scope": "document"}])
+        assert screen_mod.compile_check(bad, vocab)
+
+
+def test_fire_legs_report_every_kind():
+    node = _seed_node(legs=[
+        {"kind": "phrase", "phrase": "interest rate swaps"},
+        {"kind": "between", "between": ["a", "b"], "between_width": 10},
+        {"kind": "near_chain", "near_chain": ["a"], "near_widths": [20]},
+    ])
+    outcomes = screen_mod.fire_legs(node, "We hold interest rate swaps.")
+    assert outcomes[0]["outcome"] == "in-sentence"
+    assert outcomes[1]["outcome"] == "not-evaluated"
+    assert outcomes[2]["outcome"] == "not-evaluated"
+
+
+def test_price_labels_and_population_face():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        assert price_mod.price(store, "unused")["state"] == "refused-held"
         (store / "hold.json").write_text(json.dumps(
             {"price_mine_hold": False, "basis": "test"}))
         hits = pathlib.Path(td) / "hits.jsonl"
-        hits.write_text(json.dumps(
-            {"form_id": "f1", "doc": "d1", "gold": "ACTIVE_YE",
-             "body": "x"}) + "\n")
-        out = price_mod.price(store, hits, [])
-        assert out["state"] == "priced"
-        assert out["faces"]["f1"] == {"tp": 1, "fp": 0, "fn": 0}
-        assert out["basis"]["degenerate_documents"] == 0
+        rows = [
+            {"form_id": "f1", "doc": "d1", "gold": "ACTIVE_YE", "body": "x"},
+            {"form_id": "f1", "doc": "d2", "gold": "EXITED_YE", "body": "x"},
+            {"form_id": "f2", "doc": "d3", "gold": "ACTIVE_YE", "body": "x"},
+        ]
+        hits.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        out = price_mod.price(store, hits, ["f1"])
+        assert out["node_population"] == "option --node-ids"
+        face = out["faces"]["f1"]
+        assert face["ACTIVE_YE"]["tp"] == 1
+        assert face["ACTIVE_YE"]["precision"] == 0.5
+        assert face["ACTIVE_YE"]["recall"] == 0.5
+        assert face["EXITED_YE"]["recall"] == 1.0
+        default = price_mod.price(store, hits)
+        assert default["node_population"] == "store nodes.jsonl"
+        seed_ids = price_mod.store_population(store)
+        assert set(default["faces"]) == set(seed_ids)
+        assert default["faces"][seed_ids[0]]["ACTIVE_YE"]["tp"] == 0
+
+
+def test_writer_lock_released_on_exception():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        try:
+            with Writer(store) as writer:
+                writer.append("candidates.jsonl", {"x": 1})
+                raise RuntimeError("boom")
+        except RuntimeError:
+            pass
+        assert not (store / ".writer.lock").exists()
+        with Writer(store):
+            pass
+
+
+def test_round_rejects_equal_identities():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        config["verifier"] = config["producer"]
+        try:
+            iterate_mod.run_round(store, config)
+        except ValueError:
+            return
+        raise AssertionError("equal identities accepted")
+
+
+def test_proxy_decides_from_ordering_data():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        vocab = screen_mod.load_vocabularies(store)
+        node = _seed_node()
+        priced = {}
+        from classifier.querytree.expand import variants
+        for prop, cand in variants(node, vocab):
+            priced[node_hash(cand)] = {"tp": 3}
+            break
+        decision = proxy_mod.decide_by_proxy(store, node, priced, vocab)
+        assert decision["state"] == "DECIDED-BY-PROXY"
+        assert decision["property"] and decision["proxy"]
+
+
+def test_mine_refuses_held():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        assert mine_mod.mine(store, "unused")["state"] == "refused-held"

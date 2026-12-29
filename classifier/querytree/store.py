@@ -1,11 +1,14 @@
 """The tree store: one writer, hash-chained append-only files.
 
 The writer holds an exclusive lock and folds submissions in order;
-every other stage reads snapshots or submits through it.
+used as a context manager, it releases the lock on any exit.
 """
 import hashlib
 import json
 import pathlib
+
+CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
+           "candidates.jsonl", "rounds.jsonl", "dispatch.jsonl")
 
 
 def canon(obj):
@@ -38,8 +41,7 @@ def read_chain(path):
 def verify_store(store):
     """Verify every chained file in a store; returns per-file counts."""
     counts = {}
-    for name in ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
-                 "candidates.jsonl", "rounds.jsonl", "dispatch.jsonl"):
+    for name in CHAINED:
         path = pathlib.Path(store) / name
         if path.exists():
             counts[name] = len(read_chain(path))
@@ -57,8 +59,7 @@ class Writer:
             raise SystemExit(f"writer lock held: {self.lock}")
         self.lock.write_text("engine\n")
         self.prev = {}
-        for name in ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
-                     "candidates.jsonl", "rounds.jsonl", "dispatch.jsonl"):
+        for name in CHAINED:
             path = self.store / name
             if path.exists():
                 entries = read_chain(path)
@@ -73,4 +74,12 @@ class Writer:
         return h
 
     def close(self):
-        self.lock.unlink()
+        if self.lock.exists():
+            self.lock.unlink()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False

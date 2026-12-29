@@ -1,7 +1,7 @@
 """SCREEN: compile under closed vocabularies, then fixture firings.
 
-Artifacts key by the fixture set's fingerprint; the grounding field
-is two-valued by origin and only the mined form is specimen-grade.
+Artifacts key by the fixture set's fingerprint; width vocabularies
+are seed data (the attested sets), and every leg reports an outcome.
 """
 import json
 import pathlib
@@ -11,42 +11,30 @@ from ..boilerplate import BOILERPLATE_CLASSES
 from .store import sha
 
 LEG_KINDS = {"phrase", "token", "between", "near_phrase", "near_chain"}
-SCOPES = {"sentence", "section"}
-NEAR_WIDTHS = {6, 8, 10, 15, 20, 35}
-BETWEEN_CEILING = 8
+SCOPES = {"sentence", "section", "local_window"}
+EVALUATED = {"phrase", "token"}
 
 
-def attested_widths(seed_nodes):
-    """Widths the seed's standing forms attest, read from the store.
-
-    The ceiling and the priced set bind generated widths; standing
-    attested widths are data, admitted beside them.
-    """
-    between, near = set(), set()
-    for node in seed_nodes:
-        for leg in node.get("legs") or []:
-            if leg["kind"] == "between" and leg.get("between_width"):
-                between.add(leg["between_width"])
-            if leg["kind"] == "near_chain":
-                near.update(leg.get("near_widths") or [])
-    return {"between": between, "near": near}
+def load_vocabularies(store):
+    """The store's width vocabularies: attested sets, as seed data."""
+    path = pathlib.Path(store) / "width_vocabularies.json"
+    data = json.loads(path.read_text())
+    return {"between": set(data["between_widths"]),
+            "near": set(data["near_widths"])}
 
 
-def compile_check(node, attested=None):
+def compile_check(node, vocab):
     """Closed-vocabulary compile; returns a list of defect strings."""
-    attested = attested or {"between": set(), "near": set()}
     defects = []
     for leg in node.get("legs") or []:
         if leg["kind"] not in LEG_KINDS:
             defects.append(f"leg kind {leg['kind']}")
-        if leg["kind"] == "between":
-            w = leg.get("between_width") or 0
-            if not (1 <= w <= BETWEEN_CEILING or w in attested["between"]):
-                defects.append("between_width outside its ceiling")
+        if leg["kind"] == "between" and (
+                leg.get("between_width") not in vocab["between"]):
+            defects.append("between_width outside attestation")
         if leg["kind"] == "near_chain" and not (
-                set(leg.get("near_widths") or [])
-                <= NEAR_WIDTHS | attested["near"]):
-            defects.append("near width outside the priced set")
+                set(leg.get("near_widths") or []) <= vocab["near"]):
+            defects.append("near width outside attestation")
     for neg in node.get("negations") or []:
         if neg.get("scope") not in SCOPES:
             defects.append(f"negation scope {neg.get('scope')}")
@@ -60,34 +48,41 @@ def _tokens(text):
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
-def fire(node, sentence):
-    """One fixture sentence against one node; bleed is marked."""
+def fire_legs(node, sentence):
+    """Per-leg outcomes for one sentence; unevaluated kinds say so."""
     toks = _tokens(sentence)
+    outcomes = []
     for leg in node.get("legs") or []:
-        if leg["kind"] == "phrase":
+        kind = leg["kind"]
+        if kind == "phrase":
             words = _tokens(leg["phrase"])
             n = len(words)
-            if any(toks[i:i + n] == words for i in range(len(toks) - n + 1)):
-                return "in-sentence"
-        if leg["kind"] == "token" and leg["token"].lower() in toks:
-            return "in-sentence"
-    return None
+            hit = any(toks[i:i + n] == words
+                      for i in range(len(toks) - n + 1))
+            outcomes.append({"kind": kind,
+                             "outcome": "in-sentence" if hit else "no-fire"})
+        elif kind == "token":
+            hit = leg["token"].lower() in toks
+            outcomes.append({"kind": kind,
+                             "outcome": "in-sentence" if hit else "no-fire"})
+        else:
+            outcomes.append({"kind": kind, "outcome": "not-evaluated"})
+    return outcomes
 
 
-def screen(nodes, fixtures, seed_nodes=()):
+def screen(nodes, fixtures, vocab):
     """Screen candidate nodes; returns artifacts keyed by fingerprint."""
     fingerprint = sha(json.dumps(fixtures, sort_keys=True))
-    attested = attested_widths(seed_nodes)
     artifacts = []
     for node in nodes:
-        defects = compile_check(node, attested)
-        hits = [h for h in (fire(node, s) for s in fixtures) if h]
+        defects = compile_check(node, vocab)
+        leg_outcomes = [fire_legs(node, s) for s in fixtures]
         artifacts.append({
             "node": node.get("form_id") or node.get("parent"),
             "compile": "INVALID" if defects else "ok",
             "defects": defects,
             "fixture_fingerprint": fingerprint,
-            "firings": hits,
+            "leg_outcomes": leg_outcomes,
             "grounding": {"origin": "generated",
                           "form": "construction provenance"},
         })

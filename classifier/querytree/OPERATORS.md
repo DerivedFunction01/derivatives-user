@@ -17,11 +17,22 @@ From the repository root:
 
 `init` writes the working store and its configuration from the
 bundled seed: the seed nodes, the construction nodes, the frontier,
-the open-slot and name-set state, the strictness ordering, and the
-manifest that carries the declared bounds (the node budget among
-them). The seat running the engine names itself as the verifier at
-init; the round record carries that identity, and it is never the
-producer's own.
+the open-slot and name-set state, the strictness ordering, the width
+vocabularies, and the manifest that carries the declared bounds (the
+node budget among them). The seat running the engine names itself as
+the verifier at init; the round record carries the producer and
+verifier identities, and a round whose two identities are equal does
+not open.
+
+Two seed files are operator input, read by the operator's own acts
+rather than by a stage: `open_slots.json` (the open slots, their
+exception sets, and their candidate sources) and `name_sets.json`
+(the authored class name sets and the narrowing the other classes
+stand under). `verify` checks both files' presence and shape on its
+face. The width vocabularies are the seed population's attested
+widths, carried as seed data: expansion generates inside them and
+the screen convicts a width outside them, and `verify` states the
+seed-compile invariant on its face (every seed node compiles clean).
 
 `iterate` runs one round. A round opens by verifying both ledgers
 (the round ledger and the dispatch ledger, per-entry hashes), then
@@ -34,7 +45,14 @@ before and after, the plateau reading, and the stop state. Execution
 mode is parallel by default; serial stands only as a named exception
 recorded on the round record, with its reason and its price.
 
-`verify` reads the store's chains back and reports per-file counts.
+`verify` reads the store's chains back and reports per-file counts,
+the operator inputs' presence, and the seed-compile invariant.
+
+`proxy --input <faces.json>` runs the proxy path over the store's
+nodes: a zero-hit node is decided by its nearest priced one-property
+neighbour at equal-or-greater strictness under the store's strictness
+ordering, and each decision names the proxy, the property, and the
+bound direction.
 
 ## What a round writes
 
@@ -62,7 +80,10 @@ boundary. The engine carries the interlock mechanically: each stage
 reads the store's `hold.json` at fire time, and while the hold stands
 the stage refuses, the refusal itself a round state. Past the hold,
 `price --input <hits.jsonl>` prices nodes over the named basis the
-input slice defines, and `mine --input <candidates.jsonl>` runs
+input slice defines, with per-label faces (precision and recall for
+each of the four labels); its node population is the store's priced
+population by default, named on the face, or the ids given to
+`--node-ids`. And `mine --input <candidates.jsonl>` runs
 specimen intake over a candidate slice: a candidate without a filing
 key, a span, or a boundary form is rejected at intake and counted,
 and only in-sentence specimens ground a construction.
