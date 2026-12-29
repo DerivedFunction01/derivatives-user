@@ -93,6 +93,22 @@ intake, and documents bearing a filing year over documents total.
 Pairs are generated, never decided, and nothing in the stage
 prices.
 
+With `--round <id>`, the pairs command runs the FOLDED form, built
+for hard kills: service is round-robin, each anchor's pairs fold to
+the frontier through the writer when the anchor's occurrences
+exhaust, and a progress record on the dispatch chain names the
+fold. Re-running the same round id resumes: folded anchors are
+skipped, their pairs never re-emitted or double-counted, and the
+budget counts the round's pairs whole. The store's post-kill
+behavior is stated, not assumed: the writer lock carries its
+holder's pid, and a lock whose holder is dead is taken over on the
+next open (a live holder still refuses); a torn final line in a
+chain file is the uncommitted tail of an interrupted append and is
+truncated on the writer's next open, while a torn line anywhere
+else convicts as a broken chain. A kill therefore loses at most
+the in-flight increment: the anchors not yet exhausted, whose
+service re-runs whole on resume, plus the one append in flight.
+
 ## What a round writes
 
 All writes go through the store's one writer, which holds an
