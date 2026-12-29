@@ -40,7 +40,8 @@ def unscreened(store):
 def run_round(store, config, screen_limit=None, nodes_subset=None):
     """One round: open the record, expand, screen the unscreened.
     Screen artifacts fold per candidate; the record opens first.
-    A node subset, when the driver supplies one, bounds expansion."""
+    A node subset, when the driver supplies one, is an ORDER:
+    expansion iterates it in the order supplied, deduplicated."""
     producer = config.get("producer", "engine")
     verifier = config.get("verifier", "not-yet-named")
     if producer == verifier:
@@ -49,8 +50,13 @@ def run_round(store, config, screen_limit=None, nodes_subset=None):
     debt_before = _debt(store)
     nodes = [e["node"] for e in _entries(store, "nodes.jsonl")]
     if nodes_subset is not None:
-        keep = set(nodes_subset)
-        nodes = [n for n in nodes if n["form_id"] in keep]
+        by_id = {n["form_id"]: n for n in nodes}
+        seen, ordered = set(), []
+        for fid in nodes_subset:
+            if fid in by_id and fid not in seen:
+                seen.add(fid)
+                ordered.append(by_id[fid])
+        nodes = ordered
     constructions = _entries(store, "constructions.jsonl")
     existing = {e["hash"] for e in _entries(store, "candidates.jsonl")}
     existing |= {node_hash(n) for n in nodes}

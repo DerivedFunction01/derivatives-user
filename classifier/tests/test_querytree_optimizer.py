@@ -78,6 +78,144 @@ def test_ceiling_greedy_exhaustion_and_deferral():
         assert out["combinations_tried"] == 0
 
 
+def test_ceiling_budget_binds_inside_the_loop():
+    from classifier.querytree import ceiling as ceiling_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        def improving(nodes):
+            extras = sum(1 for n in nodes if n.get("parent"))
+            return {"precision": 0.5 + 0.001 * extras,
+                    "recall": 0.5 + 0.001 * extras}
+        out = ceiling_mod.greedy_ceiling(
+            store, "eq|fas161", improving, 10000)
+        assert out["state"] == "deferred"
+        assert out["combinations_tried"] <= 10000
+        assert out["combinations_tried"] > 3000
+
+
+def test_ceiling_pair_probe_finds_the_xor_pair():
+    from classifier.querytree import ceiling as ceiling_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        cell = "cr|fas133"
+        cands = ceiling_mod.neighbours(store, cell)
+        assert len(cands) >= 2
+        first, second = cands[0], cands[1]
+
+        def face_of(nodes):
+            have = [n for n in nodes
+                    if n.get("parent") is not None]
+            if first in have and second in have:
+                return {"precision": 0.95, "recall": 0.95}
+            return {"precision": 0.5, "recall": 0.5}
+
+        out = ceiling_mod.greedy_ceiling(store, cell, face_of, 10**9)
+        assert out["state"] == "unadopted"
+        assert any(p.startswith("pair:") for p in out["path"])
+
+
+def test_cells_unknown_form_gold_counts():
+    from classifier.querytree import cells as cells_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        f1 = _bound_node(store, "ir", "fas133")
+        other = None
+        from classifier.querytree.store import read_chain
+        for e in read_chain(store / "nodes.jsonl"):
+            n = e["node"]
+            if n["risk_class"] == "ir" \
+                    and "fas133" not in (n.get("era_branches") or []):
+                other = n["form_id"]
+                break
+        hits = pathlib.Path(td) / "hits.jsonl"
+        hits.write_text("\n".join(json.dumps(r) for r in [
+            {"doc": "fictional_2005", "form_id": f1,
+             "gold": "ACTIVE_YE", "body": "x"},
+            {"doc": "fictional_2006", "form_id": other,
+             "gold": "NON_MENTION", "body": "x"},
+            {"doc": "fictional_2006", "form_id": "not-a-seed-form",
+             "gold": "ACTIVE_YE", "body": "x"},
+            {"doc": "fictional_2007", "form_id": "not-a-seed-form",
+             "gold": "ACTIVE_YE", "body": "x"},
+        ]) + "\n")
+        out = cells_mod.compute_cells(store, hits)
+        face = out["faces"]["ir|fas133"]
+        assert face["gold_positive"] == 2
+        assert face["recall"] == 0.5
+        assert out["unattributed_gold"] == 1
+
+
+def test_tick_folds_ceiling_state_and_counts_per_serving():
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import driver as driver_mod
+    from classifier.querytree.store import read_chain
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        f1 = _bound_node(store, "ir", "fas133")
+        hits = pathlib.Path(td) / "hits.jsonl"
+        hits.write_text("\n".join(json.dumps(r) for r in [
+            {"doc": "fictional_2005", "form_id": f1,
+             "gold": "NON_MENTION", "body": "interest rate swaps"},
+            {"doc": "fictional_2006", "form_id": f1,
+             "gold": "ACTIVE_YE", "body": "unrelated text"},
+        ]) + "\n")
+        face = {"precision": 0.5, "recall": 0.5, "tp": 1,
+                "claimed": 2, "gold_positive": 2}
+        cells_mod.append_cell_records(store, {"ir|fas133": face}, 0, {})
+        cells_mod.append_cell_records(store, {"ir|fas133": face}, 1, {})
+        cells_mod.append_cell_records(store, {"ir|fas133": face}, 2, {})
+        cand_path = store / "candidates.jsonl"
+        before = len(read_chain(cand_path)) if cand_path.exists() else 0
+        out = driver_mod.tick(store, str(hits))
+        assert out["ceiling_results"].get("ir|fas133") == "at-ceiling"
+        latest = cells_mod.latest_cells(store)
+        assert latest["ir|fas133"]["state"] == "AT_CEILING"
+        fresh = [e["node"] for e in
+                 read_chain(cand_path)][before:]
+        by_id = {e["node"]["form_id"]: e["node"] for e in
+                 read_chain(store / "nodes.jsonl")}
+        expected = sum(len(by_id[c["parent"]].get("era_branches")
+                           or []) for c in fresh)
+        assert sum(out["new_deltas"].values()) == expected
+        assert len(fresh) == [e["node"] for e in
+                              read_chain(store / "rounds.jsonl")][-1][
+                                  "expanded"]
+
+
+def test_tick_survives_a_pre_bands_store():
+    from classifier.querytree import driver as driver_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        (store / "era_bands.json").unlink()
+        f1 = _bound_node(store, "ir", "fas133")
+        hits = pathlib.Path(td) / "hits.jsonl"
+        hits.write_text(json.dumps(
+            {"doc": "fictional_2005", "form_id": f1,
+             "gold": "ACTIVE_YE", "body": "x"}) + "\n")
+        out = driver_mod.tick(store, str(hits))
+        assert out["price_state"] == "priced"
+
+
+def test_round_subset_is_an_order():
+    from classifier.querytree import iterate as iterate_mod
+    from classifier.querytree.store import read_chain
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        config = json.loads((store / "config.json").read_text())
+        nodes = [e["node"] for e in read_chain(store / "nodes.jsonl")]
+        last = nodes[-1]["form_id"]
+        iterate_mod.run_round(store, config, nodes_subset=[last])
+        parents = {e["node"].get("parent") for e in
+                   read_chain(store / "candidates.jsonl")}
+        assert parents <= {last}
+
+
 def test_driver_ticks_owed_and_hold():
     from classifier.querytree import cells as cells_mod
     from classifier.querytree import driver as driver_mod

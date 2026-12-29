@@ -195,7 +195,13 @@ tick continues from the store's checkpoint at the next launch.
 A cell reads AT_CEILING only through the ceiling computation
 (ceiling.py: the greedy priced path over the cell's neighbours,
 bounded by the store config's ceiling budget), never by
-inference from the aggregate face.
+inference from the aggregate face. Gold-in-cell is gold among
+the cell's hit rows, the engine's slice convention inherited
+from the price stage: a cell face is a face over the slice
+supplied, not over the register. A store snapshotted before a
+seed file existed reads the package's bundled copy of that
+file at read time; the seed of record is the package's, and
+the store's copy is its cache.
 
 ## Reading a round's outcome
 

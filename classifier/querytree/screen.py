@@ -17,8 +17,8 @@ EVALUATED = {"phrase", "token"}
 
 def load_vocabularies(store):
     """The store's width vocabularies: attested sets, as seed data."""
-    path = pathlib.Path(store) / "width_vocabularies.json"
-    data = json.loads(path.read_text())
+    from .cells import seed_file
+    data = json.loads(seed_file(store, "width_vocabularies.json"))
     return {"between": set(data["between_widths"]),
             "near": set(data["near_widths"])}
 

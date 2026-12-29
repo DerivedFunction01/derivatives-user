@@ -1,10 +1,12 @@
 """CEILING: a cell's upper bound, priced over that cell.
-The greedy path prices single additions in improving order;
-every step is named on the record, so the path is evidence."""
+The greedy path prices single additions in improving order,
+with a bounded pair probe at a stall; the budget binds inside."""
 from . import expand as expand_mod
 from . import screen as screen_mod
 from .store import node_hash, read_chain
 import pathlib
+
+PROBE_SINGLES = 8
 
 
 def serving_nodes(store, cell):
@@ -34,43 +36,77 @@ def neighbours(store, cell):
     return out
 
 
+class _Deferred(Exception):
+    """The priced-combination budget is spent; defer on record."""
+
+
 def greedy_ceiling(store, cell, face_of, budget):
     """Price a cell's combinations greedily to its ceiling.
-    face_of prices a candidate set; budget bounds the count of
-    priced combinations, past which the cell defers on record."""
+    The budget binds inside the loop; a stall runs one pair probe."""
     cands = neighbours(store, cell)
-    if len(cands) > budget:
-        return {"cell": cell, "state": "deferred",
-                "enumerated": len(cands), "budget": budget,
-                "combinations_tried": 0,
-                "unpriced_remaining": len(cands), "path": []}
     base = serving_nodes(store, cell)
     tried = 0
+
+    def price(nodes):
+        nonlocal tried
+        if tried >= budget:
+            raise _Deferred
+        tried += 1
+        return face_of(nodes)
 
     def score(face):
         return (min(face["precision"], face["recall"]),
                 face["precision"] + face["recall"])
 
-    best = face_of(list(base))
-    tried += 1
-    chosen, remaining, path = [], list(cands), []
-    while remaining:
-        winner, winner_face = None, None
-        for cand in remaining:
-            face = face_of(list(base) + chosen + [cand])
-            tried += 1
-            if winner is None or score(face) > score(winner_face):
-                winner, winner_face = cand, face
-        if winner is None or score(winner_face) <= score(best):
+    chosen, path, probed = [], [], False
+    remaining = list(cands)
+    try:
+        best = price(list(base))
+        while remaining:
+            winner, winner_face, solos = None, None, []
+            for cand in remaining:
+                face = price(list(base) + chosen + [cand])
+                solos.append((score(face), cand))
+                if winner is None or score(face) > score(winner_face):
+                    winner, winner_face = cand, face
+            if winner is not None and score(winner_face) > score(best):
+                chosen.append(winner)
+                remaining.remove(winner)
+                path.append(winner.get("parent") + ":"
+                            + winner.get("delta", ""))
+                best = winner_face
+                continue
+            if probed:
+                break
+            probed = True
+            top = [c for _, c in sorted(
+                solos, key=lambda s: s[0], reverse=True)[:PROBE_SINGLES]]
+            pair, pair_face = None, None
+            for i in range(len(top)):
+                for j in range(i + 1, len(top)):
+                    face = price(list(base) + chosen + [top[i], top[j]])
+                    if pair is None or score(face) > score(pair_face):
+                        pair, pair_face = (top[i], top[j]), face
+            if pair is not None and score(pair_face) > score(best):
+                chosen.extend(pair)
+                for cand in pair:
+                    remaining.remove(cand)
+                    path.append("pair:" + cand.get("parent") + ":"
+                                + cand.get("delta", ""))
+                best = pair_face
+                continue
             break
-        chosen.append(winner)
-        remaining.remove(winner)
-        path.append(winner.get("parent") + ":" + winner.get("delta", ""))
-        best = winner_face
+    except _Deferred:
+        return {"cell": cell, "state": "deferred",
+                "enumerated": len(cands), "budget": budget,
+                "combinations_tried": tried,
+                "unpriced_remaining": len(cands) - len(chosen),
+                "path": path}
     reached = best["precision"] >= 0.90 and best["recall"] >= 0.90
     return {"cell": cell,
             "state": "unadopted" if reached else "at-ceiling",
+            "basis": "greedy path with bounded pair probe",
             "enumerated": len(cands), "budget": budget,
             "combinations_tried": tried,
-            "unpriced_remaining": 0 if not reached else len(remaining),
+            "unpriced_remaining": len(remaining) if reached else 0,
             "best_face": best, "path": path}
