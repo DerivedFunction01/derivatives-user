@@ -17,22 +17,34 @@ From the repository root:
 
 `init` writes the working store and its configuration from the
 bundled seed: the seed nodes, the construction nodes, the frontier,
-the open-slot and name-set state, the strictness ordering, the width
-vocabularies, and the manifest that carries the declared bounds (the
-node budget among them). The seat running the engine names itself as
-the verifier at init; the round record carries the producer and
+the open-slot state, the strictness ordering, the width
+vocabularies, the hold state, and the manifest that carries the
+declared bounds (the node budget among them) and the provenance of
+every derivation. The seat running the engine names itself as the
+verifier at init; the round record carries the producer and
 verifier identities, and a round whose two identities are equal does
 not open.
 
-Two seed files are operator input, read by the operator's own acts
-rather than by a stage: `open_slots.json` (the open slots, their
-exception sets, and their candidate sources) and `name_sets.json`
-(the authored class name sets and the narrowing the other classes
-stand under). `verify` checks both files' presence and shape on its
-face. The width vocabularies are the seed population's attested
-widths, carried as seed data: expansion generates inside them and
-the screen convicts a width outside them, and `verify` states the
-seed-compile invariant on its face (every seed node compiles clean).
+The engine runs from the fixed seed alone: no initial input is
+hand-maintained. Two store files are derived at intake, by the rules
+the manifest's provenance states. The fixture set comes from the
+intake slice when `init --fixtures <slice.jsonl>` supplies one, and
+otherwise from the seed nodes' own attested surface forms. The class
+name sets are derived from the seed's attested surface forms per
+class. `open_slots.json` in the store is operator input (the open
+slots and their exception sets); the censused candidate lists stand
+as provenance in the manifest, and operative fillers intake from
+cache slices at mine time, entering UNTESTED. The package's
+`inputs.json` names every initial input and its provenance class
+(seed-bundled, derived-at-intake, or shared-machinery dependency:
+the boilerplate registry is the one such dependency), and `verify`
+enumerates the inputs the code actually reads against it, scans the
+package for word-list literals beyond the closed type vocabularies,
+checks the operator inputs' presence, and states the seed-compile
+invariant on its face (every seed node compiles clean). The width
+vocabularies are the seed population's attested widths, carried as
+seed data: expansion generates inside them and the screen convicts
+a width outside them.
 
 `iterate` runs one round. A round opens by verifying both ledgers
 (the round ledger and the dispatch ledger, per-entry hashes), then
@@ -95,7 +107,9 @@ standing formset and the generator2 census: the seed manifest inside
 the store carries the build's counts and the frontier computation,
 and the strictness ordering stands in the store as data, which is
 what enables proxy decisions. The currency slot stands open in the
-store, with its exception set and its candidate sources; its filler
-list is evidence, never the slot's boundary. Class name sets stand
-authored for FX and under the stated narrowing for the other classes,
-in the store's `name_sets.json`.
+store, with its exception set standing open; the censused lists
+that stand as its candidate sources are provenance in the manifest,
+never the slot's boundary, and fillers intake at mine time. Class
+name sets are derived at init from the seed's attested surface
+forms, under the rule the manifest's provenance states, and stand
+in the store's `name_sets.json` as derived data.

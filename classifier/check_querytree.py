@@ -4,7 +4,7 @@ import sys
 
 
 def check_querytree() -> list[str]:
-    """Run the querytree test module; return its failures."""
+    """Run the querytree tests and the fixed-seed leg; return failures."""
     problems = []
     try:
         module = importlib.import_module("classifier.tests.test_querytree")
@@ -17,6 +17,13 @@ def check_querytree() -> list[str]:
             getattr(module, name)()
         except Exception as exc:
             problems.append(f"{name}: {exc}")
+    import pathlib
+
+    from classifier.querytree import inputs_check
+
+    pkg = pathlib.Path(__file__).with_name("querytree")
+    problems.extend(inputs_check.check_inputs(pkg)["problems"])
+    problems.extend(inputs_check.scan_word_lists(pkg))
     return problems
 
 

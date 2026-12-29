@@ -1,1 +1,38 @@
-{"counts":{"construction_nodes_control":2,"construction_nodes_in_basis":26,"era_lossy_records":1,"formset_bound":225,"formset_normalized":380,"formset_quarantined":[],"frontier_cells_represented":48,"frontier_gen_items":1,"frontier_nodes":10},"declared_bounds":{"derivation":"seed nodes (formset + construction + frontier) plus the full one-property neighbourhood of the seed formset","node_budget_total":18973,"seed_nodes":418},"frontier_computation":{"basis":"upper bound before dedupe by canonical hash; derivation in build.py frontier_size","one_property_neighbours_over_seed":18555},"inputs":{"census_sha256":"c5eb3f2cc0bd3532340d76f16f338aab87d6469fb87816978d66259179ac8513","formset_records":380},"step":"2.5 + 3 (frontier computation; NORMALIZE + BUILD)"}
+{
+ "counts": {
+  "construction_nodes_control": 2,
+  "construction_nodes_in_basis": 26,
+  "era_lossy_records": 1,
+  "formset_bound": 225,
+  "formset_normalized": 380,
+  "formset_quarantined": [],
+  "frontier_cells_represented": 48,
+  "frontier_gen_items": 1,
+  "frontier_nodes": 10
+ },
+ "declared_bounds": {
+  "derivation": "seed nodes (formset + construction + frontier) plus the full one-property neighbourhood of the seed formset",
+  "node_budget_total": 18973,
+  "seed_nodes": 418
+ },
+ "frontier_computation": {
+  "basis": "upper bound before dedupe by canonical hash; derivation in build.py frontier_size",
+  "one_property_neighbours_over_seed": 18555
+ },
+ "inputs": {
+  "census_sha256": "c5eb3f2cc0bd3532340d76f16f338aab87d6469fb87816978d66259179ac8513",
+  "formset_records": 380
+ },
+ "provenance": {
+  "fixture_derivation": "at init: sentences from the intake slice when one is supplied, else the seed nodes' distinct attested surface forms (phrase legs and or_series alternates)",
+  "name_set_derivation": "at init, per class: the distinct head tokens of phrase legs and or_series alternates over the class's bound ACTIVE_YE / EXITED_YE nodes, attested in at least 3 distinct forms; provenance is this entry, the sets are derived data",
+  "open_slot_candidate_sources": {
+   "standing": "censused lists are fixture evidence and the exception set's candidate source, never the slot's boundary",
+   "underlier.currencies": [
+    "generator2 underlyings/currencies stock (7 records)",
+    "the acct-cik tagger's censused currency list (39)"
+   ]
+  }
+ },
+ "step": "2.5 + 3 (frontier computation; NORMALIZE + BUILD)"
+}

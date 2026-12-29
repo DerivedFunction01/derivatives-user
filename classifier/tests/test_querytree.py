@@ -156,6 +156,47 @@ def test_round_disposition_and_execution_form():
         assert record["disposition"] == "completed"
 
 
+def test_init_derives_fixtures_and_name_sets():
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        fixtures = json.loads((store / "fixtures.json").read_text())
+        assert fixtures["source"] == "seed attested surface forms"
+        assert len(fixtures["sentences"]) > 100
+        names = json.loads((store / "name_sets.json").read_text())
+        assert names["sets"]["fx"] == ["cross", "currency", "foreign"]
+        assert names["sets"]["ir"] == ["interest"]
+        hold = json.loads((store / "hold.json").read_text())
+        assert hold["price_mine_hold"] is True
+        slots = json.loads((store / "open_slots.json").read_text())
+        slot = slots["underlier.currencies"]
+        assert "candidate_sources" not in slot and slot["state"] == "open"
+
+
+def test_init_fixtures_from_slice():
+    with tempfile.TemporaryDirectory() as td:
+        slice_path = pathlib.Path(td) / "slice.jsonl"
+        slice_path.write_text(json.dumps(
+            {"sentence": "A slice sentence about swaps.", "body": "x"})
+            + "\n")
+        store = pathlib.Path(td) / "store"
+        out = engine_main.init(store, "v", "p", str(slice_path))
+        assert out["fixture_source"] == "intake slice"
+        fixtures = json.loads((store / "fixtures.json").read_text())
+        assert fixtures["sentences"] == ["A slice sentence about swaps."]
+
+
+def test_inputs_leg_and_scan():
+    from classifier.querytree import inputs_check
+
+    pkg = pathlib.Path(engine_main.__file__).parent
+    result = inputs_check.check_inputs(pkg)
+    assert result["problems"] == [], result
+    assert inputs_check.scan_word_lists(pkg) == []
+    out = engine_main.verify(_store(tempfile.mkdtemp()))
+    assert out["inputs"]["problems"] == []
+    assert out["word_list_scan"] == []
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)

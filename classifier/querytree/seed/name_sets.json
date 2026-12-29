@@ -1,1 +1,0 @@
-{"cp":{"state":"narrowing"},"cr":{"state":"narrowing"},"eq":{"state":"narrowing"},"fx":{"names":["foreign","exchange","currency"],"provenance":"the design record's class name set rule","state":"authored"},"gen":{"state":"narrowing"},"ir":{"state":"narrowing"},"narrowing_rule":"classes without an authored set normalize class prefixes over the census's attested surface forms only"}

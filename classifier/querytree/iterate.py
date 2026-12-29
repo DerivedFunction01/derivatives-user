@@ -38,7 +38,8 @@ def run_round(store, config):
         fresh = [e["node"] for e in
                  _entries(store, "candidates.jsonl")][-counts["expanded"]:] \
             if counts["expanded"] else []
-        artifacts = screen_mod.screen(fresh, screen_mod.load_fixtures(), vocab)
+        artifacts = screen_mod.screen(fresh, screen_mod.load_fixtures(store),
+                                      vocab)
         invalid = sum(1 for a in artifacts if a["compile"] == "INVALID")
         debt_after = _debt(store)
         stop = "bound reached" if counts["expanded"] >= budget \

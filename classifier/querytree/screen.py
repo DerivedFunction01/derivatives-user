@@ -89,7 +89,7 @@ def screen(nodes, fixtures, vocab):
     return artifacts
 
 
-def load_fixtures():
-    """The bundled fixture sentences for the screen's firing leg."""
-    path = pathlib.Path(__file__).with_name("fixtures.json")
+def load_fixtures(store):
+    """The store's fixture set, derived at intake (see OPERATORS.md)."""
+    path = pathlib.Path(store) / "fixtures.json"
     return json.loads(path.read_text())["sentences"]
