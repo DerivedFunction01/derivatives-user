@@ -12,11 +12,13 @@ import shutil
 from . import derive as derive_mod
 from . import inputs_check
 from . import iterate as iterate_mod
+from . import measure as measure_mod
 from . import mine as mine_mod
+from . import pairs as pairs_mod
 from . import price as price_mod
 from . import proxy as proxy_mod
 from . import screen as screen_mod
-from .store import read_chain, verify_store
+from .store import Writer, read_chain, verify_store
 
 SEED = pathlib.Path(__file__).with_name("seed")
 SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
@@ -87,7 +89,8 @@ def main():
     ap = argparse.ArgumentParser(prog="classifier.querytree")
     ap.add_argument("command", choices=["init", "expand", "screen",
                                         "price", "mine", "iterate",
-                                        "verify", "proxy"])
+                                        "verify", "proxy", "measure",
+                                        "pairs"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -95,10 +98,27 @@ def main():
     ap.add_argument("--node-ids", default="")
     ap.add_argument("--fixtures", default="")
     ap.add_argument("--fillers", default="")
+    ap.add_argument("--budget", type=int, default=0)
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
         out = init(store, args.verifier, args.producer, args.fixtures)
+    elif args.command == "measure":
+        rows = [json.loads(l) for l in
+                pathlib.Path(args.input).read_text().splitlines()
+                if l.strip()]
+        out = measure_mod.measure(store, rows)
+    elif args.command == "pairs":
+        rows = [json.loads(l) for l in
+                pathlib.Path(args.input).read_text().splitlines()
+                if l.strip()]
+        config = json.loads((store / "config.json").read_text())
+        budget = args.budget or config["round_node_budget"]
+        result = pairs_mod.extract(store, rows, budget)
+        with Writer(store) as writer:
+            emitted = pairs_mod.emit_frontier(writer, result)
+        out = {k: v for k, v in result.items() if k != "pairs"}
+        out["frontier_emitted"] = emitted
     elif args.command == "verify":
         out = verify(store)
     elif args.command in ("iterate", "expand"):

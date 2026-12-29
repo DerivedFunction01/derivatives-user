@@ -243,6 +243,38 @@ def test_filler_intake_marks_budget_and_counts():
         assert all(f["standing"] == "UNTESTED" for f in fillers)
 
 
+def test_measure_and_pair_extraction_faces():
+    from classifier.querytree import measure as measure_mod
+    from classifier.querytree import pairs as pairs_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        rows = [
+            {"doc": "d1", "year": 2015,
+             "text": "The company entered into interest rate swaps and "
+                     "foreign currency forwards to manage exposure."},
+            {"doc": "d2", "year": 2016,
+             "text": "Credit default swaps were not designated as "
+                     "hedges during the period."},
+        ]
+        face = measure_mod.measure(store, rows)
+        assert face["anchors_total"] > 100
+        assert face["documents_with_year"] == 2
+        assert face["governing_widths"] == [3, 4, 5, 6, 8, 10, 16, 18, 20]
+        assert face["pairs_upper_bound"] > 0
+        result = pairs_mod.extract(store, rows, 500)
+        assert result["statistics_face"] == "frame"
+        assert result["pairs_emitted"] > 0
+        keys = {(p["anchor"], p["form"], p["width"])
+                for p in result["pairs"]}
+        assert len(keys) == result["pairs_emitted"]
+        assert all(p["variants"] for p in result["pairs"])
+        stopped = pairs_mod.extract(store, rows, 1)
+        assert stopped["budget_stopped"] is True
+        assert stopped["statistics_face"] == "span"
+        assert stopped["anchors_served"] < stopped["anchors_total"]
+
+
 def test_mine_refuses_held():
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)

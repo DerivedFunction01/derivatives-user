@@ -77,6 +77,22 @@ neighbour at equal-or-greater strictness under the store's strictness
 ordering, and each decision names the proxy, the property, and the
 bound direction.
 
+The generative stage (the adopted generative mining plan) adds two
+commands. `measure --input <slice.jsonl>` is its step 0: the intake
+measurement over the supplied slice (anchors under the
+standing-bound rule, window density, the measured bound, documents
+with and without windows and years), stated on its face. `pairs
+--input <slice.jsonl> [--budget N]` extracts candidate pointer
+pairs over the slice and emits them to the store's frontier as
+FRONTIER records: pair identity keys on the normalized
+construction, variants ride as data, extraction serves anchors in
+deficit round-robin order, and the face states anchors served /
+total, pairs emitted, the measured bound, the span marking when the
+round stopped at its budget, the degenerate stratum counted at
+intake, and documents bearing a filing year over documents total.
+Pairs are generated, never decided, and nothing in the stage
+prices.
+
 ## What a round writes
 
 All writes go through the store's one writer, which holds an
