@@ -10,7 +10,6 @@ from . import db
 from . import dbread
 from . import dbstate
 from . import iterate as iterate_mod
-from . import proxy as proxy_mod
 from . import screen as screen_mod
 
 
@@ -21,7 +20,7 @@ def _entries(store, name):
 
 
 def all_cells(store):
-    """Every (class, era) cell the seed's nodes span."""
+    """Every (class, era) cell the store's nodes span."""
     return dbread.cell_names(store)
 
 
@@ -201,30 +200,6 @@ def tick(store, hits_path=None):
                                 priced_count=priced_count))
                             recorded.discard(h)
                             tenure_reentered.append(
-                                {"cell": cell, "candidate": h})
-                incumbent = (latest.get(cell) or {}).get("face")
-                if incumbent:
-                    for h in sorted(recorded):
-                        node = cand_nodes.get(h)
-                        if node is None:
-                            continue
-                        if vocab is None:
-                            vocab = screen_mod.load_vocabularies(
-                                store)
-                        decision = proxy_mod.decide_by_proxy(
-                            store, node, priced_faces, vocab)
-                        if decision and _score(
-                                decision["proxy_face"]) \
-                                > _score(incumbent):
-                            reentries.append(dict(
-                                kind="ceiling-price", candidate=h,
-                                cell=cell, tick=tick_no,
-                                reentered="aspiration",
-                                proxy=decision["proxy"],
-                                property=decision["property"],
-                                proxy_face=decision["proxy_face"]))
-                            recorded.discard(h)
-                            aspiration_reentered.append(
                                 {"cell": cell, "candidate": h})
                 if reentries:
                     with db.Writer(store) as writer:

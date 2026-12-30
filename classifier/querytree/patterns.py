@@ -17,11 +17,16 @@ from . import screen as screen_mod
 from . import trie as trie_mod
 
 def _inventories():
-    path = pathlib.Path(__file__).parent / "seed" / \
-        "slot_inventories.json"
-    data = json.loads(path.read_text())
-    return (tuple(data["verbs"]), tuple(data["modalities"]),
-            set(data["suffixes"]))
+    """The slot inventories, from the compiled list set: the
+    plain entries of the verbs-of-use and modalities lists.
+    Suffixes carry no list-set home and stand empty."""
+    lists = pathlib.Path(__file__).parent / "lists"
+    def plain(name):
+        data = json.loads((lists / name).read_text())
+        return tuple(e["entry"] for e in data.get("entries", ())
+                     if e.get("form") == "plain")
+    return (plain("verbs_of_use.json"), plain("modalities.json"),
+            set())
 
 
 SLOT_VERBS, SLOT_MODALITIES, SUFFIXES = _inventories()
@@ -73,7 +78,7 @@ class DecomposeContext:
 
 
 def _marker_pairs():
-    path = pathlib.Path(__file__).parent / "seed" / \
+    path = pathlib.Path(__file__).parent / "lists" / \
         "section_markers.json"
     return [tuple(p) for p in json.loads(path.read_text())["pairs"]]
 

@@ -8,7 +8,7 @@
  "database_documents": [
   {
    "name": "config",
-   "role": "operator config and budgets"
+   "role": "operator config and declared bounds"
   },
   {
    "name": "hold",
@@ -16,23 +16,27 @@
   },
   {
    "name": "fixtures",
-   "role": "fixture set derived at intake"
+   "role": "fixture document landed at intake"
   },
   {
    "name": "name_sets",
-   "role": "name sets derived at intake"
+   "role": "name sets landed at intake"
   },
   {
    "name": "open_slots",
-   "role": "open slots and their fillers"
+   "role": "open slots and their fillers, from the list set"
   },
   {
    "name": "context_sets",
-   "role": "seed context sets"
+   "role": "context sets, from the list set"
   },
   {
    "name": "strictness_ordering",
-   "role": "seed strictness ordering"
+   "role": "strictness ordering, list data"
+  },
+  {
+   "name": "hit_store",
+   "role": "the consumer hit store's pair identity and row count"
   }
  ],
  "declared_string_exceptions": [
@@ -41,15 +45,15 @@
    "literal": "only in-sentence specimens ground a construction"
   },
   {
-   "class": "seed data vocabulary: the width vocabularies' basis",
-   "literal": "the seed population's attested widths, read from the seed nodes at build"
+   "class": "node data vocabulary: the width vocabularies' basis",
+   "literal": "the widths attested by the node set supplied, read from its legs"
   },
   {
-   "class": "seed data vocabulary: the width vocabularies' governing basis",
-   "literal": "the union of the attested near and between widths, per the generative mining plan (N-1)"
+   "class": "node data vocabulary: the width vocabularies' governing basis",
+   "literal": "the union of the attested near and between widths"
   },
   {
-   "class": "seed data vocabulary: the gen-proximity frontier target",
+   "class": "node data vocabulary: the gen-proximity frontier target",
    "literal": "an attested proximity construction or a priced absence"
   }
  ],
@@ -62,16 +66,8 @@
  ],
  "intake": [
   {
-   "flag": "--fixtures",
-   "role": "fixtures slice at init; determines the fixture set when supplied"
-  },
-  {
    "flag": "--input",
-   "role": "named override: hits slice to price; candidates slice to mine (overrides the hit-cache source); faces file to proxy"
-  },
-  {
-   "flag": "--fillers",
-   "role": "filler slice to the mine stage's slot intake"
+   "role": "slice argument to the priced and test surfaces; not an engine intake"
   },
   {
    "flag": "--node-ids",
@@ -102,10 +98,6 @@
    "role": "the folded pair round's id, for resume"
   },
   {
-   "flag": "--hit-cache",
-   "role": "hit-cache store in extracts-store form; the mine stage's named source"
-  },
-  {
    "flag": "--set",
    "role": "hold verb: set the store's operator hold with this basis"
   },
@@ -116,7 +108,63 @@
   {
    "flag": "--out",
    "role": "export verb: the directory the chain files are written to"
+  },
+  {
+   "flag": "--hit-root",
+   "role": "init intake: the consumer hit store's local snapshots root"
+  },
+  {
+   "flag": "--cache",
+   "role": "init intake: the hit store read's local cache root"
+  },
+  {
+   "flag": "--corpus-identity",
+   "role": "init intake: the corpus identity of the hit store's pair"
+  },
+  {
+   "flag": "--lists",
+   "role": "init intake: the compiled list set's directory"
   }
+ ],
+ "list_data": [
+  "boilerplate.json",
+  "boilerplate_classes.json",
+  "commercial_terms.json",
+  "commodities.json",
+  "comparison_phrases.json",
+  "context_terms.json",
+  "currencies.json",
+  "entities.json",
+  "eras.json",
+  "exchanges.json",
+  "glue.json",
+  "indices.json",
+  "inputs.json",
+  "instruments.json",
+  "lifecycle.json",
+  "manifest.json",
+  "modalities.json",
+  "negation.json",
+  "notional.json",
+  "numbers.json",
+  "pnl.json",
+  "position.json",
+  "rates.json",
+  "reason_codes.json",
+  "regulatory.json",
+  "risk_terms.json",
+  "section_markers.json",
+  "settlement.json",
+  "slots.json",
+  "standards.json",
+  "strictness.json",
+  "subjects.json",
+  "templates.json",
+  "units.json",
+  "valuation.json",
+  "verbs_of_use.json",
+  "windows.json",
+  "years.json"
  ],
  "manifest": [
   "inputs.json"
@@ -124,21 +172,9 @@
  "package_data": [
   "census_basis.json"
  ],
- "seed_bundled": [
-  "constructions.jsonl",
-  "context_sets.json",
-  "era_bands.json",
-  "frontier.jsonl",
-  "manifest.json",
-  "nodes.jsonl",
-  "open_slots.json",
-  "section_markers.json",
-  "slot_inventories.json",
-  "strictness_ordering.json",
-  "width_vocabularies.json"
- ],
  "shared_machinery": [
-  "classifier.boilerplate:BOILERPLATE_CLASSES"
+  "classifier.boilerplate:BOILERPLATE_CLASSES",
+  "corpus.consumer.store:read_local"
  ],
  "store_state": [
   ".writer.lock",

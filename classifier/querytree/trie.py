@@ -1,7 +1,13 @@
 """One-pass matching over the package's declared token streams.
 
-The package has three tokenizers and they are three streams,
-preserved exactly as they stand: they disagree on apostrophes
+The corpus token stream is the matcher's one consumed stream
+for corpus matching (spec section 6, D-11): the consumer
+registers it as the "corpus" stream, and no corpus text is
+matched under any other stream. The package's three standing
+tokenizers are three further streams, serving the package's
+internal pattern, screen, and derivation surfaces only, never
+corpus matching, preserved exactly as they stand: they
+disagree on apostrophes
 and on digit-letter runs, and no stream is unified into another
 here. Each stream is named for its home module:
 

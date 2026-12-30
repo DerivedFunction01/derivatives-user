@@ -1,8 +1,10 @@
-"""The fixed-seed property, mechanically: inputs enumerated, scanned.
+"""The closed-input property, mechanically: inputs enumerated, scanned.
 
 The leg enumerates the inputs the package's code actually reads and
 fails on any input the inputs manifest does not classify, and scans
-for word-list literals beyond the closed type vocabularies.
+for word-list literals beyond the closed type vocabularies. The
+package's data inputs are the compiled list set and the inputs
+manifest itself; no seed directory stands on this branch.
 """
 import ast
 import json
@@ -44,22 +46,10 @@ def enumerate_inputs(pkg):
     return files, imports
 
 
-def _seed_files_tuple(pkg):
-    """The SEED_FILES tuple from __main__.py, read by ast."""
-    tree = ast.parse((pkg / "__main__.py").read_text())
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and any(
-                isinstance(t, ast.Name) and t.id == "SEED_FILES"
-                for t in node.targets):
-            return [e.value for e in node.value.elts
-                    if isinstance(e, ast.Constant)]
-    return []
-
-
 def check_inputs(pkg):
     """Compare the enumerated inputs against the manifest's classes."""
     manifest = json.loads((pkg / "inputs.json").read_text())
-    classified = set(manifest["seed_bundled"]) | set(
+    classified = set(manifest["list_data"]) | set(
         manifest["derived_at_intake"]) | set(
         manifest["store_state"]) | set(manifest["manifest"]) | set(
         manifest.get("package_data", []))
@@ -85,18 +75,14 @@ def check_inputs(pkg):
                  for f in sorted(in_code - declared)]
     problems += [f"intake flag absent from code {f}"
                  for f in sorted(declared - in_code)]
-    seed_dir = pkg / "seed"
-    seed_on_disk = {p.name for p in seed_dir.iterdir() if p.is_file()}
-    seed_files = set(_seed_files_tuple(pkg))
-    problems += [f"SEED_FILES names a file the seed lacks {name}"
-                 for name in sorted(seed_files - seed_on_disk)]
-    problems += [f"seed file outside SEED_FILES and package data {name}"
-                 for name in sorted(
-                     seed_on_disk - seed_files
-                     - set(manifest.get("package_data", [])))]
-    if "hold.json" in seed_on_disk or "hold.json" in seed_files:
-        problems.append("hold.json in seed: operator-local, never seed")
-    computed = {e["name"] for e in manifest.get("computed_state", [])}
+    lists_dir = pkg / "lists"
+    if lists_dir.is_dir():
+        on_disk = {p.name for p in lists_dir.iterdir() if p.is_file()}
+        declared_lists = set(manifest["list_data"])
+        problems += [f"list file outside the manifest classes {name}"
+                     for name in sorted(on_disk - declared_lists
+                                        - {"manifest.json"})]
+        computed = {e["name"] for e in manifest.get("computed_state", [])}
     if "tick work list" not in computed:
         problems.append("computed state undeclared: tick work list")
     return {"files": sorted(files), "imports": sorted(imports),

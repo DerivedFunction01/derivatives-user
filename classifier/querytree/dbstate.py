@@ -1,7 +1,7 @@
 """Operator state and build-time tables for the store.
 
 Documents in the same flat fields form as entries (config,
-hold, fixtures, and the documents the seed loads name) live
+hold, fixtures, and the documents the list set loads name) live
 here, with the budget and hold verbs over the config and hold
 documents. The build-time tables with query weight, era bands
 and width vocabularies, load and serve here as well. All of it
@@ -69,8 +69,6 @@ def read_budgets(store):
         "ceiling_budget": config.get("ceiling_budget", 10000),
         "pairs_budget": config.get("pairs_budget")
                         or config.get("round_node_budget", 50),
-        "filler_budget": (config.get("declared_bounds") or {}).get(
-            "filler_budget", 500),
         "ceiling_beam": config.get("ceiling_beam", 1),
         "ceiling_depth": config.get("ceiling_depth", 0),
         "ceiling_alpha": config.get("ceiling_alpha", 0),
@@ -86,9 +84,7 @@ def set_budget(store, key, value):
     if key not in BUDGET_KEYS:
         raise ValueError(f"unknown budget: {key}")
     config = get_document(store, "config") or {}
-    if key == "filler_budget":
-        config.setdefault("declared_bounds", {})[key] = int(value)
-    elif key in FLOAT_BUDGET_KEYS:
+    if key in FLOAT_BUDGET_KEYS:
         config[key] = float(value)
     else:
         config[key] = int(value)
@@ -155,7 +151,8 @@ def load_era_bands(store, bands):
 
 def era_bands(store):
     """The era bands: the store's build-time table, or the
-    bundled seed's bands for a store that predates the table."""
+    programme era rule in build.py for a store that predates
+    the table."""
     rows = []
     if stands(store):
         conn, owned = _read_conn(store)
@@ -166,8 +163,8 @@ def era_bands(store):
             if owned:
                 conn.close()
     if not rows:
-        seed = pathlib.Path(__file__).parent / "seed" / "era_bands.json"
-        return json.loads(seed.read_text())["bands"]
+        from . import build as build_mod
+        return build_mod.load_era_bands()
     bands = []
     for era, min_year, max_year in rows:
         band = {"era": era}
@@ -202,7 +199,7 @@ def load_width_vocabularies(store, data):
 
 def width_vocabularies(store):
     """The store's width vocabularies, as attested sets. A store
-    with no table reads the bundled seed's vocabularies."""
+    with no table reads the list set's window forms."""
     out = {"between": set(), "near": set(), "governing": set()}
     if stands(store):
         conn, owned = _read_conn(store)
@@ -214,11 +211,10 @@ def width_vocabularies(store):
             if owned:
                 conn.close()
     if not out["between"] and not out["near"]:
-        seed = pathlib.Path(__file__).parent / "seed" / \
-            "width_vocabularies.json"
-        data = json.loads(seed.read_text())
+        data = json.loads((pathlib.Path(__file__).parent / "lists"
+                           / "windows.json").read_text())
         return {"between": set(data["between_widths"]),
-                "near": set(data["near_widths"]),
+                "near": set(data["near_widths_ranked_strictest_first"]),
                 "governing": set(data.get("governing_widths") or [])}
     return out
 

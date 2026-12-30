@@ -1,24 +1,32 @@
-"""Era derivation and seed-chain helpers carried on the engine branch.
+"""Era derivation and shared helpers carried on the engine branch.
+
+The programme era rule stands here, stated once in code (spec
+section 2.2): pre-2001 to FY2000, FAS 133 FY2001 to 2008, FAS 161
+FY2009 to 2012, offsetting-ASU from FY2013. Era derives from the
+fiscal year and this rule and nothing else; no era file is read.
 The seed-derivation remainder (derive_nodes, frontier_size,
-derive_context_sets) stayed behind at the transfer; the era
-derivation and the helpers below transfer.
+derive_context_sets) stayed behind at the transfer and stands
+nowhere on this branch.
 Deterministic entire: no timestamps, byte-identical replays.
 
 Normalization lives in normalize.py and canonical form and
 hashing in store.py; this module consumes both, defines neither.
 """
-import json
-import pathlib
-
 from .normalize import ERA_MAP, load_formset, norm_leg, \
     normalize_record
 from .store import canon, sha
 
+ERA_BANDS = (
+    {"era": "pre2001", "max_year": 2000},
+    {"era": "fas133", "min_year": 2001, "max_year": 2008},
+    {"era": "fas161", "min_year": 2009, "max_year": 2012},
+    {"era": "offsetting_asu", "min_year": 2013},
+)
+
 
 def load_era_bands():
-    """The era bands from their single home, the seed's table."""
-    seed = pathlib.Path(__file__).parent / "seed"
-    return json.loads((seed / "era_bands.json").read_text())["bands"]
+    """The era bands, from the programme era rule stated above."""
+    return [dict(band) for band in ERA_BANDS]
 
 
 def era_of_year(year, bands=None):
@@ -30,7 +38,7 @@ def era_of_year(year, bands=None):
     return None
 
 
-GEN4 = [b["era"] for b in load_era_bands()]
+GEN4 = [b["era"] for b in ERA_BANDS]
 CLAIMS = ["ACTIVE_YE", "EXITED_YE", "EXPLICIT_NONE", "UNSPLIT_MENTION"]
 NEAR_WIDTHS = [6, 8, 10, 15, 20, 35]
 BETWEEN_CEILING = 8
@@ -38,7 +46,7 @@ BOILERPLATE_CLASSES = 38
 
 
 def derive_widths(nodes):
-    """The attested width vocabularies, from the nodes' legs."""
+    """The width vocabularies a node set attests, from its legs."""
     between, near = set(), set()
     for n in nodes:
         for leg in n.get("legs") or []:
@@ -52,15 +60,14 @@ def derive_widths(nodes):
         provenance[str(w)] = ("both" if w in between and w in near
                               else "between" if w in between else "near")
     return {
-        "basis": "the seed population's attested widths, read from "
-                 "the seed nodes at build",
+        "basis": "the widths attested by the node set supplied, "
+                 "read from its legs",
         "between_widths": sorted(between),
         "near_widths": sorted(near),
         "governing_widths": governing,
         "governing_provenance": provenance,
         "governing_basis": "the union of the attested near and "
-                           "between widths, per the generative "
-                           "mining plan (N-1)",
+                           "between widths",
     }
 
 
@@ -75,7 +82,7 @@ def chain_lines(nodes):
 
 
 def constructions_and_frontier(census):
-    """The census-derived seed chains, from the census basis.
+    """The census-derived chains, from the census basis.
     Package data: never derived from an operator's forms tree."""
     fams = census["families"]
     realized = [f for f in fams if f["status"].startswith("R")]

@@ -1,10 +1,10 @@
 """The fresh database: one DuckDB file, built from zero.
 
 The store of record is `engine.duckdb` in the store directory.
-It is built fresh from the sources of record (the bundled seed,
-the seed form records, a hits source supplied at build or intake,
-the register extracts) by the build path in `__main__.init` and
-the staged loads in this module. The old chain files and the old
+It is built fresh from the intake relation set: the compiled
+list set and the consumer's hit store, loaded by the build path
+in `__main__.init` and the staged loads in dbingest. No seed
+content, form record, or register extract is a source here. The old chain files and the old
 SQLite store are never read here: there is no migration path and
 no import-from-chains path in this module.
 
@@ -60,7 +60,7 @@ CHAINS = ("nodes", "constructions", "frontier", "candidates",
           "rounds", "dispatch", "screens", "cells")
 
 BUDGET_KEYS = ("round_node_budget", "ceiling_budget", "pairs_budget",
-               "filler_budget", "ceiling_beam", "ceiling_depth",
+               "ceiling_beam", "ceiling_depth",
                "ceiling_alpha", "exploration_share",
                "repricing_tenure")
 FLOAT_BUDGET_KEYS = ("ceiling_alpha", "exploration_share")
@@ -130,7 +130,7 @@ def _read_conn(store):
 def build_fresh(store):
     """Create the database from zero: any standing file is
     removed and the schema is written empty. Sources of record
-    load after this, through the Writer and the seed loads."""
+    load after this, through the Writer and the intake loads."""
     store = pathlib.Path(store)
     store.mkdir(parents=True, exist_ok=True)
     for suffix in ("", ".wal"):

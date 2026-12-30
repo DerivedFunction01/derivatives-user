@@ -1,7 +1,7 @@
 """SCREEN: compile under closed vocabularies, then fixture firings.
 
 Artifacts key by the fixture set's fingerprint; width vocabularies
-are seed data (the attested sets), and every leg reports an outcome.
+are list data (the attested sets), and every leg reports an outcome.
 """
 import json
 import pathlib
@@ -54,12 +54,11 @@ def compile_check(node, vocab):
 
 
 def _context_sets():
-    """The seed's derived context sets, by name (package copy)."""
-    import json as _json
-    path = pathlib.Path(__file__).parent / "seed" / "context_sets.json"
-    if not path.exists():
-        return {}
-    return _json.loads(path.read_text()).get("sets", {})
+    """The context sets, by name. Context sets are list data
+    carried in the store's context_sets document (loaded at
+    init from the list set); this package-level form, which
+    has no store, carries none."""
+    return {}
 
 
 TOK = re.compile(r"[a-z0-9]+")

@@ -1,6 +1,6 @@
-"""Step 5 lane two fixtures: price, proxy, and screen forms.
+"""Step 5 lane two fixtures: price and screen forms.
 
-The price faces, the proxy decision, and the screen artifact
+The price faces and the screen artifact
 expectations below are literal records of the pre-cure
 implementation's outputs on these fixture inputs, recorded from
 the base tree before the lane's changes. The cured forms
@@ -17,7 +17,6 @@ import tempfile
 from classifier.querytree import __main__ as engine_main
 from classifier.querytree import dbingest
 from classifier.querytree import price as price_mod
-from classifier.querytree import proxy as proxy_mod
 from classifier.querytree import screen as screen_mod
 from classifier.querytree.cells import partition_of
 from classifier.querytree.expand import variants
@@ -153,97 +152,6 @@ def test_price_never_streams_the_hits_population():
         finally:
             dbingest.stream_hits = original
         assert out["faces"]["f1"] == EXPECTED_F1
-
-
-def _proxy_node():
-    return {"form_id": "x", "risk_class": "ir",
-            "state_claim": "ACTIVE_YE", "era_branches": ["fas133"],
-            "bound": True,
-            "legs": [{"kind": "between", "between": ["a", "b"],
-                      "between_width": 10}],
-            "negations": [], "or_series": []}
-
-
-def test_proxy_decision_matches_the_base_record():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        vocab = screen_mod.load_vocabularies(store)
-        node = _proxy_node()
-        priced = {}
-        for prop, cand in variants(node, vocab):
-            priced[node_hash(cand)] = {"tp": 3, "precision": 0.5}
-            break
-        decision = proxy_mod.decide_by_proxy(store, node, priced,
-                                             vocab)
-        assert decision == {
-            "state": "DECIDED-BY-PROXY", "node": "x", "proxy": "x",
-            "property": "state_claim",
-            "bound_direction": "at-or-stricter",
-            "proxy_face": {"tp": 3, "precision": 0.5}}
-        assert proxy_mod.decide_by_proxy(store, node, {}, vocab) \
-            is None
-
-
-def test_proxy_parses_the_ordering_once_per_store():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        vocab = screen_mod.load_vocabularies(store)
-        node = _proxy_node()
-        proxy_mod.decide_by_proxy(store, node, {}, vocab)
-        proxy_mod._ORDERING_CACHE.pop(str(store), None)
-        proxy_mod._RANK_CACHE.pop(str(store), None)
-        calls = []
-        original = proxy_mod.dbstate.get_document
-
-        def counting(store_, name, default=None):
-            calls.append(name)
-            return original(store_, name, default)
-
-        proxy_mod.dbstate.get_document = counting
-        try:
-            proxy_mod.decide_by_proxy(store, node, {}, vocab)
-            proxy_mod.decide_by_proxy(store, node, {}, vocab)
-            proxy_mod.decide_by_proxy(store, node, {}, vocab)
-        finally:
-            proxy_mod.dbstate.get_document = original
-        assert calls == ["strictness_ordering"]
-
-
-def test_proxy_context_built_once_and_carries_pattern_classes():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        vocab = screen_mod.load_vocabularies(store)
-        node = _proxy_node()
-        proxy_mod._CONTEXT_CACHE.pop(str(store), None)
-        builds = []
-        original = proxy_mod.expand_mod.context
-
-        def counting(store_):
-            builds.append(store_)
-            return original(store_)
-
-        proxy_mod.expand_mod.context = counting
-        try:
-            proxy_mod.decide_by_proxy(store, node, {}, vocab)
-            proxy_mod.decide_by_proxy(store, node, {}, vocab)
-        finally:
-            proxy_mod.expand_mod.context = original
-        assert len(builds) == 1
-        form = {"form_id": "pf", "risk_class": "ir",
-                "state_claim": "ACTIVE_YE",
-                "era_branches": ["fas133"], "bound": True,
-                "legs": node["legs"], "negations": [],
-                "or_series": []}
-        ctx = {"vocab": vocab, "boilerplate": [], "maxima": {},
-               "tested_sets": set(), "pairs": [], "alternates": {},
-               "surfaces": set(), "context_sets": {},
-               "patterns": {"x": [form]},
-               "pattern_slots": {"verbs": [], "modalities": []}}
-        priced = {node_hash(form): {"tp": 1}}
-        decision = proxy_mod.decide_by_proxy(store, node, priced,
-                                             ctx)
-        assert decision["property"] == "pattern"
-        assert decision["proxy"] == "pf"
 
 
 SCREEN_NODE = {

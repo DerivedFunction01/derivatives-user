@@ -7,7 +7,6 @@ from classifier.querytree import __main__ as engine_main
 from classifier.querytree import iterate as iterate_mod
 from classifier.querytree import mine as mine_mod
 from classifier.querytree import price as price_mod
-from classifier.querytree import proxy as proxy_mod
 from classifier.querytree import screen as screen_mod
 from classifier.querytree import dbread
 from classifier.querytree import dbstate
@@ -139,21 +138,6 @@ def test_round_rejects_equal_identities():
         except ValueError:
             return
         raise AssertionError("equal identities accepted")
-
-
-def test_proxy_decides_from_ordering_data():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        vocab = screen_mod.load_vocabularies(store)
-        node = _seed_node()
-        priced = {}
-        from classifier.querytree.expand import variants
-        for prop, cand in variants(node, vocab):
-            priced[node_hash(cand)] = {"tp": 3}
-            break
-        decision = proxy_mod.decide_by_proxy(store, node, priced, vocab)
-        assert decision["state"] == "DECIDED-BY-PROXY"
-        assert decision["property"] and decision["proxy"]
 
 
 def test_round_disposition_and_execution_form():

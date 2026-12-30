@@ -1,6 +1,12 @@
 """Entry point: python3 -m classifier.querytree <command> [options].
-Commands: init, expand, screen, price, mine, iterate, verify, proxy,
+Commands: init, expand, screen, price, mine, iterate, verify,
 measure, pairs, fixturetest, hold, tick, budget, export.
+
+Init is the engine's intake re-form: the working state builds
+from the compiled list set and the consumer's surfaces only.
+The local-file intake flags of the standing engine (--fixtures,
+--fillers, --hit-cache) stand retired; the consumer is the
+engine's intake (spec section 4.2, D-05).
 """
 import argparse
 import json
@@ -10,7 +16,6 @@ from . import db
 from . import dbingest
 from . import dbread
 from . import dbstate
-from . import derive as derive_mod
 from . import fixturetest as fixturetest_mod
 from . import inputs_check
 from . import iterate as iterate_mod
@@ -18,72 +23,100 @@ from . import measure as measure_mod
 from . import mine as mine_mod
 from . import pairs as pairs_mod
 from . import price as price_mod
-from . import proxy as proxy_mod
 from . import screen as screen_mod
 from .store import sha
 
-SEED = pathlib.Path(__file__).with_name("seed")
-SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
-              "open_slots.json", "strictness_ordering.json",
-              "width_vocabularies.json", "manifest.json",
-              "era_bands.json", "context_sets.json",
-              "slot_inventories.json", "section_markers.json")
-SEED_CHAINS = ("nodes", "constructions", "frontier")
+DEFAULT_BOUNDS = {
+    "node_budget": 18973,
+    "ceiling_budget": 10000,
+    "pairs_budget": 1000,
+}
+# Operator-declared bounds, as initial declared values. No bound
+# is derived from any input (spec section 7, D-02): the node
+# budget bounds candidates evaluated, the ceiling budget bounds
+# ceiling probes, and the pairs budget bounds candidate
+# compositions evaluated per mining run. The filler budget's name
+# is struck entire: fillers are list data, no filler intake
+# stands at run time.
 
 
-def init(store, verifier, producer, fixtures_slice=""):
-    """Initialize a working store from the bundled seed.
+def init(store, verifier="", producer="", hit_rows=None,
+         hit_root=None, corpus_identity=None,
+         list_set_identity=None, cache_root=None,
+         lists_dir=None, declared_bounds=None):
+    """Initialize a working store from the list set and the
+    consumer's surfaces only.
 
-    The database is built fresh from zero over the sources of
-    record: the bundled seed chains load as entry batches, the
-    seed's A-13 tables and documents load into their tables, and
-    the derived fixtures and name sets land as documents. The
-    fixed seed is the start input set, and nothing else."""
+    The database is built fresh from zero: the list set's
+    tables and documents load into their tables (era bands
+    from the programme era rule in build.py, width
+    vocabularies from the list set's window forms, the
+    strictness ordering and open slots as documents), and the
+    consumer's hit store loads into the hits relation when a
+    hit root and pair are named, or hit rows a caller already
+    read through the consumer load when supplied. Bounds stand
+    as operator-declared configuration carried on the run
+    record in the config document. No seed file, form record,
+    or local slice file is read."""
     store = pathlib.Path(store)
     store.mkdir(parents=True, exist_ok=True)
     db.build_fresh(store)
-    with db.Writer(store) as writer:
-        for chain in SEED_CHAINS:
-            writer.append_many(
-                chain, dbingest.read_seed_chain(SEED / f"{chain}.jsonl"))
-    dbingest.load_seed_tables(store, SEED)
-    seed_basis = {"mode": "bundled",
-                  "provenance": "the engine's initial seeding"}
-    manifest = json.loads((SEED / "manifest.json").read_text())
-    nodes = dbread.nodes(store)
-    if fixtures_slice:
-        rows = dbingest.read_jsonl_rows(fixtures_slice)
-        sentences = derive_mod.slice_fixtures(rows)
-        fixture_source = "intake slice"
-    else:
-        sentences = derive_mod.derive_fixtures(nodes)
-        fixture_source = "seed attested surface forms"
+    loaded_identity = dbingest.load_list_tables(store, lists_dir)
+    if list_set_identity is not None \
+            and list_set_identity != loaded_identity:
+        raise ValueError(
+            "list set identity mismatch: " + loaded_identity)
+    hit_record = None
+    if hit_root is not None:
+        if corpus_identity is None:
+            raise ValueError("hit root intake needs a corpus identity")
+        hit_record = dbingest.ingest_hit_store(
+            store, hit_root, corpus_identity, loaded_identity,
+            cache_root or (store / "hitcache-read"))
+    elif hit_rows is not None:
+        fingerprint = dbingest.ingest_hit_rows(store, hit_rows)
+        hit_record = {"rows": len(list(hit_rows)),
+                      "fingerprint": fingerprint,
+                      "corpus_identity": corpus_identity,
+                      "list_set_identity": loaded_identity}
+        dbstate.set_document(store, "hit_store", hit_record)
+    bounds = dict(DEFAULT_BOUNDS)
+    if declared_bounds:
+        unknown = set(declared_bounds) - set(DEFAULT_BOUNDS)
+        if unknown:
+            raise ValueError("undeclared bounds: "
+                             + ", ".join(sorted(unknown)))
+        bounds.update(declared_bounds)
     dbstate.set_document(store, "fixtures", {
-        "sentences": sentences, "source": fixture_source})
+        "sentences": [], "source": "consumer hit store intake"})
     dbstate.set_document(store, "name_sets", {
-        "sets": derive_mod.derive_name_sets(nodes),
-        "provenance": "derived at init (seed manifest rule)"})
+        "sets": {}, "provenance": "list set intake"})
     config = {
-        "round_node_budget": 50,
-        "ceiling_budget": 10000,
+        "round_node_budget": bounds["node_budget"],
+        "ceiling_budget": bounds["ceiling_budget"],
         "ceiling_beam": 1,
         "bar_slice": None,
-        "pairs_budget": 1000,
+        "pairs_budget": bounds["pairs_budget"],
         "mode": "in-process serial",
         "producer": producer or "engine",
         "verifier": verifier or "not-yet-named",
-        "declared_bounds": manifest["declared_bounds"],
-        "seed_basis": seed_basis,
+        "declared_bounds": bounds,
+        "corpus_identity": corpus_identity,
+        "list_set_identity": loaded_identity,
     }
     dbstate.set_document(store, "config", config)
-    return {"initialized": str(store), "counts": dbread.verify_store(store),
-            "fixtures": len(sentences), "fixture_source": fixture_source}
+    return {"initialized": str(store),
+            "counts": dbread.verify_store(store),
+            "list_set_identity": loaded_identity,
+            "corpus_identity": corpus_identity,
+            "declared_bounds": bounds,
+            "hit_store": hit_record}
 
 
 def verify(store):
-    """Verify the database, operator inputs, and the seed-compile
-    invariant. Hash verification runs here, on demand, as its
-    own leg; ordinary reads never pay for it."""
+    """Verify the database and the operator inputs. Hash
+    verification runs here, on demand, as its own leg; ordinary
+    reads never pay for it."""
     store = pathlib.Path(store)
     out = {"counts": dbread.verify_store(store),
            "hash_chain": dbread.verify_hashes(store)}
@@ -93,8 +126,8 @@ def verify(store):
     vocab = screen_mod.load_vocabularies(store)
     nodes = dbread.nodes(store)
     bad = [n["form_id"] for n in nodes if screen_mod.compile_check(n, vocab)]
-    out["seed_compile"] = {"nodes": len(nodes), "invalid": bad,
-                           "invariant": "every seed node compiles clean"}
+    out["compile"] = {"nodes": len(nodes), "invalid": bad,
+                      "invariant": "every node compiles clean"}
     pkg = pathlib.Path(__file__).parent
     out["inputs"] = inputs_check.check_inputs(pkg)
     out["word_list_scan"] = inputs_check.scan_word_lists(pkg)
@@ -106,7 +139,7 @@ def main():
     ap = argparse.ArgumentParser(prog="classifier.querytree")
     ap.add_argument("command", choices=["init", "expand", "screen",
                                         "price", "mine", "iterate",
-                                        "verify", "proxy", "measure",
+                                        "verify", "measure",
                                         "pairs", "fixturetest", "hold",
                                         "tick", "budget", "export",
                                         "barslice", "context-test",
@@ -116,19 +149,24 @@ def main():
     ap.add_argument("--producer", default="")
     ap.add_argument("--input", default="")
     ap.add_argument("--node-ids", default="")
-    ap.add_argument("--fixtures", default="")
-    ap.add_argument("--fillers", default="")
     ap.add_argument("--budget", type=int, default=0)
     ap.add_argument("--truth", default="")
     ap.add_argument("--round", default="")
-    ap.add_argument("--hit-cache", default="")
     ap.add_argument("--set", default="")
     ap.add_argument("--clear", action="store_true")
     ap.add_argument("--out", default="")
+    ap.add_argument("--hit-root", default="")
+    ap.add_argument("--cache", default="")
+    ap.add_argument("--corpus-identity", default="")
+    ap.add_argument("--lists", default="")
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
-        out = init(store, args.verifier, args.producer, args.fixtures)
+        out = init(store, args.verifier, args.producer,
+                   hit_root=args.hit_root or None,
+                   corpus_identity=args.corpus_identity or None,
+                   cache_root=args.cache or None,
+                   lists_dir=args.lists or None)
     elif args.command == "hold":
         if args.clear:
             dbstate.clear_hold(store)
@@ -206,31 +244,8 @@ def main():
     elif args.command == "price":
         ids = [s for s in args.node_ids.split(",") if s] or None
         out = price_mod.price(store, args.input, ids)
-    elif args.command == "mine" and args.fillers:
-        out = mine_mod.intake_fillers(store, args.fillers)
-    elif args.command == "mine" and args.hit_cache:
-        hold = price_mod.hold_state(store)
-        if hold.get("price_mine_hold"):
-            out = {"state": "refused-held", "basis": hold.get("basis")}
-        else:
-            records = dbingest.read_jsonl_rows(args.hit_cache)
-            candidates, rejected = mine_mod.extracts_to_candidates(records)
-            batch = dbingest.stage_hit_cache(store, candidates)
-            out = mine_mod.mine_staged(store, batch)
-            out["source"] = {"hit_cache": args.hit_cache,
-                             "records": len(records),
-                             "records_rejected": rejected,
-                             "candidates": len(candidates),
-                             "key_basis": "cik + period-end calendar year"}
     elif args.command == "mine":
         out = mine_mod.mine(store, args.input)
-    elif args.command == "proxy":
-        faces = json.loads(pathlib.Path(args.input).read_text())
-        vocab = screen_mod.load_vocabularies(store)
-        nodes = dbread.nodes(store)
-        out = {"decisions": [
-            d for d in (proxy_mod.decide_by_proxy(store, n, faces, vocab)
-                        for n in nodes) if d]}
     print(json.dumps(out, indent=1, sort_keys=True))
 
 

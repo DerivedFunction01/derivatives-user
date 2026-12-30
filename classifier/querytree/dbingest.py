@@ -1,19 +1,28 @@
 """Sources of record load into the fresh database.
 
-Jsonl is read here, once, at build or intake, and nowhere else
-in the package's engine paths: seed chains and seed tables,
-a supplied hits source, and staged hit-cache candidates all
-land through this module. The engine's legs read the loaded
-tables, never the source files."""
+The intake relation set is built from the compiled list set and
+the consumer's hit store, never from seed content (spec section
+6, D-14). List tables and documents load from
+classifier/querytree/lists/ under its set manifest; hit rows load
+from the consumer's hit store, read through the consumer's pinned
+read form (corpus/consumer/store.py), or from hit rows a caller
+already read through the consumer. Jsonl is read here, once, at
+build or intake, and nowhere else in the package's engine paths:
+a supplied hits source for the standing priced surfaces and
+staged hit-cache candidates land through this module. The
+engine's legs read the loaded tables, never the source files."""
 
 
 import json
 import pathlib
 
+from . import build as build_mod
 from .db import _append_rows, _q, _read_conn, _write_conn, stands
 from .dbstate import (load_era_bands, load_width_vocabularies,
                       set_document)
-from .store import sha
+from .store import canon, sha
+
+LISTS_DIR = pathlib.Path(__file__).parent / "lists"
 
 
 def read_jsonl_rows(path):
@@ -24,28 +33,96 @@ def read_jsonl_rows(path):
             if line.strip()]
 
 
-def read_seed_chain(path):
-    """A bundled seed chain's record payloads, in file order.
-    Build-time only: the working store never reads its seed."""
-    return [entry["node"] for entry in read_jsonl_rows(path)]
+def list_set_identity(lists_dir=None):
+    """The compiled list set's identity, from its manifest."""
+    lists_dir = pathlib.Path(lists_dir or LISTS_DIR)
+    manifest = json.loads((lists_dir / "manifest.json").read_text())
+    identity = manifest.get("set_hash")
+    if not identity:
+        raise ValueError("list set manifest carries no set_hash")
+    return identity
 
 
-def load_seed_tables(store, seed_dir):
-    """Load the seed's A-13 tables and documents at build time:
-    era bands, width vocabularies, context sets, the strictness
-    ordering, and the open slots."""
-    seed_dir = pathlib.Path(seed_dir)
-    bands = json.loads((seed_dir / "era_bands.json").read_text())
-    load_era_bands(store, bands["bands"])
-    vocab = json.loads(
-        (seed_dir / "width_vocabularies.json").read_text())
-    load_width_vocabularies(store, vocab)
+def load_list_tables(store, lists_dir=None):
+    """Load the list set's tables and documents at init: era
+    bands from the programme era rule in build.py, width
+    vocabularies from the list set's window forms, and the
+    strictness ordering, open slots, and context sets as
+    documents from the list data. Returns the list-set
+    identity."""
+    lists_dir = pathlib.Path(lists_dir or LISTS_DIR)
+    identity = list_set_identity(lists_dir)
+    load_era_bands(store, build_mod.load_era_bands())
+    windows = json.loads((lists_dir / "windows.json").read_text())
+    load_width_vocabularies(store, {
+        "between_widths": windows.get("between_widths") or [],
+        "near_widths": windows.get(
+            "near_widths_ranked_strictest_first") or [],
+        "governing_widths": windows.get("governing_widths") or [],
+    })
     for doc_name, file_name in (
-            ("context_sets", "context_sets.json"),
-            ("strictness_ordering", "strictness_ordering.json"),
-            ("open_slots", "open_slots.json")):
+            ("strictness_ordering", "strictness.json"),
+            ("open_slots", "slots.json")):
         set_document(store, doc_name, json.loads(
-            (seed_dir / file_name).read_text()))
+            (lists_dir / file_name).read_text()))
+    set_document(store, "context_sets",
+                 {"sets": {}, "source": "list set context terms"})
+    return identity
+
+
+def _hit_row_values(row):
+    return (_text(row.get("filing_key") or row.get("doc")),
+            _text(row.get("entry_id") or row.get("form_id")),
+            _text(row.get("gold")), _text(row.get("body")))
+
+
+def ingest_hit_rows(store, rows):
+    """Load hit rows already read through the consumer into the
+    hits table. Returns the rows' fingerprint. The engine's
+    legs then read the table, never the source."""
+    rows = list(rows)
+    fingerprint = sha(canon(rows))
+    conn, owned = _write_conn(store)
+    try:
+        conn.execute("BEGIN TRANSACTION")
+        try:
+            conn.execute("DELETE FROM hits")
+            conn.execute("DELETE FROM hits_meta")
+            _append_rows(conn, "hits",
+                         [(i,) + _hit_row_values(r)
+                          for i, r in enumerate(rows)])
+            conn.execute("INSERT INTO hits_meta VALUES (?,?)",
+                         (fingerprint, len(rows)))
+            conn.execute("COMMIT")
+        except Exception:
+            conn.execute("ROLLBACK")
+            raise
+    finally:
+        if owned:
+            conn.close()
+    return fingerprint
+
+
+def ingest_hit_store(store, hit_root, corpus_identity,
+                     list_set_identity, cache_root):
+    """Load the consumer's hit store for one pair identity into
+    the hits table, through the consumer's pinned read form.
+    A pair no node records is a miss by construction and the
+    consumer's LookupError stands. Returns the run record for
+    the load: the pair, the snapshot the read pinned is named
+    by the consumer's reader, and the row count."""
+    from corpus.consumer import store as consumer_store
+
+    rows = consumer_store.read_local(
+        hit_root, corpus_identity, list_set_identity, cache_root)
+    fingerprint = ingest_hit_rows(store, rows)
+    set_document(store, "hit_store", {
+        "corpus_identity": corpus_identity,
+        "list_set_identity": list_set_identity,
+        "rows": len(rows), "fingerprint": fingerprint})
+    return {"corpus_identity": corpus_identity,
+            "list_set_identity": list_set_identity,
+            "rows": len(rows), "fingerprint": fingerprint}
 
 
 def ingest_hits(store, hits_path):

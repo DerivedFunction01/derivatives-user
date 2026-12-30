@@ -1,7 +1,7 @@
 """Derivations at intake: name sets and the fixture set.
 
-Both are computed from the seed's attested material by the rules the
-seed manifest's provenance states; neither is hand-maintained data.
+Both are computed from the node material supplied by their
+rules; neither is hand-maintained data.
 """
 import re
 
@@ -46,7 +46,7 @@ def derive_name_sets(nodes):
 
 
 def derive_fixtures(nodes):
-    """The seed nodes' distinct attested surface forms, as fixtures."""
+    """The supplied nodes' distinct attested surface forms, as fixtures."""
     forms = set()
     for node in nodes:
         forms.update(_texts(node))

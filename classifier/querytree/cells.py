@@ -225,7 +225,7 @@ def compute_cells(store, hits_path, include_candidates=False):
 class RunContext:
     """One run's shared slice context: the nodes, the era
     bands, and the hits rows read once, with each cell's view
-    (bodies, gold, seed claims) derived from them on demand
+    (bodies, gold) derived from them on demand
     and held for the run. Every claim service over the run
     reads this context; no cell rebuilds a private corpus.
     The structural claim cache also lives here, so a distinct
@@ -242,15 +242,14 @@ class RunContext:
         self._views = {}
         self.claim_cache = {}
         self.evaluations = 0
-        self.provenance_lookups = 0
 
     def cell_view(self, cell):
-        """A cell's bodies, gold positives, and seed claims,
-        derived once from the shared rows and then held."""
+        """A cell's bodies and gold positives, derived once
+        from the shared rows and then held."""
         if cell in self._views:
             return self._views[cell]
         cls, era = cell.split("|")
-        bodies, gold, seed_claims = {}, {}, {}
+        bodies, gold = {}, {}
         for r in self.rows:
             doc = r["doc"]
             if era_of_doc(doc, self.bands) != era:
@@ -258,11 +257,7 @@ class RunContext:
             bodies.setdefault(doc, r.get("body") or "")
             if r.get("gold"):
                 gold[doc] = r["gold"]
-            node = self.nodes.get(r.get("form_id"))
-            if node is not None and node["risk_class"] == cls:
-                seed_claims.setdefault(
-                    node["form_id"], set()).add(doc)
-        view = {"bodies": bodies, "seed_claims": seed_claims,
+        view = {"bodies": bodies,
                 "gold_docs": {d for d, g in gold.items()
                               if g in POSITIVE}}
         self._views[cell] = view
@@ -292,14 +287,16 @@ def _canonical(value):
 
 class ClaimService:
     """The one claim service over a shared per-run context.
-    Claim semantics are two-part. A seed node claims by
-    provenance: the lookup keyed by form identity (form_id to
-    its claimed document set) is consulted before any
-    structural evaluation, and a node carrying no form_id in
-    the seed claims never takes that branch. Every other
-    claim is structural, keyed by (legs, join, pattern_widths,
-    granularity, window_ends), evaluated once per document
-    per run and served from the context's cache after that.
+
+    Claim semantics are structural only. A claim is keyed by
+    the structural tuple (legs, join, pattern_widths,
+    granularity, window_ends), with slot identity carried in
+    the legs a template produces: a leg that carries a slot
+    contributes its slot identity to the key and never its
+    filler, so two candidates differing only in a slot's
+    filler are one claim, evaluated once per document per
+    run and served from the context's cache after that. No
+    provenance lookup keyed by form identity stands here.
     The service is callable as a face function over a node
     set, and carries claims_of for the ceiling's pool filter
     and face_of under its own name."""
@@ -310,13 +307,32 @@ class ClaimService:
         view = context.cell_view(cell)
         self.bodies = view["bodies"]
         self.gold_docs = view["gold_docs"]
-        self.seed_claims = view["seed_claims"]
+
+    @staticmethod
+    def _canonical_leg(leg):
+        """One leg's key form: a slotted leg carries its slot
+        identity (slot, slot_name, or slot_type) and its kind,
+        and none of its filler-bearing fields; an unslotted leg
+        carries itself entire."""
+        if not isinstance(leg, dict):
+            return leg
+        slot = None
+        for field in ("slot", "slot_name", "slot_type"):
+            if leg.get(field):
+                slot = (field, leg[field])
+                break
+        if slot is None:
+            return leg
+        return {"kind": leg.get("kind"), slot[0]: slot[1]}
 
     @staticmethod
     def claim_key(node):
         """The structural claim key: the tuple the Rulings
-        name, in canonical form."""
-        return (_canonical(node.get("legs") or []),
+        name, in canonical form, with slot identity carried
+        in the legs and never a filler."""
+        legs = [ClaimService._canonical_leg(leg)
+                for leg in node.get("legs") or []]
+        return (_canonical(legs),
                 _canonical(node.get("join")),
                 tuple(node.get("pattern_widths") or ()),
                 node.get("granularity", "sentence"),
@@ -327,17 +343,8 @@ class ClaimService:
         """Structural evaluations performed in this run."""
         return self.context.evaluations
 
-    @property
-    def provenance_lookups(self):
-        """Seed-provenance lookups performed in this run."""
-        return self.context.provenance_lookups
-
     def claim(self, node, doc):
         """Whether one node claims one document."""
-        form_id = node.get("form_id")
-        if form_id in self.seed_claims:
-            self.context.provenance_lookups += 1
-            return doc in self.seed_claims[form_id]
         key = (self.claim_key(node), doc)
         if key not in self.context.claim_cache:
             self.context.evaluations += 1
@@ -387,10 +394,9 @@ class ClaimService:
 
 def slice_face_of(store, hits_path, cell):
     """The claim service over a hits slice, for a cell, built
-    on the run's shared context. Seed nodes claim by their
-    rows; candidates by leg firings. The returned service is
-    callable as the ceiling's face function and carries
-    claims_of for its pool filter."""
+    on the run's shared context. Every claim is structural.
+    The returned service is callable as the ceiling's face
+    function and carries claims_of for its pool filter."""
     return ClaimService(run_context(store, hits_path), cell)
 
 
