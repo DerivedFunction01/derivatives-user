@@ -404,6 +404,12 @@ def test_census_byte_identical_and_catches_planted_family():
         un = census_mod.unserved(store, planted)
         assert sorted(planted["pattern_families"]) == \
             un["pattern_families"]
+        from classifier.querytree.store import read_chain
+        by_id = {e["node"]["form_id"]: e["node"] for e in
+                 read_chain(store / "nodes.jsonl")}
+        for parent, row in planted["pattern_families"].items():
+            assert row["anchor_class"] == \
+                by_id[parent]["risk_class"]
 
 
 def test_tick_records_delta_classes():

@@ -104,7 +104,8 @@ def decompose(sentence, node, prefixes, widths):
         sort_keys=True).encode()).hexdigest()[:10]
     return {
         "form_id": node["form_id"] + ":pattern:" + key,
-        "class": node.get("class"), "parent": node["form_id"],
+        "class": node.get("risk_class", node.get("class")),
+        "parent": node["form_id"],
         "delta": "pattern", "bound": False, "legs": legs,
         "pattern_widths": ws, "measured_widths": measured,
         "negations": [], "granularity": "sentence",
