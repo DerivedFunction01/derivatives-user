@@ -86,7 +86,7 @@ def decompose(sentence, node, prefixes, widths):
                       modality[2]))
     spans.append(("verb", verb[0], verb[1], verb[2]))
     spans.append(("core", lo, hi, " ".join(toks[lo:hi])))
-    legs, ws = [], []
+    legs, ws, measured = [], [], []
     for i, (slot, start, end, text) in enumerate(spans):
         if slot == "modality" and " " not in text:
             legs.append({"kind": "token", "token": text})
@@ -98,14 +98,15 @@ def decompose(sentence, node, prefixes, widths):
             if w is None:
                 return None
             ws.append(w)
+            measured.append(max(gap, 0))
     key = hashlib.md5(json.dumps(
-        {"legs": legs, "widths": ws}, sort_keys=True
-    ).encode()).hexdigest()[:10]
+        {"legs": legs, "widths": ws, "measured": measured},
+        sort_keys=True).encode()).hexdigest()[:10]
     return {
         "form_id": node["form_id"] + ":pattern:" + key,
         "class": node.get("class"), "parent": node["form_id"],
         "delta": "pattern", "bound": False, "legs": legs,
-        "pattern_widths": ws,
+        "pattern_widths": ws, "measured_widths": measured,
         "negations": [], "granularity": "sentence",
         "pattern": {"slots": [
             {"slot": s, "text": t} for s, _, _, t in spans]},

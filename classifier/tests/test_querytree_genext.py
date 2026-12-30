@@ -262,6 +262,48 @@ def test_pattern_decomposition_recomposes_and_bites():
                       "exchange contracts today")
     assert not claims("foreign exchange contracts are what we "
                       "periodically enter into today")
+    assert not claims("we periodically enter into forward "
+                      "contracts today")
+    assert form["measured_widths"] == [0, 1]
+    assert all(m <= w for m, w in zip(
+        form["measured_widths"], form["pattern_widths"]))
+
+
+def test_pattern_bite_bridge_against_its_slots():
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import patterns as patterns_mod
+    from classifier.querytree import screen as screen_mod
+    widths = {3, 4, 5, 6, 8, 10, 16, 18, 20}
+    node = {"form_id": "fx_t", "class": "fx",
+            "legs": [{"kind": "phrase", "phrase": "foreign exchange"}]}
+    form = patterns_mod.decompose(
+        "we periodically enter into forward foreign exchange "
+        "contracts", node, {"foreign"}, widths)
+    docs = [
+        "we periodically enter into forward foreign exchange "
+        "contracts today",
+        "the firm will enter into foreign exchange contracts",
+        "we periodically review forward foreign exchange "
+        "contracts and enter into them",
+        "foreign exchange contracts are traded worldwide",
+    ]
+
+    def claimed_by(form_like, text):
+        outcomes = screen_mod.fire_legs(form_like, text)
+        fired = any(o["outcome"] == "in-sentence"
+                    for o in outcomes)
+        if form_like.get("pattern_widths"):
+            return fired and cells_mod._pattern_ordered(
+                form_like, outcomes, form_like["pattern_widths"])
+        return fired
+    pattern_claimed = {i for i, d in enumerate(docs)
+                       if claimed_by(form, d)}
+    assert pattern_claimed == {0}
+    for leg in form["legs"]:
+        slot_form = {"legs": [leg]}
+        slot_claimed = {i for i, d in enumerate(docs)
+                        if claimed_by(slot_form, d)}
+        assert pattern_claimed <= slot_claimed
     node2 = {"form_id": "ir_t", "class": "ir",
              "legs": [{"kind": "phrase",
                        "phrase": "interest rate swap"}]}
@@ -348,6 +390,7 @@ if __name__ == "__main__":
     test_ceiling_carries_beam_pruning_and_anti_narrowing()
     test_inclusion_pruning_counts_and_never_discharges()
     test_pattern_decomposition_recomposes_and_bites()
+    test_pattern_bite_bridge_against_its_slots()
     test_pattern_emission_and_slot_alternation()
     test_census_byte_identical_and_catches_planted_family()
     test_ceiling_beam_is_an_operator_budget()
