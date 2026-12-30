@@ -294,7 +294,7 @@ pairs stage has emitted over the node's own leg anchors.
 
 The ceiling's search carries three declared forms beside the
 greedy path: `ceiling_beam` (a budget key, default 1) keeps
-that many path states per step — each step prices the whole
+that many path states per step. Each step prices the whole
 remaining candidate sweep per state and selects the best
 continuation, so a path of length L at width W costs about
 W × L × the mean sweep size in pricings, the sweep being the
@@ -302,8 +302,8 @@ constant; pruning is inclusion-only (a candidate whose
 claimed set adds no document over the incumbent union is a
 no-op and is pruned without pricing where the face function
 supplies claimed sets, counted on the result as
-pruned_by_bound, and it remains in unpriced_remaining —
-face-value pruning is refused, a priced face being a
+pruned_by_bound, and it remains in unpriced_remaining.
+Face-value pruning is refused, a priced face being a
 decision rule, not an admissible bound); and after two
 consecutive narrowing additions on a cell's ceiling path
 the next addition is taken from the widening or neutral
@@ -330,10 +330,10 @@ governing widths. The pattern is the candidate (delta
 "pattern", parented to the anchor's node): its legs are the
 slots as phrase and token legs, its widths stand on the
 form as pattern_widths, and a claim requires the slots to
-fire in order with each gap within its width — the ordered
+fire in order with each gap within its width, the ordered
 span check in the cell faces' claim evaluation. The
 generator varies the pattern through the standing classes
-(widths, thresholds, era branches — the era-scoped and
+(widths, thresholds, era branches; the era-scoped and
 global forms are the era dimension over the parented
 candidate) and through slot alternation over the attested
 verb and modality inventories. Granularity stands on the
@@ -358,7 +358,7 @@ and nodes touched per dimension), every pattern family
 over the mined windows with its pattern and specimen
 counts, and the standing vocabularies. The record appends
 to the store's dispatch chain and carries the unserved
-sets — dimensions and pattern families the candidates
+sets: dimensions and pattern families the candidates
 chain has never served. The census is derived from reading
 the data: regenerable, and byte-identical on a re-run over
 the same store (its control). A changed count on a re-run
