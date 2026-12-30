@@ -1,0 +1,61 @@
+{
+ "category": "subjects",
+ "entries": [
+  {
+   "entry": "(?:the\\s+|our\\s+)?(?:company|firm|partnership|group|trust|entity|issuer|registrant|organization|association|co\\.?|management)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "(?:the\\s+|our\\s+)?(?:corporation|corp\\.|co\\.|inc\\.|incorporated)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "(?:the\\s+|our\\s+)?(?:general\\s+partner|limited\\s+partner|partnership)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "(?:the\\s+|our\\s+)?(?:llc|l\\.l\\.c\\.|lp|l\\.p\\.|gp|g\\.p\\.)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "(?:the\\s+|our\\s+)?(?:wholly[-\\s]+owned\\s+)?(?:subsidiar(?:y|ies))",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "(?:the\\s+|our\\s+)?parent(?:\\s+company)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "us",
+   "form": "plain",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  },
+  {
+   "entry": "we",
+   "form": "plain",
+   "sources": [
+    "defs-shared-subjects"
+   ]
+  }
+ ]
+}

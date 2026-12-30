@@ -1,0 +1,452 @@
+{
+ "category": "units",
+ "entries": [
+  {
+   "entry": "GL",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "ML",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "bales",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "barrels",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "bars",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "bbl",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "bbl/d",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "bcf",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "bf",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "board foot",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "btu",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "bundles",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "bushels",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "carats",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "coils",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "containers",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "cubic feet",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "cubic meters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "cwt",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "dekatherms",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "dth",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "ft3",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "gal",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "gallons",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "gigajoules",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "gigaliters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "gj",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "hL",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "heads",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "hectoliters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "hundredweights",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "ingots",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "items",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "joules",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "kL",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "kiloliters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "liters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "loads",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "long tons",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "ltr",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "m3",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "mcf",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "megaliters",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "mmbtu",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "mmbtu/h",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "mmcf",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "mwh",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "ounces",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "packages",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "pallets",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "pecks",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "pounds",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "sacks",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "sheets",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  },
+  {
+   "entry": "short tons",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "therm",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "therms",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "tonne",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "tons",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units",
+    "cp-battery-list-cp-units-strict"
+   ]
+  },
+  {
+   "entry": "units",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-cp-units"
+   ]
+  }
+ ]
+}

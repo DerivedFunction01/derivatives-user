@@ -1,0 +1,82 @@
+{
+ "category": "settlement",
+ "entries": [
+  {
+   "entry": "annual",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "annually",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "cash",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "daily",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "final",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "mandatory",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "monthly",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "net",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "physically",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "quarterly",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  },
+  {
+   "entry": "weekly",
+   "form": "plain",
+   "sources": [
+    "defs-shared-settlement-modifiers"
+   ]
+  }
+ ]
+}

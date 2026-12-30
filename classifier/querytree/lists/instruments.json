@@ -1,0 +1,2623 @@
+{
+ "category": "instruments",
+ "entries": [
+  {
+   "entry": "(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:(?<!interest[- ])exchange(?:[- ]rate)?)[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "(?:virtual|digital|crypto)[- ]currenc(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "BTC",
+   "form": "plain",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "ETH",
+   "form": "plain",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "FX",
+   "form": "plain",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "accelerated share repurchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain",
+    "eq-gen2-f1-held",
+    "eq-prose-c5-programme-without-use"
+   ]
+  },
+  {
+   "entry": "accelerated share repurchase agreement to buy",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain",
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "accelerated share repurchase agreements",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "accelerated share repurchase program completed",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-completion"
+   ]
+  },
+  {
+   "entry": "accelerated stock repurchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain"
+   ]
+  },
+  {
+   "entry": "adoption",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f28",
+    "cr-gen2-f28-standards-adoption",
+    "eq-gen2-f28-standards-adoption",
+    "fx-gen2-f28-standards-adoption",
+    "ir-gen2-f28-standards-adoption"
+   ]
+  },
+  {
+   "entry": "agreements",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "agreements may be used for the purpose of",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "aluminum forward",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "aluminum forwards",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "aluminum futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "aluminum swap",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "aluminum swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "and any swaps we enter into",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "appreciation",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "arrangements",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "awards?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "based on an interest rate floor",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "based on their respective interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "basis swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "basket default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "bifurcated derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "bitcoins?",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "capital",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "certain securities are subject to an interest rate floor",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "classified as equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-equity-classified"
+   ]
+  },
+  {
+   "entry": "classified in equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-equity-classified"
+   ]
+  },
+  {
+   "entry": "classified within equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-equity-classified"
+   ]
+  },
+  {
+   "entry": "collared accelerated share repurchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-collared"
+   ]
+  },
+  {
+   "entry": "collared share repurchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-collared"
+   ]
+  },
+  {
+   "entry": "commodity collar",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "commodity collars",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "commodity contract",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "commodity contracts",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f11",
+    "cp-gen2-f15",
+    "cp-gen2-f3",
+    "cp-prose-c4-permission"
+   ]
+  },
+  {
+   "entry": "commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f11",
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "commodity forward",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "commodity forwards",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "commodity futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "commodity futures trading commission",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "commodity option",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "commodity options",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "commodity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "commodity swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f2"
+   ]
+  },
+  {
+   "entry": "common and preferred stocks warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "common equity put options",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "common stock warrants were accounted for as derivative liabilities",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "compensation",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "contracts",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "contractual minimum interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "conversion option",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "copper forward",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "copper forwards",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "copper futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "copper swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "copper swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "corn futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "counterparty credit default swap rates",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "credit default",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated",
+    "cr-gen2-f15-embedded",
+    "cr-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "credit default swap spreads",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "credit default swaps",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated",
+    "cr-gen2-f15-embedded",
+    "cr-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated",
+    "cr-gen2-f15-embedded",
+    "cr-gen2-f2-designated-held",
+    "cr-gen2-f28-standards-adoption",
+    "cr-prose-c4-permission"
+   ]
+  },
+  {
+   "entry": "credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated",
+    "cr-gen2-f15-embedded",
+    "cr-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "credit linked note",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "credit linked notes",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "cross currency basis swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "cross currency interest rate swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "cross currency interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "cross currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "cross currency swaps",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "cross-currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "cross-currency swaps",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "crude oil swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "crude oil swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "crypto(?:currenc(?:y|ies))?",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t2-definition-enumeration",
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "currency swaps",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "deemed to be commodity futures under the commodity exchange act",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "deferred share unit",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "derivative",
+   "form": "plain",
+   "sources": [
+    "gen-prose-d4-no-trading-trap"
+   ]
+  },
+  {
+   "entry": "derivative accounting",
+   "form": "plain",
+   "sources": [
+    "cp-6m-npns-election-agreements"
+   ]
+  },
+  {
+   "entry": "derivative instrument",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f10-conjunction-split"
+   ]
+  },
+  {
+   "entry": "derivative instruments",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f10-conjunction-split"
+   ]
+  },
+  {
+   "entry": "derivative liabilities",
+   "form": "plain",
+   "sources": [
+    "eq_v506_eq_cv_r_reva_thou"
+   ]
+  },
+  {
+   "entry": "derivative liability",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded",
+    "eq_v506_eq_cv_r_reva_thou"
+   ]
+  },
+  {
+   "entry": "derivative program",
+   "form": "plain",
+   "sources": [
+    "fx-prose-c5-programme-without-use",
+    "ir-prose-c5-programme-without-use"
+   ]
+  },
+  {
+   "entry": "derivative warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "derivative warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "diesel swap",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "diesel swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "digital\\s+assets?",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "dividends?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "electricity forward",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "electricity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "embedded credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "embedded derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded",
+    "eq_v506_eq_cv_r_reva_thou"
+   ]
+  },
+  {
+   "entry": "embedded derivative in a power contract",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "embedded derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded",
+    "eq_v506_eq_cv_r_reva_thou"
+   ]
+  },
+  {
+   "entry": "energy swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "energy swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f24-boilerplate",
+    "eq-gen2-f5-looked-absent",
+    "eq-prose-c6-potential-only",
+    "eq-prose-c7-hypothetical-routine",
+    "eq-prose-c8-policy-mechanics-false-friend",
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "equity classification",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "equity collar",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity collars",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f15-embedded",
+    "eq-gen2-f28-standards-adoption",
+    "eq-prose-c4-permission"
+   ]
+  },
+  {
+   "entry": "equity derivative contract completed",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-completion"
+   ]
+  },
+  {
+   "entry": "equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split"
+   ]
+  },
+  {
+   "entry": "equity forward",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity forwards",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "equity hedge accounting",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "equity investment policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "equity linked securities such as options and warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "equity linked warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "equity linked warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "equity market risk",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "equity market risks",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "equity option",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity options",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity options and foreign exchange spots are each over",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "equity plan",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "equity price exposure",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "equity price policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "equity price risk in connection with a total return swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "equity risk management",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "equity risk policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity swap unwound",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "equity swaps",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held",
+    "eq-gen2-f10-conjunction-split",
+    "eq-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "equity valuation policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "equity warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "ether(?:eum)?",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "exited all derivative positions",
+   "form": "plain",
+   "sources": [
+    "gen-g1-exited"
+   ]
+  },
+  {
+   "entry": "exited commodity derivative positions",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f4"
+   ]
+  },
+  {
+   "entry": "exited credit derivative positions",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "fair value of the total return swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "floating rate investments in our portfolio had an interest rate floor",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "floating rates subject to interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "floors market rates may exceed or",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "foreign currency and interest rate swap agreements",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "foreign currency contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency derivative",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency derivatives",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency forward",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency forwards",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency option",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency options",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency purchase contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "foreign currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency swaps",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign currency translation adjustments are recorded as a component of shareholders equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "foreign exchange contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign exchange contract subfacility",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f2-designated-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign exchange derivative",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign exchange derivatives",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign exchange forward",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "foreign exchange forwards",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "fx-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "forex",
+   "form": "plain",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "forward and option contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t2-definition-enumeration"
+   ]
+  },
+  {
+   "entry": "forward contracts or spot purchases may",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward currency contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward currency contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward exchange contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward exchange contracts fair values are estimated",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward starting swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "forward[- ]rates?(?![- ]agreements?)",
+   "form": "regex",
+   "sources": [
+    "fx-battery-generated-dynamic-patterns"
+   ]
+  },
+  {
+   "entry": "fuel collar",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "fuel collars",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "fuel forward",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "fuel forwards",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "fuel hedge",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11"
+   ]
+  },
+  {
+   "entry": "fuel hedges",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "fuel swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f11",
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "fuel swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "future commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-prose-c6-potential-only"
+   ]
+  },
+  {
+   "entry": "future credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-prose-c6-potential-only"
+   ]
+  },
+  {
+   "entry": "future lme prices",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "futures commission merchant",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "futures contracts copper and aluminum",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "futures contracts to hedge price fluctuations",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "gas futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "gas swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "gas swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "gold forward",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "gold futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "grants?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "had no commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "had no commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "had no credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "had no credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "had no equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "had no equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "had no foreign currency derivative",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "had no foreign exchange derivative",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "had no foreign exchange forward contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "had no interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "had no interest rate swap agreements",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "had no interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "has no foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "heating oil swap",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "heating oil swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "hedge program",
+   "form": "plain",
+   "sources": [
+    "fx-prose-c5-programme-without-use",
+    "ir-prose-c5-programme-without-use"
+   ]
+  },
+  {
+   "entry": "if the company determines that the embedded derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "if the company has elected the fair value option",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "indices?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "instruments",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "instruments in this category generally include non exchange traded derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "interest rate agreement any",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "interest rate cap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f2-designated-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate caps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate collar",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f2-designated-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate collars",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate contract",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate contracts",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate derivative",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate derivatives",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate exchange agreements",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "interest rate floor",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate hedge",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate hedges",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f2-designated-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f2-designated-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "jet fuel hedge",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "jet fuel swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "jet fuel swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "liability classified warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "liability classified warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "lme linked embedded derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "loan includes interest rate floor feature",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "loans in our portfolio have interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "manage equity risk",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "many of our investments are subject to interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "markets?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "may enter into certain derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f11"
+   ]
+  },
+  {
+   "entry": "may from time to time use traditional unleveraged interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "may modify their hedge positions by",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-collared"
+   ]
+  },
+  {
+   "entry": "may use derivative",
+   "form": "plain",
+   "sources": [
+    "fx-prose-c4-permission",
+    "ir-prose-c4-permission"
+   ]
+  },
+  {
+   "entry": "may use equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c6-potential-only"
+   ]
+  },
+  {
+   "entry": "means any and all forward foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "metal swap",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "metal swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "mitigate equity risk",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "national futures association",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "natural gas swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "natural gas swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "natural hedge",
+   "form": "plain",
+   "sources": [
+    "fx-prose-d1-policy-mitigation-risk-management"
+   ]
+  },
+  {
+   "entry": "net forward contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "net interest cost of total return swaps",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "oil futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "oil swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "oil swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "open futures contracts",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "option to swap interest rates",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "options?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "participating loan interests",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "permanent equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-equity-classified"
+   ]
+  },
+  {
+   "entry": "placement agent warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "positions",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "power swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "power swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "pre funded common stock purchase warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "preferred stock with warrants to purchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "prices?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "primarily applies the market approach for commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "private placement warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "public warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "purchases",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "recorded no change in fair value of warrant liability",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "reduce equity exposure",
+   "form": "plain",
+   "sources": [
+    "eq-prose-d1-policy-mitigation"
+   ]
+  },
+  {
+   "entry": "refer to note",
+   "form": "plain",
+   "sources": [
+    "gen-prose-h3-definition-reference"
+   ]
+  },
+  {
+   "entry": "related to the secured notes",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "review of credit ratings credit default swap rates",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "risk participation agreement",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "risk participation agreements",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "securit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "separate component of stockholders equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "seven year warrants to purchase",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "shall mean any interest rate swap agreement",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "share repurchase",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c5-programme-without-use"
+   ]
+  },
+  {
+   "entry": "share repurchase agreement",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain"
+   ]
+  },
+  {
+   "entry": "share repurchase agreement dated as of",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain"
+   ]
+  },
+  {
+   "entry": "share repurchase policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "share repurchases may be",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain",
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "silver futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "soybean futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "spent time in both equity derivatives and credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "splits?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "stablecoins?",
+   "form": "regex",
+   "sources": [
+    "cp-crypto-list-crypto-core-terms"
+   ]
+  },
+  {
+   "entry": "steel swap",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "steel swaps",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "stock option hedge",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "stock option policy",
+   "form": "plain",
+   "sources": [
+    "eq-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "stock warrants carried at cost",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "subject to an interest rate floor plus a margin",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "supply contract policy",
+   "form": "plain",
+   "sources": [
+    "cp-prose-c8-policy-mechanics-false-friend"
+   ]
+  },
+  {
+   "entry": "swap contract",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t2-definition-enumeration"
+   ]
+  },
+  {
+   "entry": "swap program",
+   "form": "plain",
+   "sources": [
+    "ir-prose-c5-programme-without-use"
+   ]
+  },
+  {
+   "entry": "swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "swaption",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "swaptions",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "the company may utilize foreign exchange forward contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "there were no interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "there were no open foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "these investments may include interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "through the use of commodity futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "total return swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated",
+    "eq-gen2-f10-conjunction-split"
+   ]
+  },
+  {
+   "entry": "total return swaps",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held",
+    "cr-gen2-f11-never-designated"
+   ]
+  },
+  {
+   "entry": "total return swaps as a form of financing",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "transactions",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "treasury rate lock",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "typical equity option grant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "under an accelerated share repurchase program",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "under our ongoing share repurchase program",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain"
+   ]
+  },
+  {
+   "entry": "units?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "unless offset by interest rate floors",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "unwound commodity swap positions",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f4"
+   ]
+  },
+  {
+   "entry": "unwound credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "unwound credit protection contracts",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "unwound currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "unwound interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "using the treasury stock method",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "warrant",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrant derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrant liabilities",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "warrant liability",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrants classified as liabilities",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrants to buy common and preferred stock",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrants to purchase common stock of an unrelated company",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-recorded"
+   ]
+  },
+  {
+   "entry": "warrants?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-stock-terms"
+   ]
+  },
+  {
+   "entry": "we considered various valuation methodologies in our analysis of the embedded derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "we generally do not enter into foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "we had no interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "we had no open commodity contracts",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "we have not entered into any foreign currency forward",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "we have not entered into any hedge arrangements",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11"
+   ]
+  },
+  {
+   "entry": "we have not used interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "we have not utilized any derivative financial instruments",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "we may in the future enter into derivative arrangements",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  },
+  {
+   "entry": "wheat futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3",
+    "cp-prose-a7-instrument-menu"
+   ]
+  }
+ ]
+}

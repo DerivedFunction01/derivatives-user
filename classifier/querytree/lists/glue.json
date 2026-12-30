@@ -1,0 +1,404 @@
+{
+ "category": "glue",
+ "entries": [
+  {
+   "entry": "(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:consequences?|outcomes?|effects?|impacts?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:elevated|heightened)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:in|de)creas(?:e|es|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:in|un)stab(?:ilit(?:y|ies)|le)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:negative|detrimental)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:significant|substantial|severe|considerable)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:un)?(?:favorable|anticipated|expected|foreseen)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?:up|down)ward(?:s)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "(?<!raw\\s)material(?:s)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "adverse",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "against",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "chang(?:e|es|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "changes?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "conditions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "costs?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "decreas(?:ing|es?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "disrupt(?:ions?|ive|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "drops?\\s+in",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "econom(?:ic|y)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "effect(?:s)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "expos(?:ures?|ed?|es)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "exposures?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "falling",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "fluctuat(?:ions?|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "fluctuations?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "from",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "future",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "hypothetical",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "impact(?:s)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "increas(?:ing|es?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "inflation(?:ary)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "inherent",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "management",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "managements?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "markets?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "movements?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "potential",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "pressure",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "prices?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "result(?:ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "rising",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "risks?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "sensitiv(?:it(?:y|ies)|e)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "shocks?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "stress(?:es|ful)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "susceptib(?:ilit(?:y|ies)|le)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "transactions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "turmoil",
+   "form": "plain",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "uncertaint(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "values?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "variabilit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "volatil(?:ity|e|ities)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "volatilit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  },
+  {
+   "entry": "vulnerab(?:ilit(?:y|ies)|le)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-generic-risk-glue"
+   ]
+  }
+ ]
+}

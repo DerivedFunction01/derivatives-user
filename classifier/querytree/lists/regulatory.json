@@ -1,0 +1,466 @@
+{
+ "category": "regulatory",
+ "entries": [
+  {
+   "entry": "(?:state|local|federal|international|government)\\s+laws?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Basel\\s+(?:I|II|III|IV)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "CARES\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Clean\\s+Air\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Clean\\s+Water\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Commodity\\s+Exchange\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Dodd[- ]Frank",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "EMIR",
+   "form": "plain",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Energy\\s+Policy\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Federal\\s+Reserve",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "JOBS\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "MiFID",
+   "form": "plain",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Oil\\s+Pollution\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Regulation\\s+AB",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Sarbanes[- ]Oxley",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Securities\\s+Exchange\\s+Act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Solvency\\s+II",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "Volcker\\s+Rule",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bCERCLA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bCFTC\\b",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bDOT\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bEPA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bFCA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bFERC\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bNEPA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bRCRA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "\\bSEC\\b",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "administrative\\s+(?:penalt(?:y|ies)|fines?|sanctions?|proceedings?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "anti[- ]market\\s+manipulation",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "auditor",
+   "form": "plain",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "audits?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "capital\\s+adequacy",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "carbon\\s+dioxide",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "civil\\s+(?:penalt(?:y|ies)|fines?|sanctions?|actions?|proceedings?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "contamination",
+   "form": "plain",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "criminal\\s+(?:penalt(?:y|ies)|fines?|sanctions?|actions?|proceedings?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "discharges?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "disgorgement",
+   "form": "plain",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "emissions?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "enforcement\\s+(?:authority|actions?|proceedings?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "environmental\\s+(?:laws?|regulations?|matters?|compliance|protection|liabilit(?:y|ies))",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "fines?\\s+and\\s+penalt(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "govern(?:ing|ed|s|ors?)?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "governmental\\s+regulations?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "greenhouse\\s+gas(?:es)?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "hazardous\\s+(?:substances?|wastes?|materials?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "investigations?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "liquidity\\s+coverage\\s+ratio",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "oversight",
+   "form": "plain",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "penalt(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "pollutants?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "regulations?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "regulatory\\s+(?:capital|environment)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "regulatory\\s+(?:requirements?|compliance|authorit(?:y|ies)|bod(?:y|ies)|agenc(?:y|ies)|frameworks?|matters?|reforms?)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "remediat(?:ion|ing|e)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "risk[- ]weighted\\s+assets?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-regulatory",
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "sanctions?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "spill\\s+prevention",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "statutes?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "subject\\s+to\\s+(?:regulation|oversight|regulatory)",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "third\\s+party\\s+claims?",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  },
+  {
+   "entry": "violations?\\s+of",
+   "form": "regex",
+   "sources": [
+    "defs-regul"
+   ]
+  }
+ ]
+}

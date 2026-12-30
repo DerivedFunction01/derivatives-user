@@ -1,0 +1,971 @@
+{
+ "category": "lifecycle",
+ "entries": [
+  {
+   "entry": "(?<!annual[- ])(?<!weekly[- ])(?<!annually[- ])(?<!mandatory[- ])(?<!final[- ])(?<!quarterly[- ])(?<!physically[- ])(?<!monthly[- ])(?<!daily[- ])(?<!net[- ])(?<!cash[- ])settl(?:ement|ing)(?!\\s+(?:physically|quarterly|mandatory|annually|balance|monthly|weekly|annual|price|value|daily|final|every|rate|cash|net))",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "(?<!annual[- ])(?<!weekly[- ])(?<!annually[- ])(?<!mandatory[- ])(?<!final[- ])(?<!quarterly[- ])(?<!physically[- ])(?<!monthly[- ])(?<!daily[- ])(?<!net[- ])(?<!cash[- ])settl(?:es?|ed)(?!\\s+(?:physically|quarterly|mandatory|annually|balance|monthly|weekly|annual|price|value|daily|final|rate|cash|net))",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "acceleration",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "balance",
+   "form": "plain",
+   "sources": [
+    "defs-shared-term-lookaheads"
+   ]
+  },
+  {
+   "entry": "cancel(?:l(?:ed|ing)|s)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "cancellation",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "ceas(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "cessation",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "clos(?:e(?:d|s)?|ing)(?!\\s+(?:balance|price|value|rate))",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "close(?:\\s|\\-)?out",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "closed out all derivative positions",
+   "form": "plain",
+   "sources": [
+    "gen-g1-exited"
+   ]
+  },
+  {
+   "entry": "closed out commodity hedge positions",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f4"
+   ]
+  },
+  {
+   "entry": "closed out credit default swaps",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "closure",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "commodity contracts expired",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-s3"
+   ]
+  },
+  {
+   "entry": "commodity hedges settled",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-s3"
+   ]
+  },
+  {
+   "entry": "completed equity forward settlement",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-completion"
+   ]
+  },
+  {
+   "entry": "could be terminated",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f4-exited",
+    "fx-gen2-f4-exited",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "credit default swaps expired",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "credit derivative disclosure",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-standards-form"
+   ]
+  },
+  {
+   "entry": "credit derivative terminated",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "credit derivatives disclosure",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-standards-form"
+   ]
+  },
+  {
+   "entry": "currency swap matured",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "currency swaps matured",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "derecogni[sz](?:e|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "derecognition",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "disclosures about credit derivatives and certain guarantees",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "discontinu(?:ance|ation)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "discontinu(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "dispos(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "disposition",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "divest(?:ed|s|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "divestiture",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "equity collar matured without renewal",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-completion"
+   ]
+  },
+  {
+   "entry": "equity forward settled",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "equity swap matured and settled",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-completion"
+   ]
+  },
+  {
+   "entry": "exercis(?:e(?:d|s)?|ing)(?!\\s+(?:balance|price|value|rate))",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "exit",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "exit(?:ed|s|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "expir(?:ation|y|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "expir(?:e(?:d|s)?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "expired commodity futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-s3"
+   ]
+  },
+  {
+   "entry": "expired commodity option",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-closure"
+   ]
+  },
+  {
+   "entry": "expired credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "expired equity option",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-closure",
+    "eq-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "expired equity options",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "expired forward exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "expired interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "extinguish(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "extinguishment",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "forfeiture",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "forward contracts expired",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "interest rate cap expired",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "interest rate hedge unwound upon debt extinguishment",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-causation"
+   ]
+  },
+  {
+   "entry": "interest rate swap matured",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "interest rate swap terminated upon repayment",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-causation"
+   ]
+  },
+  {
+   "entry": "interest rate swaps matured",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "lapse",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "liquidat(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "liquidation",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "matur(?:e(?:d|s)?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "matured commodity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-s3"
+   ]
+  },
+  {
+   "entry": "matured commodity swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-s3"
+   ]
+  },
+  {
+   "entry": "matured credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "matured equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "matured foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "matured interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-s3"
+   ]
+  },
+  {
+   "entry": "maturing",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "maturit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "may be terminated",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f4-exited",
+    "fx-gen2-f4-exited",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "novat(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "novation",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "preterminat(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "price",
+   "form": "plain",
+   "sources": [
+    "defs-shared-term-lookaheads"
+   ]
+  },
+  {
+   "entry": "public warrants may only be exercised",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "rate",
+   "form": "plain",
+   "sources": [
+    "defs-shared-term-lookaheads"
+   ]
+  },
+  {
+   "entry": "rate swap settled due to debt redemption",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-causation"
+   ]
+  },
+  {
+   "entry": "redeem(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "redemption",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "relinquish(?:ed|es|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "relinquishment",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "repudiat(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "repudiation",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "rescind(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "rescission",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "retir(?:e(?:d|s)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "retirement",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "settled all remaining derivative instruments",
+   "form": "plain",
+   "sources": [
+    "gen-g1-exited"
+   ]
+  },
+  {
+   "entry": "settled commodity futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-closure"
+   ]
+  },
+  {
+   "entry": "settled commodity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-closure"
+   ]
+  },
+  {
+   "entry": "settled credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "settled remaining commodity contracts",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f4"
+   ]
+  },
+  {
+   "entry": "settled remaining credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "settled share forward",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "swap terminated in connection with refinancing",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-causation"
+   ]
+  },
+  {
+   "entry": "terminat(?:e(?:d|s)?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "terminat(?:ion|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "terminated",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "terminated all derivative contracts",
+   "form": "plain",
+   "sources": [
+    "gen-g1-exited"
+   ]
+  },
+  {
+   "entry": "terminated capped call",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated commodity hedging program",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f4"
+   ]
+  },
+  {
+   "entry": "terminated commodity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-closure"
+   ]
+  },
+  {
+   "entry": "terminated credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated credit hedging program",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "terminated currency swap",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated fuel hedge",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f14-closure"
+   ]
+  },
+  {
+   "entry": "terminated interest rate caps upon payoff",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-causation"
+   ]
+  },
+  {
+   "entry": "terminated interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "terminated interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f14-termination-closure"
+   ]
+  },
+  {
+   "entry": "these total return swaps are not clearly and closely related",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "unwind",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "unwinding",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "unwound",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "value",
+   "form": "plain",
+   "sources": [
+    "defs-shared-term-lookaheads"
+   ]
+  },
+  {
+   "entry": "void(?:ed)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "voiding",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "whether an embedded derivative is clearly and closely related",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "wind(?:\\s|\\-)?down",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "wind(?:ing)?\\s+down",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "withdraw(?:n|s|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "withdrawal",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-nouns",
+    "ir-battery-named-all-term-terms"
+   ]
+  },
+  {
+   "entry": "withdrew",
+   "form": "plain",
+   "sources": [
+    "defs-shared-termination-verbs",
+    "ir-battery-named-all-term-terms"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1502 @@
+{
+ "category": "negation",
+ "entries": [
+  {
+   "entry": "did not enter into",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "did not enter into any commodity",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into any credit default",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into any equity swap",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into any foreign exchange",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into any interest rate",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into commodity swaps",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f7"
+   ]
+  },
+  {
+   "entry": "did not enter into derivative contracts",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-gen-general-statement"
+   ]
+  },
+  {
+   "entry": "did not enter into equity swaps",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f7-nonuse-set"
+   ]
+  },
+  {
+   "entry": "did not enter into foreign exchange forwards",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f7-nonuse-form-set"
+   ]
+  },
+  {
+   "entry": "did not enter into interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f7-nu-set"
+   ]
+  },
+  {
+   "entry": "did not have any commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "did not have any commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "did not have any credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any foreign",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "did not have any foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "did not have any foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "did not have any interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "did not have any open foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "did not hold",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "did not hold any commodity contracts",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f7"
+   ]
+  },
+  {
+   "entry": "did not hold any equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f7-nonuse-set"
+   ]
+  },
+  {
+   "entry": "did not hold commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not hold credit",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation"
+   ]
+  },
+  {
+   "entry": "did not hold credit derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not hold equity derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not hold foreign currency",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not hold foreign currency derivatives",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f7-nonuse-form-set"
+   ]
+  },
+  {
+   "entry": "did not hold interest rate",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-not-held-statement"
+   ]
+  },
+  {
+   "entry": "did not hold interest rate derivatives",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f7-nu-set"
+   ]
+  },
+  {
+   "entry": "did not use",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "did not utilize derivative financial instruments",
+   "form": "plain",
+   "sources": [
+    "gen-g1-inactive"
+   ]
+  },
+  {
+   "entry": "do not designate",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f2",
+    "cr-gen2-f2-designated-held",
+    "eq-gen2-f2-designated-held",
+    "fx-gen2-f2-designated-held",
+    "ir-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "do not engage in commodity hedging",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f7"
+   ]
+  },
+  {
+   "entry": "do not engage in derivative transactions",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-gen-general-statement"
+   ]
+  },
+  {
+   "entry": "do not engage in equity hedging",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f7-nonuse-set"
+   ]
+  },
+  {
+   "entry": "do not engage in foreign currency hedging",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f7-nonuse-form-set"
+   ]
+  },
+  {
+   "entry": "do not engage in interest rate hedging",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f7-nu-set"
+   ]
+  },
+  {
+   "entry": "do not enter into",
+   "form": "plain",
+   "sources": [
+    "cp-prose-a7-instrument-menu"
+   ]
+  },
+  {
+   "entry": "do not have any outstanding off balance sheet guarantees",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held",
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "do not hold",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "cr-gen2-f15-embedded",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "do not separately present in equity an embedded",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "do not use",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "does not engage in transactions",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "does not enter into credit default",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not enter into equity derivative",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not extend to other foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "does not have any foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "does not hedge commodity",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not hold",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f11",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "does not hold commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not hold credit",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation"
+   ]
+  },
+  {
+   "entry": "does not hold credit derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not hold equity derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not hold foreign currency",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not hold interest rate",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not participate in financial guarantees",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "does not use",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "does not use commodity derivative instruments",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f7"
+   ]
+  },
+  {
+   "entry": "does not use derivative instruments",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-gen-general-statement"
+   ]
+  },
+  {
+   "entry": "does not use equity derivative instruments",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f7-nonuse-set"
+   ]
+  },
+  {
+   "entry": "does not use foreign currency derivative instruments",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f7-nonuse-form-set"
+   ]
+  },
+  {
+   "entry": "does not use foreign currency derivatives",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-not-held-statement"
+   ]
+  },
+  {
+   "entry": "does not use interest rate derivative instruments",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f7-nu-set"
+   ]
+  },
+  {
+   "entry": "does not use interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-not-held-statement"
+   ]
+  },
+  {
+   "entry": "has not engaged in commodity futures trading",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "has not entered",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "has not entered into any foreign currency forward exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "has not entered into any forward exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "has not entered into derivative financial instrument transactions",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "has not to date used",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "have not entered",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "have not entered into any significant foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no accelerated share",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-asr-plain"
+   ]
+  },
+  {
+   "entry": "no borrowings letters of credit or foreign exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no commodity contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity derivative instruments held",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f7"
+   ]
+  },
+  {
+   "entry": "no commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity futures",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity futures outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no commodity hedge",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity hedges",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity hedges outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no commodity swap",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "no commodity swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no credit",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "no credit default",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation"
+   ]
+  },
+  {
+   "entry": "no credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no credit default swaps",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no credit default swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation"
+   ]
+  },
+  {
+   "entry": "no credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation",
+    "cr-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no credit derivatives outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no credit swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no currency swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cr-gen2-f1-held",
+    "eq-gen2-f1-held",
+    "fx-gen2-f1-held",
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no derivative contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-gen-general-statement"
+   ]
+  },
+  {
+   "entry": "no derivative financial instruments held",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-gen-general-statement"
+   ]
+  },
+  {
+   "entry": "no derivative instruments were used",
+   "form": "plain",
+   "sources": [
+    "gen-g1-inactive"
+   ]
+  },
+  {
+   "entry": "no derivative warrants",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "no embedded",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f15",
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "no equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no equity derivative instruments held",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f7-nonuse-set"
+   ]
+  },
+  {
+   "entry": "no equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no equity derivatives outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no equity options outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no equity swaps",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no equity swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no foreign currency contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no foreign exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no foreign exchange derivative instruments held",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f7-nonuse-form-set"
+   ]
+  },
+  {
+   "entry": "no forward exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-fx-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no freestanding derivative instruments",
+   "form": "plain",
+   "sources": [
+    "gen-g1-inactive"
+   ]
+  },
+  {
+   "entry": "no hedging instruments in place",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t5-guideline-cooccurrence"
+   ]
+  },
+  {
+   "entry": "no hedging instruments outstanding",
+   "form": "plain",
+   "sources": [
+    "gen-g1-inactive"
+   ]
+  },
+  {
+   "entry": "no interest rate caps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no interest rate contracts",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no interest rate contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no interest rate derivative instruments held",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f7-nu-set"
+   ]
+  },
+  {
+   "entry": "no interest rate derivatives",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no interest rate derivatives outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "no interest rate swaps outstanding",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-ir-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no longer",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f4-exited",
+    "fx-gen2-f4-exited",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "no off balance sheet arrangements including",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no off balance sheet concentration",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no off balance sheet concentrations",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no open commodity positions",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no open credit derivative positions",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cr-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no open equity derivative positions",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-eq-none-outstanding"
+   ]
+  },
+  {
+   "entry": "no outstanding",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "no outstanding commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "no outstanding commodity derivatives",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "no outstanding credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding forward exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding interest rate derivative",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no outstanding interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "no significant off balance sheet risk",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "no such hedging instruments",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t5-guideline-cooccurrence"
+   ]
+  },
+  {
+   "entry": "no warrant liabilities",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "not a party",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1",
+    "cp-gen2-f3",
+    "cp-gen2-f9",
+    "cr-gen2-f1-held",
+    "eq-gen2-6m-eqprograms-asr-collared",
+    "eq-gen2-f1-held",
+    "eq-gen2-f18-held-warrants-recorded",
+    "fx-gen2-f1-held",
+    "fx-gen2-f16-ccirs",
+    "ir-gen2-f1-held",
+    "ir-gen2-f16-ccirs"
+   ]
+  },
+  {
+   "entry": "not a party to any commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "not a party to any credit derivative",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not a party to any derivative",
+   "form": "plain",
+   "sources": [
+    "gen-g1-inactive"
+   ]
+  },
+  {
+   "entry": "not a party to any equity derivative",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not a party to any foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "not a party to any interest rate swap",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not be bifurcated",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-codes-unbifurcated"
+   ]
+  },
+  {
+   "entry": "not bifurcated",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-codes-unbifurcated"
+   ]
+  },
+  {
+   "entry": "not credit default",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-6m-credit-negation"
+   ]
+  },
+  {
+   "entry": "not currently enter into forward exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not designated",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f2",
+    "cr-gen2-f2-designated-held",
+    "eq-gen2-f2-designated-held",
+    "fx-gen2-f2-designated-held",
+    "ir-gen2-f2-designated-held"
+   ]
+  },
+  {
+   "entry": "not engage in foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not enter into commodity",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "not enter into credit default",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not enter into equity",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not enter into foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not enter into forward foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not enter into interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not enter into interest rate swap agreements",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not entered into",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not entered into any foreign currency forward",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not entered into commodity",
+   "form": "plain",
+   "sources": [
+    "seed-nonuse-cp-not-held-statement"
+   ]
+  },
+  {
+   "entry": "not entered into foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not entered into interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not for trading",
+   "form": "plain",
+   "sources": [
+    "gen-prose-d4-no-trading-trap"
+   ]
+  },
+  {
+   "entry": "not have any interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not have any outstanding interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not hedge our exchange rate exposure",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "not held for trading",
+   "form": "plain",
+   "sources": [
+    "gen-prose-d4-no-trading-trap"
+   ]
+  },
+  {
+   "entry": "not hold foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not hold interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not party to any commodity derivative",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f5"
+   ]
+  },
+  {
+   "entry": "not party to any credit default swap",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not party to any equity swap",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not party to any foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f5-looked-and-absent"
+   ]
+  },
+  {
+   "entry": "not party to any interest rate derivative",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f5-looked-absent"
+   ]
+  },
+  {
+   "entry": "not recognized",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-unrecorded"
+   ]
+  },
+  {
+   "entry": "not recorded",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f18-held-warrants-unrecorded"
+   ]
+  },
+  {
+   "entry": "not required to be bifurcated",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-6m-eqprograms-codes-unbifurcated",
+    "eq-gen2-f15-embedded"
+   ]
+  },
+  {
+   "entry": "not terminated",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f4-exited",
+    "ir-gen2-f4-exited"
+   ]
+  },
+  {
+   "entry": "not use commodity",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f6"
+   ]
+  },
+  {
+   "entry": "not use credit derivatives",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not use equity derivatives",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not use foreign currency",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f6-express-nonuse"
+   ]
+  },
+  {
+   "entry": "not use interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f6-express-nonuse"
+   ]
+  }
+ ]
+}

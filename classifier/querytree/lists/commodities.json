@@ -1,0 +1,2000 @@
+{
+ "category": "commodities",
+ "entries": [
+  {
+   "entry": "(?:(?:(?:liquefied|liquid|bio))[- ])?(?:(?:(?:(?:air|aero)plane|helicopter|renewable|aviation|heating|natural|bunker|coking|carbon|liquid|plane|crude|aero|jet))[- ])?(?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG))(?:[- ](?:(?:gas(?:oline)?|electricity|distillates|petroleum|kerosene|propane|ethanol|fuels?|energy|diesel|butane|ethane|oils?|solar|coal|wind|LNG|LPG)|liquids?|power))?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:(?:(?:rare earth|precious|silicon|scrap|base))[- ])?(?:(?:(?:high[- ]grade|low[- ]grade|stainless|unrefined|refined|raw))[- ])?(?:(?:(?:stainless[- ])?steel|molybdenum|gemstones?|palladium|magnesium|potassium|diamonds?|aluminum|titanium|platinum|chromium|vanadium|antimony|graphite|metals?|uranium|rhodium|lithium|alumina|bauxite|arsenic|bismuth|gallium|copper|silver|nickel|cobalt|indium|ores?|iron|gold|zinc|lead|tin))(?:[- ](?:(?:(?:stainless[- ])?steel|molybdenum|gemstones?|palladium|magnesium|potassium|diamonds?|aluminum|titanium|platinum|chromium|vanadium|antimony|graphite|metals?|uranium|rhodium|lithium|alumina|bauxite|arsenic|bismuth|gallium|copper|silver|nickel|cobalt|indium|ores?|iron|gold|zinc|lead|tin)))?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:(?:bell|spicy|sweet|green|red|chili|jalape[nñ]o|banana|ghost|cayenne)[- ])?peppers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:feeder|live) cattle",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:hardwood|softwood) lumber",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:horticultural|row) crops?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:king|snow|blue) crabs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:natural[- ])?rubber",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?:ply|hard|soft|sawn)woods?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "(?<!commercial[ -])papers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "abalone",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "albacore",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "almonds?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "alpacas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "ammonia",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "anchov(?:i|es)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "apples?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "apricot(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "aquaculture",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "asparagus",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "asphalt",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "avian",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "avocados?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "ballast",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bananas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "barley",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "basalt",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bass",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "beans?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "beef",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "beeswax",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "beets?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "berr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "biodiesel",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "biomass",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bisons?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bitumen",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bivalves?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "blueberr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "boars?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "bricks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "broccoli",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "broilers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "buckwheats?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "buffalos?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "butter",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cabbages?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "california reapers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "calves?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "canola",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "carbon",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "carbon credits?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "carbon offsets?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cardboards?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "carrots?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cartons?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cassava",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "catfish",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cattle",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cauliflowers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "caviars?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "celer(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cement",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cereals?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cheeses?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cherr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "chickens?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "chickpeas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cinnamon",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "clams?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "clay",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cloves?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cocoa",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "coconut(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cods?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "coffee",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "commodit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "concrete",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "condensate",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "corns?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cotton",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "crabs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cranberr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "crustaceans?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "cucumber(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "dairy",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "dolomite",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "dolphins?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "dry milk",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "dry whey",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "drywall",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "ducks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "eels?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "eggplant(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "eggs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "emission allowances?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "emissions?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "essential oils?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "feedlots?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "feedstocks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "fertilizer",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "fiberglass",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "fig(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "fish(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "flax",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "flounders?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "fruits?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "garlic",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "geese",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "geese?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "ginger",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "goats?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "goose",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "grains?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "granite",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "grapes?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "gravel",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "groupers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "guinea fowls?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "gum arabic",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "gypsum",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "haddocks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "hake",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "halibuts?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "heifers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "hemp",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "herring",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "hogs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "honey",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "insulation",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "jalape[nñ]os?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "kelps?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "kingfish",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "kiwi(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "kraft papers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lamb",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "latex",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lean hogs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "legumes?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lemon(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lentils?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lettuces?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lime(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "limestone",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "livestock feeds?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "livestocks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "llamas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lobsters?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "logs?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "lumber",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mackerels?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mahi-mahi",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mango(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "marble",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mariculture",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "meat",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "milk",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "milk powders?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "millet",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mortar",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mushrooms?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mussels?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "mutton",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "naphtha",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "nitrogen",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "nutmeg",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "oatmeals?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "oats?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "octop(?:i|us)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "olive(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "onions?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "oranges?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "oysters?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "palm oils?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "papayas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "paprika",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pavers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "peach(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pear(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "peas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pecans?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "peppers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "periwinkle",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "petrochemical",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "phosphate",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pineapples?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pistachios?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "plaice",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "plaster",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "plastic",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "plum(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pollocks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "polymer",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pomfret",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pork",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "potash",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "potato(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "poultry",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "prawns?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "precast panels?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pulps?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pulses?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "pumpkins?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "quartzite",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "quinoa",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "rabbits?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "radish(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "rapeseeds?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "raspberr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "raw materials?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "resin",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "rices?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "roe",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "roofing materials?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "rubber",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "ruminants?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "rye",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "saffron",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "salmon",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "salt",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sand",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sardines?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "scallops?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sea bass",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sea urchin",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "seafoods?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "seaweeds?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "seeds?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sharks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sheep",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sheetrock",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "shellfish(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "shingles?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "shrimps?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "silicon",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "slate",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "snappers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "soda ash",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sorghum",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sows?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "soy",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "soybeans?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "spices?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "spinach",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "squash(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "squids?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "strawberr(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sugars?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sulfur",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sunflowers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "sweet potato(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "swines?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "swordfish",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tea",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "textiles?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tilapias?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tiles?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "timber",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tobacco",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tomato(?:es)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "triticale",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "trouts?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "tunas?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "turkeys?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "turmeric",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "turnip(?:s)?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "uni",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "urea",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "vanilla",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "veal",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "vegetables?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "veneers?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "venisons?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "walnuts?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "waterfowls?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "whales?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "wheats?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "whey",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "wood (?:chips?|pellets?|fibers?|panels?|pulps?)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "woods?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "wool",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "yaks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "yams?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "yellowtail",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  },
+  {
+   "entry": "zucchini",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-common-commodities"
+   ]
+  }
+ ]
+}

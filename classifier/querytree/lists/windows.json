@@ -1,0 +1,353 @@
+{
+ "between_widths": [
+  3,
+  4,
+  5,
+  6,
+  8,
+  10,
+  16
+ ],
+ "category": "windows",
+ "governing_provenance": {
+  "10": "between",
+  "16": "between",
+  "18": "near",
+  "20": "near",
+  "3": "between",
+  "4": "between",
+  "5": "both",
+  "6": "between",
+  "8": "between"
+ },
+ "governing_widths": [
+  3,
+  4,
+  5,
+  6,
+  8,
+  10,
+  16,
+  18,
+  20
+ ],
+ "near_widths_attested": [
+  5,
+  18,
+  20
+ ],
+ "near_widths_ranked_strictest_first": [
+  6,
+  8,
+  10,
+  15,
+  20,
+  35
+ ],
+ "pairings": {
+  "instruments + lifecycle": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "instruments + negation": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "instruments + pnl": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "instruments + position": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "lifecycle + negation": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "lifecycle + pnl": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "lifecycle + position": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "negation + pnl": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "negation + position": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  },
+  "pnl + position": {
+   "between_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16
+   ],
+   "governing_spans": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    18,
+    20
+   ],
+   "near_spans": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    35
+   ]
+  }
+ },
+ "sources": [
+  "seed/width_vocabularies",
+  "seed/strictness_ordering"
+ ]
+}

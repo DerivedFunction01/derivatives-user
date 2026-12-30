@@ -1,0 +1,267 @@
+{
+ "category": "exchanges",
+ "entries": [
+  {
+   "entry": "(?:BIFFEX|NYMEX|COMEX|NYBOT|LIFFE|TOCOM|Eurex|CBOT|CBOE|KCBT|MGEX|BM&F|CME|ICE|LME|DME|MX)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges"
+   ]
+  },
+  {
+   "entry": "(?:Kansas\\s+City|New\\s+York|Chicago)\\s+Board\\s+of\\s+Trade",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges"
+   ]
+  },
+  {
+   "entry": "(?:London\\s+International\\s+Financial\\s+Futures\\s+and\\s+Options|Chicago\\s+Board\\s+Options|New\\s+York\\s+Mercantile|Chicago\\s+Mercantile|Minneapolis\\s+Grain|Dubai\\s+Mercantile|Tokyo\\s+Commodity|Intercontinental|London\\s+Metal|Montreal|Baltic)\\s+Exchange",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges"
+   ]
+  },
+  {
+   "entry": "BIFFEX",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "BM&F",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Baltic",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "CBOE",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "CBOT",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "CME",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "COMEX",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Chicago",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Chicago\\s+Board\\s+Options",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Chicago\\s+Mercantile",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Commodity\\s+Exchange(?!\\s+Act)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges",
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "DME",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Dubai\\s+Mercantile",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Eurex",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "ICE",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "ICE\\s+Futures",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges",
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Intercontinental",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "KCBT",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Kansas\\s+City",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "LIFFE",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "LME",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "London\\s+International\\s+Financial\\s+Futures\\s+and\\s+Options",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "London\\s+Metal",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "MGEX",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "MX",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Minneapolis\\s+Grain",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Montreal",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "NYBOT",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "NYMEX",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "New\\s+York",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "New\\s+York\\s+Mercantile",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "TOCOM",
+   "form": "plain",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "Tokyo\\s+Commodity",
+   "form": "regex",
+   "sources": [
+    "defs-shared-exchanges"
+   ]
+  },
+  {
+   "entry": "[Dd]erivative\\s+[Mm]arkets?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-derivative-exchanges",
+    "defs-shared-exchanges"
+   ]
+  }
+ ]
+}

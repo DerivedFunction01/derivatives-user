@@ -1,0 +1,270 @@
+{
+ "category": "boilerplate",
+ "classes": {
+  "accounting_standard_summary": [
+   "this fsp requires",
+   "objective of the fsp",
+   "fsp is to expand",
+   "is intended to improve financial reporting",
+   "this update clarifies",
+   "not subject to asu",
+   "disclosure requirements for derivative instruments",
+   "addresses whether fas 133",
+   "dig b36 addresses"
+  ],
+  "aoci_balance_sheet_line": [
+   "accumulated other comprehensive loss"
+  ],
+  "aoci_reclassification_policy": [
+   "reclassified from accumulated other comprehensive income",
+   "amounts reclassified from aoci"
+  ],
+  "arm_loan_cap_boilerplate": [
+   "interest rate cap with a lifetime cap",
+   "annual interest rate cap"
+  ],
+  "asc815_generic_hedge_rule": [
+   "for a derivative not designated as a hedging instrument"
+  ],
+  "cash_flow_statement_line": [
+   "consolidated statements of cash flows",
+   "cash flows from operating activities",
+   "operating activities changes in"
+  ],
+  "cds_market_indicator_reference": [
+   "credit default swap spread",
+   "credit default swap rates",
+   "credit default swap pricing",
+   "five year credit default swap",
+   "cds spreads",
+   "cds spread"
+  ],
+  "cftc_mandatory_clearing_boilerplate": [
+   "the cftc currently requires only a limited class of swap",
+   "currently swap dealers major swap participants commodity pools",
+   "cftc currently requires only",
+   "mandatory clearing and trade execution",
+   "major swap participants commodity pools",
+   "end user exception from mandatory clearing",
+   "dodd frank act swap clearing"
+  ],
+  "credit_agreement_definition": [
+   "shall mean all obligations",
+   "hedge agreements means",
+   "hedging agreements shall mean",
+   "hedging obligations of any person means",
+   "financial undertaking of a person means",
+   "interest expense means for any period",
+   "specified transaction means",
+   "form of master agreement dated",
+   "derivatives obligations of any person",
+   "swap agreement means",
+   "hedging agreement means",
+   "rate protection agreement means"
+  ],
+  "credit_commitment_loc_boilerplate": [
+   "standby letters of credit",
+   "commitments to extend credit",
+   "unused lines of credit",
+   "letters of credit and financial guarantees",
+   "commercial letters of credit",
+   "financial standby letters of credit",
+   "unfunded loan commitments"
+  ],
+  "cross_reference_pointer": [
+   "for further information see",
+   "refer to note",
+   "incorporated by reference",
+   "see note"
+  ],
+  "cva_dva_valuation_adjustment": [
+   "counterparty credit risk adjustments",
+   "observed in the credit default",
+   "futures contracts variation margin"
+  ],
+  "debt_discount_amort": [
+   "of debt discount and"
+  ],
+  "derivative_accounting_note": [
+   "for derivative accounting under",
+   "derivative accounting under asc"
+  ],
+  "designation_definition": [
+   "types of hedge accounting",
+   "cash flow hedge and fair value hedge"
+  ],
+  "earnings_per_share_note": [
+   "diluted earnings per share",
+   "weighted average shares outstanding",
+   "treasury stock method",
+   "anti dilutive securities"
+  ],
+  "embedded_derivative_standard_summary": [
+   "hybrid contracts that contain features",
+   "recognize all free standing and embedded derivative",
+   "beneficial conversion feature embedded in",
+   "possesses economic characteristics that are not clearly and closely",
+   "properly identified all derivative instruments",
+   "separate accounting for the host contract",
+   "133 applies to derivatives embedded",
+   "applies to derivatives embedded in other contracts"
+  ],
+  "equity_comp_plan": [
+   "equity plan",
+   "incentive plan",
+   "equity incentive plan",
+   "stock option plan",
+   "equity awards",
+   "espp",
+   "rsu",
+   "rsus"
+  ],
+  "equity_line_of_credit_boilerplate": [
+   "home equity lines of credit",
+   "stockholders equity",
+   "shareholders equity",
+   "portfolio equity",
+   "effect of equity income",
+   "interest sensitive equity securities",
+   "affect equity and earnings",
+   "home equity line of credit",
+   "equity lines of credit",
+   "economic value of equity",
+   "return on equity and assets",
+   "assets liabilities and stockholders equity",
+   "liabilities and stockholders equity",
+   "net income and shareholders equity"
+  ],
+  "equity_offering_program": [
+   "at the market equity program",
+   "at the market offering program",
+   "equity distribution agreement"
+  ],
+  "fair_value_input_hierarchy": [
+   "observable inputs include",
+   "quoted market prices from active markets"
+  ],
+  "filing_furniture": [
+   "table of contents",
+   "pursuant to the requirements of section",
+   "signatures"
+  ],
+  "hedge_documentation": [
+   "formal documentation",
+   "at inception for all hedging",
+   "hedging relationships are documented",
+   "assess hedge effectiveness"
+  ],
+  "hypothetical_rate_sensitivity_boilerplate": [
+   "hypothetical basis point",
+   "100 basis point increase",
+   "100 basis point decrease",
+   "200 basis point increase",
+   "200 basis point decrease",
+   "basis point change in interest rates",
+   "while we anticipate that adjustable rate loans",
+   "derivative financial instruments may include"
+  ],
+  "immaterial_dismissal": [
+   "immaterial effect",
+   "immaterial fair value",
+   "immaterial notional",
+   "not material to our financial"
+  ],
+  "isda_swap_definition": [
+   "basis swap forward rate",
+   "commodity swap commodity option",
+   "equity or equity index swap",
+   "bond option interest rate option",
+   "cross currency rate swap"
+  ],
+  "libor_transition": [
+   "libor fallback",
+   "alternative reference rate",
+   "reference rate reform",
+   "sofr transition"
+  ],
+  "litigation_reference": [
+   "the complaint relates to",
+   "in the litigation",
+   "class action lawsuit",
+   "damages equitable relief fees",
+   "were of poor quality"
+  ],
+  "market_risk_item_heading": [
+   "quantitative and qualitative disclosures about market risk"
+  ],
+  "no_fx_hedging_policy": [
+   "manage this risk due",
+   "forward contracts or into foreign currency",
+   "contracts or other foreign hedging"
+  ],
+  "non_gaap_reconciliation": [
+   "acquisition and integration costs",
+   "amortization of prepaid lease",
+   "gains losses on retirement"
+  ],
+  "non_use_statement": [
+   "do not include the use of derivative",
+   "did not hold any derivative",
+   "had no open foreign exchange",
+   "has no forward exchange contracts",
+   "no derivative instruments outstanding",
+   "does not expect to engage",
+   "have any outstanding derivative",
+   "other foreign hedging arrangements",
+   "have not entered into",
+   "had no interest rate",
+   "no forward exchange contracts outstanding",
+   "no foreign exchange contracts outstanding",
+   "no open foreign exchange contracts",
+   "do not currently use derivative",
+   "had no interest rate swaps"
+  ],
+  "off_balance_sheet_disclaimer": [
+   "availability of off balance sheet",
+   "aware of the availability of off balance sheet"
+  ],
+  "policy_may_use": [
+   "may use derivative",
+   "will enter into forward exchange",
+   "from time to time the company will enter",
+   "may enter into",
+   "from time to time may",
+   "retain the flexibility",
+   "may periodically enter into"
+  ],
+  "receivables_credit_risk_concentration": [
+   "credit risk associated with accounts receivable",
+   "credit risk associated with trade receivables",
+   "credit risk associated with these trade receivables",
+   "credit risk associated with its customers",
+   "credit risk associated with assets sold",
+   "credit risk associated with financial instruments with off balance sheet",
+   "credit risk associated with a particular security",
+   "credit risk associated with cash",
+   "no credit risk associated with",
+   "credit risk associated with receivables",
+   "credit risk associated with such loans",
+   "credit risk exposure associated with these commitments"
+  ],
+  "risk_factor_non_derivative_policy": [
+   "do not engage in commodity futures trading",
+   "not to engage in commodity futures trading",
+   "never engaged in commodity futures trading"
+  ],
+  "speculative_trading_disclaimer": [
+   "trading or other speculative purposes",
+   "commodity futures trading or hedging",
+   "instrument transactions for trading"
+  ],
+  "stock_comp_net_share": [
+   "net share settlement of",
+   "related to net share",
+   "to net share settlement"
+  ]
+ },
+ "sources": [
+  "classifier/boilerplate.py:BOILERPLATE_CLASSES"
+ ]
+}

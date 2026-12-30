@@ -1,0 +1,54 @@
+{
+ "category": "position",
+ "entries": [
+  {
+   "entry": "funds withheld account",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "had no foreign exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "outstanding",
+   "form": "plain",
+   "sources": [
+    "seed/context_sets:gen-context"
+   ]
+  },
+  {
+   "entry": "private placement warrants not being held",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f17-issuer-liability-classified"
+   ]
+  },
+  {
+   "entry": "there were no foreign exchange forward contracts held",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "unwound all outstanding hedge contracts",
+   "form": "plain",
+   "sources": [
+    "gen-g1-exited"
+   ]
+  },
+  {
+   "entry": "we had no commodity contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f3"
+   ]
+  }
+ ]
+}

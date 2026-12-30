@@ -1,0 +1,614 @@
+{
+ "category": "reason_codes",
+ "entries": [
+  {
+   "entry": "ACCT_STD=ACCT_STD",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "ACT_AMB_GEN=TRANSACTION_AMB_GENERIC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_AMB_YEAR=TRANSACTION_AMB_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_FV_YEAR=TRANSACTION_FAIR_VALUE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_GEN=TRANSACTION_GENERIC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_NV_YEAR=TRANSACTION_NOTIONAL_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_V_YEAR=TRANSACTION_VALUE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ACT_YEAR=TRANSACTION_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ANLZ=ANLZ",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "AOCI=AOCI",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "ASAIY=ACTIVE_STATE_AMB_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "AS_YEAR=ACTIVE_STATE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "BANK=BANK",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "BANKRUPTCY=CH11",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "BS_LOC=BALANCE_SHEET_LOC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "CATALOGUE=CATALOGUE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "COMP=COMPETE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "CONTRACT=CONTRACT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "CONT_USE=CONTINUOUS_USAGE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "CONT_USE_AMB=CONTINUOUS_USAGE_AMB",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "CREDIT=CREDIT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "CREDITDQ=CREDIT_DERIVATIVE_QUANT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "CTX=CONTEXT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_FLOW_NIL=DEAD_FLOW_NIL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_HIST_NEG=DEAD_HISTORICAL_ABSENCE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_HIST_TERM=DEAD_HISTORICAL_TERMINATION",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_POL_DEF=DEAD_POLICY_DEFINITION",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_POL_MECH=DEAD_POLICY_MECHANICS",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_POL_STD=DEAD_POLICY_STANDARD",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_RISK_GEN=DEAD_RISK_GENERIC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEAD_STRAT_VOID=DEAD_STRATEGY_VOID",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEBT=DEBT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DEF=DEF",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "DOC=DOC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "EQ_COMP=EQ_COMP",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "FILING=FILING",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "FLOWDQ=FLOW_DERIVATIVE_QUANT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "FLR_CAP=FLR_CAP",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "FORWARD=FORWARD",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "FVAINY=FAIR_VALUE_AMB_NO_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "FVAIY=FAIR_VALUE_AMB_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "FVNY=FAIR_VALUE_NO_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "FVY=FAIR_VALUE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "HEDGE_FAIL=NON_USER",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "HIST_BLOCK=HIST_BLOCK",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "HYP_SCORE=HYP_SCORE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "IMM=IMMATERIAL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "LEGAL=LEGAL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "LIBOR=LIBOR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "MAT_AMB_FUT=MAT_AMB_FUTURE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MAT_FUT=MATURITY_FUTURE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MAT_FUT_FV=MATURITY_FUTURE_FAIR_VALUE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MAT_FUT_NV=MATURITY_FUTURE_NOTIONAL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MAT_FUT_V=MATURITY_FUTURE_VALUE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MGMTD=MGMT_DERIVATIVE_GEN",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "MGMTDQ=MGMT_DERIVATIVE_QUANT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "NC=NC",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NEG=NEG",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NON_DERIV=NON_DERIV",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NON_FIN=NON_FIN",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NO_HEDGE=NO_HEDGE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NO_SOPH=NO_SOPH",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NO_TRADING=NO_TRADING",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NPNS=NPNS",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "NVNY=NOTIONAL_NO_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "NVY=NOTIONAL_VALUE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "PLAN=PLAN",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "PNL=PNL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "PNL_REC=PNL_RECOGNITION",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "POSDQ=POSITION_DERIVATIVE_QUANT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "POT=POTENTIAL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "REF=REF",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "REG=REG",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "REM_TERM=REMAINING_TERM",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "RISK=RISK",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "ROUTINE=ROUTINE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "STL_MECH=STL_MECH",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "TABLE=TABLE",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "TERM=TERM",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "TIME=TIME",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "TRADING=TRADING",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "TRANSACT=TRANSACT",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  },
+  {
+   "entry": "UNCAT=UNCATEGORIZED",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "VAL_MODEL=VALUATION_MODEL",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "VNY=VALUE_NO_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "VY=VALUE_YEAR",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-evidencereason"
+   ]
+  },
+  {
+   "entry": "ZERO=ZERO",
+   "form": "plain",
+   "sources": [
+    "defs-prefiltered-noisereason"
+   ]
+  }
+ ]
+}

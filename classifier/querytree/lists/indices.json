@@ -1,0 +1,61 @@
+{
+ "category": "indices",
+ "entries": [
+  {
+   "entry": "(?:Nikkei\\s+225|TOPIX|Hang\\s+Seng|HSI|DAX|Euro\\s+Stoxx\\s+50|CAC\\s+40|IBEX\\s+35|SMI|ASX\\s+200|TSX\\s+Composite)(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "(?<!silver[- ])(?<!gold[- ])(?<!credit[- ])(?<!debt[- ])(?<!bond[- ])(?<!power[- ])(?<!gas[- ])(?<!oil[- ])(?<!energy[- ])(?<!commodity[- ])market[- ]index",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "Dow\\s+Jones(?:\\s+Industrial\\s+Average)?(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "FTSE\\s+(?:100|250|350|All[-\\s]?Share|Developed|Emerging)(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "MSCI\\s+(?:World|ACWI|EAFE|Europe|Emerging\\s+Markets|Asia[-\\s]?Pacific|Frontier\\s+Markets)(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "Nasdaq(?:[-\\s]?100|(?:\\s+Composite)?)(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "Russell\\s+(?:1000|2000|3000)(?:\\s+(?:Value|Growth))?(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  },
+  {
+   "entry": "S\\&P\\s+(?:500|400|600|1500)(?:\\s+total\\s+return)?(?:\\s+index)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-eq-indices"
+   ]
+  }
+ ]
+}

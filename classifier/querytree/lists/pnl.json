@@ -1,0 +1,286 @@
+{
+ "category": "pnl",
+ "entries": [
+  {
+   "entry": "AOCI\\b",
+   "form": "regex",
+   "sources": [
+    "defs-exclusion-aoci"
+   ]
+  },
+  {
+   "entry": "accumulated other comprehensive income commodity hedge",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f13"
+   ]
+  },
+  {
+   "entry": "accumulated\\s+other\\s+comprehensive",
+   "form": "regex",
+   "sources": [
+    "defs-exclusion-aoci"
+   ]
+  },
+  {
+   "entry": "annual impact on net investment income excluding",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "aoci",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t12-ex13-loan-set"
+   ]
+  },
+  {
+   "entry": "capital retained earnings treasury stock",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "commodity cash flow hedge aoci residue",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f13"
+   ]
+  },
+  {
+   "entry": "commodity derivative gain reclassified from accumulated",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f13"
+   ]
+  },
+  {
+   "entry": "credit cash flow hedge aoci balance",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "credit derivative aoci reclassification",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "credit hedge residue in accumulated other comprehensive",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "currency translation hedge aoci residue",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "deferred commodity hedge loss reclassified",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f13"
+   ]
+  },
+  {
+   "entry": "deferred credit hedge gain reclassified",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "deferred equity hedge loss reclassified",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "deferred foreign currency hedge loss reclassified",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "deferred interest rate swap loss reclassified",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "discontinued interest rate hedge aoci balance",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "equity cash flow hedge aoci balance",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "equity derivative aoci reclassification",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "equity hedge residue in accumulated other comprehensive",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "foreign currency aoci reclassification",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "fx cash flow hedge aoci balance",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "gain",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t3-translation-rollforward"
+   ]
+  },
+  {
+   "entry": "gains",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t3-translation-rollforward"
+   ]
+  },
+  {
+   "entry": "gains and losses on the total return swaps are recorded",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "hedge against fluctuations in fuel oil prices",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f1"
+   ]
+  },
+  {
+   "entry": "interest rate aoci reclassification",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "interest rate hedge residue in accumulated other comprehensive",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "loss",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t3-translation-rollforward"
+   ]
+  },
+  {
+   "entry": "losses",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t3-translation-rollforward"
+   ]
+  },
+  {
+   "entry": "other comprehensive",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-6m-t12-ex13-loan-set",
+    "fx-gen2-6m-t3-translation-rollforward"
+   ]
+  },
+  {
+   "entry": "pre incentive fee net investment income",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  },
+  {
+   "entry": "reclassifi.{0,20}(?:AOCI|O\\.?C\\.?I|comprehensive)",
+   "form": "regex",
+   "sources": [
+    "defs-exclusion-aoci"
+   ]
+  },
+  {
+   "entry": "reclassified from aoci commodity",
+   "form": "plain",
+   "sources": [
+    "cp-gen2-f13"
+   ]
+  },
+  {
+   "entry": "reclassified from aoci credit hedge",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "reclassified from aoci equity hedge",
+   "form": "plain",
+   "sources": [
+    "eq-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "reclassified from aoci foreign exchange",
+   "form": "plain",
+   "sources": [
+    "fx-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "reclassified from aoci interest rate",
+   "form": "plain",
+   "sources": [
+    "ir-gen2-f13-aoci-residue"
+   ]
+  },
+  {
+   "entry": "total return swaps to reduce the company s earnings exposure",
+   "form": "plain",
+   "sources": [
+    "cr-gen2-f1-held"
+   ]
+  }
+ ]
+}

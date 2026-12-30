@@ -1,0 +1,189 @@
+{
+ "category": "commercial_terms",
+ "entries": [
+  {
+   "entry": "(?:inventor(?:y|ies)|deliver(?:y|ies)|suppl(?:y|ies)|shipments?|purchases?|invoices?|receipts?|orders?)[- ]forwards?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-commercial-keywords",
+    "cp-battery-list-non-derivative-commercial-keywords"
+   ]
+  },
+  {
+   "entry": "(?:off[- ]take|unconditional\\s+purchases?|requirements?|procurement|throughput|capacity|delivery|storage|supply|sales)[- ](?:arrangements?|instruments?|commitments?|obligations?|agreements?|contracts?)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-commercial-keywords",
+    "cp-battery-list-non-derivative-commercial-keywords"
+   ]
+  },
+  {
+   "entry": "NPNS",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-non-derivative-commercial-keywords",
+    "cp-battery-list-npns-keywords"
+   ]
+  },
+  {
+   "entry": "confirmation",
+   "form": "plain",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "deliver(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "inventor(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "invoices?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "master\\s+supply",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-commercial-keywords",
+    "cp-battery-list-non-derivative-commercial-keywords"
+   ]
+  },
+  {
+   "entry": "normal\\s+purchases?\\s+(?:and|&)\\s+(?:normal\\s+)?sales?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-non-derivative-commercial-keywords",
+    "cp-battery-list-npns-keywords"
+   ]
+  },
+  {
+   "entry": "orders?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "own[- ]use\\s+exemption",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-non-derivative-commercial-keywords",
+    "cp-battery-list-npns-keywords"
+   ]
+  },
+  {
+   "entry": "physical\\s+(?:forward|delivery)\\s+(?:contracts?|agreements?)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-non-derivative-commercial-keywords",
+    "cp-battery-list-npns-keywords"
+   ]
+  },
+  {
+   "entry": "physical\\s+settlements?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-non-derivative-commercial-keywords",
+    "cp-battery-list-npns-keywords"
+   ]
+  },
+  {
+   "entry": "prices?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "purchase\\s+orders?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-commercial-keywords",
+    "cp-battery-list-non-derivative-commercial-keywords"
+   ]
+  },
+  {
+   "entry": "purchases?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "receipts?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "sales?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "shipments?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "stocks?",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "suppl(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-fwd-lookahead",
+    "cp-battery-list-physical-commercial-terms",
+    "gen-named-fwd-lookahead"
+   ]
+  },
+  {
+   "entry": "take[- ]or[- ]pay",
+   "form": "regex",
+   "sources": [
+    "cp-battery-list-commercial-keywords",
+    "cp-battery-list-non-derivative-commercial-keywords"
+   ]
+  }
+ ]
+}

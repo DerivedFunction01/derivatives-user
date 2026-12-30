@@ -1,0 +1,61 @@
+{
+ "category": "modalities",
+ "entries": [
+  {
+   "entry": "frequently",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "from time to time",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "may",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "occasionally",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "periodically",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "regularly",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "will",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "would",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  }
+ ]
+}

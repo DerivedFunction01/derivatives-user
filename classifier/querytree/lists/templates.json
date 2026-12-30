@@ -1,0 +1,9629 @@
+{
+ "category": "templates",
+ "sources": [
+  "classifier/forms pattern.leaf records"
+ ],
+ "templates": [
+  {
+   "class": "cp",
+   "form": "mined construction (6m commodity)",
+   "id": "cp-6m-npns-blanket-policy",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "normal purchases and normal sales"
+     }
+    ],
+    "or_series": [
+     "scope exception",
+     "policy",
+     "exempt",
+     "qualify",
+     "qualifying"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "mined construction (6m commodity)",
+   "id": "cp-6m-npns-election-agreements",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "normal",
+       "purchases",
+       "sales"
+      ],
+      "max_width": 4
+     }
+    ],
+    "or_series": [
+     "exempt",
+     "scope exception",
+     "exception",
+     "derivative accounting",
+     "fair value"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "mined construction (6m commodity)",
+   "id": "cp-6m-npns-physical-election",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "normal",
+       "purchases",
+       "physical"
+      ],
+      "max_width": 16
+     }
+    ],
+    "or_series": [
+     "physical delivery",
+     "probable",
+     "accrual",
+     "commodity"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "mined construction (6m commodity)",
+   "id": "cp-6m-physical-book-long",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "commodity",
+       "swap",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "mined construction (6m commodity)",
+   "id": "cp-6m-physical-book-short",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "physical",
+       "forward",
+       "sales"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "held position",
+   "id": "cp-gen2-f1",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cva_dva_valuation_adjustment",
+     "non_use_statement",
+     "policy_may_use",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "fuel hedge",
+       "natural gas",
+       "crude oil"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "commodity futures trading commission"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "commodity futures",
+       "futures"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "futures commission merchant"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "commodity futures",
+       "futures"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "national futures association"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "commodity futures",
+       "futures"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "legal proceedings"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "commodity futures",
+       "futures"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "directors and executive officers"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "commodities",
+       "commodity futures",
+       "futures"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "the volcker rule"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other financial obligations means"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "specified transaction means"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "will not hold or trade"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "deemed to be commodity futures under the commodity exchange act"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not entered into any hedge arrangements"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "commodity prices are affected by a number of factors beyond our control"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "instruments in this category generally include non exchange traded derivatives"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "through the use of commodity futures"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not engaged in commodity futures trading"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not entered into derivative financial instrument transactions"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "commodity swap",
+     "commodity swaps",
+     "commodity forward",
+     "commodity forwards",
+     "commodity futures",
+     "commodity option",
+     "commodity options",
+     "commodity collar",
+     "commodity collars",
+     "fuel hedge",
+     "fuel hedges",
+     "natural gas swap",
+     "natural gas swaps",
+     "crude oil swap",
+     "crude oil swaps",
+     "futures contracts copper and aluminum",
+     "base metal price fluctuations",
+     "hedge against fluctuations in fuel oil prices",
+     "futures contracts to hedge price fluctuations",
+     "open futures contracts"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "multi-class conjunction / cross-class split",
+   "id": "cp-gen2-f10",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "natural",
+       "gas",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "never-designated / not-designated language",
+   "id": "cp-gen2-f11",
+   "leaf": {
+    "exclude_boilerplate": [
+     "non_use_statement"
+    ],
+    "legs": [
+     {
+      "token": "not"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into certain derivative"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not entered into any hedge arrangements"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "commodity derivative",
+     "commodity derivatives",
+     "commodity swap",
+     "commodity swaps",
+     "fuel swap",
+     "fuel hedge"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "AOCI reclassification and residue",
+   "id": "cp-gen2-f13",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "reclassified from aoci commodity",
+     "commodity cash flow hedge aoci residue",
+     "accumulated other comprehensive income commodity hedge",
+     "deferred commodity hedge loss reclassified",
+     "commodity derivative gain reclassified from accumulated"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cp",
+   "form": "termination form",
+   "id": "cp-gen2-f14-closure",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated commodity swap",
+     "settled commodity swap",
+     "terminated fuel hedge",
+     "expired commodity option",
+     "settled commodity futures"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cp",
+   "form": "termination form",
+   "id": "cp-gen2-f14-s3",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "matured commodity swap",
+     "matured commodity swaps",
+     "expired commodity futures",
+     "commodity hedges settled",
+     "commodity contracts expired"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cp",
+   "form": "embedded derivative, classed",
+   "id": "cp-gen2-f15",
+   "leaf": {
+    "legs": [
+     {
+      "token": "embedded"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no embedded"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "commodity derivative",
+     "commodity price",
+     "natural gas",
+     "crude oil",
+     "fuel price"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "futures stance",
+   "id": "cp-gen2-f19",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "physical",
+       "delivery",
+       "commodity"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "designated held position",
+   "id": "cp-gen2-f2",
+   "leaf": {
+    "legs": [
+     {
+      "token": "{fy}"
+     },
+     {
+      "token": "designated"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "not designated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not designate"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "commodity swap",
+     "commodity swaps",
+     "commodity futures",
+     "commodity option",
+     "commodity options",
+     "commodity collar"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "crypto instrument position",
+   "id": "cp-gen2-f21",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use"
+    ],
+    "legs": [
+     {
+      "between": [
+       "commodity",
+       "option",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "EX-13 delegation",
+   "id": "cp-gen2-f22",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "commodity",
+       "swap",
+       "agreements"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "combined-filing docform branches B1/B2",
+   "id": "cp-gen2-f23",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "crude",
+       "oil",
+       "options"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "boilerplate form set",
+   "id": "cp-gen2-f24",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "generally accepted accounting",
+     "accounting principles",
+     "financial statements",
+     "fair value hierarchy",
+     "level 2"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "table set",
+   "id": "cp-gen2-f25",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "fair",
+       "value",
+       "commodity"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "standards and adoption prose",
+   "id": "cp-gen2-f28",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "fas 133",
+     "sfas 133",
+     "fas 161",
+     "sfas 161",
+     "asc 815",
+     "asu 2017-12",
+     "adoption",
+     "adopted",
+     "accounting standard"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "dedesignated position (event prose)",
+   "id": "cp-gen2-f3",
+   "leaf": {
+    "exclude_boilerplate": [
+     "credit_agreement_definition",
+     "non_use_statement"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "fuel",
+       "oil",
+       "gas",
+       "energy",
+       "power",
+       "electricity",
+       "copper",
+       "aluminum",
+       "gold",
+       "silver",
+       "commodity",
+       "commodities"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "significant inputs to valuation models are quoted market prices"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "primarily applies the market approach for commodity derivatives"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we may in the future enter into derivative arrangements"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we had no commodity contracts outstanding"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we had no open commodity contracts"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "jet fuel swap",
+     "jet fuel swaps",
+     "jet fuel hedge",
+     "fuel swap",
+     "fuel swaps",
+     "fuel forward",
+     "fuel forwards",
+     "fuel collar",
+     "fuel collars",
+     "oil swap",
+     "oil swaps",
+     "oil futures",
+     "gas swap",
+     "gas swaps",
+     "gas futures",
+     "energy swap",
+     "energy swaps",
+     "power swap",
+     "power swaps",
+     "electricity swap",
+     "electricity forward",
+     "copper swap",
+     "copper futures",
+     "aluminum futures",
+     "gold forward",
+     "gold futures",
+     "silver futures",
+     "corn futures",
+     "wheat futures",
+     "soybean futures",
+     "commodity derivative",
+     "commodity derivatives",
+     "commodity contract",
+     "commodity contracts"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "exited position",
+   "id": "cp-gen2-f4",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "exited commodity derivative positions",
+     "closed out commodity hedge positions",
+     "unwound commodity swap positions",
+     "settled remaining commodity contracts",
+     "terminated commodity hedging program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cp",
+   "form": "looked-and-absent non-use (NU-0)",
+   "id": "cp-gen2-f5",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "except"
+       }
+      ],
+      "or_series": [
+       "commodity"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other than"
+       }
+      ],
+      "or_series": [
+       "commodity"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "did not have any commodity derivative",
+     "did not have any commodity derivatives",
+     "had no commodity derivative",
+     "had no commodity derivatives",
+     "no outstanding commodity derivative",
+     "no outstanding commodity derivatives",
+     "not a party to any commodity derivative",
+     "not party to any commodity derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cp",
+   "form": "express non-use (NU-1)",
+   "id": "cp-gen2-f6",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no commodity derivative",
+     "no commodity derivatives",
+     "no commodity hedge",
+     "no commodity hedges",
+     "no commodity futures",
+     "no commodity swap",
+     "not use commodity",
+     "not enter into commodity"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cp",
+   "form": "non-use form set NU-2 to NU-6",
+   "id": "cp-gen2-f7",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold any commodity contracts",
+     "did not enter into commodity swaps",
+     "does not use commodity derivative instruments",
+     "do not engage in commodity hedging",
+     "no commodity derivative instruments held"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cp",
+   "form": "NEAR pair composition",
+   "id": "cp-gen2-f9",
+   "leaf": {
+    "exclude_boilerplate": [
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "near_phrase": [
+       "commodity price",
+       "swap",
+       12
+      ]
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "commodity",
+       "fuel",
+       "gas",
+       "oil",
+       "energy"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "commodity",
+     "fuel",
+     "gas",
+     "oil",
+     "energy",
+     "metal"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "evidence-tag co-occurrence (A6 / M22)",
+   "id": "cp-prose-a6-evidence-tag-cooccurrence",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "commodity",
+       "derivative",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "instrument-menu co-occurrence (cp): enter into + metals/fuels/ag swaps & futures",
+   "id": "cp-prose-a7-instrument-menu",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "enter into"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not enter into"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not enter into"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "event of default"
+       }
+      ],
+      "scope": "section"
+     }
+    ],
+    "or_series": [
+     "aluminum swap",
+     "aluminum swaps",
+     "aluminum forward",
+     "aluminum forwards",
+     "copper swap",
+     "copper swaps",
+     "copper forward",
+     "copper forwards",
+     "steel swap",
+     "steel swaps",
+     "metal swap",
+     "metal swaps",
+     "jet fuel swap",
+     "jet fuel swaps",
+     "diesel swap",
+     "diesel swaps",
+     "heating oil swap",
+     "heating oil swaps",
+     "soybean futures",
+     "wheat futures",
+     "corn futures"
+    ],
+    "sections": [
+     "prose"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "permission / policy-capacity (C4)",
+   "id": "cp-prose-c4-permission",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity derivative"
+     }
+    ],
+    "or_series": [
+     "may enter",
+     "permitted to",
+     "authorized to",
+     "policy permits",
+     "ability to enter",
+     "capacity",
+     "discretion"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "programme-without-use (C5)",
+   "id": "cp-prose-c5-programme-without-use",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "program",
+     "programme",
+     "hedging program",
+     "risk management program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "potential-only (C6)",
+   "id": "cp-prose-c6-potential-only",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "could enter",
+     "may utilize",
+     "might enter",
+     "potentially enter",
+     "evaluate entering",
+     "consider entering",
+     "future commodity derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "hypothetical / routine / vague-timing (C7)",
+   "id": "cp-prose-c7-hypothetical-routine",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "hypothetical",
+     "if we entered",
+     "would be",
+     "in the ordinary course",
+     "sensitivity analysis",
+     "basis point"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "policy/mechanics false-friend (C8)",
+   "id": "cp-prose-c8-policy-mechanics-false-friend",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "commodity risk policy",
+     "price risk policy",
+     "procurement policy",
+     "supply contract policy",
+     "commodity monitoring",
+     "commodity evaluation",
+     "commodity review"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "policy / mitigation / risk-management prose (D1)",
+   "id": "cp-prose-d1-policy-mitigation",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "commodity"
+     }
+    ],
+    "or_series": [
+     "mitigate commodity risk",
+     "manage commodity risk",
+     "commodity risk management",
+     "reduce commodity exposure",
+     "commodity price risk",
+     "commodity risk mitigation",
+     "diversify commodity risk"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cp",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "cp_v496_ep_gas__matr_indu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "natural",
+       "gas",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "cp_v504_cp_fwd__appr_semi",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "commodity",
+       "price",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "mined credit construction: direction variants",
+   "id": "cr-gen2-6m-credit-direction",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "sold",
+       "credit",
+       "protection"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "mined credit construction: negation variants",
+   "id": "cr-gen2-6m-credit-negation",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no credit default",
+     "no credit derivatives",
+     "not credit default",
+     "no credit derivative",
+     "did not hold credit",
+     "does not hold credit"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "mined credit construction: standards-form variants",
+   "id": "cr-gen2-6m-credit-standards-form",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "fsp fas 133-1",
+     "fin 45-4",
+     "credit derivatives disclosure",
+     "credit derivative disclosure",
+     "credit risk-related contingent"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "mined credit construction: underlying variants",
+   "id": "cr-gen2-6m-credit-underlying",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "written",
+       "credit",
+       "default"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "held position prose",
+   "id": "cr-gen2-f1-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "accounting_standard_summary",
+     "cash_flow_statement_line",
+     "cds_market_indicator_reference",
+     "credit_agreement_definition",
+     "cva_dva_valuation_adjustment",
+     "fair_value_input_hierarchy",
+     "isda_swap_definition",
+     "litigation_reference",
+     "non_use_statement",
+     "policy_may_use",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "off_balance_sheet_disclaimer",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer",
+     "cftc_mandatory_clearing_boilerplate"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "credit default swap spreads"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "monitoring of credit ratings"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "equity market risks"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "when deemed appropriate"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "career accomplishments"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives",
+       "total return swap"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "deferred share unit"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "mitigate the company s exposure to these fair value fluctuations"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "net interest cost of total return swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "fair value of the total return swap"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "gains and losses on the total return swaps are recorded"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "total return swaps as a form of financing"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "these total return swaps are not clearly and closely related"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "total return swaps to reduce the company s earnings exposure"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "commitments to extend credit"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "equity price risk in connection with a total return swap"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "participating loan interests"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "funds withheld account"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "nature of the pension plan"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "defined benefit pension plan"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "related to the secured notes"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "spent time in both equity derivatives and credit derivatives"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "pre incentive fee net investment income"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "counterparty credit default swap rates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "the fund may invest up to"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "review of credit ratings credit default swap rates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "to assess nonperformance risk"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "discounted cash flow valuation models"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "key inputs are as follows"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "third party pricing service providers"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "disclosures about credit derivatives and certain guarantees"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "credit default swap",
+     "credit default swaps",
+     "credit derivative",
+     "credit derivatives",
+     "total return swap",
+     "total return swaps",
+     "basket default swap",
+     "risk participation agreement",
+     "risk participation agreements"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "multi-class conjunction / cross-class split",
+   "id": "cr-gen2-f10-conjunction-split",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "purchased",
+       "credit",
+       "protection"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "never-designated / not-designated language",
+   "id": "cr-gen2-f11-never-designated",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cds_market_indicator_reference",
+     "credit_agreement_definition",
+     "cva_dva_valuation_adjustment",
+     "non_use_statement",
+     "policy_may_use",
+     "receivables_credit_risk_concentration"
+    ],
+    "legs": [
+     {
+      "between": [
+       "credit",
+       "risk",
+       "associated"
+      ],
+      "max_width": 5
+     }
+    ],
+    "negations": [],
+    "or_series": [
+     "credit default swap",
+     "credit default swaps",
+     "credit derivative",
+     "credit derivatives",
+     "total return swap",
+     "total return swaps",
+     "risk participation"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "AOCI reclassification and residue prose",
+   "id": "cr-gen2-f13-aoci-residue",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "credit derivative aoci reclassification",
+     "reclassified from aoci credit hedge",
+     "credit hedge residue in accumulated other comprehensive",
+     "deferred credit hedge gain reclassified",
+     "credit cash flow hedge aoci balance"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cr",
+   "form": "termination form: closure",
+   "id": "cr-gen2-f14-termination-closure",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated credit default swap",
+     "settled credit default swap",
+     "expired credit default swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cr",
+   "form": "termination form: s3",
+   "id": "cr-gen2-f14-termination-s3",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "matured credit default swap",
+     "unwound credit default swap",
+     "credit default swaps expired",
+     "credit derivative terminated"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cr",
+   "form": "embedded derivative, bifurcated",
+   "id": "cr-gen2-f15-embedded",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cds_market_indicator_reference",
+     "cva_dva_valuation_adjustment",
+     "fair_value_input_hierarchy",
+     "litigation_reference",
+     "cftc_mandatory_clearing_boilerplate"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no credit"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "credit default swap spreads"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "monitoring of credit ratings"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "equity market risks"
+       }
+      ],
+      "or_series": [
+       "credit default",
+       "credit default swap",
+       "credit default swaps",
+       "credit derivative",
+       "credit derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "nature of the pension plan"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "defined benefit pension plan"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "counterparty credit default swap rates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "the fund may invest up to"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "review of credit ratings credit default swap rates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "to assess nonperformance risk"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "discounted cash flow valuation models"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "key inputs are as follows"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "third party pricing service providers"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "credit linked note",
+     "credit linked notes",
+     "embedded credit derivative",
+     "credit default swap",
+     "credit default swaps",
+     "basket default swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "designated held position prose",
+   "id": "cr-gen2-f2-designated-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cash_flow_statement_line",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "equity_line_of_credit_boilerplate"
+    ],
+    "legs": [
+     {
+      "token": "{fy}"
+     },
+     {
+      "token": "designated"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "not designated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not designate"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "credit default swap",
+     "credit default swaps",
+     "credit derivative",
+     "credit derivatives"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "credit-DQ context prose",
+   "id": "cr-gen2-f20-creditdq-context",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "credit support annex",
+     "credit-risk-related contingent",
+     "credit risk-related contingent",
+     "master netting",
+     "ratings downgrade",
+     "rating downgrade"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "EX-13 delegation (document-set form)",
+   "id": "cr-gen2-f22-ex13-delegation",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "credit",
+       "default",
+       "contracts"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "combined-filing branches B1/B2",
+   "id": "cr-gen2-f23-combined-filing",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "credit",
+       "derivative",
+       "contracts"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "boilerplate form set",
+   "id": "cr-gen2-f24-boilerplate",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "generally accepted accounting",
+     "accounting principles",
+     "financial statements",
+     "fair value hierarchy",
+     "level 2"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "table set",
+   "id": "cr-gen2-f25-table-set",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_line_of_credit_boilerplate",
+     "credit_commitment_loc_boilerplate",
+     "receivables_credit_risk_concentration",
+     "cftc_mandatory_clearing_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "notional",
+       "amount",
+       "credit"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "standards and adoption prose",
+   "id": "cr-gen2-f28-standards-adoption",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit derivative"
+     }
+    ],
+    "or_series": [
+     "fas 133",
+     "sfas 133",
+     "fas 161",
+     "sfas 161",
+     "asc 815",
+     "asu 2017-12",
+     "adoption",
+     "adopted",
+     "accounting standard",
+     "fas 133-1"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "exited position prose",
+   "id": "cr-gen2-f4-exited",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "exited credit derivative positions",
+     "closed out credit default swaps",
+     "unwound credit protection contracts",
+     "settled remaining credit derivatives",
+     "terminated credit hedging program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "cr",
+   "form": "looked-and-absent non-use prose (NU-0)",
+   "id": "cr-gen2-f5-looked-absent",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "except"
+       }
+      ],
+      "or_series": [
+       "credit"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other than"
+       }
+      ],
+      "or_series": [
+       "credit"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "did not have any credit derivative",
+     "did not have any credit derivatives",
+     "had no credit derivative",
+     "had no credit derivatives",
+     "no outstanding credit default swap",
+     "no outstanding credit derivative",
+     "not a party to any credit derivative",
+     "not party to any credit default swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cr",
+   "form": "express non-use prose (NU-1)",
+   "id": "cr-gen2-f6-express-nonuse",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no credit default swap",
+     "no credit default swaps",
+     "no credit derivatives",
+     "not use credit derivatives",
+     "not enter into credit default"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cr",
+   "form": "NEAR pair composition",
+   "id": "cr-gen2-f9-near-pairs",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "credit",
+       "linked",
+       "notes"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "evidence-tag co-occurrence prose",
+   "id": "cr-prose-a6-evidence-tag",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "credit",
+       "default",
+       "notional"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year",
+     "type": "year"
+    },
+    {
+     "binding": "typed at normalization under SCHEMA.md §4; role (notional, fair value, contract count) rides the semantic tag",
+     "type": "number"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "instrument-menu prose",
+   "id": "cr-prose-a7-instrument-menu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "bought",
+       "credit",
+       "protection"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "permission / policy-capacity prose",
+   "id": "cr-prose-c4-permission",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit derivative"
+     }
+    ],
+    "or_series": [
+     "may enter",
+     "permitted to",
+     "authorized to",
+     "policy permits",
+     "ability to enter",
+     "capacity",
+     "discretion"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "programme-without-use prose",
+   "id": "cr-prose-c5-programme-without-use",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "program",
+     "programme",
+     "hedging program",
+     "risk management program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "potential-only prose",
+   "id": "cr-prose-c6-potential-only",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "could enter",
+     "may utilize",
+     "might enter",
+     "potentially enter",
+     "evaluate entering",
+     "consider entering",
+     "future credit derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "hypothetical / routine / vague-timing prose",
+   "id": "cr-prose-c7-hypothetical-routine",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "hypothetical",
+     "if we entered",
+     "would be",
+     "in the ordinary course",
+     "sensitivity analysis",
+     "basis point"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "policy/mechanics false-friend prose",
+   "id": "cr-prose-c8-policy-mechanics-false-friend",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "credit risk policy",
+     "counterparty credit policy",
+     "credit limit policy",
+     "credit monitoring",
+     "creditworthiness",
+     "credit evaluation",
+     "credit review"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "policy / mitigation / risk-management prose",
+   "id": "cr-prose-d1-policy-mitigation",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "credit"
+     }
+    ],
+    "or_series": [
+     "mitigate credit risk",
+     "manage credit risk",
+     "credit risk management",
+     "reduce credit exposure",
+     "credit risk concentration",
+     "credit risk mitigation",
+     "diversify credit risk"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "cr",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "cr_v496_ep_trs_earn_mont",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "longer",
+       "term",
+       "counterparty"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cr",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "cr_v500_ep_der__nova_call",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "transactions",
+       "including",
+       "credit"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "mined EQ form constructions",
+   "id": "eq-gen2-6m-eqforms",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "price",
+       "risk"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "accelerated share repurchase programme, collared",
+   "id": "eq-gen2-6m-eqprograms-asr-collared",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cross_reference_pointer",
+     "equity_comp_plan"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "capped call",
+       "call spread",
+       "repurchase"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may modify their hedge positions by"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "collared accelerated share repurchase",
+     "collared share repurchase",
+     "capped call transaction",
+     "capped call transactions",
+     "call spread"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "accelerated share repurchase programme, plain",
+   "id": "eq-gen2-6m-eqprograms-asr-plain",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line",
+     "cross_reference_pointer",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "token": "{fy}"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no accelerated share"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "such repurchases may occur"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "under our ongoing share repurchase program"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "accelerated share repurchase agreement to buy"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "share repurchase agreement dated as of"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "share repurchases may be"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "which may include open market purchases"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "accelerated share repurchase",
+     "accelerated stock repurchase",
+     "share repurchase agreement"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "CODES embedded conversion feature, bifurcated",
+   "id": "eq-gen2-6m-eqprograms-codes-bifurcated",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "subject",
+       "to",
+       "bifurcation"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "CODES embedded conversion feature, unbifurcated",
+   "id": "eq-gen2-6m-eqprograms-codes-unbifurcated",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "not required to be bifurcated",
+     "not bifurcated",
+     "not be bifurcated",
+     "bifurcation was not required"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "EQ programme constructions, remaining constructors",
+   "id": "eq-gen2-6m-eqprograms-other-constructors",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "total",
+       "return",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "issuer mined addition: preferred-unit warrants",
+   "id": "eq-gen2-6m-issuer-preferred-unit-warrants",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "preferred",
+       "stock",
+       "warrants"
+      ],
+      "max_width": 8
+     }
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "issuer mined addition: PRIDES settlement",
+   "id": "eq-gen2-6m-issuer-prides-settlement",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_comp_plan",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "near_chain": [
+       "prides",
+       "purchase contract",
+       "settled"
+      ],
+      "ordered": false,
+      "widths": [
+       18,
+       18
+      ]
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "issuer mined addition: sold puts",
+   "id": "eq-gen2-6m-issuer-sold-puts",
+   "leaf": {
+    "exclude_boilerplate": [
+     "earnings_per_share_note"
+    ],
+    "legs": [
+     {
+      "between": [
+       "derivative",
+       "warrant",
+       "liabilities"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "held position",
+   "id": "eq-gen2-f1-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line",
+     "credit_agreement_definition",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "policy_may_use"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "equity swap",
+       "equity forward",
+       "equity collar",
+       "equity option",
+       "equity derivative",
+       "equity derivatives"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "typical equity option grant"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "such repurchases may occur"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "incorporated by reference filed herewith"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "equity options and foreign exchange spots are each over"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "activity of managed capital"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "under an accelerated share repurchase program"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "accelerated share repurchase agreements"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "accelerated share repurchase agreement to buy"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "separate component of stockholders equity"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "foreign currency translation adjustments are recorded as a component of shareholders equity"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "spent time in both equity derivatives and credit derivatives"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "share repurchases may be"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may be made from time to time"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "using the treasury stock method"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "equity swap",
+     "equity swaps",
+     "equity forward",
+     "equity forwards",
+     "equity collar",
+     "equity collars",
+     "equity option",
+     "equity options",
+     "equity derivative",
+     "equity derivatives",
+     "stock option hedge",
+     "accelerated share repurchase"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "multi-class conjunction / cross-class split",
+   "id": "eq-gen2-f10-conjunction-split",
+   "leaf": {
+    "exclude_boilerplate": [
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "equity_line_of_credit_boilerplate",
+     "non_use_statement",
+     "policy_may_use"
+    ],
+    "legs": [
+     {
+      "between": [
+       "interest",
+       "rate",
+       "equity"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "or_series": [
+     "equity swap",
+     "equity swaps",
+     "equity option",
+     "equity options",
+     "equity derivative",
+     "equity derivatives",
+     "equity forward",
+     "total return swap",
+     "derivative instrument",
+     "derivative instruments"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "never-designated / not-designated language",
+   "id": "eq-gen2-f11-never-designated",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "related",
+       "products"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "AOCI reclassification and residue",
+   "id": "eq-gen2-f13-aoci-residue",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "equity derivative aoci reclassification",
+     "reclassified from aoci equity hedge",
+     "equity hedge residue in accumulated other comprehensive",
+     "deferred equity hedge loss reclassified",
+     "equity cash flow hedge aoci balance"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "termination closure",
+   "id": "eq-gen2-f14-termination-closure",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated equity swap",
+     "settled equity swap",
+     "expired equity option",
+     "terminated capped call",
+     "unwound capped call",
+     "settled share forward"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "termination completion",
+   "id": "eq-gen2-f14-termination-completion",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "completed equity forward settlement",
+     "equity swap matured and settled",
+     "accelerated share repurchase program completed",
+     "equity collar matured without renewal",
+     "equity derivative contract completed"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "termination s3",
+   "id": "eq-gen2-f14-termination-s3",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "matured equity swap",
+     "expired equity option",
+     "expired equity options",
+     "equity forward settled",
+     "equity swap unwound"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "embedded derivative, classed",
+   "id": "eq-gen2-f15-embedded",
+   "leaf": {
+    "exclude_boilerplate": [
+     "embedded_derivative_standard_summary",
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "non_use_statement",
+     "policy_may_use",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "equity_line_of_credit_boilerplate",
+     "equity_comp_plan",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer",
+     "equity_offering_program",
+     "stock_comp_net_share",
+     "earnings_per_share_note"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [
+     {
+      "token": "embedded"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no embedded"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not required to be bifurcated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "criteria include circumstances"
+       }
+      ],
+      "or_series": [
+       "embedded derivative",
+       "embedded derivatives",
+       "bifurcated derivative",
+       "conversion feature",
+       "conversion option"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "audit response"
+       }
+      ],
+      "or_series": [
+       "embedded derivative",
+       "embedded derivatives",
+       "bifurcated derivative",
+       "conversion feature",
+       "conversion option"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "audit procedures"
+       }
+      ],
+      "or_series": [
+       "embedded derivative",
+       "embedded derivatives",
+       "bifurcated derivative",
+       "conversion feature",
+       "conversion option"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "asu 2020 06 eliminates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "lme linked embedded derivative"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "for any beneficial conversion features"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "future lme prices"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "actual lme price"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "included in cost of goods sold"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "embedded derivative in a power contract"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "credit spread embedded in discount rate"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not separately present in equity an embedded"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we considered various valuation methodologies in our analysis of the embedded derivative"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "whether an embedded derivative is clearly and closely related"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "if the company determines that the embedded derivative"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "if the company has elected the fair value option"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "conversion feature",
+     "conversion option",
+     "bifurcated derivative",
+     "equity derivative",
+     "derivative liability",
+     "embedded derivative"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "issuer instrument, equity-classified",
+   "id": "eq-gen2-f17-issuer-equity-classified",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "indexed to the company's own",
+     "indexed to our own",
+     "classified as equity",
+     "classified in equity",
+     "classified within equity",
+     "permanent equity"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "issuer instrument, liability-classified",
+   "id": "eq-gen2-f17-issuer-liability-classified",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line",
+     "cash_flow_statement_line",
+     "debt_discount_amort",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "stock_comp_net_share"
+    ],
+    "legs": [
+     {
+      "token": "{fy}"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no warrant liabilities"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative warrants"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "recorded no change in fair value of warrant liability"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "private placement warrants not being held"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "public warrants may only be exercised"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "warrant liability",
+     "warrant liabilities",
+     "derivative warrant",
+     "derivative warrants",
+     "private placement warrants",
+     "public warrants",
+     "liability classified warrant",
+     "liability classified warrants",
+     "pre funded common stock purchase warrant",
+     "placement agent warrants"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "held warrants, recorded",
+   "id": "eq-gen2-f18-held-warrants-recorded",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line",
+     "cash_flow_statement_line",
+     "earnings_per_share_note",
+     "equity_comp_plan",
+     "stock_comp_net_share"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "warrant",
+       "warrants",
+       "capped call"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "warrant derivative",
+     "warrants classified as liabilities",
+     "equity linked warrant",
+     "equity linked warrants",
+     "capped call",
+     "capped calls",
+     "common equity put options",
+     "stock warrants carried at cost",
+     "preferred stock with warrants to purchase",
+     "seven year warrants to purchase",
+     "equity warrant",
+     "common stock warrants were accounted for as derivative liabilities",
+     "warrants to buy common and preferred stock",
+     "common and preferred stocks warrants",
+     "equity linked securities such as options and warrants",
+     "warrants to purchase common stock of an unrelated company"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "held warrants, unrecorded",
+   "id": "eq-gen2-f18-held-warrants-unrecorded",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "warrants",
+       "to",
+       "purchase"
+      ],
+      "max_width": 4
+     }
+    ],
+    "or_series": [
+     "not recorded",
+     "not recognized",
+     "carried at cost",
+     "unrecorded"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "designated held position",
+   "id": "eq-gen2-f2-designated-held",
+   "leaf": {
+    "legs": [
+     {
+      "token": "{fy}"
+     },
+     {
+      "token": "designated"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "not designated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not designate"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "equity swap",
+     "equity swaps",
+     "equity collar",
+     "equity option",
+     "equity options",
+     "equity forward"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "EX-13 delegation",
+   "id": "eq-gen2-f22-ex13-delegation",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "swap",
+       "agreement"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "combined-filing branches B1/B2",
+   "id": "eq-gen2-f23-combined-filing",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "derivative",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "boilerplate form set",
+   "id": "eq-gen2-f24-boilerplate",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity"
+     }
+    ],
+    "or_series": [
+     "generally accepted accounting",
+     "accounting principles",
+     "financial statements",
+     "fair value hierarchy",
+     "level 2"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "table set",
+   "id": "eq-gen2-f25-table-set",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "derivative",
+       "assets"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "standards and adoption prose",
+   "id": "eq-gen2-f28-standards-adoption",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity derivative"
+     }
+    ],
+    "or_series": [
+     "fas 133",
+     "sfas 133",
+     "fas 161",
+     "sfas 161",
+     "asc 815",
+     "asu 2017-12",
+     "adoption",
+     "adopted",
+     "accounting standard",
+     "eitf 00-19",
+     "asc 480"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "dedesignated position",
+   "id": "eq-gen2-f3-dedesignated",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "derivative",
+       "and",
+       "embedded"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "anchored near_chain EXITED_YE (eq): equity + terminated + {fy} w=5 prose",
+   "id": "eq-gen2-f4-exited",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_comp_plan",
+     "equity_offering_program"
+    ],
+    "legs": [
+     {
+      "near_chain": [
+       "equity",
+       "terminated",
+       "{fy}"
+      ],
+      "ordered": false,
+      "widths": [
+       5,
+       5
+      ]
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no longer"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "event of default"
+       }
+      ],
+      "scope": "section"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "could be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "equity plan"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "incentive plan"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "sections": [
+     "prose"
+    ],
+    "sentence": {
+     "fy_window": 3
+    }
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "eq",
+   "form": "looked-and-absent (NU-0)",
+   "id": "eq-gen2-f5-looked-absent",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "except"
+       }
+      ],
+      "or_series": [
+       "equity"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other than"
+       }
+      ],
+      "or_series": [
+       "equity"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "did not have any equity derivative",
+     "did not have any equity derivatives",
+     "had no equity derivative",
+     "had no equity derivatives",
+     "no outstanding equity derivative",
+     "no outstanding equity swap",
+     "not a party to any equity derivative",
+     "not party to any equity swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "eq",
+   "form": "express non-use (NU-1)",
+   "id": "eq-gen2-f6-express-nonuse",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no equity derivative",
+     "no equity derivatives",
+     "no equity swap",
+     "no equity swaps",
+     "not use equity derivatives",
+     "not enter into equity"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "eq",
+   "form": "non-use form set NU-2 to NU-6",
+   "id": "eq-gen2-f7-nonuse-set",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold any equity derivatives",
+     "did not enter into equity swaps",
+     "does not use equity derivative instruments",
+     "do not engage in equity hedging",
+     "no equity derivative instruments held"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "eq",
+   "form": "NEAR pair composition",
+   "id": "eq-gen2-f9-near-pairs",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_line_of_credit_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "total",
+       "return",
+       "equity"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "evidence-tag co-occurrence (M22)",
+   "id": "eq-prose-a6-evidence-tag",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_line_of_credit_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "notional",
+       "amount",
+       "equity"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "instrument-menu (M19)",
+   "id": "eq-prose-a7-instrument-menu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "derivative",
+       "instruments"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "permission (R-B8)",
+   "id": "eq-prose-c4-permission",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity derivative"
+     }
+    ],
+    "or_series": [
+     "may enter",
+     "permitted to",
+     "authorized to",
+     "policy permits",
+     "ability to enter",
+     "capacity",
+     "discretion"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "programme-without-use (R-B5)",
+   "id": "eq-prose-c5-programme-without-use",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "share repurchase"
+     }
+    ],
+    "or_series": [
+     "program",
+     "programme",
+     "accelerated share repurchase",
+     "authorized",
+     "authorization"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "potential-only (R-D4)",
+   "id": "eq-prose-c6-potential-only",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity"
+     }
+    ],
+    "or_series": [
+     "could enter",
+     "may utilize",
+     "might enter",
+     "potentially enter",
+     "evaluate entering",
+     "consider entering",
+     "may use equity derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "hypothetical / routine / vague-timing",
+   "id": "eq-prose-c7-hypothetical-routine",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity"
+     }
+    ],
+    "or_series": [
+     "hypothetical",
+     "if we entered",
+     "sensitivity analysis",
+     "assumed change",
+     "10% change",
+     "10% increase"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "policy/mechanics false-friend (R-D3)",
+   "id": "eq-prose-c8-policy-mechanics-false-friend",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity"
+     }
+    ],
+    "or_series": [
+     "equity risk policy",
+     "equity price policy",
+     "share repurchase policy",
+     "stock option policy",
+     "equity investment policy",
+     "equity valuation policy",
+     "equity classification"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "policy / mitigation / risk-management prose",
+   "id": "eq-prose-d1-policy-mitigation",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "equity"
+     }
+    ],
+    "or_series": [
+     "mitigate equity risk",
+     "manage equity risk",
+     "equity risk management",
+     "equity price exposure",
+     "reduce equity exposure",
+     "equity market risk",
+     "equity hedge accounting"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v494_ep_conv_amor_brok",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "swap",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v498_ep_asr_floo_mont",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "option",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v500_ep_conv_repr_synt",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "primary",
+       "embedded",
+       "derivatives"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v504_eq_ph_s_brid_canc",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "provide",
+       "equity",
+       "returns"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v504_eq_tr_r_clif_synt",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "total",
+       "return",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v506_eq_cv_r_reva_thou",
+   "leaf": {
+    "exclude_boilerplate": [
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "earnings_per_share_note",
+     "embedded_derivative_standard_summary",
+     "equity_comp_plan",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "between": [
+       "right",
+       "to",
+       "convert"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "or_series": [
+     "derivative liability",
+     "derivative liabilities",
+     "bifurcated",
+     "embedded derivative",
+     "embedded derivatives",
+     "revaluation"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v508_eq_eq_p_amor_exti",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "equity",
+       "derivative",
+       "products"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "eq",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "eq_v508_eq_eq_p_eitf_insu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "annuity",
+       "product",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t1-deferral-forward",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "balance",
+       "sheet",
+       "hedges"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t10-anchor-pair",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "near_chain": [
+       "forward",
+       "receivables",
+       "no open contracts"
+      ],
+      "ordered": false,
+      "widths": [
+       20,
+       20
+      ]
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t11-parent-on-behalf",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "forward",
+       "contracts",
+       "used"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t12-ex13-loan-set",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "intercompany",
+       "loans",
+       "foreign"
+      ],
+      "max_width": 8
+     }
+    ],
+    "or_series": [
+     "translation adjustment",
+     "other comprehensive",
+     "aoci",
+     "indefinite",
+     "long-term investment"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t15-acquisition-forward",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "near_chain": [
+       "forward",
+       "acquisition",
+       "realized"
+      ],
+      "ordered": false,
+      "widths": [
+       18,
+       18
+      ]
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t16-not-designated-offset",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "offset",
+       "foreign",
+       "currency"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t18-subsidiary-book",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "forecasted",
+       "foreign",
+       "currency"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t19-ccirs-combination",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "cross",
+       "currency",
+       "swap"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t2-definition-enumeration",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "swap contract"
+     }
+    ],
+    "or_series": [
+     "foreign exchange",
+     "foreign currency",
+     "currency swap",
+     "cross-currency",
+     "forward contract"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t3-translation-rollforward",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency translation"
+     }
+    ],
+    "or_series": [
+     "adjustment",
+     "gain",
+     "gains",
+     "loss",
+     "losses",
+     "other comprehensive"
+    ],
+    "sentence": {}
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t5-guideline-cooccurrence",
+   "leaf": {
+    "legs": [],
+    "negations": [],
+    "or_series": [
+     "no such hedging instruments",
+     "no hedging instruments in place"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t7-designation-split",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "designated",
+       "foreign",
+       "currency"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t8-valuation-source",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "fair",
+       "value",
+       "forwards"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "mined FX construction (6m fxforms)",
+   "id": "fx-gen2-6m-t9-leg-schedule",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cross_reference_pointer"
+    ],
+    "legs": [
+     {
+      "between": [
+       "foreign",
+       "currency",
+       "assets"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "amount/notional slot in the mined template",
+     "type": "number"
+    },
+    {
+     "binding": "year slot resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F1 construction (fx)",
+   "id": "fx-gen2-f1-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "credit_agreement_definition",
+     "policy_may_use",
+     "non_use_statement",
+     "no_fx_hedging_policy",
+     "isda_swap_definition",
+     "accounting_standard_summary",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "off_balance_sheet_disclaimer",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer",
+     "derivative_accounting_note",
+     "asc815_generic_hedge_rule"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "foreign currency",
+       "foreign exchange",
+       "currency swap",
+       "currency swaps",
+       "forward exchange"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "senior indebtedness shall mean"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "dodd frank as well as regulations"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "senior indebtedness means"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "forward exchange contracts fair values are estimated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "any material guarantee obligation contingent liability"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "means any and all forward foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "had no foreign exchange forward contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not have any foreign"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not utilized any derivative financial instruments"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not entered into any foreign currency forward"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not have any foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we generally do not enter into foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may manage its exposure to changes in foreign currency"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "level 2 inputs include the following"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "there were no open foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "had no foreign exchange contracts outstanding"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no borrowings letters of credit or foreign exchange contracts outstanding"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "foreign exchange contract subfacility"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "the company may utilize foreign exchange forward contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "there were no foreign exchange forward contracts held"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "debt of any person means at any date"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "will not permit any of its domestic subsidiaries"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not have any outstanding off balance sheet guarantees"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not entered into any forward exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not entered into any foreign currency forward exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has no significant off balance sheet concentrations"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not enter into forward foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has no foreign exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not currently enter into forward exchange contracts"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not hedge our exchange rate exposure"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "have not entered into any significant foreign currency"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no significant off balance sheet risk"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has no significant off balance sheet"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no off balance sheet concentrations"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no off balance sheet concentration"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "forward contracts or spot purchases may"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not extend to other foreign exchange"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "company had no net exposure to"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not entered into any foreign currency forward"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not have any open foreign exchange"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not entered into any foreign exchange"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "foreign currency forward",
+     "foreign currency forwards",
+     "foreign currency option",
+     "foreign currency options",
+     "foreign currency swap",
+     "foreign currency swaps",
+     "foreign exchange forward",
+     "foreign exchange forwards",
+     "foreign exchange contract",
+     "foreign exchange contracts",
+     "forward exchange contract",
+     "forward exchange contracts",
+     "currency swap",
+     "currency swaps",
+     "cross currency swap",
+     "cross currency swaps",
+     "forward currency contract",
+     "forward currency contracts",
+     "forward and option contracts",
+     "net forward contracts",
+     "foreign currency and interest rate swap agreements",
+     "short foreign currency positions",
+     "foreign currency purchase contract"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F10 construction (fx)",
+   "id": "fx-gen2-f10-conjunction-split",
+   "leaf": {
+    "exclude_boilerplate": [
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "isda_swap_definition",
+     "libor_transition",
+     "no_fx_hedging_policy",
+     "non_use_statement",
+     "policy_may_use"
+    ],
+    "legs": [
+     {
+      "between": [
+       "currency",
+       "interest",
+       "rate"
+      ],
+      "max_width": 5
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F11 construction (fx)",
+   "id": "fx-gen2-f11-never-designated",
+   "leaf": {
+    "exclude_boilerplate": [
+     "libor_transition"
+    ],
+    "legs": [
+     {
+      "between": [
+       "net",
+       "investment",
+       "hedge"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F13 construction (fx)",
+   "id": "fx-gen2-f13-aoci-residue",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "foreign currency aoci reclassification",
+     "reclassified from aoci foreign exchange",
+     "currency translation hedge aoci residue",
+     "deferred foreign currency hedge loss reclassified",
+     "fx cash flow hedge aoci balance"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F14 construction (fx)",
+   "id": "fx-gen2-f14-termination-closure",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated currency swap",
+     "settled currency swap",
+     "terminated foreign currency",
+     "settled foreign currency",
+     "unwound currency swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F14 construction (fx)",
+   "id": "fx-gen2-f14-termination-s3",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "matured foreign currency",
+     "expired forward exchange",
+     "currency swap matured",
+     "currency swaps matured",
+     "forward contracts expired"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F15 construction (fx)",
+   "id": "fx-gen2-f15-embedded",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "embedded",
+       "foreign",
+       "currency"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F16 construction (fx)",
+   "id": "fx-gen2-f16-ccirs",
+   "leaf": {
+    "exclude_boilerplate": [
+     "off_balance_sheet_disclaimer",
+     "libor_transition"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "cross currency interest rate swap",
+     "cross currency interest rate swaps",
+     "cross currency swap",
+     "cross currency swaps",
+     "cross currency basis swap"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F19 construction (fx)",
+   "id": "fx-gen2-f19-futures-stance",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "currency",
+       "futures",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F2 construction (fx)",
+   "id": "fx-gen2-f2-designated-held",
+   "leaf": {
+    "legs": [
+     {
+      "token": "{fy}"
+     },
+     {
+      "token": "designated"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "not designated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not designate"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "foreign currency forward",
+     "foreign currency forwards",
+     "foreign exchange contract",
+     "foreign exchange contracts",
+     "currency swap",
+     "currency swaps"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F22 construction (fx)",
+   "id": "fx-gen2-f22-ex13-delegation",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "currency",
+       "swap",
+       "agreements"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F23 construction (fx)",
+   "id": "fx-gen2-f23-combined-filing",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "swaps",
+       "cross",
+       "currency"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F24 construction (fx)",
+   "id": "fx-gen2-f24-boilerplate",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "currency"
+     }
+    ],
+    "or_series": [
+     "generally accepted accounting",
+     "accounting principles",
+     "financial statements",
+     "fair value hierarchy",
+     "level 2"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F25 construction (fx)",
+   "id": "fx-gen2-f25-table-set",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cash_flow_statement_line",
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "non_use_statement",
+     "policy_may_use",
+     "no_fx_hedging_policy"
+    ],
+    "legs": [
+     {
+      "between": [
+       "foreign",
+       "currency",
+       "liabilities"
+      ],
+      "max_width": 4
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F28 construction (fx)",
+   "id": "fx-gen2-f28-standards-adoption",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency"
+     }
+    ],
+    "or_series": [
+     "fas 133",
+     "sfas 133",
+     "fas 161",
+     "sfas 161",
+     "asc 815",
+     "asu 2017-12",
+     "adoption",
+     "adopted",
+     "accounting standard"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F3 construction (fx)",
+   "id": "fx-gen2-f3-dedesignated",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "forward",
+       "contracts",
+       "designated"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "exited position co-occurrence (fx): terminated + instrument + {fy}",
+   "id": "fx-gen2-f4-exited",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line"
+    ],
+    "legs": [
+     {
+      "token": "terminated"
+     },
+     {
+      "token": "{fy}"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no longer"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "could be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "event of default"
+       }
+      ],
+      "scope": "section"
+     }
+    ],
+    "or_series": [
+     "foreign currency forward",
+     "foreign currency forwards",
+     "foreign exchange forward",
+     "foreign exchange forwards",
+     "foreign currency swap",
+     "foreign currency swaps",
+     "cross-currency swap",
+     "cross-currency swaps",
+     "currency swap",
+     "currency swaps",
+     "foreign currency option",
+     "foreign currency options",
+     "foreign currency derivative",
+     "foreign currency derivatives",
+     "foreign exchange derivative",
+     "foreign exchange derivatives",
+     "foreign currency contract",
+     "foreign currency contracts",
+     "foreign exchange contract",
+     "foreign exchange contracts"
+    ],
+    "sentence": {
+     "fy_window": 3
+    }
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F5 construction (fx)",
+   "id": "fx-gen2-f5-looked-and-absent",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "except"
+       }
+      ],
+      "or_series": [
+       "foreign",
+       "currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other than"
+       }
+      ],
+      "or_series": [
+       "foreign",
+       "currency"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "did not have any foreign exchange",
+     "did not have any foreign currency",
+     "had no foreign currency derivative",
+     "had no foreign exchange derivative",
+     "no outstanding foreign currency",
+     "no outstanding forward exchange",
+     "not a party to any foreign currency",
+     "not party to any foreign exchange"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F6 construction (fx)",
+   "id": "fx-gen2-f6-express-nonuse",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no foreign currency",
+     "no foreign exchange",
+     "not enter into foreign currency",
+     "not entered into foreign currency",
+     "not use foreign currency",
+     "not hold foreign currency",
+     "not engage in foreign currency"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F7 construction (fx)",
+   "id": "fx-gen2-f7-nonuse-form-set",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold foreign currency derivatives",
+     "did not enter into foreign exchange forwards",
+     "does not use foreign currency derivative instruments",
+     "do not engage in foreign currency hedging",
+     "no foreign exchange derivative instruments held"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "generator2 family F9 construction (fx)",
+   "id": "fx-gen2-f9-near-pairs",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "currency",
+       "swap",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction A6 (fx)",
+   "id": "fx-prose-a6-evidence-tag-cooccurrence",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "net",
+       "investment",
+       "hedges"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "value anchor (fair value / notional) at sentence width",
+     "type": "number"
+    },
+    {
+     "binding": "date/maturity anchor resolved relative to the filing's fiscal year",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction A7 (fx)",
+   "id": "fx-prose-a7-instrument-menu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "foreign",
+       "currency",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction C4 (fx)",
+   "id": "fx-prose-c4-permission",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency"
+     }
+    ],
+    "or_series": [
+     "may enter",
+     "permitted to",
+     "authorized to",
+     "policy permits",
+     "ability to enter",
+     "may use derivative",
+     "discretion"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction C5 (fx)",
+   "id": "fx-prose-c5-programme-without-use",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency"
+     }
+    ],
+    "or_series": [
+     "hedging program",
+     "hedge program",
+     "risk management program",
+     "currency program",
+     "derivative program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction C6 (fx)",
+   "id": "fx-prose-c6-potential-only",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency"
+     }
+    ],
+    "or_series": [
+     "could enter",
+     "may utilize",
+     "might enter",
+     "potentially enter",
+     "evaluate entering",
+     "consider entering",
+     "from time to time enter"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction C7 (fx)",
+   "id": "fx-prose-c7-hypothetical-routine",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "foreign currency"
+     }
+    ],
+    "or_series": [
+     "hypothetical",
+     "if we entered",
+     "sensitivity analysis",
+     "10% weakening",
+     "10% strengthening",
+     "10% appreciation",
+     "10% depreciation"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction C8 (fx)",
+   "id": "fx-prose-c8-policy-mechanics-false-friend",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "currency"
+     }
+    ],
+    "or_series": [
+     "foreign currency policy",
+     "translation policy",
+     "currency translation",
+     "functional currency",
+     "remeasurement",
+     "exchange rate policy",
+     "currency risk policy"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "prose-type-only construction D1 (fx)",
+   "id": "fx-prose-d1-policy-mitigation-risk-management",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "currency"
+     }
+    ],
+    "or_series": [
+     "mitigate foreign currency",
+     "manage foreign currency",
+     "currency risk management",
+     "reduce currency exposure",
+     "foreign exchange risk management",
+     "exchange rate exposure",
+     "natural hedge"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v496_ep_fx_c_anti_synd",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line",
+     "aoci_reclassification_policy",
+     "market_risk_item_heading",
+     "accounting_standard_summary",
+     "credit_agreement_definition",
+     "non_use_statement",
+     "policy_may_use",
+     "no_fx_hedging_policy",
+     "isda_swap_definition",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "off_balance_sheet_disclaimer",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [
+     {
+      "between": [
+       "investment",
+       "in",
+       "foreign"
+      ],
+      "max_width": 3
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v496_ep_fx_c_trin_ceil",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cash_flow_statement_line",
+     "stock_comp_net_share"
+    ],
+    "legs": [
+     {
+      "between": [
+       "fair",
+       "value",
+       "foreign"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v496_ep_fx_e_subp_mont",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use"
+    ],
+    "legs": [
+     {
+      "between": [
+       "spot",
+       "and",
+       "forward"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v496_ep_fx_e_subp_rese",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "uses",
+       "forward",
+       "foreign"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v498_ep_fx_f_insu_prom_fyp1",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "swap",
+       "currency",
+       "exchange"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year plus one; the source form's {fy_p1} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v500_ep_fwd__bifu_brok",
+   "leaf": {
+    "exclude_boilerplate": [
+     "equity_comp_plan"
+    ],
+    "legs": [
+     {
+      "between": [
+       "values",
+       "of",
+       "foreign"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "fx",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "fx_v615_rmbs_aud_curr_swap",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "australian",
+       "dollar",
+       "payments"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "gen",
+   "form": "G1 gen exited: use stated generically, exited form",
+   "id": "gen-g1-exited",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated all derivative contracts",
+     "settled all remaining derivative instruments",
+     "exited all derivative positions",
+     "unwound all outstanding hedge contracts",
+     "closed out all derivative positions"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "gen",
+   "form": "G1 gen inactive: generic non-use / inactive form",
+   "id": "gen-g1-inactive",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "not a party to any derivative",
+     "no freestanding derivative instruments",
+     "no derivative instruments were used",
+     "no hedging instruments outstanding",
+     "did not utilize derivative financial instruments"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "gen",
+   "form": "D4 accounting-classification prose (no-trading trap, M11): classification prose that must not read as a no-trading fact",
+   "id": "gen-prose-d4-no-trading-trap",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "derivative"
+     }
+    ],
+    "or_series": [
+     "trading purposes",
+     "speculative purposes",
+     "not for trading",
+     "non-trading purposes",
+     "accounting classification",
+     "not held for trading"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "gen",
+   "form": "H3 definition/reference boilerplate (M4): 'shall mean' constructions and navigational/exhibit reference specimens",
+   "id": "gen-prose-h3-definition-reference",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "shall mean"
+     }
+    ],
+    "or_series": [
+     "as defined in",
+     "has the meaning",
+     "meanings set forth",
+     "refer to note",
+     "see exhibit",
+     "incorporated by reference"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-accommodation",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "offsetting",
+       "interest",
+       "rate"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-basis-swap",
+   "leaf": {
+    "exclude_boilerplate": [
+     "isda_swap_definition",
+     "hypothetical_rate_sensitivity_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "interest",
+       "rate",
+       "basis"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-forward-starting",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cash_flow_statement_line",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "between": [
+       "forward",
+       "starting",
+       "swaps"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-gross-netting",
+   "leaf": {
+    "exclude_boilerplate": [
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "between": [
+       "master",
+       "netting",
+       "agreements"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-layered-coverage",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "notional",
+       "amount",
+       "swap"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-location-tables",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_balance_sheet_line"
+    ],
+    "legs": [
+     {
+      "between": [
+       "notional",
+       "interest",
+       "rate"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-redenomination",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "fixed",
+       "to",
+       "floating"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "mined construction (6m irforms)",
+   "id": "ir-gen2-6m-swap-detail",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "receive",
+       "fixed",
+       "pay"
+      ],
+      "max_width": 8
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "held position prose",
+   "id": "ir-gen2-f1-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "credit_agreement_definition",
+     "policy_may_use",
+     "non_use_statement",
+     "isda_swap_definition",
+     "accounting_standard_summary",
+     "arm_loan_cap_boilerplate",
+     "libor_transition",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "off_balance_sheet_disclaimer",
+     "risk_factor_non_derivative_policy",
+     "derivative_accounting_note",
+     "asc815_generic_hedge_rule",
+     "cftc_mandatory_clearing_boilerplate",
+     "hypothetical_rate_sensitivity_boilerplate"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no derivative"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not entered into"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate caps",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "have not entered"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate caps",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not entered"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate caps",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "retain the flexibility"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate caps",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "career accomplishments"
+       }
+      ],
+      "or_series": [
+       "interest rate swap",
+       "interest rate swaps",
+       "interest rate cap",
+       "interest rate caps",
+       "interest rate floor",
+       "interest rate collar",
+       "interest rate",
+       "swaps"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "would principally be used"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "interest rate agreement any"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "indebtedness means"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "contractual minimum interest rate"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "unless offset by interest rate floors"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we had no interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we may utilize instruments"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we may borrow under"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "if any will be valued"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "early withdrawal penalties"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "floating rates subject to interest rate floors"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "loans in our portfolio have interest rate floors"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "floating rate investments in our portfolio had an interest rate floor"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "certain securities are subject to an interest rate floor"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "subject to an interest rate floor plus a margin"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "based on their respective interest rate floors"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "based on an interest rate floor"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "many of our investments are subject to interest rate floors"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "annual impact on net investment income excluding"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "in periods of rising interest rates our cost of funds will increase"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "enters into various off balance sheet financial transactions"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "has not to date used"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not participate in financial guarantees"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "shall mean any interest rate swap agreement"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not utilized any derivative financial instruments"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "these investments may include interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may from time to time use traditional unleveraged interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "instruments in this category generally include non exchange traded derivatives"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "variable interest rate of prime plus"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "loan includes interest rate floor feature"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "hypothetical base rate changes in interest rates"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "we have not used interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "and any swaps we enter into"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not have any outstanding off balance sheet guarantees"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no off balance sheet arrangements including"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not enter into interest rate swap agreements"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not have any interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "had no interest rate swap agreements"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "agreements may be used for the purpose of"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not have any outstanding interest rate"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "there were no interest rate swaps"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not engage in transactions"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "capital retained earnings treasury stock"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "floors market rates may exceed or"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "interest rate swap",
+     "interest rate swaps",
+     "interest rate cap",
+     "interest rate caps",
+     "interest rate floor",
+     "interest rate floors",
+     "interest rate collar",
+     "interest rate collars",
+     "swaption",
+     "swaptions",
+     "treasury rate lock",
+     "basis swap",
+     "forward starting swap",
+     "interest rate exchange agreements",
+     "option to swap interest rates"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "multi-class conjunction / cross-class split",
+   "id": "ir-gen2-f10-conjunction-split",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "swaps",
+       "futures",
+       "forwards"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "never-designated language",
+   "id": "ir-gen2-f11-never-designated",
+   "leaf": {
+    "exclude_boilerplate": [
+     "accounting_standard_summary",
+     "asc815_generic_hedge_rule",
+     "credit_agreement_definition",
+     "isda_swap_definition",
+     "non_use_statement",
+     "policy_may_use",
+     "hedge_documentation",
+     "designation_definition",
+     "immaterial_dismissal",
+     "off_balance_sheet_disclaimer",
+     "risk_factor_non_derivative_policy",
+     "speculative_trading_disclaimer",
+     "derivative_accounting_note"
+    ],
+    "exclude_temporal": [
+     "maturity_without_pit"
+    ],
+    "legs": [
+     {
+      "between": [
+       "not",
+       "designated",
+       "hedging"
+      ],
+      "max_width": 3
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "AOCI reclassification and residue",
+   "id": "ir-gen2-f13-aoci-residue",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "interest rate aoci reclassification",
+     "reclassified from aoci interest rate",
+     "interest rate hedge residue in accumulated other comprehensive",
+     "deferred interest rate swap loss reclassified",
+     "discontinued interest rate hedge aoci balance"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "ir",
+   "form": "termination form: causation",
+   "id": "ir-gen2-f14-termination-causation",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "interest rate swap terminated upon repayment",
+     "swap terminated in connection with refinancing",
+     "interest rate hedge unwound upon debt extinguishment",
+     "terminated interest rate caps upon payoff",
+     "rate swap settled due to debt redemption"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "ir",
+   "form": "termination form: closure",
+   "id": "ir-gen2-f14-termination-closure",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "terminated interest rate swap",
+     "settled interest rate swap",
+     "unwound interest rate swap",
+     "terminated interest rate swaps",
+     "settled interest rate swaps"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "ir",
+   "form": "termination form: s3",
+   "id": "ir-gen2-f14-termination-s3",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "matured interest rate swap",
+     "expired interest rate swap",
+     "interest rate swap matured",
+     "interest rate cap expired",
+     "interest rate swaps matured"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "ir",
+   "form": "embedded derivative, classed",
+   "id": "ir-gen2-f15-embedded",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "swaps",
+       "and",
+       "swaptions"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "cross-currency interest rate swap double-grounding",
+   "id": "ir-gen2-f16-ccirs",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "do not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "did not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "does not hold"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not a party"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "no outstanding"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may enter into"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may use"
+       }
+      ],
+      "or_series": [
+       "cross currency"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "cross currency interest rate swap",
+     "cross currency interest rate swaps"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "futures stance prose",
+   "id": "ir-gen2-f19-futures-stance",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "eurodollar",
+       "futures",
+       "contracts"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "designated held position prose",
+   "id": "ir-gen2-f2-designated-held",
+   "leaf": {
+    "exclude_boilerplate": [
+     "non_use_statement"
+    ],
+    "legs": [
+     {
+      "token": "{fy}"
+     },
+     {
+      "token": "designated"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "not designated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "do not designate"
+       }
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "interest rate swap",
+     "interest rate swaps",
+     "interest rate cap",
+     "interest rate collar"
+    ],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "EX-13 delegation",
+   "id": "ir-gen2-f22-ex13",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "forward",
+       "rate",
+       "agreements"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "combined-filing branches B1/B2",
+   "id": "ir-gen2-f23-combined-filing",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use",
+     "hypothetical_rate_sensitivity_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "interest",
+       "rate",
+       "futures"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "boilerplate forms",
+   "id": "ir-gen2-f24-boilerplate",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "generally accepted accounting",
+     "accounting principles",
+     "financial statements",
+     "fair value hierarchy",
+     "level 2"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "table set",
+   "id": "ir-gen2-f25-table-set",
+   "leaf": {
+    "exclude_boilerplate": [
+     "cash_flow_statement_line",
+     "equity_line_of_credit_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "interest",
+       "rate",
+       "liabilities"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "standards and adoption prose",
+   "id": "ir-gen2-f28-standards-adoption",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "fas 133",
+     "sfas 133",
+     "fas 161",
+     "sfas 161",
+     "asc 815",
+     "asu 2017-12",
+     "adoption",
+     "adopted",
+     "accounting standard"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "dedesignation event prose",
+   "id": "ir-gen2-f3-dedesignated",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "discontinued",
+       "interest",
+       "rate"
+      ],
+      "max_width": 10
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "exited position co-occurrence (ir): terminated + instrument + {fy}",
+   "id": "ir-gen2-f4-exited",
+   "leaf": {
+    "exclude_boilerplate": [
+     "aoci_reclassification_policy",
+     "filing_furniture"
+    ],
+    "legs": [
+     {
+      "token": "terminated"
+     },
+     {
+      "token": "{fy}"
+     }
+    ],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "no longer"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "not terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "could be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "may be terminated"
+       }
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "event of default"
+       }
+      ],
+      "scope": "section"
+     }
+    ],
+    "or_series": [
+     "interest rate swap",
+     "interest rate swaps",
+     "interest rate cap",
+     "interest rate caps",
+     "interest rate floor",
+     "interest rate floors",
+     "interest rate collar",
+     "interest rate collars",
+     "interest rate derivative",
+     "interest rate derivatives",
+     "interest rate contract",
+     "interest rate contracts",
+     "interest rate hedge",
+     "interest rate hedges",
+     "swaption",
+     "swaptions"
+    ],
+    "sentence": {
+     "fy_window": 3
+    }
+   },
+   "slots": null,
+   "state_claim": "EXITED_YE"
+  },
+  {
+   "class": "ir",
+   "form": "looked-and-absent (NU-0)",
+   "id": "ir-gen2-f5-looked-absent",
+   "leaf": {
+    "legs": [],
+    "negations": [
+     {
+      "legs": [
+       {
+        "phrase": "except"
+       }
+      ],
+      "or_series": [
+       "interest rate"
+      ],
+      "scope": "sentence"
+     },
+     {
+      "legs": [
+       {
+        "phrase": "other than"
+       }
+      ],
+      "or_series": [
+       "interest rate"
+      ],
+      "scope": "sentence"
+     }
+    ],
+    "or_series": [
+     "did not have any interest rate swap",
+     "did not have any interest rate swaps",
+     "had no interest rate swap",
+     "had no interest rate swaps",
+     "no outstanding interest rate swap",
+     "no outstanding interest rate derivative",
+     "not a party to any interest rate swap",
+     "not party to any interest rate derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "ir",
+   "form": "express non-use (NU-1)",
+   "id": "ir-gen2-f6-express-nonuse",
+   "leaf": {
+    "exclude_boilerplate": [
+     "filing_furniture",
+     "policy_may_use"
+    ],
+    "legs": [],
+    "or_series": [
+     "no interest rate swap",
+     "no interest rate swaps",
+     "no interest rate derivatives",
+     "no interest rate contracts",
+     "not enter into interest rate",
+     "not entered into interest rate",
+     "not hold interest rate",
+     "not use interest rate"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "ir",
+   "form": "non-use form set NU-2 to NU-6 (coded cells, IR)",
+   "id": "ir-gen2-f7-nu-set",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold interest rate derivatives",
+     "did not enter into interest rate swaps",
+     "does not use interest rate derivative instruments",
+     "do not engage in interest rate hedging",
+     "no interest rate derivative instruments held"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "ir",
+   "form": "NEAR-pair composition",
+   "id": "ir-gen2-f9-near-pairs",
+   "leaf": {
+    "exclude_boilerplate": [
+     "policy_may_use"
+    ],
+    "legs": [
+     {
+      "between": [
+       "floating",
+       "to",
+       "fixed"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "evidence-tag co-occurrence (A6 / M22)",
+   "id": "ir-prose-a6-evidence-tag",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "pay",
+       "fixed",
+       "receive"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "instrument-menu prose (A7 / M19)",
+   "id": "ir-prose-a7-instrument-menu",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "interest",
+       "rate",
+       "swaptions"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": null,
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "permission / policy-capacity prose (C4 / R-B8)",
+   "id": "ir-prose-c4-permission",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "may enter",
+     "permitted to",
+     "authorized to",
+     "policy permits",
+     "ability to enter",
+     "may use derivative",
+     "discretion"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "programme-without-use prose (C5 / R-B5)",
+   "id": "ir-prose-c5-programme-without-use",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "hedging program",
+     "hedge program",
+     "risk management program",
+     "swap program",
+     "derivative program"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "potential-only prose (C6 / R-D4)",
+   "id": "ir-prose-c6-potential-only",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "could enter",
+     "may utilize",
+     "might enter",
+     "potentially enter",
+     "evaluate entering",
+     "consider entering",
+     "from time to time enter"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "hypothetical / routine prose (C7)",
+   "id": "ir-prose-c7-hypothetical-routine",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "hypothetical",
+     "if we entered",
+     "sensitivity analysis",
+     "100 basis point",
+     "1% increase",
+     "1% change"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "policy/mechanics false-friend prose (C8 / R-D3)",
+   "id": "ir-prose-c8-policy-mechanics-false-friend",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "interest rate policy",
+     "debt management policy",
+     "fixed rate policy",
+     "floating rate policy",
+     "interest rate sensitivity",
+     "interest rate benchmark",
+     "interest rate environment"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "policy / mitigation / risk-management prose (D1)",
+   "id": "ir-prose-d1-policy-mitigation-risk-management",
+   "leaf": {
+    "legs": [
+     {
+      "phrase": "interest rate"
+     }
+    ],
+    "or_series": [
+     "mitigate interest rate",
+     "manage interest rate",
+     "interest rate risk management",
+     "reduce interest rate",
+     "interest rate exposure",
+     "manage our interest rate",
+     "mitigate the risk of rising interest"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "UNSPLIT_MENTION"
+  },
+  {
+   "class": "ir",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "ir_v500_ep_flt__repr_call",
+   "leaf": {
+    "exclude_boilerplate": [
+     "filing_furniture",
+     "market_risk_item_heading"
+    ],
+    "legs": [
+     {
+      "between": [
+       "variable",
+       "rate",
+       "obligations"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "ir_v504_ir_ft_c_synd_post",
+   "leaf": {
+    "exclude_boilerplate": [
+     "filing_furniture",
+     "hypothetical_rate_sensitivity_boilerplate"
+    ],
+    "legs": [
+     {
+      "between": [
+       "fixed",
+       "rate",
+       "payments"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "ir_v504_ir_sw_l_prom_conc",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "rate",
+       "lock",
+       "commitments"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "ir_v506_ir_ir_f_fore_modi",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "caps",
+       "interest",
+       "rate"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "ir",
+   "form": "doc-scoped conjunction (EFTSRule)",
+   "id": "ir_v506_ir_ir_o_inef_rese",
+   "leaf": {
+    "legs": [
+     {
+      "between": [
+       "receive",
+       "fixed",
+       "interest"
+      ],
+      "max_width": 6
+     }
+    ],
+    "negations": [],
+    "sentence": {
+     "fy_window": 2
+    }
+   },
+   "slots": [
+    {
+     "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+     "type": "year"
+    }
+   ],
+   "state_claim": "ACTIVE_YE"
+  },
+  {
+   "class": "cp",
+   "form": "sentence-scoped none-outstanding clause over the class's instrument vocabulary: a negated possession/existence statement (does/did not have any ... outstanding; no positions open) in the same sentence as the class term, or within a tight word window of it",
+   "id": "seed-nonuse-cp-none-outstanding",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no commodity contracts outstanding",
+     "no commodity swaps outstanding",
+     "no commodity futures outstanding",
+     "no open commodity positions",
+     "no commodity hedges outstanding"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cp",
+   "form": "sentence-scoped affirmative non-use statement naming the class's instruments as not held or not entered into (does not invest in; has not entered into; does not use <class instruments>)",
+   "id": "seed-nonuse-cp-not-held-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold commodity derivatives",
+     "does not hold commodity derivatives",
+     "not entered into commodity",
+     "does not hedge commodity",
+     "did not enter into any commodity"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cr",
+   "form": "sentence-scoped none-outstanding clause over the class's instrument vocabulary: a negated possession/existence statement (does/did not have any ... outstanding; no positions open) in the same sentence as the class term, or within a tight word window of it",
+   "id": "seed-nonuse-cr-none-outstanding",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no credit default swaps outstanding",
+     "no credit derivatives outstanding",
+     "no credit swaps outstanding",
+     "no open credit derivative positions"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "cr",
+   "form": "sentence-scoped affirmative non-use statement naming the class's instruments as not held or not entered into (does not invest in; has not entered into; does not use <class instruments>)",
+   "id": "seed-nonuse-cr-not-held-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold credit derivatives",
+     "does not hold credit derivatives",
+     "did not enter into any credit default",
+     "does not enter into credit default"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "eq",
+   "form": "sentence-scoped none-outstanding clause over the class's instrument vocabulary: a negated possession/existence statement (does/did not have any ... outstanding; no positions open) in the same sentence as the class term, or within a tight word window of it",
+   "id": "seed-nonuse-eq-none-outstanding",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no equity swaps outstanding",
+     "no equity derivatives outstanding",
+     "no equity options outstanding",
+     "no open equity derivative positions"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "eq",
+   "form": "sentence-scoped affirmative non-use statement naming the class's instruments as not held or not entered into (does not invest in; has not entered into; does not use <class instruments>)",
+   "id": "seed-nonuse-eq-not-held-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold equity derivatives",
+     "does not hold equity derivatives",
+     "did not enter into any equity swap",
+     "does not enter into equity derivative"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "sentence-scoped none-outstanding clause over the class's instrument vocabulary: a negated possession/existence statement (does/did not have any ... outstanding; no positions open) in the same sentence as the class term, or within a tight word window of it",
+   "id": "seed-nonuse-fx-none-outstanding",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no foreign currency contracts outstanding",
+     "no foreign exchange contracts outstanding",
+     "no currency swaps outstanding",
+     "no forward exchange contracts outstanding"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "fx",
+   "form": "sentence-scoped affirmative non-use statement naming the class's instruments as not held or not entered into (does not invest in; has not entered into; does not use <class instruments>)",
+   "id": "seed-nonuse-fx-not-held-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold foreign currency",
+     "does not hold foreign currency",
+     "did not enter into any foreign exchange",
+     "does not use foreign currency derivatives"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "gen",
+   "form": "general non-use statement naming no risk class and no scope (does not use derivative instruments; no scope named)",
+   "id": "seed-nonuse-gen-general-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "does not use derivative instruments",
+     "did not enter into derivative contracts",
+     "do not engage in derivative transactions",
+     "no derivative financial instruments held",
+     "no derivative contracts outstanding"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "ir",
+   "form": "sentence-scoped none-outstanding clause over the class's instrument vocabulary: a negated possession/existence statement (does/did not have any ... outstanding; no positions open) in the same sentence as the class term, or within a tight word window of it",
+   "id": "seed-nonuse-ir-none-outstanding",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "no interest rate swaps outstanding",
+     "no interest rate caps outstanding",
+     "no interest rate derivatives outstanding",
+     "no interest rate contracts outstanding"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  },
+  {
+   "class": "ir",
+   "form": "sentence-scoped affirmative non-use statement naming the class's instruments as not held or not entered into (does not invest in; has not entered into; does not use <class instruments>)",
+   "id": "seed-nonuse-ir-not-held-statement",
+   "leaf": {
+    "legs": [],
+    "or_series": [
+     "did not hold interest rate",
+     "does not hold interest rate",
+     "did not enter into any interest rate",
+     "does not use interest rate swaps"
+    ],
+    "sentence": {}
+   },
+   "slots": null,
+   "state_claim": "EXPLICIT_NONE"
+  }
+ ]
+}

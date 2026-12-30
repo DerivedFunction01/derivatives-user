@@ -1,0 +1,278 @@
+{
+ "category": "currencies",
+ "entries": [
+  {
+   "entry": "AED - UAE Dirham (Emirati, United Arab Emirates)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "ARS - Argentine Peso (Argentine, Argentina)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "AUD - Australian Dollar (Australian, Australia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "BGN - Bulgarian Lev (Bulgarian, Bulgaria)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "BRL - Brazilian Real (Brazilian, Brazil)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "CAD - Canadian Dollar (Canadian, Canada)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "CHF - Swiss Franc (Swiss, Switzerland)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "CLP - Chilean Peso (Chilean, Chile)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "CNY - Chinese Yuan (Chinese, China)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "COP - Colombian Peso (Colombian, Colombia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "CZK - Czech Koruna (Czech, Czech Republic)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "DKK - Danish Krone (Danish, Denmark)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "EUR - Euro (European, Europe)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "GBP - British Pound (British, United Kingdom)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "HKD - Hong Kong Dollar (Hong Kong, Hong Kong)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "HUF - Hungarian Forint (Hungarian, Hungary)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "IDR - Indonesian Rupiah (Indonesian, Indonesia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "ILS - Israeli Shekel (Israeli, Israel)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "INR - Indian Rupee (Indian, India)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "JPY - Japanese Yen (Japanese, Japan)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "KRW - South Korean Won (South Korean, South Korea)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "KWD - Kuwaiti Dinar (Kuwaiti, Kuwait)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "MXN - Mexican Peso (Mexican, Mexico)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "MYR - Malaysian Ringgit (Malaysian, Malaysia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "NOK - Norwegian Krone (Norwegian, Norway)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "NZD - New Zealand Dollar (New Zealand, Oceania)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "PHP - Philippine Peso (Philippine, Philippines)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "PKR - Pakistani Rupee (Pakistani, Pakistan)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "PLN - Polish Zloty (Polish, Poland)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "RON - Romanian Leu (Romanian, Romania)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "RUB - Russian Ruble (Russian, Russia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "SAR - Saudi Riyal (Saudi, Saudi Arabia)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "SEK - Swedish Krona (Swedish, Sweden)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "SGD - Singapore Dollar (Singaporean, Singapore)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "THB - Thai Baht (Thai, Thailand)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "TRY - Turkish Lira (Turkish, Turkey)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "USD - US Dollar (U.S., United States)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "VND - Vietnamese Dong (Vietnamese, Vietnam)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  },
+  {
+   "entry": "ZAR - South African Rand (South African, South Africa)",
+   "form": "plain",
+   "sources": [
+    "fx-battery-named-all-currencies"
+   ]
+  }
+ ]
+}

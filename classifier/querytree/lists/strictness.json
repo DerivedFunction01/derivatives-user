@@ -1,0 +1,73 @@
+{
+ "category": "strictness",
+ "delta_classes": {
+  "between_width": {
+   "direction": "by width",
+   "rank": 5
+  },
+  "context_set": {
+   "direction": "tightening",
+   "rank": 6
+  },
+  "era_branches": {
+   "direction": "by set size",
+   "rank": 8
+  },
+  "exclude_boilerplate": {
+   "direction": "tightening",
+   "rank": 6
+  },
+  "fy_window": {
+   "direction": "widening",
+   "rank": 9
+  },
+  "join": {
+   "direction": "tightening",
+   "rank": 1
+  },
+  "leg_kind": {
+   "direction": "by target kind rank",
+   "rank": 4
+  },
+  "min_firings": {
+   "direction": "tightening",
+   "rank": 2
+  },
+  "near_width": {
+   "direction": "by width",
+   "rank": 5
+  },
+  "negation_scope": {
+   "direction": "by target scope rank",
+   "rank": 3
+  },
+  "or_series": {
+   "direction": "widening",
+   "rank": 10
+  },
+  "state_claim": {
+   "direction": "by claim",
+   "rank": 7
+  },
+  "surface_form": {
+   "direction": "neutral",
+   "rank": 11
+  }
+ },
+ "kinds_ranked_strictest_first": [
+  "phrase",
+  "token",
+  "near"
+ ],
+ "near_widths_ranked_strictest_first": [
+  6,
+  8,
+  10,
+  15,
+  20,
+  35
+ ],
+ "sources": [
+  "seed/strictness_ordering"
+ ]
+}

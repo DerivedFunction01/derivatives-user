@@ -1,0 +1,394 @@
+{
+ "category": "rates",
+ "entries": [
+  {
+   "entry": "(?:phase(?:\\s|\\-)?out|replacement|migration|discontinu(?:ance|ation|ed)|transition|cessation)\\s+(?:of|(?:away\\s+)?from)\\s+LIBOR",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "(?<!foreign[- ])(?:forward(?:[- ]starting)?\\s)?interest",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-strong-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "ASC\\s+848",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Alternative\\s+Reference\\s+Rates?\\s+Committee",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "BBSW",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+England",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+Japan",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "CIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "EONIA",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "ESTR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "EURIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "European\\s+Central\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Facilitation\\s+of\\s+the\\s+Effects\\s+of\\s+Reference\\s+Rate\\s+Reform",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Federal\\s+Reserve",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Federal\\s+Reserve\\s+Bank\\s+of\\s+New\\s+York",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "Financial\\s+Conduct\\s+Authority",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "HIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "IBOR\\s+reform",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "LIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "LIBOR\\s+transition",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "MOSPRIME",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "New\\s+York\\s+Fed",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "PRIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "SOFR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "SONIA",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "STIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "Swiss\\s+National\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "TIBOR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "TONAR",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "\\bARRC\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bBoE\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bBoJ\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bECB\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bFCA\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bNY\\s+Fed\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "\\bSNB\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "benchmark",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "cease\\s+to\\s+be.*June\\s+30,?\\s+2023",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "cease\\s+to\\s+be\\s+representative",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "euro(?:\\s|\\-)?dollars?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-benchmark-rates"
+   ]
+  },
+  {
+   "entry": "fed(?:eral)?[- ]funds",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "fixed",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-rate-types",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "floating",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-rate-types",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "interbank\\s+offered\\s+rates?\\s+reform",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "no\\s+longer\\s+publish(?:ed)?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "prime",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "publication\\s+(?:of\\s+)?(?:certain\\s+|all\\s+)?(?:USD\\s+)?LIBOR.*June\\s+30,?\\s+2023",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "publication\\s+of\\s+(?:certain\\s+|all\\s+)?LIBOR\\s+rates?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "reference\\s+rate\\s+reform",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "synthetic\\s+LIBOR",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "the\\s+Fed\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "transition.*by\\s+June\\s+30,?\\s+2023",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-libor-transition-keywords"
+   ]
+  },
+  {
+   "entry": "treasury",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  },
+  {
+   "entry": "variable",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-rate-adjectives",
+    "ir-battery-named-rate-types",
+    "ir-battery-named-weak-rate-adjectives"
+   ]
+  }
+ ]
+}

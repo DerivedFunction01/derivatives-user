@@ -1,0 +1,621 @@
+{
+ "category": "verbs_of_use",
+ "entries": [
+  {
+   "entry": "(?:a\\s+)?party\\s+to",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "(?:can|may)",
+   "form": "regex",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "(?:hav(?:e|ing)|had)(?![- ]designat(?:e|es|ed|ing))",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "(?:lock|capp?)(?:s|ed|ing)?\\s+(?:in|the)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "(?:remained|is|are|was|were)?\\s+(?:open|outstanding|active)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "(?:t|d)o",
+   "form": "regex",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "(?:will|does)",
+   "form": "regex",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "(?:w|c)ould",
+   "form": "regex",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "a",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "address(?:es|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "alleviat(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "an",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "appl(?:ies|ied|ying|y)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "at present",
+   "form": "plain",
+   "sources": [
+    "defs-verb-active-indicators"
+   ]
+  },
+  {
+   "entry": "avoid(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "carr(?:y|ies|ied|ying)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "choos(?:e|es|ing)(?:\\s+to)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-acct"
+   ]
+  },
+  {
+   "entry": "chose(?:\\s+to)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-acct"
+   ]
+  },
+  {
+   "entry": "contain(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "control(?:s|led|ling)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "convert(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "counter(?:act)?(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "currently",
+   "form": "plain",
+   "sources": [
+    "defs-verb-active-indicators"
+   ]
+  },
+  {
+   "entry": "curtail(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "defend(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "designat(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-acct"
+   ]
+  },
+  {
+   "entry": "employ",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "employ(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "employed",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "employs",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "engag(?:e|es|ed|ing)(?:\\s+in)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "engage in",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "engages in",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "enter",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "enter into",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "enter(?:s|ed|ing)?(?:\\s+into)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "entered",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "entered into",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "enters into",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "execut(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "forward",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "guard(?:s|ed|ing)?\\s+(?:against)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "hedg(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "hedg(?:e|es|ed|ing)\\s+(?:with|using|by)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "hold(?:s|ing)?|held",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "in",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "interest",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "issu(?:e|es|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "its",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "lessen(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "limit(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "maintain(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "manag(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "minimiz(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "mitigat(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "neither",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "neutraliz(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "no(?:t|r)",
+   "form": "regex",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "offset(?:s|ting)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "our",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "participat(?:es?|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "possess(?:e|es|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-poss"
+   ]
+  },
+  {
+   "entry": "presently",
+   "form": "plain",
+   "sources": [
+    "defs-verb-active-indicators"
+   ]
+  },
+  {
+   "entry": "prevent(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "protect(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "purchas(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "rate",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "reduc(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "respond(?:s|ed|ing)?\\s+to",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "retain(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-acct"
+   ]
+  },
+  {
+   "entry": "safeguard(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "secur(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "shall",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookbehind"
+   ]
+  },
+  {
+   "entry": "shield(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "stabiliz(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "the",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "their",
+   "form": "plain",
+   "sources": [
+    "gen-named-verb-lookahead"
+   ]
+  },
+  {
+   "entry": "to\\s+(?:deal|cope)\\s+with",
+   "form": "regex",
+   "sources": [
+    "defs-shared-mitigation-verbs"
+   ]
+  },
+  {
+   "entry": "trad(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "transact(?:s|ed|ing)?",
+   "form": "regex",
+   "sources": [
+    "defs-verb-act"
+   ]
+  },
+  {
+   "entry": "us(?:e(?:s|d)?|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "use",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "used",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "uses",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "utiliz(?:e|es|ed|ing)",
+   "form": "regex",
+   "sources": [
+    "defs-verb-pru"
+   ]
+  },
+  {
+   "entry": "utilize",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "utilized",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "entry": "utilizes",
+   "form": "plain",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  }
+ ]
+}

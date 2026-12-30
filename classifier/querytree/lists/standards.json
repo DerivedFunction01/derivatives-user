@@ -1,0 +1,136 @@
+{
+ "category": "standards",
+ "entries": [
+  {
+   "entry": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+133",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+150",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+157",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+480",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815[-–—\\s\\.]?40",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+820",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "ASU",
+   "form": "plain",
+   "sources": [
+    "gen-6k-standards-catalog"
+   ]
+  },
+  {
+   "entry": "EITF",
+   "form": "plain",
+   "sources": [
+    "gen-6k-standards-catalog"
+   ]
+  },
+  {
+   "entry": "EITF(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+00[-–—\\s\\.]?19",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "FSP",
+   "form": "plain",
+   "sources": [
+    "gen-6k-standards-catalog"
+   ]
+  },
+  {
+   "entry": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+32",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+39",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "IFRS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+9",
+   "form": "regex",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  },
+  {
+   "entry": "SAB",
+   "form": "plain",
+   "sources": [
+    "gen-6k-standards-catalog"
+   ]
+  },
+  {
+   "entry": "SFAS",
+   "form": "plain",
+   "sources": [
+    "gen-6k-standards-catalog"
+   ]
+  },
+  {
+   "entry": "S_TD",
+   "form": "plain",
+   "sources": [
+    "defs-acct-std",
+    "gen-named-derivative-stds"
+   ]
+  }
+ ]
+}

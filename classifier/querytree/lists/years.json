@@ -1,0 +1,96 @@
+{
+ "category": "years",
+ "entries": [
+  {
+   "entry": "April",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "August",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "December",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "February",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "January",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "July",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "June",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "March",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "May",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "November",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "October",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "September",
+   "form": "plain",
+   "sources": [
+    "defs-shared-months-terms"
+   ]
+  },
+  {
+   "entry": "{fy}",
+   "form": "regex",
+   "sources": [
+    "classifier/forms slot token"
+   ]
+  }
+ ]
+}

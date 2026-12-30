@@ -1,0 +1,59 @@
+{
+ "category": "valuation",
+ "entries": [
+  {
+   "entry": "Black[- ]Scholes(?:[- ]Merton)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  },
+  {
+   "entry": "Monte[- ]Carlo(?:[- ][sS]imulations?)?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  },
+  {
+   "entry": "[Bb]inomial(?:[- ][Ll]attice)?\\s+[mM]odels?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  },
+  {
+   "entry": "[Ll]attice\\s+[mM]odels?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  },
+  {
+   "entry": "[Oo]ption[- ][Pp]ricing\\s+[Mm]odels?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  },
+  {
+   "entry": "\\bBSM\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-valuation-models",
+    "eq-battery-named-valuation-models",
+    "gen-named-valuation-models"
+   ]
+  }
+ ]
+}

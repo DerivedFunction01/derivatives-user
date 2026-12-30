@@ -1,0 +1,509 @@
+{
+ "category": "entities",
+ "entries": [
+  {
+   "entry": "BMO",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "BNP\\s+Paribas",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "BNY\\s+Mellon",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+America",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+England",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+Japan",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+Montreal",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Bank\\s+of\\s+New\\s+York(?:\\s+Mellon)?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Barclays",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "BofA(?:\\s+Securities)?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Citibank",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Citigroup",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Credit\\s+Agricole",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Credit\\s+Suisse",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Deutsche\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "European\\s+Central\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Federal\\s+Reserve",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Federal\\s+Reserve\\s+Bank\\s+of\\s+New\\s+York",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Financial\\s+Conduct\\s+Authority",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Goldman\\s+Sachs",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "HSBC",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "J\\.?P\\.?\\s+Morgan(?:\\s+Chase)?",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "MUFG",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Merrill\\s+Lynch",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Mizuho",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Morgan\\s+Stanley",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "NatWest",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "New\\s+York\\s+Fed",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "Nomura",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "RBC",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Royal\\s+Bank\\s+of\\s+Canada",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Santander",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Scotiabank",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "SocGen",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Soci[eé]t[eé]\\s+G[eé]n[eé]rale",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Standard\\s+Chartered",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "State\\s+Street",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Sumitomo\\s+Mitsui",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Swiss\\s+National\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "TD\\s+Bank",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Toronto[- ]Dominion",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "UBS",
+   "form": "plain",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "Wells\\s+Fargo",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities"
+   ]
+  },
+  {
+   "entry": "\\bBoE\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bBoJ\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bCFTC\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bCommodity\\s+Futures\\s+Trading\\s+Commission\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bECB\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bFCA\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bFIA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bFutures\\s+Industry\\s+Association\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bISDA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bInternational\\s+Swaps\\s+(?:[Aa]nd|&)\\s+Derivatives\\s+Association\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bLCH\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bLondon\\s+Clearing\\s+House\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bNFA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bNY\\s+Fed\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bNational\\s+Futures\\s+Association\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bOptions\\s+Clearing\\s+Corporation\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bSIFMA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "\\bSNB\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  },
+  {
+   "entry": "\\bSecurities\\s+Industry\\s+and\\s+Financial\\s+Markets\\s+Association\\b",
+   "form": "regex",
+   "sources": [
+    "defs-shared-derivative-entities",
+    "defs-shared-trading-entities"
+   ]
+  },
+  {
+   "entry": "competition",
+   "form": "plain",
+   "sources": [
+    "defs-h1-competitor"
+   ]
+  },
+  {
+   "entry": "competitors?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-competitor"
+   ]
+  },
+  {
+   "entry": "industry\\s+(?:practice|peers?)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-competitor"
+   ]
+  },
+  {
+   "entry": "other\\s+(?:entities|companies|market\\s+participants)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-competitor"
+   ]
+  },
+  {
+   "entry": "peer\\s+group",
+   "form": "regex",
+   "sources": [
+    "defs-h1-competitor"
+   ]
+  },
+  {
+   "entry": "the\\s+Fed\\b",
+   "form": "regex",
+   "sources": [
+    "ir-battery-named-bank-entities",
+    "ir-battery-named-central-banks"
+   ]
+  }
+ ]
+}

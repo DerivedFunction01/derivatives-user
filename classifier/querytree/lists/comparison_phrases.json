@@ -1,0 +1,138 @@
+{
+ "category": "comparison_phrases",
+ "entries": [
+  {
+   "entry": "although",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "as against",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "as opposed to",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "but",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "compared to",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "compared with",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "from",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "however",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "in comparison with",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "in contrast to",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "relative to",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "though",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "versus",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "vis-à-vis",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "vs\\.?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "when compared with",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "whereas",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "while",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  },
+  {
+   "entry": "yet",
+   "form": "plain",
+   "sources": [
+    "defs-shared-comparison-phrases"
+   ]
+  }
+ ]
+}

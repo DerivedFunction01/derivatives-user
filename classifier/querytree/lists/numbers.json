@@ -1,0 +1,229 @@
+{
+ "category": "numbers",
+ "entries": [
+  {
+   "entry": "billions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "eight",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "eighteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "eighty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "eleven",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "fifteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "fifty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "five",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "forty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "four",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "fourteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "hundred",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "millions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "nine",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "nineteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "ninety",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "one",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "seven",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "seventeen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "seventy",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "six",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "sixteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "sixty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "ten",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "thirteen",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "thirty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "thousand",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "three",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "trillions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "twelve",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "twenty",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  },
+  {
+   "entry": "two",
+   "form": "plain",
+   "sources": [
+    "defs-shared-numbers"
+   ]
+  }
+ ]
+}

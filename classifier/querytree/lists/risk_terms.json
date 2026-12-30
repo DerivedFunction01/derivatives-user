@@ -1,0 +1,110 @@
+{
+ "category": "risk_terms",
+ "entries": [
+  {
+   "entry": "changes?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "costs?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "decreas(?:ing|es?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "exposures?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "falling",
+   "form": "plain",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "fluctuations?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "increas(?:ing|es?)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "managements?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "movements?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "prices?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "rising",
+   "form": "plain",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "risks?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "transactions?",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "variabilit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  },
+  {
+   "entry": "volatilit(?:y|ies)",
+   "form": "regex",
+   "sources": [
+    "defs-shared-risk-terms"
+   ]
+  }
+ ]
+}

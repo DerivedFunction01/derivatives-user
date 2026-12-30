@@ -1,0 +1,2831 @@
+{
+ "category": "boilerplate",
+ "entries": [
+  {
+   "entry": "(?:and|or)\\s+(?:their|its)\\s+derivatives?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "(?:annual|quarterly)\\s+report",
+   "form": "regex",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "(?:as|is|are|were|was)\\s+defined\\s+(?:in|under|by|as)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "(?:benefit|incentive|treasury) plans?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "(?:common|treasury|outstanding) shares?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "(?:executive|financial|accounting|technology|operating) (?:officers?|directors?)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "(?:phantom|employee|common) stocks?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "10-K",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "10-K405",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "10-KT",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "100 basis point decrease",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "100 basis point increase",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "10KSB",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "10KSB40",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "133 applies to derivatives embedded",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "20-F",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "200 basis point decrease",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "200 basis point increase",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "40-F",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "8-K",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "DGCL",
+   "form": "plain",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "DSUs?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "ESPP",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "Incorporated by",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "No.",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "PSUs?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "RSUs?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "SARs?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "[Tt]he\\s+term\\s+[\\\"“].*?[\\\"”]\\s+(?:means?|refers?)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\b(?:Co-)?Borrowers?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\b(?:Co-)?Lenders?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\b(?:any|such|no|each|another)\\s+Person\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\b(?:co-)?defendants?\\s+(?:in|include|are)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\b(?:former\\s+)?(?:officer|director)s?\\s+(?:was|were|are)\\s+(?:charged|indicted|convicted|sued)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\b(?:named\\s+as\\s+)?(?:a\\s+)?(?:plaintiff|defendant|respondent|claimant)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\b(?:officer|director)s?\\s+(?:and|or)\\s+(?:officer|director)s?\\s+(?:were\\s+)?(?:named|charged|sued)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\b401\\(?k\\)?\\s+plan",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bAgents?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bAnnex(?:es)?\\s+(?:\\d+|[A-Z])\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bArticles?\\s+(?:[IVXLCDM]+|\\d+)\\s+(?:hereof|thereof|of\\s+the\\s+(?:Credit|Loan|Indenture|Agreement))\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bArticles?\\s+[IVXLCDM]+\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bAssignees?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bCustodians?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bDefinitive\\s+Notes?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bDepositaries?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bExhibits?\\s+(?:\\d+|[A-Z])\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bGlobal\\s+Notes?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bGrantors?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bGuarantors?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bIndemnitees?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bIssuing\\s+Banks?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bLiquidators?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bNoteholders?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bOfficer['’]s\\s+Certificate\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bPersons?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bPledgors?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bReceivers?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bRecitals?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bRegistrars?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSEC\\b\\s+File",
+   "form": "regex",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "\\bSchedules?\\s+(?:\\d+|[A-Z])\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSections?\\s+\\d+\\.\\d+(?:\\([a-z]\\))?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSuccessor\\s+Person\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSuccessors?(?:\\s+and\\s+Assigns?)?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSupplemental\\s+Indenture\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSurviving\\s+Person\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bSwingline\\s+Lenders?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bTrustees?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract",
+    "defs-h1-contractual"
+   ]
+  },
+  {
+   "entry": "\\bVEBA\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\badministrative\\s+(?:action|proceeding|hearing)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bagainst\\s+(?:former\\s+)?(?:officer|director)s?\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\balleges?\\s+(?:that|violations?)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\barbitration\\s+(?:proceeding|hearing|case)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bcharges?\\s+(?:filed|brought|pending)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bcivil\\s+(?:action|suit|case|proceeding)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bclass\\s+action\\s+lawsuit\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bconvicted\\s+of\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bcourt\\s+(?:case|proceeding|order|judgment|ruling)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bcriminal\\s+(?:action|case|proceeding|charges?)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bdefined\\s+benefit\\s+(?:plans?|pensions?)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bhereby\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bhereof\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bhereto\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bhereunder\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\binter\\s+alia\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\binure\\s+to\\s+the\\s+benefit\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bjudgme?nt\\s+(?:against|in\\s+favor|rendered)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\blawsuit\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\blegal\\s+(?:action|proceeding|case|dispute)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\blitigation\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bmutatis\\s+mutandis\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bnow\\s*,?\\s*therefore\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bpension\\s+(?:plans|funds?|trust|benefits?)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bplan\\s+assets\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bplea\\s+(?:agreement|bargain|deal)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bpled\\s+guilty\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bpost(?:\\s|\\-)?retirement\\s+(?:benefits?|plans?)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bretirement\\s+(?:plans?|system|benefits?)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bsecurities\\s+(?:fraud|litigation|class\\s+action)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bshareholder\\s+(?:lawsuit|litigation|suit|derivative)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bthereof\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bthereunder\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\btrust\\s+assets\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "\\bviolated\\s+(?:securities|federal|state)\\b",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "\\bwhereas\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "\\bwitnesseth\\b",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "accumulated other comprehensive loss",
+   "form": "plain",
+   "sources": [
+    "boilerplate:aoci_balance_sheet_line"
+   ]
+  },
+  {
+   "entry": "acknowledge(?:s|d)?\\s+and\\s+agree(?:s|d)?",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "acquisition and integration costs",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_gaap_reconciliation"
+   ]
+  },
+  {
+   "entry": "addresses whether fas 133",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "affect equity and earnings",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "alternative reference rate",
+   "form": "plain",
+   "sources": [
+    "boilerplate:libor_transition"
+   ]
+  },
+  {
+   "entry": "amortization of prepaid lease",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_gaap_reconciliation"
+   ]
+  },
+  {
+   "entry": "amounts reclassified from aoci",
+   "form": "plain",
+   "sources": [
+    "boilerplate:aoci_reclassification_policy"
+   ]
+  },
+  {
+   "entry": "analogs?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "annual interest rate cap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:arm_loan_cap_boilerplate"
+   ]
+  },
+  {
+   "entry": "anti dilutive securities",
+   "form": "plain",
+   "sources": [
+    "boilerplate:earnings_per_share_note"
+   ]
+  },
+  {
+   "entry": "anti[- ]takeover",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "appendix",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "applies to derivatives embedded in other contracts",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "articles?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "articles\\s+of\\s+incorporation",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "assess hedge effectiveness",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hedge_documentation"
+   ]
+  },
+  {
+   "entry": "asset swaps?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "assets liabilities and stockholders equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "at inception for all hedging",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hedge_documentation"
+   ]
+  },
+  {
+   "entry": "at the market equity program",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_offering_program"
+   ]
+  },
+  {
+   "entry": "at the market offering program",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_offering_program"
+   ]
+  },
+  {
+   "entry": "availability of off balance sheet",
+   "form": "plain",
+   "sources": [
+    "boilerplate:off_balance_sheet_disclaimer"
+   ]
+  },
+  {
+   "entry": "aware of the availability of off balance sheet",
+   "form": "plain",
+   "sources": [
+    "boilerplate:off_balance_sheet_disclaimer"
+   ]
+  },
+  {
+   "entry": "basis point change in interest rates",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "basis swap forward rate",
+   "form": "plain",
+   "sources": [
+    "boilerplate:isda_swap_definition"
+   ]
+  },
+  {
+   "entry": "beneficial conversion feature embedded in",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "biosimilars?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "blood",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "board of directors?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "bond option interest rate option",
+   "form": "plain",
+   "sources": [
+    "boilerplate:isda_swap_definition"
+   ]
+  },
+  {
+   "entry": "bonus(?:es)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "by(?:\\s|\\-)?laws",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "calculus",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "cash flow hedge and fair value hedge",
+   "form": "plain",
+   "sources": [
+    "boilerplate:designation_definition"
+   ]
+  },
+  {
+   "entry": "cash flows from operating activities",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cash_flow_statement_line"
+   ]
+  },
+  {
+   "entry": "cautionary\\s+(?:note|statement|language)\\s+(?:regarding|concerning|about)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "cds spread",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "cds spreads",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "cellulose",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "certificate\\s+of\\s+designation",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "certificate\\s+of\\s+incorporation",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "cftc currently requires only",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "change\\s+of\\s+control\\s+provisions?",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "charts?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "chief (?:executives?|financial|accounting|officers?|operating|technology)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "class action lawsuit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:litigation_reference"
+   ]
+  },
+  {
+   "entry": "commercial letters of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "commitments to extend credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "commodity futures trading or hedging",
+   "form": "plain",
+   "sources": [
+    "boilerplate:speculative_trading_disclaimer"
+   ]
+  },
+  {
+   "entry": "commodity swap commodity option",
+   "form": "plain",
+   "sources": [
+    "boilerplate:isda_swap_definition"
+   ]
+  },
+  {
+   "entry": "compensations?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "compounds?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "consent\\s+of\\s+the\\s+(?:Administrative\\s+Agent|Lenders?|Banks?)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "consolidated statements of cash flows",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cash_flow_statement_line"
+   ]
+  },
+  {
+   "entry": "constitute\\s+valid\\s+and\\s+subsisting\\s+obligations",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "contracts or other foreign hedging",
+   "form": "plain",
+   "sources": [
+    "boilerplate:no_fx_hedging_policy"
+   ]
+  },
+  {
+   "entry": "corrections?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "corrective\\s+actions?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "counterparty credit risk adjustments",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cva_dva_valuation_adjustment"
+   ]
+  },
+  {
+   "entry": "courts?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "creative\\s+commons",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "credit default swap pricing",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "credit default swap rates",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "credit default swap spread",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "credit risk associated with a particular security",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with accounts receivable",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with assets sold",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with cash",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with financial instruments with off balance sheet",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with its customers",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with receivables",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with such loans",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with these trade receivables",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk associated with trade receivables",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "credit risk exposure associated with these commitments",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "cross currency rate swap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:isda_swap_definition"
+   ]
+  },
+  {
+   "entry": "currently swap dealers major swap participants commodity pools",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "damages equitable relief fees",
+   "form": "plain",
+   "sources": [
+    "boilerplate:litigation_reference"
+   ]
+  },
+  {
+   "entry": "defenses?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "delaware\\s+law",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "derivative accounting under asc",
+   "form": "plain",
+   "sources": [
+    "boilerplate:derivative_accounting_note"
+   ]
+  },
+  {
+   "entry": "derivative financial instruments may include",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "derivative\\s+(?:action|lawsuit|suit|litigation|settlement|claim|proceeding)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "derivative\\s+works?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "derivatives obligations of any person",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "did not hold any derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "dig b36 addresses",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "diluted earnings per share",
+   "form": "plain",
+   "sources": [
+    "boilerplate:earnings_per_share_note"
+   ]
+  },
+  {
+   "entry": "disclosure requirements for derivative instruments",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "do not currently use derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "do not engage in commodity futures trading",
+   "form": "plain",
+   "sources": [
+    "boilerplate:risk_factor_non_derivative_policy"
+   ]
+  },
+  {
+   "entry": "do not include the use of derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "dodd frank act swap clearing",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "does not expect to engage",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "economic value of equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "effect of equity income",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "employees?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "end user exception from mandatory clearing",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "enzymes?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "equity awards",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "equity distribution agreement",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_offering_program"
+   ]
+  },
+  {
+   "entry": "equity incentive plan",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "equity lines of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "equity or equity index swap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:isda_swap_definition"
+   ]
+  },
+  {
+   "entry": "equity plan",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "espp",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "evidenced\\s+(?:or\\s+represented\\s+)?by\\s+(?:a|an|the|any)\\s+(?:Note|Certificate|Instrument|Agreement|Contract)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "exercis(?:able|ed)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "exhibits?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "fatty\\s+acids?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "fiduciary",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "figures?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "filed on",
+   "form": "plain",
+   "sources": [
+    "defs-h1-filing"
+   ]
+  },
+  {
+   "entry": "financial standby letters of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "financial undertaking of a person means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "five year credit default swap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cds_market_indicator_reference"
+   ]
+  },
+  {
+   "entry": "for a derivative not designated as a hedging instrument",
+   "form": "plain",
+   "sources": [
+    "boilerplate:asc815_generic_hedge_rule"
+   ]
+  },
+  {
+   "entry": "for derivative accounting under",
+   "form": "plain",
+   "sources": [
+    "boilerplate:derivative_accounting_note"
+   ]
+  },
+  {
+   "entry": "for further information see",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cross_reference_pointer"
+   ]
+  },
+  {
+   "entry": "form of master agreement dated",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "formal documentation",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hedge_documentation"
+   ]
+  },
+  {
+   "entry": "forward contracts or into foreign currency",
+   "form": "plain",
+   "sources": [
+    "boilerplate:no_fx_hedging_policy"
+   ]
+  },
+  {
+   "entry": "forward[- ]looking\\s+statements?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "fractionation",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "from time to time may",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "from time to time the company will enter",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "fsp is to expand",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "futures contracts variation margin",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cva_dva_valuation_adjustment"
+   ]
+  },
+  {
+   "entry": "gains losses on retirement",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_gaap_reconciliation"
+   ]
+  },
+  {
+   "entry": "general\\s+corporation\\s+law",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "general\\s+public\\s+license",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "gpl",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "gradients?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "grant dates?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "had no interest rate",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "had no interest rate swaps",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "had no open foreign exchange",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "has no forward exchange contracts",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "have any outstanding derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "have not entered into",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "have\\s+the\\s+meanings?\\s+(?:ascribed|assigned|given|set\\s+forth)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "hedge agreements means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "hedge funds?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-plan-assets"
+   ]
+  },
+  {
+   "entry": "hedging agreement means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "hedging agreements shall mean",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "hedging obligations of any person means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "hedging relationships are documented",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hedge_documentation"
+   ]
+  },
+  {
+   "entry": "home equity line of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "home equity lines of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "homologs?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "hybrid contracts that contain features",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "hypothetical basis point",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "immaterial effect",
+   "form": "plain",
+   "sources": [
+    "boilerplate:immaterial_dismissal"
+   ]
+  },
+  {
+   "entry": "immaterial fair value",
+   "form": "plain",
+   "sources": [
+    "boilerplate:immaterial_dismissal"
+   ]
+  },
+  {
+   "entry": "immaterial notional",
+   "form": "plain",
+   "sources": [
+    "boilerplate:immaterial_dismissal"
+   ]
+  },
+  {
+   "entry": "in the litigation",
+   "form": "plain",
+   "sources": [
+    "boilerplate:litigation_reference"
+   ]
+  },
+  {
+   "entry": "incentive plan",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "incorporated by reference",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cross_reference_pointer"
+   ]
+  },
+  {
+   "entry": "instrument transactions for trading",
+   "form": "plain",
+   "sources": [
+    "boilerplate:speculative_trading_disclaimer"
+   ]
+  },
+  {
+   "entry": "integrals?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "interest expense means for any period",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "interest rate cap with a lifetime cap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:arm_loan_cap_boilerplate"
+   ]
+  },
+  {
+   "entry": "interest sensitive equity securities",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "is intended to improve financial reporting",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "isolates?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "isomers?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "letters of credit and financial guarantees",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "liabilities and stockholders equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "libor fallback",
+   "form": "plain",
+   "sources": [
+    "boilerplate:libor_transition"
+   ]
+  },
+  {
+   "entry": "major swap participants commodity pools",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "manage this risk due",
+   "form": "plain",
+   "sources": [
+    "boilerplate:no_fx_hedging_policy"
+   ]
+  },
+  {
+   "entry": "mandatory clearing and trade execution",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "may enter into",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "may periodically enter into",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "may use derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "metabolites?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "molecules?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "net income and shareholders equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "net share settlement of",
+   "form": "plain",
+   "sources": [
+    "boilerplate:stock_comp_net_share"
+   ]
+  },
+  {
+   "entry": "never engaged in commodity futures trading",
+   "form": "plain",
+   "sources": [
+    "boilerplate:risk_factor_non_derivative_policy"
+   ]
+  },
+  {
+   "entry": "no credit risk associated with",
+   "form": "plain",
+   "sources": [
+    "boilerplate:receivables_credit_risk_concentration"
+   ]
+  },
+  {
+   "entry": "no derivative instruments outstanding",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "no foreign exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "no forward exchange contracts outstanding",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "no open foreign exchange contracts",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "not material to our financial",
+   "form": "plain",
+   "sources": [
+    "boilerplate:immaterial_dismissal"
+   ]
+  },
+  {
+   "entry": "not subject to asu",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "not to engage in commodity futures trading",
+   "form": "plain",
+   "sources": [
+    "boilerplate:risk_factor_non_derivative_policy"
+   ]
+  },
+  {
+   "entry": "note",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "objective of the fsp",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "observable inputs include",
+   "form": "plain",
+   "sources": [
+    "boilerplate:fair_value_input_hierarchy"
+   ]
+  },
+  {
+   "entry": "observed in the credit default",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cva_dva_valuation_adjustment"
+   ]
+  },
+  {
+   "entry": "of debt discount and",
+   "form": "plain",
+   "sources": [
+    "boilerplate:debt_discount_amort"
+   ]
+  },
+  {
+   "entry": "open\\s+source",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "operat(?:e|es|ed)\\s+to\\s+reduce\\s+or\\s+discharge",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "operating activities changes in",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cash_flow_statement_line"
+   ]
+  },
+  {
+   "entry": "options? granted",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "organizational\\s+documents",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "other foreign hedging arrangements",
+   "form": "plain",
+   "sources": [
+    "boilerplate:non_use_statement"
+   ]
+  },
+  {
+   "entry": "p.",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "pages?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "payroll",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "petitions?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-legal-litigation"
+   ]
+  },
+  {
+   "entry": "plasma",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "poison\\s+pill",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "polymers?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "portfolio equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "possesses economic characteristics that are not clearly and closely",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "pp.",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "prior\\s+written\\s+consent",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "private\\s+securities\\s+litigation\\s+reform\\s+act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "properly identified all derivative instruments",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "proteins?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "pursuant to the requirements of section",
+   "form": "plain",
+   "sources": [
+    "boilerplate:filing_furniture"
+   ]
+  },
+  {
+   "entry": "quantitative and qualitative disclosures about market risk",
+   "form": "plain",
+   "sources": [
+    "boilerplate:market_risk_item_heading"
+   ]
+  },
+  {
+   "entry": "quoted market prices from active markets",
+   "form": "plain",
+   "sources": [
+    "boilerplate:fair_value_input_hierarchy"
+   ]
+  },
+  {
+   "entry": "rate protection agreement means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "ratif(?:y|ies|ied)\\s+and\\s+confirm(?:s|ed)?",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "reaffirm(?:s|ed|ing)?\\s+(?:its|their|the)\\s+obligations",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "reclassified from accumulated other comprehensive income",
+   "form": "plain",
+   "sources": [
+    "boilerplate:aoci_reclassification_policy"
+   ]
+  },
+  {
+   "entry": "recognize all free standing and embedded derivative",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "refer to note",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cross_reference_pointer"
+   ]
+  },
+  {
+   "entry": "refer\\s+to\\s+(?:item|section)\\s+1a\\.?\\s+risk\\s+factors",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "reference rate reform",
+   "form": "plain",
+   "sources": [
+    "boilerplate:libor_transition"
+   ]
+  },
+  {
+   "entry": "references?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "related to net share",
+   "form": "plain",
+   "sources": [
+    "boilerplate:stock_comp_net_share"
+   ]
+  },
+  {
+   "entry": "restricted (?:stock|shares?|units?)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "results\\s+(?:could|may|might)\\s+differ\\s+materially",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "retain the flexibility",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "return on equity and assets",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "risk\\s+factors\\s+described\\s+in",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "rsu",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "rsus",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "safe\\s+harbor",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "salar(?:y|ies)?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "schedules?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "section\\s+21e\\s+of\\s+the\\s+securities\\s+exchange\\s+act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "section\\s+27a\\s+of\\s+the\\s+securities\\s+act",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "sections?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "see note",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cross_reference_pointer"
+   ]
+  },
+  {
+   "entry": "separate accounting for the host contract",
+   "form": "plain",
+   "sources": [
+    "boilerplate:embedded_derivative_standard_summary"
+   ]
+  },
+  {
+   "entry": "service period",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "severance",
+   "form": "plain",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "shall mean all obligations",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "shall\\s+(?:mean|refers?|have|has|do|give|get|expire|mature|settle|terminate|be)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "share-based payments?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "shareholders equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "signatures",
+   "form": "plain",
+   "sources": [
+    "boilerplate:filing_furniture"
+   ]
+  },
+  {
+   "entry": "sofr transition",
+   "form": "plain",
+   "sources": [
+    "boilerplate:libor_transition"
+   ]
+  },
+  {
+   "entry": "source\\s+code",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "specified transaction means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "standby letters of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "statements?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "statements\\s+that\\s+are\\s+not\\s+historical\\s+facts",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "stock (?:options?|awards?|splits?|dividends?|purchases?)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "stock appreciation rights?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "stock option plan",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_comp_plan"
+   ]
+  },
+  {
+   "entry": "stockholder\\s+rights\\s+plan",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "stockholders equity",
+   "form": "plain",
+   "sources": [
+    "boilerplate:equity_line_of_credit_boilerplate"
+   ]
+  },
+  {
+   "entry": "subsections?",
+   "form": "regex",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "substances?",
+   "form": "regex",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "summary",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "swap agreement means",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_agreement_definition"
+   ]
+  },
+  {
+   "entry": "synthesis",
+   "form": "plain",
+   "sources": [
+    "defs-h1-non-financial"
+   ]
+  },
+  {
+   "entry": "table",
+   "form": "plain",
+   "sources": [
+    "defs-refer"
+   ]
+  },
+  {
+   "entry": "table of contents",
+   "form": "plain",
+   "sources": [
+    "boilerplate:filing_furniture"
+   ]
+  },
+  {
+   "entry": "terms\\s+defined\\s+in\\s+the\\s+Credit\\s+Agreement",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "the cftc currently requires only a limited class of swap",
+   "form": "plain",
+   "sources": [
+    "boilerplate:cftc_mandatory_clearing_boilerplate"
+   ]
+  },
+  {
+   "entry": "the complaint relates to",
+   "form": "plain",
+   "sources": [
+    "boilerplate:litigation_reference"
+   ]
+  },
+  {
+   "entry": "the\\s+foregoing\\s+(?:recitals|definitions|provisions|conditions|covenants)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "this fsp requires",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "this update clarifies",
+   "form": "plain",
+   "sources": [
+    "boilerplate:accounting_standard_summary"
+   ]
+  },
+  {
+   "entry": "to net share settlement",
+   "form": "plain",
+   "sources": [
+    "boilerplate:stock_comp_net_share"
+   ]
+  },
+  {
+   "entry": "trading or other speculative purposes",
+   "form": "plain",
+   "sources": [
+    "boilerplate:speculative_trading_disclaimer"
+   ]
+  },
+  {
+   "entry": "treasury stock method",
+   "form": "plain",
+   "sources": [
+    "boilerplate:earnings_per_share_note"
+   ]
+  },
+  {
+   "entry": "types of hedge accounting",
+   "form": "plain",
+   "sources": [
+    "boilerplate:designation_definition"
+   ]
+  },
+  {
+   "entry": "under\\s+the\\s+Credit\\s+Agreement",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "under\\s+the\\s+Guarantee",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "under\\s+the\\s+Loan\\s+Documents",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "undertake\\s+no\\s+obligation\\s+to\\s+update",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  },
+  {
+   "entry": "unfunded loan commitments",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "unused lines of credit",
+   "form": "plain",
+   "sources": [
+    "boilerplate:credit_commitment_loc_boilerplate"
+   ]
+  },
+  {
+   "entry": "vest(?:ing|ed)",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "wages?",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "waive(?:s|d)?\\s+any\\s+(?:defense|claim|offset)",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "weighted average shares outstanding",
+   "form": "plain",
+   "sources": [
+    "boilerplate:earnings_per_share_note"
+   ]
+  },
+  {
+   "entry": "weighted-average (?:strike|exercise) price",
+   "form": "regex",
+   "sources": [
+    "eq-battery-named-equity-comp-keywords"
+   ]
+  },
+  {
+   "entry": "were of poor quality",
+   "form": "plain",
+   "sources": [
+    "boilerplate:litigation_reference"
+   ]
+  },
+  {
+   "entry": "while we anticipate that adjustable rate loans",
+   "form": "plain",
+   "sources": [
+    "boilerplate:hypothetical_rate_sensitivity_boilerplate"
+   ]
+  },
+  {
+   "entry": "will enter into forward exchange",
+   "form": "plain",
+   "sources": [
+    "boilerplate:policy_may_use"
+   ]
+  },
+  {
+   "entry": "without\\s+the\\s+consent\\s+of",
+   "form": "regex",
+   "sources": [
+    "defs-contract"
+   ]
+  },
+  {
+   "entry": "words\\s+such\\s+as\\s+(?:expect|anticipate|intend|plan|believe|seek|see|will|would|target)",
+   "form": "regex",
+   "sources": [
+    "defs-h1-forward-looking"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "bands": [
+  {
+   "era": "pre2001",
+   "max_year": 2000
+  },
+  {
+   "era": "fas133",
+   "max_year": 2008,
+   "min_year": 2001
+  },
+  {
+   "era": "fas161",
+   "max_year": 2012,
+   "min_year": 2009
+  },
+  {
+   "era": "offsetting_asu",
+   "min_year": 2013
+  }
+ ],
+ "basis": "the programme era rule in gen4 form: pre2001 to FY2000, fas133 FY2001-2008, fas161 FY2009-2012, offsetting_asu from FY2013; the single home of the bands, from which era_branches derive and against which the expansion vocabulary is checked",
+ "category": "eras",
+ "sources": [
+  "seed/era_bands"
+ ]
+}

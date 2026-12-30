@@ -1,0 +1,13 @@
+{
+ "category": "notional",
+ "entries": [
+  {
+   "entry": "notional",
+   "form": "plain",
+   "sources": [
+    "gen-context-hedging-context-terms",
+    "gen-context-soft-gen-terms"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "category": "slots",
+ "declared_slots": [
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "cp_v496_ep_gas__matr_indu"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "cp_v504_cp_fwd__appr_semi"
+  },
+  {
+   "binding": "typed at normalization under SCHEMA.md §4; role (notional, fair value, contract count) rides the semantic tag",
+   "slot_type": "number",
+   "source_record": "cr-prose-a6-evidence-tag"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year",
+   "slot_type": "year",
+   "source_record": "cr-prose-a6-evidence-tag"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "cr_v496_ep_trs_earn_mont"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "cr_v500_ep_der__nova_call"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year",
+   "slot_type": "year",
+   "source_record": "eq-prose-a6-evidence-tag"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v494_ep_conv_amor_brok"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v498_ep_asr_floo_mont"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v500_ep_conv_repr_synt"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v504_eq_ph_s_brid_canc"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v504_eq_tr_r_clif_synt"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v506_eq_cv_r_reva_thou"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v508_eq_eq_p_amor_exti"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "eq_v508_eq_eq_p_eitf_insu"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t1-deferral-forward"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t1-deferral-forward"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t10-anchor-pair"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t10-anchor-pair"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t11-parent-on-behalf"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t11-parent-on-behalf"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t15-acquisition-forward"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t15-acquisition-forward"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t16-not-designated-offset"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t16-not-designated-offset"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t18-subsidiary-book"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t18-subsidiary-book"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t19-ccirs-combination"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t19-ccirs-combination"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t3-translation-rollforward"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t3-translation-rollforward"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t8-valuation-source"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t8-valuation-source"
+  },
+  {
+   "binding": "amount/notional slot in the mined template",
+   "slot_type": "number",
+   "source_record": "fx-gen2-6m-t9-leg-schedule"
+  },
+  {
+   "binding": "year slot resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-gen2-6m-t9-leg-schedule"
+  },
+  {
+   "binding": "value anchor (fair value / notional) at sentence width",
+   "slot_type": "number",
+   "source_record": "fx-prose-a6-evidence-tag-cooccurrence"
+  },
+  {
+   "binding": "date/maturity anchor resolved relative to the filing's fiscal year",
+   "slot_type": "year",
+   "source_record": "fx-prose-a6-evidence-tag-cooccurrence"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "fx_v496_ep_fx_c_anti_synd"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "fx_v496_ep_fx_c_trin_ceil"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "fx_v496_ep_fx_e_subp_mont"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "fx_v496_ep_fx_e_subp_rese"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year plus one; the source form's {fy_p1} token",
+   "slot_type": "year",
+   "source_record": "fx_v498_ep_fx_f_insu_prom_fyp1"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "fx_v500_ep_fwd__bifu_brok"
+  },
+  {
+   "binding": "resolved per filing from the filing's own fiscal year (year-end anchor)",
+   "slot_type": "year",
+   "source_record": "gen-prose-g-e-dating-anchor"
+  },
+  {
+   "binding": "number slot normalization grammar, classifier/SCHEMA.md S4",
+   "slot_type": "number",
+   "source_record": "gen-prose-j-quantities-zero-quant"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "ir_v500_ep_flt__repr_call"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "ir_v504_ir_ft_c_synd_post"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "ir_v504_ir_sw_l_prom_conc"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "ir_v506_ir_ir_f_fore_modi"
+  },
+  {
+   "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token",
+   "slot_type": "year",
+   "source_record": "ir_v506_ir_ir_o_inef_rese"
+  }
+ ],
+ "slots": [
+  {
+   "exception_set": [],
+   "filler_set": "currencies",
+   "fillers": [
+    "AED - UAE Dirham (Emirati, United Arab Emirates)",
+    "ARS - Argentine Peso (Argentine, Argentina)",
+    "AUD - Australian Dollar (Australian, Australia)",
+    "BGN - Bulgarian Lev (Bulgarian, Bulgaria)",
+    "BRL - Brazilian Real (Brazilian, Brazil)",
+    "CAD - Canadian Dollar (Canadian, Canada)",
+    "CHF - Swiss Franc (Swiss, Switzerland)",
+    "CLP - Chilean Peso (Chilean, Chile)",
+    "CNY - Chinese Yuan (Chinese, China)",
+    "COP - Colombian Peso (Colombian, Colombia)",
+    "CZK - Czech Koruna (Czech, Czech Republic)",
+    "DKK - Danish Krone (Danish, Denmark)",
+    "EUR - Euro (European, Europe)",
+    "GBP - British Pound (British, United Kingdom)",
+    "HKD - Hong Kong Dollar (Hong Kong, Hong Kong)",
+    "HUF - Hungarian Forint (Hungarian, Hungary)",
+    "IDR - Indonesian Rupiah (Indonesian, Indonesia)",
+    "ILS - Israeli Shekel (Israeli, Israel)",
+    "INR - Indian Rupee (Indian, India)",
+    "JPY - Japanese Yen (Japanese, Japan)",
+    "KRW - South Korean Won (South Korean, South Korea)",
+    "KWD - Kuwaiti Dinar (Kuwaiti, Kuwait)",
+    "MXN - Mexican Peso (Mexican, Mexico)",
+    "MYR - Malaysian Ringgit (Malaysian, Malaysia)",
+    "NOK - Norwegian Krone (Norwegian, Norway)",
+    "NZD - New Zealand Dollar (New Zealand, Oceania)",
+    "PHP - Philippine Peso (Philippine, Philippines)",
+    "PKR - Pakistani Rupee (Pakistani, Pakistan)",
+    "PLN - Polish Zloty (Polish, Poland)",
+    "RON - Romanian Leu (Romanian, Romania)",
+    "RUB - Russian Ruble (Russian, Russia)",
+    "SAR - Saudi Riyal (Saudi, Saudi Arabia)",
+    "SEK - Swedish Krona (Swedish, Sweden)",
+    "SGD - Singapore Dollar (Singaporean, Singapore)",
+    "THB - Thai Baht (Thai, Thailand)",
+    "TRY - Turkish Lira (Turkish, Turkey)",
+    "USD - US Dollar (U.S., United States)",
+    "VND - Vietnamese Dong (Vietnamese, Vietnam)",
+    "ZAR - South African Rand (South African, South Africa)"
+   ],
+   "form": "generalizing",
+   "name": "underlier.currencies",
+   "sources": [
+    "seed/open_slots",
+    "fx-battery-named-all-currencies"
+   ],
+   "state": "open"
+  },
+  {
+   "basis": "spec section 3: slots for fx instruments may interchange",
+   "exception_set": [],
+   "filler_set": "instruments (class fx)",
+   "form": "generalizing",
+   "name": "underlier.fx_instruments",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "basis": "spec section 3: named slots in cp do not interchange; fillers carry as separate entries in instruments.json",
+   "exception_set": [],
+   "filler_set": "instruments (class cp)",
+   "form": "separate_entries",
+   "name": "underlier.cp_instruments",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "basis": "spec section 3: named slots in ir do not interchange; fillers carry as separate entries in instruments.json",
+   "exception_set": [],
+   "filler_set": "instruments (class ir)",
+   "form": "separate_entries",
+   "name": "underlier.ir_instruments",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "basis": "spec section 3: named slots in eq do not interchange; fillers carry as separate entries in instruments.json",
+   "exception_set": [],
+   "filler_set": "instruments (class eq)",
+   "form": "separate_entries",
+   "name": "underlier.eq_instruments",
+   "sources": [
+    "seed/slot_inventories"
+   ]
+  },
+  {
+   "basis": "slot declarations on the source form records; the year resolves per filing from the filing's own fiscal year",
+   "exception_set": [],
+   "filler_set": "years",
+   "form": "separate_entries",
+   "name": "year",
+   "sources": [
+    "classifier/forms slots declarations"
+   ]
+  },
+  {
+   "basis": "slot declarations on the source form records; typed at normalization, role rides the semantic tag",
+   "exception_set": [],
+   "filler_set": "numbers",
+   "form": "separate_entries",
+   "name": "number",
+   "sources": [
+    "classifier/forms slots declarations"
+   ]
+  }
+ ]
+}
