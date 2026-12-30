@@ -33,7 +33,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-PIN = "edgar-sec-engine==2.0.1"
+PIN = "edgar-sec-engine==2.1.0"
 HIT_SCHEMA_VERSION = "1.0.0"
 
 

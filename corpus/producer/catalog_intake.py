@@ -27,7 +27,7 @@ import shutil
 
 from . import catalog as catalog_mod
 
-PIN = "edgar-sec-engine==2.0.1"
+PIN = "edgar-sec-engine==2.1.0"
 CATALOG_PREFIX = "catalog/"
 TARGET_RELATION = "filing_targets"
 INDEX_KEY = "accession"

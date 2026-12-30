@@ -41,7 +41,7 @@ import json
 import pathlib
 import shutil
 
-PIN = "edgar-sec-engine==2.0.1"
+PIN = "edgar-sec-engine==2.1.0"
 HIT_SCHEMA_VERSION = "1.0.0"
 HITCACHE_PREFIX = "hitcache/"
 CATALOG_DB_NAME = "catalog.sqlite"

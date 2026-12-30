@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PIN = "edgar-sec-engine==2.0.1"
+PIN = "edgar-sec-engine==2.1.0"
 
 
 @dataclass(frozen=True)
