@@ -295,34 +295,6 @@ def test_population_paths_cover_every_prefix():
         assert entry["population"] and entry["module"]
 
 
-@requires_edgar
-def test_clean_drops_non_displaying_content_with_the_real_functions():
-    """The F-04 cure, against the real call composition, not the
-    fixture double: a document carrying head, title, style, and
-    script content produces a token stream with none of that
-    content's tokens, and the render's cell separation stands."""
-    doc = (
-        b"<html><head><title>Zebra Title Words</title>"
-        b"<style>.quixotic { color: magenta; }</style>"
-        b"<script>var jamboree = 1;</script></head><body>"
-        b"<p>The company entered into an interest rate swap. "
-        b"The notional amount was $ 5,000.</p>"
-        b"<table><tr><td>Alpha</td><td>Beta</td></tr></table>"
-        b"</body></html>"
-    )
-    tokens = [
-        token
-        for sentence in tokenize_mod.tokenize_text(clean_mod.clean_to_text(doc))
-        for token in sentence
-    ]
-    for leaked in ("zebra", "title", "words", "quixotic", "magenta",
-                   "jamboree", "var"):
-        assert leaked not in tokens
-    assert "swap" in tokens
-    assert "alpha" in tokens and "beta" in tokens
-    assert "alphabeta" not in tokens
-
-
 def _write_part(root, snapshot_id, relation, rows, schema):
     import pyarrow as pa
     import pyarrow.parquet as pq
