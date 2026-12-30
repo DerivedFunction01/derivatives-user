@@ -15,22 +15,28 @@ import pathlib
 REQUIRED = ("accession", "cik", "form", "file_date", "primary_document")
 
 
-def read_catalog_rows(path):
-    """Yield catalog rows from a JSON-lines export, in file order.
+def validate_row(row):
+    """Return one catalog row, or refuse it by name.
 
-    A row missing a required field is refused by name: the accession
-    it cannot name is a row the build cannot fetch.
+    A row missing a required field is refused: the accession it
+    cannot name is a row the build cannot fetch. Every intake form
+    (a JSON-lines export, the catalog DAG intake in catalog_intake)
+    validates through this one home.
     """
+    missing = [name for name in REQUIRED if not row.get(name)]
+    if missing:
+        raise ValueError(
+            "catalog row missing required fields: " + ", ".join(missing)
+        )
+    return row
+
+
+def read_catalog_rows(path):
+    """Yield catalog rows from a JSON-lines export, in file order."""
     for line in pathlib.Path(path).read_text().splitlines():
         if not line.strip():
             continue
-        row = json.loads(line)
-        missing = [name for name in REQUIRED if not row.get(name)]
-        if missing:
-            raise ValueError(
-                "catalog row missing required fields: " + ", ".join(missing)
-            )
-        yield row
+        yield validate_row(json.loads(line))
 
 
 def fiscal_year_of(row):

@@ -162,8 +162,9 @@ def test_publish_against_a_stand_in_client(tmp_path):
     manifest = publish_mod.publish_dir(out, api=api)
     assert api.created == [(manifest["bucket"], True)]
     added_paths = [dest for _, dest in api.added[0][1]]
-    assert added_paths[0] == "catalog.json"
-    assert added_paths[1] == "parts/part-0000.jsonl"
+    assert added_paths == ["parts/part-0000.jsonl"]
+    final_paths = [dest for _, dest in api.added[-1][1]]
+    assert final_paths == ["catalog.json"]
 
 
 @pytest.mark.skipif(

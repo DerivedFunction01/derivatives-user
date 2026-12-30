@@ -1,0 +1,525 @@
+"""Fixture controls for the producer completion: both cache forms,
+resume, the catalog DAG intake, the DAG declarations, and the
+publication discipline.
+
+Fictional throughout: three catalog rows, small filing documents,
+a stand-in bucket, and a fixture catalog DAG built with the
+published package's own machinery. The DAG controls run against
+the real edgar-sec-engine functions and skip where the dependency
+is not importable in the test environment, as the standing leakage
+check does. No live connections, no real sleeps.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html as html_mod
+import importlib.util
+import pathlib
+import re
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+
+from corpus.consumer import read as read_mod
+from corpus.producer import build as build_mod
+from corpus.producer import cache as cache_mod
+from corpus.producer import catalog as catalog_mod
+from corpus.producer import clean as clean_mod
+from corpus.producer import dag_specs
+from corpus.producer import fetch as fetch_mod
+from corpus.producer import population as population_mod
+from corpus.producer import publication as publication_mod
+from corpus.producer import publish as publish_mod
+from corpus.producer import tokenize as tokenize_mod
+
+HAS_EDGAR = importlib.util.find_spec("edgar_sec") is not None
+requires_edgar = pytest.mark.skipif(
+    not HAS_EDGAR,
+    reason="published edgar-sec-engine dependency not installed here",
+)
+
+BODY = (
+    "<html><body><p>The company entered into an interest rate swap "
+    "and a forward contract. The notional amount was $ 5,000.</p>"
+    "</body></html>"
+)
+EXHIBIT = (
+    "<html><body><p>The warrant agreement provides for cashless "
+    "exercise under certain conditions.</p></body></html>"
+)
+ROWS = [
+    {"accession": "0000000123-24-000001", "cik": "0000000123",
+     "form": "10-K", "file_date": "2024-03-01",
+     "period_of_report": "2023-12-31", "primary_document": "filing.htm",
+     "exhibit13_document": "ex13.htm"},
+    {"accession": "0000000456-23-000002", "cik": "0000000456",
+     "form": "10-K", "file_date": "2023-02-15",
+     "period_of_report": "2022-12-31", "primary_document": "filing.htm"},
+    {"accession": "0000000789-25-000003", "cik": "0000000789",
+     "form": "10-Q", "file_date": "2025-05-01",
+     "period_of_report": "2025-03-31", "primary_document": "filing.htm"},
+]
+
+
+def _double_clean(raw):
+    text = raw.decode("utf-8", errors="replace")
+    text = html_mod.unescape(text)
+    return re.sub(r"<[^>]+>", " ", text)
+
+
+def _fixture_tree(tmp_path):
+    src = tmp_path / "src"
+    for row in ROWS:
+        folder = src / row["accession"]
+        folder.mkdir(parents=True)
+        (folder / row["primary_document"]).write_text(BODY)
+        if row.get("exhibit13_document"):
+            (folder / row["exhibit13_document"]).write_text(EXHIBIT)
+    return src
+
+
+class _CountingFetcher:
+    def __init__(self, src):
+        self.inner = fetch_mod.LocalFetcher(src)
+        self.fetched = []
+
+    def fetch(self, row):
+        self.fetched.append(row["accession"])
+        return self.inner.fetch(row)
+
+
+class FakeBucketApi:
+    """A stand-in hub client with bucket semantics: objects keyed by
+    destination path, batch uploads of (local, dest) pairs, and
+    downloads of (source, local) pairs. fail_on_dest names a
+    destination whose batch raises, simulating a torn upload."""
+
+    def __init__(self, fail_on_dest=None):
+        self.store = {}
+        self.created = []
+        self.batches = []
+        self.fail_on_dest = fail_on_dest
+
+    def create_bucket(self, bucket, exist_ok=False):
+        self.created.append((bucket, exist_ok))
+
+    def batch_bucket_files(self, bucket, add=None):
+        add = list(add or [])
+        for _, dest in add:
+            if dest == self.fail_on_dest:
+                raise RuntimeError("interrupted before " + dest)
+        for local, dest in add:
+            self.store[dest] = pathlib.Path(local).read_bytes()
+        self.batches.append([dest for _, dest in add])
+
+    def download_bucket_files(self, bucket, files):
+        for source, dest in files:
+            if source not in self.store:
+                raise FileNotFoundError(source)
+            dest_path = pathlib.Path(dest)
+            dest_path.parent.mkdir(parents=True, exist_ok=True)
+            dest_path.write_bytes(self.store[source])
+
+
+def test_both_forms_produce_the_identical_manifest(tmp_path):
+    src = _fixture_tree(tmp_path)
+    local_dir = tmp_path / "local"
+    local_manifest = cache_mod.build_local(
+        ROWS, fetch_mod.LocalFetcher(src), local_dir, cleaner=_double_clean,
+    )
+    api = FakeBucketApi()
+    bucket_manifest = cache_mod.build_bucket_cached(
+        ROWS, fetch_mod.LocalFetcher(src), tmp_path / "cached",
+        bucket="fictional/working", api=api, cleaner=_double_clean,
+    )
+    assert bucket_manifest == local_manifest
+    assert (tmp_path / "cached" / "catalog.json").read_bytes() == (
+        local_dir / "catalog.json"
+    ).read_bytes()
+    for part in local_manifest["parts"]:
+        assert api.store[part["path"]] == (local_dir / part["path"]).read_bytes()
+    assert api.store["raw/0000000123-24-000001/filing.htm"] == BODY.encode()
+    assert (local_dir / "raw" / ROWS[0]["accession"] / "filing.htm").read_bytes() == BODY.encode()
+    assert api.batches[-1] == ["catalog.json"]
+
+
+def test_resumed_build_produces_only_the_uncovered_parts(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    first_fetcher = _CountingFetcher(src)
+    first = cache_mod.build_local(
+        ROWS[:2], first_fetcher, out, part_rows=1, cleaner=_double_clean,
+    )
+    assert first_fetcher.fetched == [ROWS[0]["accession"], ROWS[1]["accession"]]
+    standing = {
+        part["path"]: (out / part["path"]).read_bytes()
+        for part in first["parts"]
+    }
+    second_fetcher = _CountingFetcher(src)
+    resumed = cache_mod.build_local(
+        ROWS, second_fetcher, out, part_rows=1, cleaner=_double_clean,
+    )
+    assert second_fetcher.fetched == [ROWS[2]["accession"]]
+    assert resumed["total_rows"] == 3
+    assert [p["path"] for p in resumed["parts"]] == [
+        "parts/part-0000.jsonl", "parts/part-0001.jsonl",
+        "parts/part-0002.jsonl",
+    ]
+    for path, data in standing.items():
+        assert (out / path).read_bytes() == data
+    records = list(read_mod.Corpus(out).records())
+    assert [r["accession"] for r in records] == [r["accession"] for r in ROWS]
+    assert build_mod.corpus_identity(resumed) != build_mod.corpus_identity(first)
+
+
+def test_resumed_bucket_form_uploads_only_uncovered_parts(tmp_path):
+    src = _fixture_tree(tmp_path)
+    api = FakeBucketApi()
+    cache_mod.build_bucket_cached(
+        ROWS[:1], fetch_mod.LocalFetcher(src), tmp_path / "c1",
+        bucket="fictional/working", api=api, cleaner=_double_clean,
+    )
+    api.batches.clear()
+    manifest = cache_mod.build_bucket_cached(
+        ROWS[:2], fetch_mod.LocalFetcher(src), tmp_path / "c2",
+        bucket="fictional/working", api=api, cleaner=_double_clean,
+    )
+    uploaded = [dest for batch in api.batches for dest in batch]
+    assert "parts/part-0000.jsonl" not in uploaded
+    assert "parts/part-0001.jsonl" in uploaded
+    assert uploaded[-1] == "catalog.json"
+    assert manifest["total_rows"] == 2
+
+
+def test_interrupted_corpus_publish_leaves_the_previous_identity(tmp_path):
+    src = _fixture_tree(tmp_path)
+    api = FakeBucketApi()
+    first = cache_mod.build_bucket_cached(
+        ROWS[:1], fetch_mod.LocalFetcher(src), tmp_path / "c1",
+        bucket="fictional/working", api=api, cleaner=_double_clean,
+    )
+    api.fail_on_dest = "catalog.json"
+    with pytest.raises(RuntimeError, match="interrupted"):
+        cache_mod.build_bucket_cached(
+            ROWS[:2], fetch_mod.LocalFetcher(src), tmp_path / "c2",
+            bucket="fictional/working", api=api, cleaner=_double_clean,
+        )
+    mirror = tmp_path / "mirror"
+    cache = cache_mod.BucketCorpusCache(bucket="fictional/working", api=api)
+    standing = cache.materialize(mirror)
+    assert standing == first
+    records = list(read_mod.Corpus(mirror).records())
+    assert [r["accession"] for r in records] == [ROWS[0]["accession"]]
+
+
+def test_dag_declarations_match_the_plan():
+    register = {d.name: d for d in dag_specs.REGISTER_RELATIONS}
+    assert set(register) == {
+        "filings", "accession_bridge", "cells", "flags",
+        "gen_records", "split",
+    }
+    assert register["filings"].merge_strategy == "upsert"
+    assert register["filings"].primary_key == ("accession",)
+    assert register["accession_bridge"].primary_key == ("accession",)
+    for name in ("cells", "flags"):
+        assert register[name].merge_strategy == "upsert"
+        assert register[name].primary_key == (
+            "cik", "fiscal_year", "risk_class",
+        )
+    assert register["gen_records"].merge_strategy == "append"
+    assert register["split"].primary_key == ("accession",)
+    hit = dag_specs.HIT_RELATION
+    assert hit.name == "hits"
+    assert hit.index_keys == ("filing_key",)
+    field_names = [name for name, _ in hit.fields]
+    for needed in ("entry_id", "token_positions", "slot_assignments",
+                   "sentence_index"):
+        assert needed in field_names
+    catalog = {d.name: d for d in dag_specs.CATALOG_RELATIONS}
+    assert catalog["filing_targets"].merge_strategy == "append"
+    assert catalog["filing_targets"].primary_key == ("occurrence_id",)
+    assert catalog["filing_targets"].index_keys == ("accession",)
+    assert catalog["filing_targets"].schema_version == "1.2.0"
+    assert catalog["company_profiles"].merge_strategy == "upsert"
+    assert catalog["company_profiles"].primary_key == ("cik",)
+
+
+@requires_edgar
+def test_dag_declarations_build_relation_specs():
+    specs = dag_specs.register_relation_specs()
+    assert [s.name for s in specs] == [d.name for d in dag_specs.REGISTER_RELATIONS]
+    hit = dag_specs.hit_relation_spec()
+    assert hit.primary_key == ("filing_key", "sentence_index", "entry_id")
+    assert hit.index_keys == ("filing_key",)
+    catalog = dag_specs.catalog_relation_specs()
+    assert [s.name for s in catalog] == ["filing_targets", "company_profiles"]
+    assert catalog[0].index_keys == ("accession",)
+
+
+def test_snapshot_ids_name_their_identities():
+    hit_id = publication_mod.hit_snapshot_id("corpus-aaa", "lists-bbb")
+    assert hit_id == "hits-" + publication_mod.pair_digest(
+        "corpus-aaa", "lists-bbb"
+    )
+    assert publication_mod.hit_snapshot_id(
+        "corpus-aaa", "lists-bbb"
+    ) != publication_mod.hit_snapshot_id("corpus-aaa", "lists-ccc")
+    register_id = publication_mod.register_snapshot_id(
+        "seen", "source-manifest-123"
+    )
+    assert register_id.startswith("register-seen-")
+    assert "source-manifest-123" in register_id
+
+
+def test_population_paths_cover_every_prefix():
+    paths = population_mod.POPULATION_PATHS
+    working = {
+        p["prefix"] for p in paths
+        if p["bucket"] == population_mod.WORKING_BUCKET
+    }
+    assert working == {"catalog/", "raw/", "corpus/", "hitcache/"}
+    register = [
+        p for p in paths if p["bucket"] == population_mod.REGISTER_BUCKET
+    ]
+    assert len(register) == 2
+    assert {p["root"] for p in register} == {
+        "seen tranche snapshots root", "unseen tranche snapshots root",
+    }
+    assert {p["prefix"] for p in population_mod.producer_writes()} == {
+        "raw/", "corpus/",
+    }
+    for entry in paths:
+        assert entry["population"] and entry["module"]
+
+
+@requires_edgar
+def test_clean_drops_non_displaying_content_with_the_real_functions():
+    """The F-04 cure, against the real call composition, not the
+    fixture double: a document carrying head, title, style, and
+    script content produces a token stream with none of that
+    content's tokens, and the render's cell separation stands."""
+    doc = (
+        b"<html><head><title>Zebra Title Words</title>"
+        b"<style>.quixotic { color: magenta; }</style>"
+        b"<script>var jamboree = 1;</script></head><body>"
+        b"<p>The company entered into an interest rate swap. "
+        b"The notional amount was $ 5,000.</p>"
+        b"<table><tr><td>Alpha</td><td>Beta</td></tr></table>"
+        b"</body></html>"
+    )
+    tokens = [
+        token
+        for sentence in tokenize_mod.tokenize_text(clean_mod.clean_to_text(doc))
+        for token in sentence
+    ]
+    for leaked in ("zebra", "title", "words", "quixotic", "magenta",
+                   "jamboree", "var"):
+        assert leaked not in tokens
+    assert "swap" in tokens
+    assert "alpha" in tokens and "beta" in tokens
+    assert "alphabeta" not in tokens
+
+
+def _write_part(root, snapshot_id, relation, rows, schema):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    path = root / snapshot_id / relation / "part-00000.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table = pa.table(rows, schema=schema)
+    pq.write_table(table, path)
+    data = path.read_bytes()
+    return {
+        "path": f"{snapshot_id}/{relation}/part-00000.parquet",
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "row_count": table.num_rows,
+        "byte_size": len(data),
+        "key_min": rows[schema.names[0]][0] if table.num_rows else None,
+        "key_max": rows[schema.names[0]][-1] if table.num_rows else None,
+    }
+
+
+@requires_edgar
+def test_publication_against_a_stale_parent_leaves_the_tip(tmp_path):
+    root = tmp_path / "hitcache"
+    part = _write_part(
+        root, "snap-one", "hits",
+        {"filing_key": ["0000000123_2023"], "accession": ["a1"],
+         "cik": ["0000000123"], "fiscal_year": [2023],
+         "sentence_index": [0], "entry_id": ["swap"],
+         "token_positions": [[3]], "slot_assignments": [["notional"]]},
+        dag_specs.hit_relation_spec().schema,
+    )
+    first = publication_mod.build_manifest(
+        "snap-one", "checkpoint", {"hits": [part]},
+        schema_versions={"hits": "1.0.0"}, created_at="2026-01-01T00:00:00Z",
+    )
+    record = publication_mod.publish_snapshot(root, first, None)
+    assert record["snapshot_id"] == "snap-one"
+    assert record["manifest_sha256"]
+
+    from edgar_sec.infra.storage.dag.working.publication import (
+        StaleParentError,
+        read_pointer,
+    )
+
+    second = publication_mod.build_manifest(
+        "snap-two", "checkpoint", {"hits": [part]},
+        schema_versions={"hits": "1.0.0"}, created_at="2026-01-01T00:00:00Z",
+    )
+    with pytest.raises(StaleParentError):
+        publication_mod.publish_snapshot(root, second, "snap-not-the-tip")
+    assert read_pointer(root)["snapshot_id"] == "snap-one"
+
+
+@requires_edgar
+def test_hit_pair_identity_checkpoint_and_delta(tmp_path):
+    root = tmp_path / "hitcache"
+    part = _write_part(
+        root, "unused", "hits",
+        {"filing_key": ["0000000123_2023"], "accession": ["a1"],
+         "cik": ["0000000123"], "fiscal_year": [2023],
+         "sentence_index": [0], "entry_id": ["swap"],
+         "token_positions": [[3]], "slot_assignments": [["notional"]]},
+        dag_specs.hit_relation_spec().schema,
+    )
+    checkpoint_id = publication_mod.hit_snapshot_id("corpus-x", "lists-y")
+    part = dict(part, path=part["path"].replace("unused", checkpoint_id))
+    record = publication_mod.publish_hit_node(
+        root, {"hits": [part]}, "corpus-x", "lists-y", None,
+        created_at="2026-01-01T00:00:00Z",
+    )
+    assert record["snapshot_id"] == checkpoint_id
+    assert record["corpus_identity"] == "corpus-x"
+    assert publication_mod.find_hit_snapshot(root, "corpus-x", "lists-y") == checkpoint_id
+    assert publication_mod.find_hit_snapshot(root, "corpus-x", "lists-z") is None
+    parent = publication_mod.manifest_record(root, checkpoint_id)
+    delta = publication_mod.publish_hit_node(
+        root, {"hits": [part]}, "corpus-x", "lists-y", checkpoint_id,
+        parent=parent, created_at="2026-01-01T00:00:00Z",
+    )
+    assert delta["snapshot_id"].startswith(checkpoint_id + "-delta-") or (
+        "delta" in delta["snapshot_id"]
+    )
+
+
+@requires_edgar
+def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
+    from corpus.producer import catalog_intake as intake_mod
+
+    root_v1 = tmp_path / "root-v1"
+    part = _write_part(
+        root_v1, "snap-one", "hits",
+        {"filing_key": ["0000000123_2023"], "accession": ["a1"],
+         "cik": ["0000000123"], "fiscal_year": [2023],
+         "sentence_index": [0], "entry_id": ["swap"],
+         "token_positions": [[3]], "slot_assignments": [["notional"]]},
+        dag_specs.hit_relation_spec().schema,
+    )
+    manifest = publication_mod.build_manifest(
+        "snap-one", "checkpoint", {"hits": [part]},
+        schema_versions={"hits": "1.0.0"}, created_at="2026-01-01T00:00:00Z",
+    )
+    publication_mod.publish_snapshot(root_v1, manifest, None)
+    api = FakeBucketApi()
+    publish_mod.upload_dag_root(root_v1, "fictional/working", api=api)
+    assert api.batches[-1] == ["catalog.sqlite"]
+
+    root_v2 = tmp_path / "root-v2"
+    part2 = _write_part(
+        root_v2, "snap-two", "hits",
+        {"filing_key": ["0000000456_2022"], "accession": ["a2"],
+         "cik": ["0000000456"], "fiscal_year": [2022],
+         "sentence_index": [0], "entry_id": ["forward"],
+         "token_positions": [[1]], "slot_assignments": [[]]},
+        dag_specs.hit_relation_spec().schema,
+    )
+    publication_mod.publish_snapshot(
+        root_v2,
+        publication_mod.build_manifest(
+            "snap-two", "checkpoint", {"hits": [part2]},
+            schema_versions={"hits": "1.0.0"},
+            created_at="2026-01-01T00:00:00Z",
+        ),
+        None,
+    )
+    api.fail_on_dest = "catalog.sqlite"
+    with pytest.raises(RuntimeError, match="interrupted"):
+        publish_mod.upload_dag_root(root_v2, "fictional/working", api=api)
+
+    cache = tmp_path / "reader-cache"
+    intake = intake_mod.CatalogIntake(
+        intake_mod.BucketPrefixProvider(
+            "fictional/working", prefix="", api=api
+        ),
+        cache,
+    )
+    assert intake.tip_snapshot_id() == "snap-one"
+
+
+@requires_edgar
+def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
+    from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
+    from edgar_sec.infra.storage.dag.working.key_index import (
+        build_index_parts,
+    )
+
+    from corpus.producer import catalog_intake as intake_mod
+
+    root = tmp_path / "catalog-root"
+    snapshot_id = "catalog-fixture-1"
+    rows = {
+        "occurrence_id": ["occ-1", "occ-2"],
+        "document_locator_key": ["loc-1", "loc-2"],
+        "source_cik": ["0000000123", "0000000456"],
+        "accession": [ROWS[0]["accession"], ROWS[1]["accession"]],
+        "form": ["10-K", "10-K"],
+        "filing_date": ["2024-03-01", "2023-02-15"],
+        "report_date": ["2023-12-31", "2022-12-31"],
+        "primary_document": ["filing.htm", "filing.htm"],
+        "document_path": ["filing.htm", "filing.htm"],
+        "archive_url": ["https://example.invalid/1", "https://example.invalid/2"],
+        "document_path_source": ["primary_document", "primary_document"],
+        "primary_exhibit_like": [False, False],
+        "reported_size": [100, 200],
+        "is_xbrl": [True, True],
+        "is_inline_xbrl": [True, True],
+        "is_xbrl_numeric": [False, False],
+    }
+    names = TARGET_SCHEMA.names
+    assert set(rows) == set(names), set(names) ^ set(rows)
+    part = _write_part(root, snapshot_id, "filing_targets", rows, TARGET_SCHEMA)
+    spec = dag_specs.catalog_relation_specs()[0]
+    staging = root / snapshot_id
+    index_relations = build_index_parts(
+        [(root / part["path"], part["path"])], spec, staging,
+        path_prefix=f"{snapshot_id}/",
+    )
+    relations = {"filing_targets": [part], **index_relations}
+    manifest = publication_mod.build_manifest(
+        snapshot_id, "checkpoint", relations,
+        schema_versions={"filing_targets": "1.2.0",
+                         "company_profiles": "1.0.0"},
+        created_at="2026-01-01T00:00:00Z",
+    )
+    publication_mod.publish_snapshot(root, manifest, None)
+    publish_mod._checkpoint_catalog(root / "catalog.sqlite")
+
+    intake = intake_mod.CatalogIntake(
+        intake_mod.DirectoryProvider(root), tmp_path / "cache"
+    )
+    assert intake.tip_snapshot_id() == snapshot_id
+    picked = intake.rows_for_accessions([ROWS[1]["accession"]])
+    assert len(picked) == 1
+    assert picked[0]["cik"] == "0000000456"
+    assert picked[0]["file_date"] == "2023-02-15"
+    assert picked[0]["period_of_report"] == "2022-12-31"
+    assert catalog_mod.validate_row(picked[0]) == picked[0]
+    all_rows = intake.all_rows()
+    assert [r["accession"] for r in all_rows] == [
+        ROWS[0]["accession"], ROWS[1]["accession"],
+    ]
+    assert (tmp_path / "cache" / "catalog.sqlite").is_file()

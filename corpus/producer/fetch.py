@@ -41,6 +41,45 @@ class LocalFetcher:
         return out
 
 
+class DirectoryRawSink:
+    """The local form's raw landing: each fetched document lands
+    under a local raw directory, one directory per accession, under
+    the name the catalog row carries. A later publish uploads these
+    files unchanged to the working bucket's raw/ prefix."""
+
+    def __init__(self, root):
+        self.root = pathlib.Path(root)
+
+    def put(self, row, role, name, raw):
+        path = self.root / row["accession"] / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not (path.is_file() and path.read_bytes() == raw):
+            path.write_bytes(raw)
+        return str(path)
+
+
+class BucketRawSink:
+    """The bucket-cached form's raw landing: each fetched document
+    uploads to the working bucket's raw/ prefix, one object per
+    document under its accession, before any cleaning runs. The hub
+    client is injectable for fixture runs; the staged bytes land
+    under the build's cache directory first."""
+
+    def __init__(self, bucket, staging_dir, api=None):
+        self.bucket = bucket
+        self.staging_dir = pathlib.Path(staging_dir)
+        self.api = api
+
+    def put(self, row, role, name, raw):
+        from . import publish as publish_mod
+
+        local = DirectoryRawSink(self.staging_dir).put(row, role, name, raw)
+        dest = f"raw/{row['accession']}/{name}"
+        api = self.api or publish_mod._api(None)
+        api.batch_bucket_files(self.bucket, add=[(local, dest)])
+        return dest
+
+
 class ArchivesFetcher:
     """Fetches filing documents from the SEC archives by accession.
 

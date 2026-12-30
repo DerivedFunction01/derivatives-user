@@ -8,6 +8,14 @@ directory; the manifest (the schema's catalog form) names every part
 with its rows, bytes, and sha256. The build is deterministic over its
 inputs: the same rows and documents produce the same parts and the
 same manifest, hashes apart from nothing.
+
+The build resumes from a standing manifest in its output directory:
+the manifest is the corpus identity, and a row whose accession a
+standing part already covers is not fetched, not rebuilt, and not
+re-emitted. Only the uncovered rows produce new parts, appended after
+the standing parts in the manifest. The bucket-cached form and the
+local form share this build entire; they differ only in where the
+standing manifest and parts come from (corpus/producer/cache.py).
 """
 
 from __future__ import annotations
@@ -32,11 +40,36 @@ def _sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def record_for(row, fetcher, cleaner=clean_mod.clean_to_text):
-    """One catalog row's document record, per the schema's fields."""
+def corpus_identity(manifest):
+    """The corpus identity of a manifest: a hash over the schema name
+    and version and every part's path, rows, and sha256, in manifest
+    order. Two manifests with the same identity name the same corpus;
+    any part change mints a new identity."""
+    payload = {
+        "schema": manifest["schema"],
+        "version": manifest["version"],
+        "parts": [
+            {"path": part["path"], "rows": part["rows"],
+             "sha256": part["sha256"]}
+            for part in manifest["parts"]
+        ],
+        "total_rows": manifest["total_rows"],
+    }
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return _sha256(canonical.encode())
+
+
+def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
+    """One catalog row's document record, per the schema's fields.
+
+    Where a raw sink stands, each fetched document lands in it (the
+    raw/ population path) before it is cleaned.
+    """
     documents = []
     sentences = []
     for role, name, raw in fetcher.fetch(row):
+        if raw_sink is not None:
+            raw_sink.put(row, role, name, raw)
         documents.append({"role": role, "name": name, "sha256": _sha256(raw)})
         sentences.extend(tokenize_mod.tokenize_text(cleaner(raw)))
     return {
@@ -53,14 +86,48 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text):
     }
 
 
+def _standing(out_dir, spec):
+    """The standing manifest's parts, covered accessions, and row
+    count, or an empty standing where no manifest stands. A standing
+    part whose bytes do not verify against the manifest is refused
+    by name: a resumed build never builds over a corrupt cache."""
+    manifest_path = out_dir / spec["manifest_path"]
+    if not manifest_path.is_file():
+        return [], set(), 0
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("schema") != spec["schema"] or (
+        manifest.get("version") != spec["version"]
+    ):
+        raise ValueError(
+            "standing corpus manifest schema mismatch: "
+            + str(manifest.get("schema")) + " " + str(manifest.get("version"))
+        )
+    covered = set()
+    for part in manifest["parts"]:
+        data = (out_dir / part["path"]).read_bytes()
+        if _sha256(data) != part["sha256"]:
+            raise ValueError(
+                "standing corpus part sha256 mismatch: " + part["path"]
+            )
+        for line in data.decode().splitlines():
+            if line.strip():
+                covered.add(json.loads(line)["accession"])
+    return list(manifest["parts"]), covered, int(manifest["total_rows"])
+
+
 def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
-                 cleaner=clean_mod.clean_to_text):
-    """Build the corpus under out_dir and return its manifest."""
+                 cleaner=clean_mod.clean_to_text, raw_sink=None):
+    """Build the corpus under out_dir and return its manifest.
+
+    Resumes from the standing manifest in out_dir where one stands:
+    rows it already covers are skipped entire, and the returned
+    manifest names the standing parts first, unchanged, then the new
+    parts this build produced.
+    """
     out_dir = pathlib.Path(out_dir)
-    parts_dir = out_dir / "parts"
-    parts_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "parts").mkdir(parents=True, exist_ok=True)
     spec = schema()
-    parts = []
+    parts, covered, total = _standing(out_dir, spec)
     buffer = []
 
     def flush():
@@ -77,9 +144,11 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         )
         buffer.clear()
 
-    total = 0
     for row in rows:
-        buffer.append(record_for(row, fetcher, cleaner))
+        if row["accession"] in covered:
+            continue
+        buffer.append(record_for(row, fetcher, cleaner, raw_sink))
+        covered.add(row["accession"])
         total += 1
         if len(buffer) >= part_rows:
             flush()

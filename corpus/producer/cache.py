@@ -1,0 +1,115 @@
+"""The producer's two cache forms, over one build.
+
+Both forms run build.build_corpus over the same rows, fetcher, and
+cleaner, and produce the identical artifact: the same parts and the
+same manifest, byte for byte. They differ in the corpus cache only.
+
+The bucket-cached form reads the working bucket's corpus/ manifest
+first, which is the corpus identity: it materializes the manifest
+and the parts it names into its local cache directory, verifying
+each part's sha256, and the build then resumes from that standing
+manifest, producing only what the identity does not cover. New
+fetches land in the bucket's raw/ prefix as they are fetched; new
+parts publish parts first and the manifest last (publish.py), so a
+torn publish leaves the previous manifest as the identity.
+
+The local form reads its own output directory as its cache, in the
+same manifest and parts form, and uploads nothing: the fetched
+documents land under the directory's raw/ tree, and a later publish
+(publish.publish_dir) uploads the directory unchanged.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+
+from . import build as build_mod
+from . import clean as clean_mod
+from . import fetch as fetch_mod
+from . import publish as publish_mod
+
+
+class BucketCorpusCache:
+    """The bucket-cached form's cache: a local directory materialized
+    from the bucket's standing corpus, manifest first, then the parts
+    it names, each sha256-verified before the build reads it."""
+
+    def __init__(self, bucket=None, api=None, token=None):
+        self.bucket = bucket
+        self.api = api
+        self.token = token
+
+    def _client(self):
+        return self.api or publish_mod._api(self.token)
+
+    def materialize(self, cache_dir):
+        """Download the standing corpus into cache_dir and return its
+        manifest, or None where the bucket carries no corpus yet."""
+        cache_dir = pathlib.Path(cache_dir)
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        spec = build_mod.schema()
+        bucket = self.bucket or spec["bucket"]
+        api = self._client()
+        manifest_dest = cache_dir / spec["manifest_path"]
+        try:
+            api.download_bucket_files(
+                bucket, [(spec["manifest_path"], str(manifest_dest))]
+            )
+        except (FileNotFoundError, KeyError):
+            return None
+        manifest = json.loads(manifest_dest.read_text())
+        files = []
+        for part in manifest["parts"]:
+            dest = cache_dir / part["path"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            files.append((part["path"], str(dest)))
+        if files:
+            api.download_bucket_files(bucket, files)
+        for part in manifest["parts"]:
+            data = (cache_dir / part["path"]).read_bytes()
+            if hashlib.sha256(data).hexdigest() != part["sha256"]:
+                raise ValueError(
+                    "bucket corpus part sha256 mismatch: " + part["path"]
+                )
+        return manifest
+
+
+def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
+                        token=None, part_rows=build_mod.PART_ROWS,
+                        cleaner=clean_mod.clean_to_text):
+    """The bucket-cached build: resume from the bucket's manifest,
+    produce only the uncovered rows, publish the new parts and the
+    manifest last. Returns the manifest as published."""
+    cache_dir = pathlib.Path(cache_dir)
+    cache = BucketCorpusCache(bucket=bucket, api=api, token=token)
+    previous = cache.materialize(cache_dir)
+    spec = build_mod.schema()
+    bucket = bucket or spec["bucket"]
+    raw_sink = fetch_mod.BucketRawSink(
+        bucket, cache_dir / ".raw-stage", api=cache._client()
+    )
+    manifest = build_mod.build_corpus(
+        rows, fetcher, cache_dir, part_rows=part_rows, cleaner=cleaner,
+        raw_sink=raw_sink,
+    )
+    publish_mod.publish_dir(
+        cache_dir, bucket=bucket, api=cache._client(),
+        previous_manifest=previous,
+    )
+    return manifest
+
+
+def build_local(rows, fetcher, out_dir, part_rows=build_mod.PART_ROWS,
+                cleaner=clean_mod.clean_to_text):
+    """The local build: the output directory is the cache, the build
+    resumes from any standing manifest in it, the fetched documents
+    land under its raw/ tree, and nothing uploads. Returns the
+    manifest."""
+    out_dir = pathlib.Path(out_dir)
+    raw_sink = fetch_mod.DirectoryRawSink(out_dir / "raw")
+    return build_mod.build_corpus(
+        rows, fetcher, out_dir, part_rows=part_rows, cleaner=cleaner,
+        raw_sink=raw_sink,
+    )
