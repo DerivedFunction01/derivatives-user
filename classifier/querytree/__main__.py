@@ -245,7 +245,11 @@ def main():
         ids = [s for s in args.node_ids.split(",") if s] or None
         out = price_mod.price(store, args.input, ids)
     elif args.command == "mine":
-        out = mine_mod.mine(store, args.input)
+        rows = mine_mod.hit_rows_from_store(
+            store, hit_root=args.hit_root or None,
+            cache_root=args.cache or None)
+        out = mine_mod.mine(store, rows,
+                            lists_dir=args.lists or None)
     print(json.dumps(out, indent=1, sort_keys=True))
 
 

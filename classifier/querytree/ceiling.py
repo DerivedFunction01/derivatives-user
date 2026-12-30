@@ -12,7 +12,7 @@ VARIANT_CACHE_PARENTS = 8
 
 
 def serving_nodes(store, cell):
-    """Bound seed nodes serving a cell (class, era) pair."""
+    """Bound nodes serving a cell (class, era) pair."""
     return dbread.serving_nodes(store, cell)
 
 

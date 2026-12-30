@@ -54,11 +54,35 @@ def compile_check(node, vocab):
 
 
 def _context_sets():
-    """The context sets, by name. Context sets are list data
-    carried in the store's context_sets document (loaded at
-    init from the list set); this package-level form, which
-    has no store, carries none."""
+    """The context sets, by name. Context sets are list data:
+    the compiled list set carries its context terms as entries
+    and names no context set, so this package-level form
+    carries none."""
     return {}
+
+
+def load_ordering(store):
+    """The strictness ordering, as list data: the store's
+    strictness_ordering document, loaded at init from the
+    compiled list set's strictness file."""
+    from . import dbstate
+    return dbstate.get_document(store, "strictness_ordering") or {}
+
+
+def strictness_of(node, ordering):
+    """One node's strictness rank under the ordering: the
+    strictest of its leg kinds, ranked by the ordering's
+    kinds_ranked_strictest_first list data. A kind the list
+    does not rank stands loosest, and a legless node stands
+    loosest of all. This is the strictness form the ceiling's
+    re-entry controls read, over list data in place of the
+    retired neighbour-decision module."""
+    ranks = ordering.get("kinds_ranked_strictest_first") or []
+    kinds = [leg.get("kind") for leg in node.get("legs") or []]
+    if not kinds:
+        return len(ranks)
+    return min(ranks.index(k) if k in ranks else len(ranks)
+               for k in kinds)
 
 
 TOK = re.compile(r"[a-z0-9]+")

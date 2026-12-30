@@ -298,6 +298,8 @@ def tick(store, hits_path=None):
                     exploration["spend"] = spend
     census = snapshot.record()
     out = {"kind": "tick", "tick": tick_no,
+           "corpus_identity": config.get("corpus_identity"),
+           "list_set_identity": config.get("list_set_identity"),
            "budgets": budgets_now if budgets_now is not None
                       else dbstate.read_budgets(store),
            "served": ordered,

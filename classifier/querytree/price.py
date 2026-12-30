@@ -48,7 +48,7 @@ def hold_state(store):
 
 
 def store_population(store):
-    """The store's priced population: its seed nodes' form ids."""
+    """The store's priced population: its nodes' form ids."""
     return sorted(n["form_id"] for n in dbread.nodes(store))
 
 

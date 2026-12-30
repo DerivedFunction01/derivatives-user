@@ -230,7 +230,6 @@ def test_tenure_and_aspiration_reenter_pruned_candidates():
     from classifier.querytree import census as census_mod
     from classifier.querytree import driver as driver_mod
     from classifier.querytree import expand as expand_mod
-    from classifier.querytree import proxy as proxy_mod
     from classifier.querytree import screen as screen_mod
     from classifier.querytree.db import Writer
     from classifier.querytree.dbstate import set_budget
@@ -261,15 +260,15 @@ def test_tenure_and_aspiration_reenter_pruned_candidates():
                     "gain": 0.001, "price": 40, "face": face,
                     "tick": 1, "priced_count": stamp})
             vocab = screen_mod.load_vocabularies(store)
-            ordering = proxy_mod.load_ordering(store)
-            own = proxy_mod._strictness(cand2, ordering)
+            ordering = screen_mod.load_ordering(store)
+            own = screen_mod.strictness_of(cand2, ordering)
             planted = 0
             for _prop, variant in expand_mod.variants(cand2,
                                                       vocab):
                 vh = node_hash(variant)
                 if vh in (h, h2):
                     continue
-                if proxy_mod._strictness(variant, ordering) > own:
+                if screen_mod.strictness_of(variant, ordering) > own:
                     continue
                 writer.append("dispatch", {
                     "kind": "ceiling-price", "cell": cell,

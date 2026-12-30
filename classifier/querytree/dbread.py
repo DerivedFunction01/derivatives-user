@@ -71,13 +71,13 @@ def entries_after(store, chain, seq_from):
 
 def nodes(store):
     """The node population: the nodes chain's records in order.
-    The population is current state (seed nodes plus appended
-    nodes), served as one row set."""
+    The population is current state (the intake's nodes plus
+    appended nodes), served as one row set."""
     return [e["node"] for e in stream_entries(store, "nodes")]
 
 
 def serving_nodes(store, cell):
-    """Bound seed nodes serving a (class, era) cell, by SQL
+    """Bound nodes serving a (class, era) cell, by SQL
     filter over the typed columns and the era child relation."""
     if not stands(store):
         return []

@@ -1,7 +1,7 @@
-"""EXPAND: one-property candidate generation over the seed nodes.
+"""EXPAND: one-property candidate generation over the store's nodes.
 
 Each candidate differs from its named parent in exactly one property;
-every class's vocabulary is derived from the seed or the hit cache
+every class's vocabulary is list data or the hit store's records
 (the store-carried records), and duplicates die at insert by hash.
 """
 import pathlib
@@ -11,7 +11,6 @@ from ..boilerplate import BOILERPLATE_CLASSES
 from . import anchors as anchors_mod
 from . import dbingest
 from . import dbread
-from . import dbstate
 from .store import node_hash
 
 CLAIMS = ["ACTIVE_YE", "EXITED_YE", "EXPLICIT_NONE", "UNSPLIT_MENTION"]
@@ -87,7 +86,7 @@ _STATIC_CACHE = OrderedDict()
 
 def context(store):
     """The generator's derived context, read from the store.
-    The seed-derived parts (widths, classes, surfaces, seed
+    The list-derived parts (widths, classes, surfaces,
     alternates, context sets) are static in a store's life and
     cached; the record parts (measure maxima, tested sets,
     frontier pairs, hit-cache alternates) read fresh per call.
@@ -145,9 +144,11 @@ def _static_context(store, screen_mod):
         body = cand.get("body")
         if cls and body:
             ctx["alternates"].setdefault(cls, set()).add(body)
-    seed_sets = dbstate.get_document(store, "context_sets")
-    if seed_sets:
-        ctx["context_sets"] = seed_sets.get("sets", {})
+    # Context sets are list data: the compiled set carries its
+    # context terms as entries, and no named context set stands
+    # in the set, so the context's context_sets stay empty here
+    # and a context_set variant forms only over a context a
+    # caller supplies with named sets in it.
     from . import patterns as patterns_mod
     ctx["patterns"] = {}
     verbs = set(patterns_mod.SLOT_VERBS)
@@ -240,7 +241,7 @@ def variants(node, ctx):
     for v in (2, 3):
         if v != fy:
             yield "fy_window", dict(
-                base, fy_window={"value": v, "provenance": "formset"})
+                base, fy_window={"value": v, "provenance": "list-set"})
     yield from _extension_variants(node, base, ctx)
     for form in ctx["patterns"].get(node.get("form_id"), []):
         yield "pattern", form
