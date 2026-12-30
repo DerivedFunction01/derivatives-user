@@ -4,8 +4,9 @@ Fictional throughout: two catalog rows, small filing documents with
 an inline-XBRL header, a hidden section, and entities. The build and
 consume checks run against a plumbing double for the cleaning stage
 where the published edgar-sec-engine dependency is not importable in
-the test environment; the leakage check runs the real dependency
-and skips where it is absent.
+the test environment. No check here asserts cleaning behavior: that
+is the published package's own test surface (owner ruling, cleaning
+extension, 2026-12-30).
 """
 
 from __future__ import annotations
@@ -165,17 +166,3 @@ def test_publish_against_a_stand_in_client(tmp_path):
     assert added_paths == ["parts/part-0000.jsonl"]
     final_paths = [dest for _, dest in api.added[-1][1]]
     assert final_paths == ["catalog.json"]
-
-
-@pytest.mark.skipif(
-    importlib.util.find_spec("edgar_sec") is None,
-    reason="published edgar-sec-engine dependency not installed here",
-)
-def test_clean_removes_the_leakage_of_record():
-    text = clean_mod.clean_to_text(BODY.encode())
-    assert "Member" not in text
-    assert "&#" not in text
-    assert "ix:" not in text
-    assert "0000000123" not in text
-    assert "swap" in text
-    assert "HiddenValue" not in text

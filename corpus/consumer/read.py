@@ -36,6 +36,29 @@ class Corpus:
             )
         self._fields = spec["document_record_fields"]
 
+    def identity(self):
+        """The corpus identity of this corpus's manifest: a hash
+        over the schema name and version and every part's path,
+        rows, and sha256, in manifest order, with the total row
+        count. The form is spec section 4.3's: a corpus is its
+        manifest, and any part change mints a new identity. This
+        is the consumer's read of the identity over the shared
+        manifest contract; it imports nothing from the producer."""
+        payload = {
+            "schema": self.manifest["schema"],
+            "version": self.manifest["version"],
+            "parts": [
+                {"path": part["path"], "rows": part["rows"],
+                 "sha256": part["sha256"]}
+                for part in self.manifest["parts"]
+            ],
+            "total_rows": self.manifest["total_rows"],
+        }
+        canonical = json.dumps(
+            payload, sort_keys=True, separators=(",", ":")
+        )
+        return hashlib.sha256(canonical.encode()).hexdigest()
+
     def records(self):
         """Yield the corpus's document records, in manifest order."""
         for part in self.manifest["parts"]:
