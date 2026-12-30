@@ -545,6 +545,44 @@ def test_ceiling_budgets_carry_depth_and_alpha():
     assert out["ceiling_depth"] == 3
 
 
+def test_census_enumerates_closed_states():
+    from classifier.querytree import census as census_mod
+    from classifier.querytree.store import Writer
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        base = census_mod.dimension_census(store)
+        assert base["closed_states"] == {
+            "at_ceiling": [], "alpha_pruned": []}
+        with Writer(store) as writer:
+            writer.append("cells.jsonl", {
+                "cell": "fx|fas161", "tick": 1,
+                "state": "AT_CEILING",
+                "face": {"precision": 0.5, "recall": 0.5,
+                         "tp": 1, "claimed": 2,
+                         "gold_positive": 2},
+                "new_deltas": 0, "stall": True,
+                "stall_servings": 3})
+            writer.append("dispatch.jsonl", {
+                "kind": "ceiling-price", "cell": "fx|fas161",
+                "candidate": "abc123", "alpha_pruned": True,
+                "gain": 0.001, "price": 40,
+                "face": {"precision": 0.5, "recall": 0.5},
+                "tick": 1})
+        planted = census_mod.dimension_census(store)
+        assert planted["closed_states"] == {
+            "at_ceiling": ["fx|fas161"],
+            "alpha_pruned": ["abc123"]}
+        un = census_mod.unserved(store, planted)
+        assert un["closed"] == planted["closed_states"]
+        with Writer(store) as writer:
+            writer.append("dispatch.jsonl", {
+                "kind": "second-look", "cell": "fx|fas161",
+                "candidate": "abc123", "tick": 2})
+        un2 = census_mod.unserved(store, planted)
+        assert un2["closed"] == {"at_ceiling": [],
+                                  "alpha_pruned": []}
+
+
 def test_tick_records_delta_classes():
     from classifier.querytree import driver as driver_mod
     with tempfile.TemporaryDirectory() as td:
@@ -578,6 +616,7 @@ if __name__ == "__main__":
     test_ceiling_alpha_prunes_records_and_skips_repricing()
     test_ceiling_depth_cap_bounds_the_path()
     test_ceiling_budgets_carry_depth_and_alpha()
+    test_census_enumerates_closed_states()
     test_ceiling_beam_is_an_operator_budget()
     test_measure_reports_anchor_maxima()
     test_price_and_cells_carry_the_gap_faces()
