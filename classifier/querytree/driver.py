@@ -7,6 +7,8 @@ import pathlib
 from . import cells as cells_mod
 from . import ceiling as ceiling_mod
 from . import iterate as iterate_mod
+from . import proxy as proxy_mod
+from . import screen as screen_mod
 from .store import Writer, read_chain
 
 
@@ -30,6 +32,33 @@ def remaining_space(store, cell):
     seen = candidate_hashes(store)
     return sum(1 for h in ceiling_mod.neighbour_generated_hashes(
         store, cell) if h not in seen)
+
+
+def _priced_count(store):
+    """The store's priced count: screened candidates, the
+    currency the tenure trigger and the rotation read."""
+    return len(read_chain(pathlib.Path(store) / "screens.jsonl"))
+
+
+def _pruned_state(dispatch):
+    """Alpha-pruned candidates standing closed, by hash: the
+    latest ceiling-price record per candidate governs, and a
+    re-entry record stands the candidate down."""
+    pruned = {}
+    for r in dispatch:
+        if r.get("kind") != "ceiling-price":
+            continue
+        if r.get("alpha_pruned"):
+            pruned[r["candidate"]] = r
+        elif r.get("reentered"):
+            pruned.pop(r["candidate"], None)
+    return pruned
+
+
+def _score(face):
+    """The ceiling's score form: min(P, R), then P + R."""
+    return (min(face["precision"], face["recall"]),
+            face["precision"] + face["recall"])
 
 
 def _spent_by_cell(store):
@@ -144,6 +173,10 @@ def tick(store, hits_path=None):
                 delta_classes[cell].get(delta, 0) + 1
     priced = None
     ceiling_owed, ceiling_results = [], {}
+    growth_reentered, tenure_reentered = [], []
+    aspiration_reentered = []
+    exploration = {"share": float(config.get("exploration_share", 0)),
+                   "allowance": 0, "spend": 0, "served": []}
     if hits_path:
         priced = cells_mod.compute_cells(store, hits_path,
                                          include_candidates=True)
@@ -153,18 +186,78 @@ def tick(store, hits_path=None):
             ceiling_owed = [r["cell"] for r in written
                             if r["stall_servings"] >= 2
                             and r["state"] != "AT_CEILING"]
+            growth_reentered = sorted(
+                r["cell"] for r in written
+                if r["state"] == "AT_CEILING"
+                and new_deltas.get(r["cell"], 0) > 0)
+            ceiling_owed += [c for c in growth_reentered
+                             if c not in ceiling_owed]
             budget = config.get("ceiling_budget", 10000)
             beam = config.get("ceiling_beam", 1)
             alpha = float(config.get("ceiling_alpha", 0))
             declared_depth = int(config.get("ceiling_depth", 0))
             dispatch = _entries(store, "dispatch.jsonl")
+            from .store import read_budgets as _read_budgets
+            budgets_now = _read_budgets(store)
+            priced_count = _priced_count(store)
+            pruned = _pruned_state(dispatch)
+            priced_faces = {}
+            for r in dispatch:
+                if r.get("kind") == "ceiling-price" \
+                        and r.get("face"):
+                    priced_faces[r["candidate"]] = r["face"]
+            cand_nodes = {e["hash"]: e["node"] for e in
+                          read_chain(store / "candidates.jsonl")}
+            latest = cells_mod.latest_cells(store)
+            vocab = None
             for cell in ceiling_owed:
                 face_fn = cells_mod.slice_face_of(
                     store, hits_path, cell)
-                recorded = {r["candidate"] for r in dispatch
-                            if r.get("kind") == "ceiling-price"
-                            and r.get("cell") == cell
-                            and r.get("alpha_pruned")}
+                recorded = {h for h, r in pruned.items()
+                            if r.get("cell") == cell}
+                reentries = []
+                tenure = budgets_now["repricing_tenure"]
+                if tenure is not None:
+                    for h in sorted(recorded):
+                        stamp = pruned[h].get("priced_count")
+                        if stamp is not None \
+                                and priced_count - stamp >= tenure:
+                            reentries.append(dict(
+                                kind="ceiling-price", candidate=h,
+                                cell=cell, tick=tick_no,
+                                reentered="tenure",
+                                priced_count=priced_count))
+                            recorded.discard(h)
+                            tenure_reentered.append(
+                                {"cell": cell, "candidate": h})
+                incumbent = (latest.get(cell) or {}).get("face")
+                if incumbent:
+                    for h in sorted(recorded):
+                        node = cand_nodes.get(h)
+                        if node is None:
+                            continue
+                        if vocab is None:
+                            vocab = screen_mod.load_vocabularies(
+                                store)
+                        decision = proxy_mod.decide_by_proxy(
+                            store, node, priced_faces, vocab)
+                        if decision and _score(
+                                decision["proxy_face"]) \
+                                > _score(incumbent):
+                            reentries.append(dict(
+                                kind="ceiling-price", candidate=h,
+                                cell=cell, tick=tick_no,
+                                reentered="aspiration",
+                                proxy=decision["proxy"],
+                                property=decision["property"],
+                                proxy_face=decision["proxy_face"]))
+                            recorded.discard(h)
+                            aspiration_reentered.append(
+                                {"cell": cell, "candidate": h})
+                if reentries:
+                    with Writer(store) as writer:
+                        for rec in reentries:
+                            writer.append("dispatch.jsonl", rec)
                 if declared_depth > 0:
                     depth_cap = declared_depth
                 elif _depth_admitted(store, cell):
@@ -184,7 +277,83 @@ def tick(store, hits_path=None):
                         for rec in result["price_records"]:
                             writer.append("dispatch.jsonl", dict(
                                 rec, kind="ceiling-price", cell=cell,
-                                tick=tick_no))
+                                tick=tick_no,
+                                priced_count=priced_count))
+            share = budgets_now["exploration_share"]
+            exploration = {"share": share, "allowance": 0,
+                           "spend": 0, "served": []}
+            if share > 0:
+                from . import census as _census_mod
+                from .store import sha as _sha
+                from .store import unscreened_candidates
+                census_now = _census_mod.dimension_census(store)
+                closed_un = _census_mod.unserved(
+                    store, census_now)["closed"]
+                items = [("candidate", h)
+                         for h in closed_un["alpha_pruned"]]
+                items += [("cell", c)
+                          for c in closed_un["at_ceiling"]]
+                if items:
+                    keyed = sorted(
+                        items, key=lambda it: it[1]
+                        if it[0] == "candidate" else _sha(it[1]))
+                    allowance = int(share * budget)
+                    offset = priced_count % len(keyed)
+                    rotated = keyed[offset:] + keyed[:offset]
+                    unscreened = dict(
+                        unscreened_candidates(store))
+                    looks, spend = [], 0
+                    for kind, key in rotated:
+                        if spend >= allowance:
+                            break
+                        if kind == "candidate":
+                            cell = (pruned.get(key) or {}).get(
+                                "cell")
+                            node = cand_nodes.get(key)
+                            face = None
+                            if cell and node is not None:
+                                fn = cells_mod.slice_face_of(
+                                    store, hits_path, cell)
+                                face = fn(
+                                    ceiling_mod.serving_nodes(
+                                        store, cell) + [node])
+                                spend += 1
+                            looks.append({
+                                "kind": "second-look",
+                                "candidate": key, "cell": cell,
+                                "tick": tick_no, "face": face,
+                                "spend": 1 if face else 0})
+                            exploration["served"].append(
+                                {"candidate": key, "cell": cell})
+                        else:
+                            serving = ceiling_mod.serving_nodes(
+                                store, key)
+                            ids = {n["form_id"] for n in serving}
+                            pool = sorted(
+                                h for h, n in unscreened.items()
+                                if n.get("parent") in ids)
+                            face, cand_h = None, None
+                            if pool:
+                                cand_h = pool[0]
+                                fn = cells_mod.slice_face_of(
+                                    store, hits_path, key)
+                                face = fn(serving + [
+                                    unscreened[cand_h]])
+                                spend += 1
+                            looks.append({
+                                "kind": "second-look",
+                                "cell": key, "candidate": cand_h,
+                                "tick": tick_no, "face": face,
+                                "spend": 1 if face else 0})
+                            exploration["served"].append(
+                                {"cell": key, "candidate": cand_h})
+                    if looks:
+                        with Writer(store) as writer:
+                            for look in looks:
+                                writer.append(
+                                    "dispatch.jsonl", look)
+                    exploration["allowance"] = allowance
+                    exploration["spend"] = spend
     from .store import read_budgets
     from . import census as census_mod
     census = census_mod.dimension_census(store)
@@ -205,6 +374,10 @@ def tick(store, hits_path=None):
            "round": record["round"],
            "ceiling_owed": ceiling_owed,
            "ceiling_results": ceiling_results,
+           "growth_reentered": growth_reentered,
+           "tenure_reentered": tenure_reentered,
+           "aspiration_reentered": aspiration_reentered,
+           "exploration": exploration,
            "price_state": priced.get("state") if priced else "not-run",
            "producer": config.get("producer", "engine"),
            "verifier": config.get("verifier", "not-yet-named")}

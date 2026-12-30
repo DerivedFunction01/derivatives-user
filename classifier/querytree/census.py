@@ -61,16 +61,23 @@ def dimension_census(store):
 def closed_states(store):
     """The closed-state enumeration, reproducible from the
     store alone: the cells chain's AT_CEILING cells and the
-    dispatch chain's alpha-pruned candidate records."""
+    dispatch chain's alpha-pruned candidates. Per candidate
+    the latest ceiling-price record governs: a re-entry
+    record stands the candidate down from the closed set."""
     from . import cells as cells_mod
     latest = cells_mod.latest_cells(store)
     at_ceiling = sorted(c for c, r in latest.items()
                         if r.get("state") == "AT_CEILING")
-    pruned = sorted({r["candidate"] for r in
-                     read_chain(store / "dispatch.jsonl")
-                     if r.get("kind") == "ceiling-price"
-                     and r.get("alpha_pruned")})
-    return {"at_ceiling": at_ceiling, "alpha_pruned": pruned}
+    standing = {}
+    for r in read_chain(store / "dispatch.jsonl"):
+        if r.get("kind") != "ceiling-price":
+            continue
+        if r.get("alpha_pruned"):
+            standing[r["candidate"]] = True
+        elif r.get("reentered"):
+            standing.pop(r["candidate"], None)
+    return {"at_ceiling": at_ceiling,
+            "alpha_pruned": sorted(standing)}
 
 
 def unserved(store, census):
