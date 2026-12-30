@@ -48,6 +48,15 @@ rules each carries:
 - Section 8, what the spec is not.
 - Section 9, divergences from the standing build: the register
   D-01 to D-18, each divergence's cure item.
+- Section 10, the run contract: a mining run binds one
+  manifest snapshot; a corpus build and a mining run over the
+  same corpus run in sequence, never interleaved; an extension
+  minted after a run binds is a new corpus identity to that
+  run and is not read by it; every run record states its
+  corpus identity and its list-set identity. The corpus
+  package's governing content stands in this section and in
+  section 4: producer and consumer separation, and the corpus
+  schema as the one shared contract between them.
 
 ### The strategy spec: `docs/STRATEGY-SPEC.md`
 
@@ -81,51 +90,13 @@ staying line and do not govern this branch.
   name mapping in `classifier/querytree/normalize.py`
   (`ERA_MAP`). The rule as the spec states it stands in spec
   section 2.2; the code is its home on this branch.
-- The strictness ordering: list data. It compiles into the
-  compiled list set under `classifier/querytree/lists/` when
-  the list compilation lands (the plan's Step 2); until that
-  landing, the ordering's governing statement is spec section 3
-  and no engine surface reads a seed file for it.
+- The strictness ordering: list data, in the compiled list
+  set under `classifier/querytree/lists/`; its governing
+  statement is spec section 3 and no engine surface reads a
+  seed file for it.
 - The engine's declared inputs: `classifier/querytree/inputs.json`,
-  checked by `classifier/querytree/inputs_check.py`, which the
-  querytree-engine gate leg runs.
-- The run contract: `classifier/querytree/OPERATORS.md`,
-  carried inside the package for the build. Its manifest
-  snapshot binding is spec section 4.3; the contract re-homes
-  into the spec at the plan's Step 8, after which OPERATORS.md
-  drops.
+  checked by `classifier/querytree/inputs_check.py`.
+- The run contract: spec section 10. Its manifest-snapshot
+  binding stands in spec section 4.3.
 - The dependency declaration: `pyproject.toml`, the tracked
   declaration the branch's packages install from.
-- The gate's rule set: `classifier/check.py` (the leg
-  registry and the `--only` form), `classifier/check_scanners.py`
-  (the scanner adapter), `classifier/scanners/registry.py`
-  (the transferred scanner set: the core twelve), and
-  `classifier/config/form_denylist.txt` (the denylist leg's
-  fallback data). The branch gate starts unbaselined.
-
-## Build-phase documents
-
-Named here for the build's duration; each drops at
-implementation, with the branch's standing tree keeping only
-the governing set above under this index.
-
-- The re-form plan: `docs/build/2026-12-30-auto-engine-reform.md`.
-  The plan of record for the build, its steps, rulings, and
-  drop list.
-- The challenge and review account:
-  `docs/build/auto-engine-reform-spec-challenge-20261230.md`.
-  A process record of the spec's review.
-- The transfer census: `docs/build/transfer-census-20261230.md`.
-  The census that names the transferred set, with its
-  correction note on `driver.py` at its end.
-- The branch's agent instructions: `AGENTS.md`, scoped to this
-  branch's content, in place of master's.
-- The build skill: `skills/async-probe-loop/SKILL.md`, the one
-  skill the build carries.
-- The build gate: the gate files named above under the gate's
-  rule set. The gate serves the build's executing agents and
-  drops entire at implementation.
-- The transferred test modules: the querytree control modules
-  under `classifier/tests/` and
-  `corpus/tests/test_corpus_fixture.py`, carried for the build;
-  the proof step re-forms them.

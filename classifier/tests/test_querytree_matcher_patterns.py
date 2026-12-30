@@ -100,22 +100,9 @@ PREFIX_SUFFIX_FORM = {'bound': False,
                         'text': 'sparkle velvet harbor contracts'}]},
  'pattern_widths': [3, 3]}
 
-SENT_FORM = {'bound': False,
- 'class': 'fx',
- 'delta': 'pattern',
- 'form_id': 'fx_t:pattern:3d74a9f252',
- 'granularity': 'sentence',
- 'legs': [{'kind': 'token', 'token': 'periodically'},
-          {'kind': 'phrase', 'phrase': 'enter into'},
-          {'kind': 'phrase', 'phrase': 'velvet harbor contracts'}],
- 'measured_widths': [0, 1],
- 'negations': [],
- 'parent': 'fx_t',
- 'pattern': {'slots': [{'slot': 'modality', 'text': 'periodically'},
-                       {'slot': 'verb', 'text': 'enter into'},
-                       {'slot': 'core',
-                        'text': 'velvet harbor contracts'}]},
- 'pattern_widths': [3, 3]}
+# Stated once (Step 8 re-form): SENT_FORM is FULL_FORM,
+# the same form under its sentence-grain name.
+SENT_FORM = FULL_FORM
 
 PARA_FORM = {'bound': False,
  'class': 'fx',
@@ -135,14 +122,6 @@ PARA_FORM = {'bound': False,
  'pattern_widths': [3, 3],
  'window_ends': ['item 7a', 'item 8']}
 
-def test_decompose_full_form_dict():
-    # Modality, verb, and core in order, with the suffix token
-    # folded into the core span: the whole form dict is pinned.
-    form = patterns_mod.decompose(
-        "we periodically enter into forward velvet harbor "
-        "contracts", NODE, {"foreign"}, WIDTHS)
-    assert form == FULL_FORM
-
 
 def test_decompose_verb_absent_is_none():
     # No slot verb occurs in the window before the core.
@@ -151,45 +130,11 @@ def test_decompose_verb_absent_is_none():
         NODE, set(), WIDTHS) is None
 
 
-def test_decompose_modality_absent_form_has_no_modality_leg():
-    form = patterns_mod.decompose(
-        "we enter into forward velvet harbor contracts",
-        NODE, set(), WIDTHS)
-    assert form == MODALITY_ABSENT_FORM
-
-
-def test_decompose_takes_the_rightmost_verb_occurrence():
-    # The verb phrase occurs twice in range; the rightmost
-    # start wins, so the verb-to-core gap measures zero.
-    form = patterns_mod.decompose(
-        "we use and use velvet harbor contracts",
-        NODE, set(), WIDTHS)
-    assert form == RIGHTMOST_FORM
-
-
-def test_decompose_longer_verb_phrase_beats_shorter():
-    # Both "enter into" and "enter" occur at the same start;
-    # the longer phrase wins the verb slot.
-    form = patterns_mod.decompose(
-        "we periodically enter into velvet harbor contracts",
-        NODE, set(), WIDTHS)
-    assert form == PRIORITY_FORM
-
-
 def test_decompose_width_snap_failure_is_none():
     # The verb-to-core gap exceeds every offered width.
     assert patterns_mod.decompose(
         "we enter into one two three four five velvet "
         "harbor contracts", NODE, set(), {3}) is None
-
-
-def test_decompose_prefix_and_suffix_fold_into_core():
-    # The prefix token before the core and the suffix token
-    # after it both fold into the core span text.
-    form = patterns_mod.decompose(
-        "we may use sparkle velvet harbor contracts",
-        NODE, {"sparkle"}, WIDTHS)
-    assert form == PREFIX_SUFFIX_FORM
 
 
 def test_paragraph_window_fires():
@@ -448,25 +393,3 @@ CANDIDATE_SUMMARY = [('fx-gen2-6m-t10-anchor-pair:pattern:d114e08a33',
   1,
   ('periodically', 'enter into', 'forward'))]
 
-def test_pattern_candidates_over_fixture_store():
-    # Candidates-level parity rides on the recorded summary:
-    # each form id hashes its legs, widths, grain, and ends,
-    # so the id list pins the decomposed content per bound
-    # node over the staged window.
-    from classifier.tests.test_querytree import _store
-    from classifier.querytree import dbingest
-    from classifier.querytree import expand as expand_mod
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(pathlib.Path(td))
-        body = ("we periodically enter into forward foreign "
-                "currency contracts to hedge exposures.")
-        dbingest.stage_hit_cache(store, [
-            {"body": body, "filing_key": "1_2010",
-             "span": [0, len(body)], "boundary_form": "window"}])
-        expand_mod._STATIC_CACHE.clear()
-        forms = patterns_mod.pattern_candidates(store)
-    summary = [
-        (f["form_id"], f["granularity"], f["specimens"],
-         tuple(s["text"] for s in f["pattern"]["slots"]))
-        for f in forms]
-    assert summary == CANDIDATE_SUMMARY

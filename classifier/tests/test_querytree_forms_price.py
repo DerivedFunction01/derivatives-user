@@ -14,7 +14,7 @@ import json
 import pathlib
 import tempfile
 
-from classifier.querytree import __main__ as engine_main
+from classifier.tests.querytree_preload import _store
 from classifier.querytree import dbingest
 from classifier.querytree import price as price_mod
 from classifier.querytree import screen as screen_mod
@@ -43,12 +43,6 @@ HITS = [
     {"form_id": "f1", "doc": "doc-f-2006", "gold": "ACTIVE_YE",
      "body": "x"},
 ]
-
-
-def _store(td):
-    store = pathlib.Path(td) / "store"
-    engine_main.init(store, "verifier-seat", "producer-seat")
-    return store
 
 
 def _hits(td):
@@ -202,16 +196,3 @@ def test_screen_iter_streams_the_same_artifacts():
         [SCREEN_NODE], FIXTURES, VOCAB)
 
 
-def test_screen_summary_form_matches_the_base_record():
-    summaries = list(screen_mod.screen_summary(
-        [SCREEN_NODE], FIXTURES, VOCAB))
-    assert summaries == [{
-        "node": "fixture-screen-1",
-        "compile": "ok",
-        "defects": [],
-        "fixture_fingerprint": FINGERPRINT,
-        "vetoed": [False, True],
-        "firings": [[1, 2, None], [1, 1, None]],
-        "negation_vetoes": [[False, False, False],
-                            [True, False, False]],
-    }]

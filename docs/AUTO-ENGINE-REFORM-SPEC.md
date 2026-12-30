@@ -225,7 +225,7 @@ so the consumer cannot tell which form produced a corpus:
   corpus build and a mining run over the same corpus run in
   sequence, never interleaved; an extension minted after a run
   binds is a new corpus identity to that run and is not read by
-  it. The plan states this binding in its run contract.
+  it. Section 10 states this binding as the run contract.
 
 ## 5. The mining method
 
@@ -478,3 +478,34 @@ section of this spec the item is cured against.
   norm_leg, normalize) move to their standing homes, and the
   seed-derivation remainder (derive_nodes, frontier_size,
   derive_context_sets) retires with the seed.
+
+## 10. The run contract
+
+This section is the run contract's home. It stood in the
+package's operator manual for the build; it lives here now,
+and no other document carries it.
+
+- A mining run binds one manifest snapshot: the corpus
+  manifest the run names at its start is the corpus the run
+  reads, under the snapshot binding of section 4.3.
+- A corpus build and a mining run over the same corpus run
+  in sequence, never interleaved.
+- An extension minted after a run binds is a new corpus
+  identity to that run and is not read by it.
+- Every run record states its corpus identity and its
+  list-set identity, and the hit-store snapshot it pins
+  where it reads one.
+- A run whose pair identity (section 4.3) has no resolvable
+  hit store performs its own match pass over the bound
+  corpus snapshot or stands down naming the miss; it never
+  reads a store under a mismatched pair.
+
+The corpus package's governing content stands in this spec
+and nowhere else: the producer and the consumer are separate
+surfaces (section 4), the producer publishes the corpus
+under the schema and the consumer alone turns cached corpus
+files into the hit store, and the corpus schema
+(`corpus/schema.json`, filing-corpus, version 1.0.0) is the
+one shared contract between them, cited by name and version
+under R-3. The corpus package carries no governing document
+of its own.

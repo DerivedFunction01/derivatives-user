@@ -331,6 +331,6 @@ def screen_summary(nodes, fixtures, vocab):
 
 def load_fixtures(store):
     """The store's fixture set, derived at intake and held as
-    a database document (see OPERATORS.md)."""
+    a database document (see the spec, section 10)."""
     from . import dbstate
     return dbstate.get_fixtures(store)

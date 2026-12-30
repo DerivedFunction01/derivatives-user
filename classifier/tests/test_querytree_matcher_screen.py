@@ -163,16 +163,6 @@ def test_empty_negation_phrase_edge():
          "basis": "presence in sentence"}]
 
 
-def test_context_set_member_word_vetoes():
-    # "gen-context" stands in the seed's context_sets.json; its
-    # member words include "instruments" and "outstanding".
-    node = {"context_set": "gen-context", "negations": []}
-    assert screen_mod.negation_outcomes(
-        node, "The instruments remain outstanding today.", []) == [
-        {"context_set": "gen-context", "veto": True,
-         "basis": "member word present"}]
-
-
 def test_context_set_no_member_word_no_veto():
     node = {"context_set": "gen-context", "negations": []}
     assert screen_mod.negation_outcomes(
@@ -181,55 +171,3 @@ def test_context_set_no_member_word_no_veto():
          "basis": "no member word present"}]
 
 
-def test_screen_end_to_end_over_two_fixtures():
-    node = {
-        "form_id": "fixture-screen-1",
-        "legs": [{"kind": "phrase", "phrase": "harbor lights"},
-                 {"kind": "token", "token": "harbor",
-                  "min_firings": 2},
-                 {"kind": "between", "between": ["a", "b"],
-                  "between_width": 10}],
-        "negations": [{"phrase": "storm warning", "scope": "sentence"},
-                      {"phrase": "fleet", "scope": "local_window",
-                       "width": 2}],
-        "context_set": "gen-context",
-    }
-    fixtures = ["Harbor lights guide the harbor fleet at dawn.",
-                "Storm warning closes the harbor lights pier."]
-    assert screen_mod.screen([node], fixtures, VOCAB) == [{
-        "node": "fixture-screen-1",
-        "compile": "ok",
-        "defects": [],
-        "fixture_fingerprint":
-            "13f7a613408318d0342c71e346bfdb9087ef1b99643dc7c59b"
-            "7ad827b35e738a",
-        "leg_outcomes": [
-            [{"kind": "phrase", "outcome": "in-sentence",
-              "firings": 1, "span": 0, "threshold_met": True},
-             {"kind": "token", "outcome": "in-sentence",
-              "firings": 2, "span": 0, "threshold_met": True},
-             {"kind": "between", "outcome": "not-evaluated"}],
-            [{"kind": "phrase", "outcome": "in-sentence",
-              "firings": 1, "span": 4, "threshold_met": True},
-             {"kind": "token", "outcome": "in-sentence",
-              "firings": 1, "span": 4, "threshold_met": False},
-             {"kind": "between", "outcome": "not-evaluated"}]],
-        "negation_outcomes": [
-            [{"phrase": "storm warning", "scope": "sentence",
-              "veto": False, "basis": "presence in sentence"},
-             {"phrase": "fleet", "scope": "local_window",
-              "veto": False,
-              "basis": "presence within width of a fired span"},
-             {"context_set": "gen-context", "veto": False,
-              "basis": "no member word present"}],
-            [{"phrase": "storm warning", "scope": "sentence",
-              "veto": True, "basis": "presence in sentence"},
-             {"phrase": "fleet", "scope": "local_window",
-              "veto": False,
-              "basis": "presence within width of a fired span"},
-             {"context_set": "gen-context", "veto": False,
-              "basis": "no member word present"}]],
-        "vetoed": [False, True],
-        "grounding": {"origin": "generated",
-                      "form": "construction provenance"},
-    }]

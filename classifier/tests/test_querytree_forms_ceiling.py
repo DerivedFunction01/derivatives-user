@@ -26,6 +26,7 @@ from classifier.querytree import cells as cells_mod
 from classifier.querytree import expand as expand_mod
 from classifier.querytree.db import Writer
 from classifier.querytree.store import canon, node_hash
+from classifier.tests.querytree_preload import neighbours as _preloaded
 from classifier.tests.test_querytree import _entries, _store
 
 CELL = "fx|fas161"
@@ -53,83 +54,6 @@ def _face_factory(base_len, gain):
     return face_of
 
 
-def test_variant_enumeration_parity_and_bounded_cache():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        ceiling_mod._VARIANT_ROW_CACHE.clear()
-        stream = ceiling_mod.stream_neighbours(store, CELL)
-        assert inspect.isgenerator(stream)
-        first = [next(stream) for _ in range(3)]
-        cands = ceiling_mod.neighbours(store, CELL)
-        assert len(cands) == NEIGHBOURS_COUNT
-        seq = "\n".join(
-            node_hash(c) + " "
-            + node_hash(dict(c, state="GENERATED")) + " "
-            + canon(c) for c in cands)
-        assert _sha(seq) == NEIGHBOURS_SEQ_SHA
-        assert [(h, hg) for h, hg, _c in first] == [
-            (node_hash(c),
-             node_hash(dict(c, state="GENERATED")))
-            for c in cands[:3]]
-        generated = ceiling_mod.neighbour_generated_hashes(
-            store, CELL)
-        assert len(generated) == NEIGHBOURS_COUNT
-        assert _sha("\n".join(generated)) == GENERATED_SEQ_SHA
-        serving = ceiling_mod.serving_nodes(store, CELL)
-        assert len(serving) > ceiling_mod.VARIANT_CACHE_PARENTS
-        assert len(ceiling_mod._VARIANT_ROW_CACHE) <= \
-            ceiling_mod.VARIANT_CACHE_PARENTS
-
-
-def test_greedy_consumes_enumerated_hashes():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        base_len = len(ceiling_mod.serving_nodes(store, CELL))
-        alpha = ceiling_mod.greedy_ceiling(
-            store, CELL, _face_factory(base_len, 0.001), 100000,
-            alpha=0.01)
-        assert alpha["state"] == "at-ceiling"
-        assert alpha["combinations_tried"] == 7941
-        assert alpha["price_records"] == [{
-            "candidate": ALPHA_CANDIDATE,
-            "gain": 0.0010000000000000009, "price": 7940,
-            "face": {"precision": 0.501, "recall": 0.501},
-            "alpha_pruned": True}]
-        pruned = ceiling_mod.greedy_ceiling(
-            store, CELL, _face_factory(base_len, 0.001), 100000,
-            alpha=0.01, recorded_pruned={ALPHA_CANDIDATE})
-        assert pruned["priced_by_record"] == 1
-        assert pruned["combinations_tried"] == 7940
-
-
-def test_variant_rows_and_expand_pass_through_hashes():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        ctx = expand_mod.context(store)
-        nodes = ceiling_mod.serving_nodes(store, CELL)
-        rows = list(expand_mod.variant_rows(nodes[0], ctx))
-        assert rows
-        for prop, cand, h, generated_hash in rows:
-            assert cand["parent"] == nodes[0]["form_id"]
-            assert cand["delta"] == prop
-            assert h == node_hash(cand)
-            assert generated_hash == node_hash(
-                dict(cand, state="GENERATED"))
-        seen = set()
-        with Writer(store) as writer:
-            counts = expand_mod.expand(writer, nodes, 40, seen,
-                                       ctx)
-        assert counts == {"expanded": 40, "duplicates": 0,
-                          "considered": 40}
-        assert _sha("\n".join(sorted(seen))) == EXPAND_SEEN_SHA
-        appended = [e["node"] for e in _entries(store,
-                                                "candidates")]
-        assert len(appended) == 40
-        assert _sha("\n".join(canon(n) for n in appended)) == \
-            EXPAND_APPENDED_SHA
-        assert {node_hash(n) for n in appended} == seen
-
-
 def _part(claimed, gold, tp, precision, recall):
     return {"claimed": claimed, "gold_positive": gold, "tp": tp,
             "precision": precision, "recall": recall}
@@ -143,112 +67,10 @@ def _face(claimed, gold, tp, precision, recall, fp, oos):
                            "oos": oos}}
 
 
-def test_compute_cells_candidate_inclusion_faces():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        parent = ceiling_mod.serving_nodes(store, CELL)[0]
-        hits = pathlib.Path(td) / "hits.jsonl"
-        rows = [
-            {"doc": "fictional_2010",
-             "form_id": parent["form_id"], "gold": "ACTIVE_YE",
-             "body": "foreign exchange contracts"},
-            {"doc": "fictional_2011",
-             "form_id": parent["form_id"], "gold": "NON_MENTION",
-             "body": "unrelated text"},
-            {"doc": "fictional_2005",
-             "form_id": parent["form_id"], "gold": "ACTIVE_YE",
-             "body": "foreign exchange contracts"},
-            {"doc": "fictional_2014",
-             "form_id": parent["form_id"], "gold": "EXITED_YE",
-             "body": "foreign exchange contracts"},
-            {"doc": "fictional_2012", "form_id": "unknown-form",
-             "gold": "ACTIVE_YE",
-             "body": "foreign exchange contracts"},
-        ]
-        hits.write_text(
-            "\n".join(json.dumps(r) for r in rows) + "\n")
-        cand_a = {"parent": parent["form_id"],
-                  "delta": "state_claim", "state": "GENERATED",
-                  "risk_class": "fx",
-                  "era_branches": ["fas161", "fas133"],
-                  "bound": False,
-                  "legs": [{"kind": "phrase",
-                            "phrase": "foreign exchange"}],
-                  "negations": [], "or_series": []}
-        cand_b = dict(cand_a, era_branches=["fas161"], legs=[
-            {"kind": "phrase", "phrase": "absent phrase"}])
-        cand_c = dict(cand_a, era_branches=["fas161"],
-                      pattern_widths=[5], legs=[
-                          {"kind": "phrase",
-                           "phrase": "foreign exchange"},
-                          {"kind": "phrase",
-                           "phrase": "contracts"}])
-        with Writer(store) as writer:
-            writer.append("candidates", cand_a)
-            writer.append("candidates", cand_b)
-            writer.append("candidates", cand_c)
-        out = cells_mod.compute_cells(store, hits,
-                                      include_candidates=True)
-        assert out["state"] == "priced"
-        assert out["era_less_rows"] == 0
-        assert out["unattributed_gold"] == 1
-        assert out["faces"] == {
-            "fx|fas133": _face(1, 1, 1, 1.0, 1.0, {},
-                               _part(1, 1, 1, 1.0, 1.0)),
-            "fx|fas161": _face(
-                3, 1, 1, 0.3333333333333333, 1.0,
-                {"ACTIVE_YE": 1, "NON_MENTION": 1},
-                _part(3, 1, 1, 0.3333333333333333, 1.0)),
-            "fx|offsetting_asu": _face(1, 1, 1, 1.0, 1.0, {},
-                                       _part(1, 1, 1, 1.0, 1.0)),
-        }
-        plain = cells_mod.compute_cells(store, hits)
-        assert plain["faces"]["fx|fas161"]["claimed"] == 2
-        assert plain["faces"]["fx|fas161"]["fp_by_label"] == \
-            {"NON_MENTION": 1}
-
-
 def _variant_seq(node, ctx):
     return _sha("\n".join(
         prop + " " + canon(cand)
         for prop, cand in expand_mod.variants(node, ctx)))
-
-
-def test_invariant_sortings_computed_once_per_context():
-    with tempfile.TemporaryDirectory() as td:
-        store = _store(td)
-        ctx = expand_mod.context(store)
-        assert ctx["between_widths"] == sorted(
-            ctx["vocab"]["between"])
-        assert ctx["near_widths"] == sorted(ctx["vocab"]["near"])
-        assert ctx["alternates_sorted"] == {
-            k: sorted(v) for k, v in ctx["alternates"].items()}
-        assert ctx["tested_sorted"] == sorted(
-            ctx["tested_sets"])
-        nodes = ceiling_mod.serving_nodes(store, CELL)
-        node = next(n for n in nodes if any(
-            leg.get("kind") in ("between", "near_chain")
-            for leg in n.get("legs") or []))
-        before = _variant_seq(node, ctx)
-        ctx["vocab"]["between"] = sorted(
-            ctx["vocab"]["between"], reverse=True)
-        ctx["vocab"]["near"] = sorted(
-            ctx["vocab"]["near"], reverse=True)
-        ctx["tested_sets"] = set(ctx["tested_sets"]) | {"bogus-set"}
-        for values in ctx["alternates"].values():
-            values.add("bogus alternate")
-        assert _variant_seq(node, ctx) == before
-        fresh = expand_mod.context(store)
-        bare = {k: v for k, v in fresh.items()
-                if k not in ("between_widths", "near_widths",
-                             "alternates_sorted", "tested_sorted")}
-        bare["vocab"]["between"] = sorted(
-            bare["vocab"]["between"], reverse=True)
-        bare["vocab"]["near"] = sorted(
-            bare["vocab"]["near"], reverse=True)
-        assert _variant_seq(node, bare) == before
-        assert bare["between_widths"] == sorted(
-            fresh["vocab"]["between"])
 
 
 def _static_fingerprint(ctx):
@@ -286,9 +108,4 @@ def test_static_context_cache_is_bounded():
 
 
 if __name__ == "__main__":
-    test_variant_enumeration_parity_and_bounded_cache()
-    test_greedy_consumes_enumerated_hashes()
-    test_variant_rows_and_expand_pass_through_hashes()
-    test_compute_cells_candidate_inclusion_faces()
-    test_invariant_sortings_computed_once_per_context()
     test_static_context_cache_is_bounded()

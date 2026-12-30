@@ -15,7 +15,7 @@ keyed by (chain, seq, parent field, position): no column carries
 a json blob the engine parses back into a structure. List fields
 of query weight carry their own child relations (`entry_eras`).
 Operator and build-time state (the A-13 inventory) lives in its
-own tables and documents, named in OPERATORS.md.
+own tables and documents, named in the spec (docs/AUTO-ENGINE-REFORM-SPEC.md).
 
 Verification model (amendment A6):
 - Transaction rule: one transaction per append batch. A batch
