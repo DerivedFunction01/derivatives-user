@@ -322,7 +322,37 @@ candidate's face is written to the store as a ceiling-price
 record (gain, price, and face on the record); later ceiling
 runs read those records and do not re-price what they
 carry, and the exhaustion accounting counts them
-priced-by-record.
+priced-by-record. Each ceiling-price record also carries
+the store's priced count (screened candidates) at its
+writing, the stamp the tenure trigger reads.
+Closed states take second looks in three declared forms,
+and a state moves only on a new face that moves it, the
+movement a fresh record with the old standing beside it.
+A cell at its ceiling re-enters the ceiling computation
+in the tick its neighbourhood gains newly generated
+candidates (the growth trigger, named on the tick record
+as growth_reentered); a deferred outcome on a closed
+cell folds at-ceiling, computing no face. An alpha-pruned
+candidate re-enters as an ordinary candidate once the
+store's priced count grows past its prune's stamp by
+`repricing_tenure` (a budget key in priced-count units,
+no default standing until the operator declares one), or
+at once when its proxy face, recomputed over current
+neighbours on the proxy pass, beats its cell's incumbent
+face (the aspiration override); each re-entry is written
+as a ceiling-price record carrying its form, and the
+closed-state enumeration reads the latest record per
+candidate, so a re-entered candidate stands down from
+the closed set. `exploration_share` (a budget key,
+default 0, off) declares the share of the ceiling budget
+a tick spends serving the closed unserved set: the set
+is served in deterministic rotation (hash order, rotating
+by the priced count, reproducible from the store alone),
+one candidate priced per look, each look written as a
+second-look record and the spend counted on the tick
+record as its own line; the share applies only while the
+closed unserved set is non-empty, so the spend is
+self-terminating.
 Price and cell faces carry DEV/OOS partitions on the standing
 split, each node's unique contribution against the other
 priced nodes, and each cell's false positives split by gold
