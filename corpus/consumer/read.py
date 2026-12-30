@@ -21,6 +21,19 @@ def schema():
     return json.loads(SCHEMA_PATH.read_text())
 
 
+def bucket_parts(field=None):
+    """Split the schema bucket field into (bucket id, prefix): the
+    field names the corpus placement as org, bucket, then the
+    prefix segments; a field with no prefix segment names a bare
+    bucket. The consumer's parse of the shared contract, matching
+    the producer's."""
+    field = field if field is not None else schema()["bucket"]
+    segments = field.split("/")
+    if len(segments) >= 3:
+        return "/".join(segments[:2]), "/".join(segments[2:])
+    return field, ""
+
+
 class Corpus:
     """A verified, streaming read over one published corpus."""
 
@@ -87,18 +100,23 @@ def open_bucket(bucket=None, local_dir=None, token=None):
     from huggingface_hub import HfApi
 
     spec = schema()
-    bucket = bucket or spec["bucket"]
+    bucket, prefix = bucket_parts(bucket)
     local_dir = pathlib.Path(local_dir)
     local_dir.mkdir(parents=True, exist_ok=True)
     api = HfApi(token=token or os.environ.get("HF_TOKEN"))
+    manifest_src = (
+        prefix + "/" + spec["manifest_path"] if prefix
+        else spec["manifest_path"]
+    )
     api.download_bucket_files(
-        bucket, [(spec["manifest_path"], str(local_dir / spec["manifest_path"]))]
+        bucket, [(manifest_src, str(local_dir / spec["manifest_path"]))]
     )
     manifest = json.loads((local_dir / spec["manifest_path"]).read_text())
     files = []
     for part in manifest["parts"]:
         dest = local_dir / part["path"]
         dest.parent.mkdir(parents=True, exist_ok=True)
-        files.append((part["path"], str(dest)))
+        src = prefix + "/" + part["path"] if prefix else part["path"]
+        files.append((src, str(dest)))
     api.download_bucket_files(bucket, files)
     return Corpus(local_dir)

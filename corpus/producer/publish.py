@@ -65,14 +65,24 @@ def publish_dir(local_dir, bucket=None, token=None, api=None,
     """
     local_dir = pathlib.Path(local_dir)
     manifest = json.loads((local_dir / "catalog.json").read_text())
-    bucket = bucket or manifest["bucket"]
+    from . import build as build_mod
+
+    bucket, prefix = build_mod.bucket_parts(bucket or manifest["bucket"])
     api = api or _api(token)
     api.create_bucket(bucket, exist_ok=True)
-    adds = ordered_adds(local_dir, manifest, previous_manifest)
+    adds = []
+    for local, dest in ordered_adds(local_dir, manifest, previous_manifest):
+        if dest.startswith("raw/"):
+            adds.append((local, dest))
+        elif prefix:
+            adds.append((local, prefix + "/" + dest))
+        else:
+            adds.append((local, dest))
     if adds:
         api.batch_bucket_files(bucket, add=adds)
+    manifest_dest = prefix + "/catalog.json" if prefix else "catalog.json"
     api.batch_bucket_files(
-        bucket, add=[(str(local_dir / "catalog.json"), "catalog.json")]
+        bucket, add=[(str(local_dir / "catalog.json"), manifest_dest)]
     )
     return manifest
 

@@ -161,8 +161,9 @@ def test_publish_against_a_stand_in_client(tmp_path):
                            cleaner=CLEANER)
     api = _FakeApi()
     manifest = publish_mod.publish_dir(out, api=api)
-    assert api.created == [(manifest["bucket"], True)]
+    bucket, prefix = build_mod.bucket_parts(manifest["bucket"])
+    assert api.created == [(bucket, True)]
     added_paths = [dest for _, dest in api.added[0][1]]
-    assert added_paths == ["parts/part-0000.jsonl"]
+    assert added_paths == [prefix + "/parts/part-0000.jsonl"]
     final_paths = [dest for _, dest in api.added[-1][1]]
-    assert final_paths == ["catalog.json"]
+    assert final_paths == [prefix + "/catalog.json"]

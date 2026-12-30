@@ -50,12 +50,16 @@ class BucketCorpusCache:
         cache_dir = pathlib.Path(cache_dir)
         cache_dir.mkdir(parents=True, exist_ok=True)
         spec = build_mod.schema()
-        bucket = self.bucket or spec["bucket"]
+        bucket, prefix = build_mod.bucket_parts(self.bucket)
         api = self._client()
         manifest_dest = cache_dir / spec["manifest_path"]
+        manifest_src = (
+            prefix + "/" + spec["manifest_path"] if prefix
+            else spec["manifest_path"]
+        )
         try:
             api.download_bucket_files(
-                bucket, [(spec["manifest_path"], str(manifest_dest))]
+                bucket, [(manifest_src, str(manifest_dest))]
             )
         except (FileNotFoundError, KeyError):
             return None
@@ -64,7 +68,8 @@ class BucketCorpusCache:
         for part in manifest["parts"]:
             dest = cache_dir / part["path"]
             dest.parent.mkdir(parents=True, exist_ok=True)
-            files.append((part["path"], str(dest)))
+            src = prefix + "/" + part["path"] if prefix else part["path"]
+            files.append((src, str(dest)))
         if files:
             api.download_bucket_files(bucket, files)
         for part in manifest["parts"]:
@@ -85,10 +90,9 @@ def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
     cache_dir = pathlib.Path(cache_dir)
     cache = BucketCorpusCache(bucket=bucket, api=api, token=token)
     previous = cache.materialize(cache_dir)
-    spec = build_mod.schema()
-    bucket = bucket or spec["bucket"]
+    bucket_id, _prefix = build_mod.bucket_parts(bucket)
     raw_sink = fetch_mod.BucketRawSink(
-        bucket, cache_dir / ".raw-stage", api=cache._client()
+        bucket_id, cache_dir / ".raw-stage", api=cache._client()
     )
     manifest = build_mod.build_corpus(
         rows, fetcher, cache_dir, part_rows=part_rows, cleaner=cleaner,

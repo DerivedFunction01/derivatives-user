@@ -36,6 +36,22 @@ def schema():
     return json.loads(SCHEMA_PATH.read_text())
 
 
+def bucket_parts(field=None):
+    """Split a schema bucket field into (bucket id, prefix).
+
+    The field names the corpus placement as bucket plus prefix
+    (org, bucket, then the prefix segments); a field with no
+    prefix segment names a bare bucket. Every hub call in this
+    package resolves the field through here, so the bucket id a
+    hub client receives never carries the prefix.
+    """
+    field = field if field is not None else schema()["bucket"]
+    segments = field.split("/")
+    if len(segments) >= 3:
+        return "/".join(segments[:2]), "/".join(segments[2:])
+    return field, ""
+
+
 def _sha256(data):
     return hashlib.sha256(data).hexdigest()
 
