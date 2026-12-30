@@ -25,10 +25,12 @@ POPULATION_PATHS = (
                       "catalog snapshots root, then the catalog "
                       "pipeline's own publication to the bucket "
                       "through the hub API",
-        "module": "corpus.producer.catalog_intake",
+        "module": "corpus.producer.bucket_migration",
         "producer_writes": False,
-        "note": "the producer reads this root through the remote "
-                "root form and never republishes the catalog",
+        "note": "the transfer act stands in bucket_migration; the "
+                "producer reads this root through the remote root "
+                "form (corpus.producer.catalog_intake) and never "
+                "republishes the catalog",
     },
     {
         "bucket": WORKING_BUCKET,
@@ -71,10 +73,13 @@ POPULATION_PATHS = (
                       "snapshots root carrying all six register "
                       "relations restricted to the seen tranche's "
                       "filings, under the register declarations",
-        "module": "corpus.producer.dag_specs",
+        "module": "corpus.producer.bucket_migration",
         "producer_writes": False,
-        "note": "snapshot ids name the tranche and the source "
-                "manifest (corpus.producer.publication)",
+        "note": "the migration act stands in bucket_migration, "
+                "executing the declarations in "
+                "corpus.producer.dag_specs; snapshot ids name the "
+                "tranche and the source manifest "
+                "(corpus.producer.publication)",
     },
     {
         "bucket": REGISTER_BUCKET,
@@ -84,10 +89,13 @@ POPULATION_PATHS = (
                       "snapshots root carrying all six register "
                       "relations restricted to the unseen tranche's "
                       "filings, under the register declarations",
-        "module": "corpus.producer.dag_specs",
+        "module": "corpus.producer.bucket_migration",
         "producer_writes": False,
-        "note": "snapshot ids name the tranche and the source "
-                "manifest (corpus.producer.publication)",
+        "note": "the migration act stands in bucket_migration, "
+                "executing the declarations in "
+                "corpus.producer.dag_specs; snapshot ids name the "
+                "tranche and the source manifest "
+                "(corpus.producer.publication)",
     },
 )
 
