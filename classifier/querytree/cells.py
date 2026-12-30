@@ -35,10 +35,20 @@ def seed_file(store, name):
     return bundled.read_text()
 
 
-def compute_cells(store, hits_path):
+def partition_of(doc):
+    """The standing DEV/OOS split over the document key."""
+    import hashlib
+    return "dev" if int(hashlib.md5(
+        f"lane14-sep-split:{doc}".encode()).hexdigest(), 16) % 2 == 0 \
+        else "oos"
+
+
+def compute_cells(store, hits_path, include_candidates=False):
     """Per-cell faces from a hits slice, or the hold's refusal.
     Claims dedupe by document within a cell, campaign form.
-    An unknown form's gold row still counts, by attribution."""
+    An unknown form's gold row still counts, by attribution.
+    With candidates included, their claims fold in by leg
+    evaluation over the documents' bodies (G-5's cure)."""
     hold = price_mod.hold_state(store)
     if hold.get("price_mine_hold"):
         return {"state": "refused-held", "basis": hold.get("basis")}
@@ -78,22 +88,65 @@ def compute_cells(store, hits_path):
         claimed.setdefault(cell, set()).add(r["doc"])
         if r.get("gold") in POSITIVE:
             gold_pos.setdefault(cell, set()).add(r["doc"])
+    gold_label = {}
+    bodies = {}
+    for r in rows:
+        if r.get("gold"):
+            gold_label[r["doc"]] = r["gold"]
+        if r.get("body"):
+            bodies[r["doc"]] = r["body"]
+    if include_candidates:
+        from . import screen as screen_mod
+        for e in read_chain(store / "candidates.jsonl"):
+            cand = e["node"]
+            parent = nodes.get(cand.get("parent"))
+            if parent is None:
+                continue
+            for era in cand.get("era_branches") or []:
+                cell = (parent["risk_class"], era)
+                for doc, body in bodies.items():
+                    if era_of_doc(doc, bands) != era:
+                        continue
+                    if any(o["outcome"] == "in-sentence"
+                           and o.get("threshold_met", True)
+                           for o in screen_mod.fire_legs(cand, body)):
+                        claimed.setdefault(cell, set()).add(doc)
     faces = {}
-    for cell, docs in claimed.items():
+    for cell in set(claimed) | set(gold_pos):
+        docs = claimed.get(cell, set())
         gold = gold_pos.get(cell, set())
         tp = len(docs & gold)
+        fp_split = {}
+        for doc in docs - gold:
+            label = gold_label.get(doc, "absent")
+            fp_split[label] = fp_split.get(label, 0) + 1
+        parts = {}
+        for part in ("dev", "oos"):
+            p_docs = {d for d in docs if partition_of(d) == part}
+            p_gold = {d for d in gold if partition_of(d) == part}
+            p_tp = len(p_docs & p_gold)
+            parts[part] = {
+                "claimed": len(p_docs), "gold_positive": len(p_gold),
+                "tp": p_tp,
+                "precision": p_tp / len(p_docs) if p_docs else 0.0,
+                "recall": p_tp / len(p_gold) if p_gold else 0.0}
         faces[f"{cell[0]}|{cell[1]}"] = {
             "claimed": len(docs), "gold_positive": len(gold), "tp": tp,
             "precision": tp / len(docs) if docs else 0.0,
             "recall": tp / len(gold) if gold else 0.0,
-        }
-    for cell, gold in gold_pos.items():
-        faces.setdefault(f"{cell[0]}|{cell[1]}", {
-            "claimed": 0, "gold_positive": len(gold), "tp": 0,
-            "precision": 0.0, "recall": 0.0})
+            "fp_by_label": fp_split, "partitions": parts}
+    config = {}
+    cfg_path = store / "config.json"
+    if cfg_path.exists():
+        config = json.loads(cfg_path.read_text())
+    from .store import sha
+    fingerprint = sha(pathlib.Path(hits_path).read_text())
     return {"state": "priced", "faces": faces,
             "era_less_rows": era_less,
-            "unattributed_gold": unattributed}
+            "unattributed_gold": unattributed,
+            "frame_fingerprint": fingerprint,
+            "bar_slice_match": (fingerprint == config["bar_slice"])
+            if config.get("bar_slice") else None}
 
 
 def slice_face_of(store, hits_path, cell):
@@ -126,8 +179,14 @@ def slice_face_of(store, hits_path, cell):
         body = bodies.get(doc)
         if not body:
             return False
-        return any(o["outcome"] == "in-sentence"
-                   for o in screen_mod.fire_legs(node, body))
+        fired = any(o["outcome"] == "in-sentence"
+                    and o.get("threshold_met", True)
+                    for o in screen_mod.fire_legs(node, body))
+        join = node.get("join")
+        if fired and join:
+            toks = set(screen_mod._tokens(body))
+            fired = join["anchor"] in toks and join["other"] in toks
+        return fired
 
     def face_of(node_set):
         claimed = set()

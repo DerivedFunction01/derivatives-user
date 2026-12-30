@@ -14,7 +14,7 @@ CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
            "screens.jsonl", "cells.jsonl")
 
 BUDGET_KEYS = ("round_node_budget", "ceiling_budget", "pairs_budget",
-               "filler_budget")
+               "filler_budget", "ceiling_beam")
 
 DB_NAME = "store.db"
 
@@ -46,6 +46,7 @@ def read_budgets(store):
                         or config.get("round_node_budget", 50),
         "filler_budget": (config.get("declared_bounds") or {}).get(
             "filler_budget", 500),
+        "ceiling_beam": config.get("ceiling_beam", 1),
     }
 
 

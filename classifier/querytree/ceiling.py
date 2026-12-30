@@ -22,17 +22,63 @@ def serving_nodes(store, cell):
     return out
 
 
+_VARIANTS_CACHE = {}
+
+
+def _variants_by_parent(store):
+    """Every serving node's variants, shared by every cell.
+    The enumeration depends on the seed and the generator
+    context only, so it is computed once per context state:
+    ticks, which change neither, read the cache."""
+    ctx = expand_mod.context(store)
+    ctx_key = (tuple(sorted(ctx["maxima"].items())),
+               tuple(sorted(ctx["tested_sets"])),
+               len(ctx["pairs"]), len(ctx["surfaces"]),
+               tuple(sorted((k, len(v))
+                            for k, v in ctx["alternates"].items())))
+    key = (str(store), ctx_key)
+    if key in _VARIANTS_CACHE:
+        return _VARIANTS_CACHE[key]
+    nodes = [e["node"] for e in read_chain(
+        pathlib.Path(store) / "nodes.jsonl")]
+    by_parent = {}
+    for node in nodes:
+        if not node.get("bound"):
+            continue
+        rows = []
+        for prop, cand in expand_mod.variants(node, ctx):
+            cand = dict(cand, parent=node["form_id"], delta=prop)
+            rows.append((node_hash(cand),
+                         node_hash(dict(cand, state="GENERATED")),
+                         cand))
+        by_parent[node["form_id"]] = rows
+    _VARIANTS_CACHE.clear()
+    _VARIANTS_CACHE[key] = by_parent
+    return by_parent
+
+
 def neighbours(store, cell):
     """The cell's one-step neighbour candidates, hash-distinct."""
-    vocab = screen_mod.load_vocabularies(store)
+    by_parent = _variants_by_parent(store)
     seen, out = set(), []
     for node in serving_nodes(store, cell):
-        for prop, cand in expand_mod.variants(node, vocab):
-            cand = dict(cand, parent=node["form_id"], delta=prop)
-            h = node_hash(cand)
+        for h, _hg, cand in by_parent.get(node["form_id"], []):
             if h not in seen:
                 seen.add(h)
                 out.append(cand)
+    return out
+
+
+def neighbour_generated_hashes(store, cell):
+    """The cell's neighbours' GENERATED-state hashes, from the
+    shared enumeration: remaining-space counting hashes nothing."""
+    by_parent = _variants_by_parent(store)
+    seen, out = set(), []
+    for node in serving_nodes(store, cell):
+        for _h, hg, _cand in by_parent.get(node["form_id"], []):
+            if hg not in seen:
+                seen.add(hg)
+                out.append(hg)
     return out
 
 
@@ -40,11 +86,17 @@ class _Deferred(Exception):
     """The priced-combination budget is spent; defer on record."""
 
 
-def greedy_ceiling(store, cell, face_of, budget):
+def greedy_ceiling(store, cell, face_of, budget, beam=1):
     """Price a cell's combinations greedily to its ceiling.
-    The budget binds inside the loop; a stall runs one pair probe."""
+    The budget binds inside the loop; a stall runs one pair probe.
+    Beam width keeps that many path states per step (1 is the
+    standing greedy); dominated solos are pruned by bound from
+    later single steps (the probe still sees them); the path's
+    anti-narrowing rule forces a widening step after two
+    consecutive narrowing additions, recorded on the result."""
     cands = neighbours(store, cell)
     base = serving_nodes(store, cell)
+    by_id = {n["form_id"]: n for n in base}
     tried = 0
 
     def price(nodes):
@@ -58,28 +110,73 @@ def greedy_ceiling(store, cell, face_of, budget):
         return (min(face["precision"], face["recall"]),
                 face["precision"] + face["recall"])
 
+    def direction(cand):
+        parent = by_id.get(cand.get("parent"))
+        return expand_mod.direction_of(parent, cand) if parent \
+            else "neutral"
+
     chosen, path, probed = [], [], False
     remaining = list(cands)
+    pruned_ids, anti_forced = set(), 0
+    trailing_narrow = 0
     try:
         best = price(list(base))
+        states = [([], [], best)]
         while remaining:
-            winner, winner_face, solos = None, None, []
-            for cand in remaining:
-                face = price(list(base) + chosen + [cand])
-                solos.append((score(face), cand))
-                if winner is None or score(face) > score(winner_face):
-                    winner, winner_face = cand, face
-            if winner is not None and score(winner_face) > score(best):
-                chosen.append(winner)
-                remaining.remove(winner)
-                path.append(winner.get("parent") + ":"
-                            + winner.get("delta", ""))
-                best = winner_face
+            next_states = []
+            first_solos = None
+            for st_chosen, st_path, st_face in states:
+                st_ids = {id(c) for c in st_chosen}
+                pool = [c for c in remaining
+                        if id(c) not in st_ids
+                        and id(c) not in pruned_ids]
+                winner, winner_face, solos = None, None, []
+                for cand in pool:
+                    face = price(list(base) + st_chosen + [cand])
+                    solos.append((score(face), cand, face))
+                    if winner is None or score(face) > score(winner_face):
+                        winner, winner_face = cand, face
+                if first_solos is None:
+                    first_solos = solos
+                if winner is None or score(winner_face) <= score(st_face):
+                    continue
+                if st_chosen == chosen:
+                    if trailing_narrow >= 2 \
+                            and direction(winner) == "tightening":
+                        alts = [(s, c, f) for s, c, f in solos
+                                if direction(c) != "tightening"
+                                and s > score(st_face)]
+                        if alts:
+                            alts.sort(key=lambda t: t[0], reverse=True)
+                            winner, winner_face = alts[0][1], alts[0][2]
+                            anti_forced += 1
+                next_states.append((st_chosen + [winner],
+                                    st_path + [winner.get("parent") + ":"
+                                               + winner.get("delta", "")],
+                                    winner_face))
+            if next_states:
+                next_states.sort(key=lambda s: score(s[2]), reverse=True)
+                states = next_states[:max(1, beam)]
+                new_chosen, new_path, new_face = states[0]
+                adopted_ids = {id(c) for c in new_chosen}
+                for cand in new_chosen:
+                    if cand not in chosen:
+                        trailing_narrow = trailing_narrow + 1 \
+                            if direction(cand) == "tightening" else 0
+                remaining = [c for c in remaining
+                             if id(c) not in adopted_ids]
+                chosen, path, best = new_chosen, new_path, new_face
+                for s_face, cand, face in (first_solos or []):
+                    if face["precision"] <= best["precision"] \
+                            and face["recall"] <= best["recall"] \
+                            and score(face) < score(best):
+                        pruned_ids.add(id(cand))
                 continue
             if probed:
                 break
             probed = True
-            top = [c for _, c in sorted(
+            solos = first_solos or []
+            top = [c for _, c, _ in sorted(
                 solos, key=lambda s: s[0], reverse=True)[:PROBE_SINGLES]]
             pair, pair_face = None, None
             for i in range(len(top)):
@@ -90,10 +187,14 @@ def greedy_ceiling(store, cell, face_of, budget):
             if pair is not None and score(pair_face) > score(best):
                 chosen.extend(pair)
                 for cand in pair:
-                    remaining.remove(cand)
+                    if cand in remaining:
+                        remaining.remove(cand)
                     path.append("pair:" + cand.get("parent") + ":"
                                 + cand.get("delta", ""))
+                    trailing_narrow = trailing_narrow + 1 \
+                        if direction(cand) == "tightening" else 0
                 best = pair_face
+                states = [(chosen, path, best)]
                 continue
             break
     except _Deferred:
@@ -101,7 +202,9 @@ def greedy_ceiling(store, cell, face_of, budget):
                 "enumerated": len(cands), "budget": budget,
                 "combinations_tried": tried,
                 "unpriced_remaining": len(cands) - len(chosen),
-                "path": path}
+                "path": path, "beam": beam,
+                "pruned_by_bound": len(pruned_ids),
+                "anti_narrowing_forced": anti_forced}
     reached = best["precision"] >= 0.90 and best["recall"] >= 0.90
     return {"cell": cell,
             "state": "unadopted" if reached else "at-ceiling",
@@ -109,4 +212,6 @@ def greedy_ceiling(store, cell, face_of, budget):
             "enumerated": len(cands), "budget": budget,
             "combinations_tried": tried,
             "unpriced_remaining": len(remaining) if reached else 0,
-            "best_face": best, "path": path}
+            "best_face": best, "path": path, "beam": beam,
+            "pruned_by_bound": len(pruned_ids),
+            "anti_narrowing_forced": anti_forced}

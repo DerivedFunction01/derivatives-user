@@ -267,6 +267,49 @@ count, and the candidate count. `mine --input <candidates.jsonl>`
 stands as the named override. Window candidates intake and
 count; only in-sentence specimens ground a construction.
 
+## The extended generator
+
+Expansion generates the standing five dimensions plus the
+extension classes, each closed on its attestation: boilerplate
+exclusions over the standing classes; or_series additions from
+the seed's attested inventory and the mine stage's candidate
+output; negation scope variants; leg-kind conversions;
+occurrence thresholds; context sets; surface-form alternations;
+and sentence joins from emitted pairs. The screen evaluates
+negation scope: sentence scope vetoes on presence in the
+sentence, local_window on presence within the negation's own
+width of a fired leg span, and section scope is not evaluated
+(the fixture documents carry no section structure), so the
+generator emits no section variant. Phrase and token outcomes
+carry per-document firing counts; a leg's min_firings property
+is its occurrence threshold, generated only up to the maximum
+the measure stage has folded into the store (`measure --input
+<slice> --set fold-maxima` writes that record; no record, no
+threshold delta). Context sets derive at seed authoring and
+stand UNTESTED: the generator emits no delta for an untested
+set, and `context-test --set <name> --input <slice>` records a
+set's drawn test (it reads the hold like the price stage and
+refuses under it). A join is generated only from a pair the
+pairs stage has emitted over the node's own leg anchors.
+
+The ceiling's search carries three declared forms beside the
+greedy path: `ceiling_beam` (a budget key, default 1) keeps
+that many path states per step; dominated solos are pruned by
+bound from later single steps and counted on the result as
+pruned_by_bound (the pair probe still sees them); and after
+two consecutive narrowing additions on a cell's ceiling path
+the next addition is taken from the widening or neutral
+classes where one improves, counted as anti_narrowing_forced.
+Price and cell faces carry DEV/OOS partitions on the standing
+split, each node's unique contribution against the other
+priced nodes, and each cell's false positives split by gold
+label; a tick's fold includes the candidates' claims, and its
+record carries the round's delta-class counts per cell.
+`barslice --input <hits file>` names the store's bar slice in
+its config; price and cell faces then state whether the slice
+supplied is that slice (bar_slice_match), and state null
+while none is named.
+
 ## The engine's tests
 
 The engine's test entry is the gate: `python3 -m

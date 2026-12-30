@@ -26,16 +26,37 @@ def all_cells(store):
 
 def remaining_space(store, cell):
     """A cell's unpriced one-step neighbours, counted at open."""
-    from .store import candidate_hashes, node_hash
+    from .store import candidate_hashes
     seen = candidate_hashes(store)
-    return sum(1 for cand in ceiling_mod.neighbours(store, cell)
-               if node_hash(dict(cand, state="GENERATED")) not in seen)
+    return sum(1 for h in ceiling_mod.neighbour_generated_hashes(
+        store, cell) if h not in seen)
+
+
+def _spent_by_cell(store):
+    """Pricings charged per cell: screened candidates, by parent.
+    The A* residue's cost-so-far, read from the chains."""
+    nodes = {n["form_id"]: n
+             for n in _entries(store, "nodes.jsonl")}
+    cand_parent = {}
+    for e in read_chain(pathlib.Path(store) / "candidates.jsonl"):
+        cand_parent[e["hash"]] = e["node"].get("parent")
+    spent = {}
+    for e in read_chain(pathlib.Path(store) / "screens.jsonl"):
+        parent = nodes.get(cand_parent.get(e["node"].get("candidate")))
+        if parent is None:
+            continue
+        for era in parent.get("era_branches") or []:
+            cell = f"{parent['risk_class']}|{era}"
+            spent[cell] = spent.get(cell, 0) + 1
+    return spent
 
 
 def owed_set(store, as_of=None):
     """What is owed, recomputed from state: open cells in order.
-    Order: unpriced, longest-unserved, then deficit descending."""
+    Order: unpriced, longest-unserved, deficit descending, and
+    spent-pricings ascending as the final tie-break only."""
     latest = cells_mod.latest_cells(store)
+    spent = _spent_by_cell(store)
     ticks = [r for r in _entries(store, "dispatch.jsonl")
              if r.get("kind") == "tick"]
     last_tick = as_of if as_of is not None else (
@@ -55,10 +76,12 @@ def owed_set(store, as_of=None):
                      "ticks_since_served": last_tick - served_at,
                      "deficit": deficit,
                      "deficit_weighted": deficit * space / (space + 50),
-                     "remaining_space": space})
+                     "remaining_space": space,
+                     "spent": spent.get(cell, 0)})
     rows.sort(key=lambda r: (
         0 if r["state"] == "UNPRICED" else 1,
-        -r["ticks_since_served"], -r["deficit_weighted"]))
+        -r["ticks_since_served"], -r["deficit_weighted"],
+        r["spent"]))
     return rows
 
 
@@ -88,6 +111,7 @@ def tick(store, hits_path=None):
     record = iterate_mod.run_round(store, config, nodes_subset=subset)
     fresh = _entries(store, "candidates.jsonl")[before:]
     new_deltas = {}
+    delta_classes = {}
     node_by_id = {n["form_id"]: n for n in nodes}
     for cand in fresh:
         parent = node_by_id.get(cand["parent"])
@@ -96,10 +120,15 @@ def tick(store, hits_path=None):
         for era in parent.get("era_branches") or []:
             cell = f"{parent['risk_class']}|{era}"
             new_deltas[cell] = new_deltas.get(cell, 0) + 1
+            delta_classes.setdefault(cell, {})
+            delta = cand.get("delta", "unknown")
+            delta_classes[cell][delta] = \
+                delta_classes[cell].get(delta, 0) + 1
     priced = None
     ceiling_owed, ceiling_results = [], {}
     if hits_path:
-        priced = cells_mod.compute_cells(store, hits_path)
+        priced = cells_mod.compute_cells(store, hits_path,
+                                         include_candidates=True)
         if priced.get("state") == "priced":
             written = cells_mod.append_cell_records(
                 store, priced["faces"], tick_no, new_deltas)
@@ -107,11 +136,12 @@ def tick(store, hits_path=None):
                             if r["stall_servings"] >= 2
                             and r["state"] != "AT_CEILING"]
             budget = config.get("ceiling_budget", 10000)
+            beam = config.get("ceiling_beam", 1)
             for cell in ceiling_owed:
                 result = ceiling_mod.greedy_ceiling(
                     store, cell,
                     cells_mod.slice_face_of(store, hits_path, cell),
-                    budget)
+                    budget, beam=beam)
                 ceiling_results[cell] = result["state"]
                 cells_mod.append_ceiling_record(
                     store, cell, tick_no, result)
@@ -121,6 +151,7 @@ def tick(store, hits_path=None):
            "served": ordered,
            "reached": sorted(c for c, d in new_deltas.items() if d),
            "new_deltas": new_deltas,
+           "delta_classes": delta_classes,
            "ticks_since_served": {r["cell"]: r["ticks_since_served"]
                                   for r in owed},
            "owed": [r["cell"] for r in owed_set(store, as_of=tick_no)],

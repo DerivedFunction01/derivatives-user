@@ -56,6 +56,15 @@ def measure(store, rows):
     served = {a: v for a, v in forms_in_windows.items() if v}
     density = (sum(len(v) for v in served.values()) / len(served)
                if served else 0.0)
+    maxima = {}
+    for row in rows:
+        counts = {}
+        for tok in tokens(row_text(row)):
+            if tok in anchor_set:
+                counts[tok] = counts.get(tok, 0) + 1
+        for anchor, count in counts.items():
+            if count > maxima.get(anchor, 0):
+                maxima[anchor] = count
     return {
         "anchors_total": len(anchors),
         "anchors_with_windows": len(served),
@@ -66,4 +75,5 @@ def measure(store, rows):
         "pairs_upper_bound": sum(len(v) for v in served.values()),
         "governing_widths": widths,
         "bound_form": "anchors x window density (measured)",
+        "anchor_maxima": maxima,
     }

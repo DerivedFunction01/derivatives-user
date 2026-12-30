@@ -9,7 +9,8 @@ def check_querytree() -> list[str]:
     modules = []
     for mod_name in ("classifier.tests.test_querytree",
                      "classifier.tests.test_querytree_optimizer",
-                     "classifier.tests.test_querytree_store"):
+                     "classifier.tests.test_querytree_store",
+                     "classifier.tests.test_querytree_genext"):
         try:
             modules.append(importlib.import_module(mod_name))
         except Exception as exc:

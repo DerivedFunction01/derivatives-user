@@ -28,6 +28,7 @@
  "step": "2.5 + 3 (frontier computation; NORMALIZE + BUILD)",
  "tree_derived_files": [
   "nodes.jsonl",
-  "width_vocabularies.json"
+  "width_vocabularies.json",
+  "context_sets.json"
  ]
 }

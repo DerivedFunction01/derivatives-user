@@ -24,7 +24,7 @@ SEED = pathlib.Path(__file__).with_name("seed")
 SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
               "open_slots.json", "strictness_ordering.json",
               "width_vocabularies.json", "manifest.json",
-              "era_bands.json")
+              "era_bands.json", "context_sets.json")
 
 
 def init(store, verifier, producer, fixtures_slice=""):
@@ -57,6 +57,8 @@ def init(store, verifier, producer, fixtures_slice=""):
     config = {
         "round_node_budget": 50,
         "ceiling_budget": 10000,
+        "ceiling_beam": 1,
+        "bar_slice": None,
         "pairs_budget": 1000,
         "mode": "in-process serial",
         "producer": producer or "engine",
@@ -99,7 +101,8 @@ def main():
                                         "price", "mine", "iterate",
                                         "verify", "proxy", "measure",
                                         "pairs", "fixturetest", "hold",
-                                        "tick", "budget", "export"])
+                                        "tick", "budget", "export",
+                                        "barslice", "context-test"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -149,6 +152,33 @@ def main():
                 pathlib.Path(args.input).read_text().splitlines()
                 if l.strip()]
         out = measure_mod.measure(store, rows)
+        if args.set == "fold-maxima":
+            with Writer(store) as writer:
+                writer.append("dispatch.jsonl", {
+                    "kind": "measure-maxima",
+                    "maxima": out["anchor_maxima"]})
+            out["folded"] = "measure-maxima"
+    elif args.command == "barslice":
+        from .store import sha
+        config_path = store / "config.json"
+        config = json.loads(config_path.read_text())
+        if args.input:
+            config["bar_slice"] = sha(pathlib.Path(
+                args.input).read_text())
+            atomic_write(config_path, json.dumps(config, indent=1) + "\n")
+        out = {"bar_slice": config.get("bar_slice")}
+    elif args.command == "context-test":
+        hold = price_mod.hold_state(store)
+        if hold.get("price_mine_hold"):
+            out = {"state": "refused-held", "basis": hold.get("basis")}
+        else:
+            with Writer(store) as writer:
+                writer.append("dispatch.jsonl", {
+                    "kind": "context-test", "set": args.set,
+                    "state": "TESTED",
+                    "basis": "drawn test over the supplied slice",
+                    "slice": args.input})
+            out = {"set": args.set, "state": "TESTED"}
     elif args.command == "pairs":
         rows = [json.loads(l) for l in
                 pathlib.Path(args.input).read_text().splitlines()

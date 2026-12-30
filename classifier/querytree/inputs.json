@@ -93,6 +93,7 @@
  ],
  "seed_bundled": [
   "constructions.jsonl",
+  "context_sets.json",
   "era_bands.json",
   "frontier.jsonl",
   "manifest.json",

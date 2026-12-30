@@ -11,6 +11,45 @@ ERA_MAP = {
 }
 
 
+def derive_context_sets(nodes):
+    """The derived context-word sets, one per risk class.
+    Words attested around the class's bound legs (in leg surface
+    forms and or_series items, the anchor tokens excluded) in at
+    least three distinct bound forms; every set stands UNTESTED."""
+    from . import anchors as anchors_mod
+    per_class = {}
+    for node in nodes:
+        if not node.get("bound"):
+            continue
+        cls = node.get("risk_class")
+        anchors_here = set()
+        words = set()
+        for leg in node.get("legs") or []:
+            for text in anchors_mod._leg_texts({"legs": [leg]}):
+                toks = anchors_mod.tokens(text)
+                if toks:
+                    anchors_here.add(toks[0])
+                    words.update(toks)
+        for item in node.get("or_series") or []:
+            if isinstance(item, str):
+                words.update(anchors_mod.tokens(item))
+        entry = per_class.setdefault(cls, {"anchors": set(),
+                                           "forms": {}})
+        entry["anchors"] |= anchors_here
+        for word in words - anchors_here:
+            entry["forms"].setdefault(word, set()).add(node["form_id"])
+    sets = {}
+    for cls, entry in sorted(per_class.items()):
+        words = sorted(w for w, forms in entry["forms"].items()
+                       if len(forms) >= 3)
+        if words:
+            sets[f"{cls}-context"] = {
+                "risk_class": cls, "words": words,
+                "state": "UNTESTED",
+                "basis": "seed-authoring derivation, floor 3"}
+    return sets
+
+
 def load_era_bands():
     """The era bands from their single home, the seed's table."""
     seed = pathlib.Path(__file__).parent / "seed"

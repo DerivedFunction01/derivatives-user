@@ -56,6 +56,7 @@ def run_round(store, config, screen_limit=None, nodes_subset=None):
     existing |= {node_hash(n) for n in nodes}
     budget = config.get("round_node_budget", 50)
     vocab = screen_mod.load_vocabularies(store)
+    ctx = expand_mod.context(store)
     opens = sum(1 for e in _entries(store, "rounds.jsonl")
                 if e["node"].get("state") == "in-progress")
     round_no = opens + 1
@@ -66,7 +67,7 @@ def run_round(store, config, screen_limit=None, nodes_subset=None):
             "execution": "in-process serial",
             "producer": producer, "verifier": verifier})
         pre_existing = set(existing)
-        counts = expand_mod.expand(writer, nodes, budget, existing, vocab)
+        counts = expand_mod.expand(writer, nodes, budget, existing, ctx)
         fresh = {e["hash"] for e in
                  _entries(store, "candidates.jsonl")} - pre_existing
         fixtures = screen_mod.load_fixtures(store)
