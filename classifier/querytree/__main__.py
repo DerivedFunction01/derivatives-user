@@ -24,7 +24,8 @@ SEED = pathlib.Path(__file__).with_name("seed")
 SEED_FILES = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
               "open_slots.json", "strictness_ordering.json",
               "width_vocabularies.json", "manifest.json",
-              "era_bands.json", "context_sets.json")
+              "era_bands.json", "context_sets.json",
+              "slot_inventories.json")
 
 
 def init(store, verifier, producer, fixtures_slice=""):

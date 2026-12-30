@@ -142,6 +142,19 @@ def _static_context(store, screen_mod):
     if seed_sets.exists():
         ctx["context_sets"] = json.loads(
             seed_sets.read_text()).get("sets", {})
+    from . import patterns as patterns_mod
+    ctx["patterns"] = {}
+    verbs = set(patterns_mod.SLOT_VERBS)
+    modalities = set(patterns_mod.SLOT_MODALITIES)
+    for form in patterns_mod.pattern_candidates(store):
+        ctx["patterns"].setdefault(form["parent"], []).append(form)
+        for slot in form["pattern"]["slots"]:
+            if slot["slot"] == "verb":
+                verbs.add(slot["text"])
+            elif slot["slot"] == "modality":
+                modalities.add(slot["text"])
+    ctx["pattern_slots"] = {"verbs": sorted(verbs),
+                            "modalities": sorted(modalities)}
     return ctx
 
 
@@ -171,7 +184,9 @@ def variants(node, ctx):
     if "between" in ctx and "vocab" not in ctx:
         ctx = {"vocab": ctx, "boilerplate": [], "maxima": {},
                "tested_sets": set(), "pairs": [], "alternates": {},
-               "surfaces": set(), "context_sets": {}}
+               "surfaces": set(), "context_sets": {},
+               "patterns": {}, "pattern_slots": {"verbs": [],
+                                                 "modalities": []}}
     vocab = ctx["vocab"]
     base = _base(node)
     for claim in CLAIMS:
@@ -201,6 +216,36 @@ def variants(node, ctx):
             yield "fy_window", dict(
                 base, fy_window={"value": v, "provenance": "formset"})
     yield from _extension_variants(node, base, ctx)
+    for form in ctx["patterns"].get(node.get("form_id"), []):
+        yield "pattern", form
+    if node.get("pattern"):
+        yield from _slot_variants(node, base, ctx)
+
+
+def _slot_variants(node, base, ctx):
+    """Slot alternation over a pattern form: the verb and
+    modality slots vary over the attested slot inventory."""
+    slots = node["pattern"]["slots"]
+    legs = node.get("legs") or []
+    if len(legs) != len(slots):
+        return
+    for idx, slot in enumerate(slots):
+        if slot["slot"] == "core":
+            continue
+        pool = ctx["pattern_slots"].get(
+            "verbs" if slot["slot"] == "verb" else "modalities", [])
+        for alt in pool:
+            if alt == slot["text"]:
+                continue
+            new = list(legs)
+            if " " in alt:
+                new[idx] = {"kind": "phrase", "phrase": alt}
+            else:
+                new[idx] = {"kind": "token", "token": alt}
+            new_slots = [dict(s) for s in slots]
+            new_slots[idx] = dict(slot, text=alt)
+            yield "or_series", dict(
+                base, legs=new, pattern={"slots": new_slots})
 
 
 def _extension_variants(node, base, ctx):

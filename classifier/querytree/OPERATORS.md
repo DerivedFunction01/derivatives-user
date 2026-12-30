@@ -318,6 +318,32 @@ its config; price and cell faces then state whether the slice
 supplied is that slice (bar_slice_match), and state null
 while none is named.
 
+## The slot-pattern mining form
+
+Sentence-length statements of the positive-use and modal
+family are not mined as literals. The mine stage's windows
+decompose against each bound node's anchor into a slot
+pattern: a modality slot and a verb slot (the attested
+inventories in patterns.py) NEAR the risk prefix with the
+strict core and its suffix, the gaps snapped up to the
+governing widths. The pattern is the candidate (delta
+"pattern", parented to the anchor's node): its legs are the
+slots as phrase and token legs, its widths stand on the
+form as pattern_widths, and a claim requires the slots to
+fire in order with each gap within its width — the ordered
+span check in the cell faces' claim evaluation. The
+generator varies the pattern through the standing classes
+(widths, thresholds, era branches — the era-scoped and
+global forms are the era dimension over the parented
+candidate) and through slot alternation over the attested
+verb and modality inventories. Granularity stands on the
+form as "sentence", the decomposition's grain; paragraph
+and doc granularity are named here as the §3 gate's
+fallback forms — the fixture documents carry no paragraph
+structure to evaluate against, so no pattern is generated
+at those grains, as section scope stands ungenerated on
+the same basis.
+
 ## The engine's tests
 
 The engine's test entry is the gate: `python3 -m

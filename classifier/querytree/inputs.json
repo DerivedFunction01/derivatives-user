@@ -99,6 +99,7 @@
   "manifest.json",
   "nodes.jsonl",
   "open_slots.json",
+  "slot_inventories.json",
   "strictness_ordering.json",
   "width_vocabularies.json"
  ],

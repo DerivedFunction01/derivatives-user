@@ -89,16 +89,8 @@ class _Deferred(Exception):
 def greedy_ceiling(store, cell, face_of, budget, beam=1,
                    claims_of=None):
     """Price a cell's combinations greedily to its ceiling.
-    The budget binds inside the loop; a stall runs one pair probe.
-    Beam width keeps that many path states per step (1 is the
-    standing greedy). Pruning is inclusion-only: where the face
-    function supplies claimed sets, a candidate adding no claimed
-    document over the incumbent union is a no-op and is pruned
-    without pricing (counted on the result, and it remains in
-    unpriced_remaining); face-value pruning is refused, a priced
-    face being a decision rule, not an admissible bound. The
-    path's anti-narrowing rule forces a widening step after two
-    consecutive narrowing additions, recorded on the result."""
+    The budget binds inside the loop; a stall runs one pair
+    probe. Beam width keeps that many path states per step."""
     cands = neighbours(store, cell)
     base = serving_nodes(store, cell)
     by_id = {n["form_id"]: n for n in base}

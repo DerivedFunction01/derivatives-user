@@ -234,6 +234,72 @@ def test_price_and_cells_carry_the_gap_faces():
         assert cells["bar_slice_match"] is None
 
 
+def test_pattern_decomposition_recomposes_and_bites():
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import patterns as patterns_mod
+    from classifier.querytree import screen as screen_mod
+    widths = {3, 4, 5, 6, 8, 10, 16, 18, 20}
+    node = {"form_id": "fx_t", "class": "fx",
+            "legs": [{"kind": "phrase", "phrase": "foreign exchange"}]}
+    form = patterns_mod.decompose(
+        "we periodically enter into forward foreign exchange "
+        "contracts", node, {"foreign"}, widths)
+    assert [s["slot"] for s in form["pattern"]["slots"]] == [
+        "modality", "verb", "core"]
+    assert form["pattern"]["slots"][2]["text"] == \
+        "foreign exchange contracts"
+    assert form["granularity"] == "sentence"
+
+    def claims(text):
+        outcomes = screen_mod.fire_legs(form, text)
+        fired = any(o["outcome"] == "in-sentence"
+                    for o in outcomes)
+        return fired and cells_mod._pattern_ordered(
+            form, outcomes, form["pattern_widths"])
+    assert claims("we periodically enter into forward foreign "
+                  "exchange contracts today")
+    assert not claims("we periodically hold forward foreign "
+                      "exchange contracts today")
+    assert not claims("foreign exchange contracts are what we "
+                      "periodically enter into today")
+    node2 = {"form_id": "ir_t", "class": "ir",
+             "legs": [{"kind": "phrase",
+                       "phrase": "interest rate swap"}]}
+    form2 = patterns_mod.decompose(
+        "the company may from time to time use interest rate "
+        "swap agreements", node2, {"interest", "rate"}, widths)
+    assert form2["pattern"]["slots"][0]["text"] == \
+        "from time to time"
+    assert form2["pattern"]["slots"][2]["text"] == \
+        "interest rate swap agreements"
+
+
+def test_pattern_emission_and_slot_alternation():
+    from classifier.querytree import expand as expand_mod
+    from classifier.querytree import patterns as patterns_mod
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        assert patterns_mod.pattern_candidates(store) == []
+        body = ("we periodically enter into forward foreign "
+                "currency contracts to hedge exposures.")
+        (store / "hit-cache-candidates.jsonl").write_text(
+            json.dumps({"body": body, "filing_key": "1_2010",
+                        "span": [0, len(body)],
+                        "boundary_form": "window"}) + "\n")
+        expand_mod._STATIC_CACHE.clear()
+        forms = patterns_mod.pattern_candidates(store)
+        assert forms and forms[0]["specimens"] == 1
+        ctx = expand_mod.context(store)
+        parent = forms[0]["parent"]
+        node = [n for n in _nodes(store)
+                if n["form_id"] == parent][0]
+        props = [p for p, _ in expand_mod.variants(node, ctx)]
+        assert "pattern" in props
+        alts = [c for p, c in expand_mod.variants(forms[0], ctx)
+                if p == "or_series"]
+        assert alts
+
+
 def test_tick_records_delta_classes():
     from classifier.querytree import driver as driver_mod
     with tempfile.TemporaryDirectory() as td:
@@ -255,6 +321,8 @@ if __name__ == "__main__":
     test_extended_delta_names_appear_over_the_seed()
     test_ceiling_carries_beam_pruning_and_anti_narrowing()
     test_inclusion_pruning_counts_and_never_discharges()
+    test_pattern_decomposition_recomposes_and_bites()
+    test_pattern_emission_and_slot_alternation()
     test_ceiling_beam_is_an_operator_budget()
     test_measure_reports_anchor_maxima()
     test_price_and_cells_carry_the_gap_faces()
