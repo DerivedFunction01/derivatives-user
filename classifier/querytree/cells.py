@@ -25,14 +25,45 @@ def era_of_doc(doc, bands=None):
     return build_mod.era_of_year(year, bands) if year else None
 
 
+def _ordered_in(node, text):
+    outcomes = screen_mod.fire_legs(node, text)
+    return any(o["outcome"] == "in-sentence" for o in outcomes) \
+        and _pattern_ordered(node, outcomes, node["pattern_widths"])
+
+
 def _pattern_claims(node, body):
-    """A pattern claims a body only within one sentence."""
-    widths = node["pattern_widths"]
+    """A pattern claims at its stated grain: sentence (within
+    one sentence), paragraph (within one between window over
+    the form's marker ends), or doc (over the whole body)."""
+    grain = node.get("granularity", "sentence")
+    if grain == "doc":
+        return _ordered_in(node, body)
+    if grain == "paragraph":
+        ends = node.get("window_ends") or []
+        if len(ends) != 2:
+            return False
+        from . import anchors as anchors_mod
+        toks = anchors_mod.tokens(body)
+        sm = anchors_mod.tokens(ends[0])
+        em = anchors_mod.tokens(ends[1])
+        i = 0
+        while i + len(sm) <= len(toks):
+            if toks[i:i + len(sm)] != sm:
+                i += 1
+                continue
+            lo = i + len(sm)
+            j = lo
+            while j + len(em) <= len(toks) and \
+                    toks[j:j + len(em)] != em:
+                j += 1
+            if j + len(em) > len(toks):
+                return False
+            if _ordered_in(node, " ".join(toks[lo:j])):
+                return True
+            i = j + len(em)
+        return False
     for span in screen_mod.sentence_spans(body):
-        text = body[span[0]:span[1]]
-        outcomes = screen_mod.fire_legs(node, text)
-        if any(o["outcome"] == "in-sentence" for o in outcomes) \
-                and _pattern_ordered(node, outcomes, widths):
+        if _ordered_in(node, body[span[0]:span[1]]):
             return True
     return False
 

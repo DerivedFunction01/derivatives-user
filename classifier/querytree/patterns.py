@@ -41,10 +41,22 @@ def _snap(gap, widths):
     return None
 
 
-def decompose(sentence, node, prefixes, widths):
+def _marker_pairs():
+    path = pathlib.Path(__file__).parent / "seed" / \
+        "section_markers.json"
+    return [tuple(p) for p in json.loads(path.read_text())["pairs"]]
+
+
+MARKER_PAIRS = _marker_pairs()
+
+
+def decompose(sentence, node, prefixes, widths, grain="sentence",
+              window_ends=None):
     """Decompose one sentence against a bound node's anchor.
     Returns the pattern form, or None where no verb slot or
-    no governing width carries the specimen."""
+    no governing width carries the specimen. The grain is a
+    stated property of the form: sentence, paragraph (with
+    its window ends), or doc."""
     toks = anchors_mod.tokens(sentence)
     texts = anchors_mod._leg_texts(node)
     if not texts:
@@ -100,18 +112,22 @@ def decompose(sentence, node, prefixes, widths):
             ws.append(w)
             measured.append(max(gap, 0))
     key = hashlib.md5(json.dumps(
-        {"legs": legs, "widths": ws, "measured": measured},
+        {"legs": legs, "widths": ws, "measured": measured,
+         "grain": grain, "ends": window_ends},
         sort_keys=True).encode()).hexdigest()[:10]
-    return {
+    form = {
         "form_id": node["form_id"] + ":pattern:" + key,
         "class": node.get("risk_class", node.get("class")),
         "parent": node["form_id"],
         "delta": "pattern", "bound": False, "legs": legs,
         "pattern_widths": ws, "measured_widths": measured,
-        "negations": [], "granularity": "sentence",
+        "negations": [], "granularity": grain,
         "pattern": {"slots": [
             {"slot": s, "text": t} for s, _, _, t in spans]},
     }
+    if window_ends:
+        form["window_ends"] = list(window_ends)
+    return form
 
 
 def _sentences(body):
@@ -136,18 +152,49 @@ def pattern_candidates(store):
     windows = [json.loads(l) for l in
                cache.read_text().splitlines() if l.strip()]
     forms = {}
+
+    def _keep(form):
+        if form:
+            row = forms.setdefault(
+                form["form_id"], dict(form, specimens=0))
+            row["specimens"] += 1
+
     for cand in windows:
         body = cand.get("body") or ""
-        for sentence in _sentences(body):
-            for node in bound:
-                form = decompose(sentence, node,
-                                 name_sets.get(node.get("class"),
-                                               set()), widths)
-                if form:
-                    row = forms.setdefault(
-                        form["form_id"], dict(form, specimens=0))
-                    row["specimens"] += 1
+        span = cand.get("span")
+        for node in bound:
+            prefixes = name_sets.get(node.get("risk_class"), set())
+            for sentence in _sentences(body):
+                _keep(decompose(sentence, node, prefixes, widths))
+                _keep(decompose(sentence, node, prefixes, widths,
+                                grain="doc"))
+            if cand.get("boundary_form") == "window" and span:
+                text = body[span[0]:span[1]]
+                ends = _bracketing_ends(body, span)
+                if ends:
+                    for sentence in _sentences(text):
+                        _keep(decompose(
+                            sentence, node, prefixes, widths,
+                            grain="paragraph", window_ends=ends))
     return sorted(forms.values(), key=lambda f: f["form_id"])
+
+
+def _bracketing_ends(body, span):
+    """The marker pair bracketing a mined window in its body:
+    the start marker's last occurrence ending at or before
+    the span, the end marker's first occurrence at or after
+    the span's end."""
+    low = body.lower()
+    for start_m, end_m in MARKER_PAIRS:
+        s = low.rfind(start_m, 0, span[0] + len(start_m))
+        if s == -1 or s + len(start_m) > span[0] + len(start_m):
+            continue
+        if s > span[0]:
+            continue
+        e = low.find(end_m, span[1])
+        if e != -1:
+            return (start_m, end_m)
+    return None
 
 
 def slot_inventory(store):

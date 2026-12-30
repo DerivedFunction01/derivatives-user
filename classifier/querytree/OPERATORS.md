@@ -337,12 +337,17 @@ generator varies the pattern through the standing classes
 global forms are the era dimension over the parented
 candidate) and through slot alternation over the attested
 verb and modality inventories. Granularity stands on the
-form as "sentence", the decomposition's grain; paragraph
-and doc granularity are named here as the §3 gate's
-fallback forms — the fixture documents carry no paragraph
-structure to evaluate against, so no pattern is generated
-at those grains, as section scope stands ungenerated on
-the same basis.
+form as a stated property with three evaluated values,
+each under its own name and on its own deciding surface:
+sentence (the ordered check within one sentence; decided
+on the fixtures), paragraph (the ordered check within a
+between window over the form's marker ends, from the
+attested section-marker pairs the seed carries; decided
+on the mined windows, whose documents carry their
+headings), and doc (the ordered check over the whole
+body; decided on the slice). A paragraph form is emitted
+only where a mined window stands bracketed by a marker
+pair in its own document.
 
 ## The dimension census
 

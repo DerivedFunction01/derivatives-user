@@ -356,6 +356,78 @@ def test_pattern_fold_is_sentence_grained():
     assert face["fp_by_label"] == {}
 
 
+def test_pattern_grains_evaluate_at_their_own_grain():
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import patterns as patterns_mod
+    widths = {3, 4, 5, 6, 8, 10, 16, 18, 20}
+    node = {"form_id": "fx_t", "class": "fx",
+            "legs": [{"kind": "phrase", "phrase": "foreign exchange"}]}
+    spec = ("we periodically enter into forward foreign "
+            "exchange contracts")
+    sent = patterns_mod.decompose(spec, node, {"foreign"}, widths)
+    doc = patterns_mod.decompose(spec, node, {"foreign"}, widths,
+                                 grain="doc")
+    para = patterns_mod.decompose(
+        spec, node, {"foreign"}, widths, grain="paragraph",
+        window_ends=("item 7a", "item 8"))
+    a = "we periodically enter into forward foreign exchange " \
+        "contracts today."
+    r = "we periodically enter into forward positions. " \
+        "foreign exchange contracts are held today."
+    p = "item 7a risk factors. " + a + " item 8 statements."
+    q = "item 7a risk factors. we periodically enter into " \
+        "forward positions. item 8 statements. foreign " \
+        "exchange contracts are held."
+    assert cells_mod._pattern_claims(sent, a)
+    assert not cells_mod._pattern_claims(sent, r)
+    assert cells_mod._pattern_claims(doc, r)
+    assert cells_mod._pattern_claims(para, p)
+    assert not cells_mod._pattern_claims(para, q)
+    assert not cells_mod._pattern_claims(para, a)
+
+
+def test_pattern_paragraph_fold_claims_inside_the_window():
+    import json as _json
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import patterns as patterns_mod
+    from classifier.querytree import store as store_mod
+    store = pathlib.Path(tempfile.mkdtemp()) / "s.db"
+    store_mod.init_store(store, SEED_DIR)
+    anchor = {"form_id": "fx_anchor_t", "risk_class": "fx",
+              "legs": [{"kind": "phrase",
+                        "phrase": "foreign exchange"}],
+              "era_branches": ["fas161"], "bound": True}
+    store_mod.append_entry(store, "nodes",
+                           {"kind": "node", "node": anchor})
+    widths = {3, 4, 5, 6, 8, 10, 16, 18, 20}
+    form = patterns_mod.decompose(
+        "we periodically enter into forward foreign exchange "
+        "contracts", anchor, {"foreign"}, widths,
+        grain="paragraph", window_ends=("item 7a", "item 8"))
+    form["era_branches"] = ["fas161"]
+    store_mod.append_entry(store, "candidates", {
+        "kind": "candidate", "node": form,
+        "parent": anchor["form_id"], "round": 1})
+    body_p = ("item 7a risk factors. we periodically enter "
+              "into forward foreign exchange contracts today. "
+              "item 8 statements.")
+    body_q = ("item 7a risk factors. we periodically enter "
+              "into forward positions. item 8 statements. "
+              "foreign exchange contracts are held.")
+    hits = pathlib.Path(tempfile.mkdtemp()) / "hits.jsonl"
+    rows = [
+        {"doc": "100_2010", "form_id": anchor["form_id"],
+         "gold": "ACTIVE_YE", "body": body_p},
+        {"doc": "101_2010", "form_id": None,
+         "gold": "EXPLICIT_NONE", "body": body_q},
+    ]
+    hits.write_text("\n".join(_json.dumps(r) for r in rows))
+    out = cells_mod.compute_cells(store, hits)
+    face = out["faces"]["fx|fas161"]
+    assert face["tp"] == 1 and face["claimed"] == 1
+    assert face["fp_by_label"] == {}
+
+
 def test_pattern_emission_and_slot_alternation():
     from classifier.querytree import expand as expand_mod
     from classifier.querytree import patterns as patterns_mod
@@ -438,6 +510,8 @@ if __name__ == "__main__":
     test_pattern_decomposition_recomposes_and_bites()
     test_pattern_bite_bridge_against_its_slots()
     test_pattern_fold_is_sentence_grained()
+    test_pattern_grains_evaluate_at_their_own_grain()
+    test_pattern_paragraph_fold_claims_inside_the_window()
     test_pattern_emission_and_slot_alternation()
     test_census_byte_identical_and_catches_planted_family()
     test_ceiling_beam_is_an_operator_budget()
