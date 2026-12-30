@@ -130,8 +130,29 @@ def decompose(sentence, node, prefixes, widths, grain="sentence",
     return form
 
 
+def _sentence_spans(body):
+    """The segmentation core: the (start, end) span of each of
+    the body's sentences, in order. _sentences and
+    sentence_spans are two readings of this one segmentation
+    and cannot diverge."""
+    spans = []
+    start = 0
+    for m in re.finditer(r"(?<=[.!?])\s+", body):
+        if body[start:m.start()].strip():
+            spans.append((start, m.start()))
+        start = m.end()
+    if body[start:].strip():
+        spans.append((start, len(body)))
+    return spans
+
+
+def sentence_spans(body):
+    """(start, end) spans of the body's sentences, in order."""
+    return _sentence_spans(body)
+
+
 def _sentences(body):
-    return [s for s in re.split(r"(?<=[.!?])\s+", body) if s.strip()]
+    return [body[a:b] for a, b in _sentence_spans(body)]
 
 
 def pattern_candidates(store):

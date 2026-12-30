@@ -5,6 +5,7 @@ import json
 import pathlib
 
 from . import build as build_mod
+from . import patterns as patterns_mod
 from . import price as price_mod
 from . import screen as screen_mod
 from .store import Writer, read_chain
@@ -63,7 +64,7 @@ def _pattern_claims(node, body):
                 return True
             i = j + len(em)
         return False
-    for span in screen_mod.sentence_spans(body):
+    for span in patterns_mod.sentence_spans(body):
         if _ordered_in(node, body[span[0]:span[1]]):
             return True
     return False
