@@ -293,14 +293,18 @@ def slice_face_of(store, hits_path, cell):
 def append_ceiling_record(store, cell, tick, result):
     """Fold a ceiling computation's outcome into cells.jsonl.
     At-ceiling folds as the cell's state; the other outcomes
-    fold as an OPEN record carrying the ceiling's own fields."""
+    fold as an OPEN record carrying the ceiling's own fields.
+    A deferred outcome computes no face, so on a closed cell
+    it folds AT_CEILING: a state moves only on a new face."""
     prev = latest_cells(store).get(cell)
     face = result.get("best_face") or (prev or {}).get("face") or {
         "precision": 0.0, "recall": 0.0, "tp": 0, "claimed": 0,
         "gold_positive": 0}
+    closed = (prev or {}).get("state") == "AT_CEILING"
     record = {
         "cell": cell, "tick": tick, "face": face,
         "state": "AT_CEILING" if result["state"] == "at-ceiling"
+                 or (closed and result["state"] == "deferred")
                  else "OPEN",
         "new_deltas": 0, "stall": False,
         "stall_servings": (prev or {}).get("stall_servings", 0),

@@ -15,8 +15,9 @@ CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
 
 BUDGET_KEYS = ("round_node_budget", "ceiling_budget", "pairs_budget",
                "filler_budget", "ceiling_beam", "ceiling_depth",
-               "ceiling_alpha")
-FLOAT_BUDGET_KEYS = ("ceiling_alpha",)
+               "ceiling_alpha", "exploration_share",
+               "repricing_tenure")
+FLOAT_BUDGET_KEYS = ("ceiling_alpha", "exploration_share")
 
 DB_NAME = "store.db"
 
@@ -53,6 +54,8 @@ def read_budgets(store):
         "ceiling_beam": config.get("ceiling_beam", 1),
         "ceiling_depth": config.get("ceiling_depth", 0),
         "ceiling_alpha": config.get("ceiling_alpha", 0),
+        "exploration_share": float(config.get("exploration_share", 0)),
+        "repricing_tenure": config.get("repricing_tenure"),
     }
 
 
