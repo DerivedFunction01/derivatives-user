@@ -308,6 +308,21 @@ decision rule, not an admissible bound); and after two
 consecutive narrowing additions on a cell's ceiling path
 the next addition is taken from the widening or neutral
 classes where one improves, counted as anti_narrowing_forced.
+Depth and cost-complexity are declared budget keys beside
+the beam: `ceiling_depth` caps the greedy path's length
+(a declared value is the operator's admission); at its
+default of 0 the admission is by evidence — depth 2 is
+free, and a deeper path is admitted for a cell only while
+its record carries a ceiling stall and a served, priced
+pair over its parents — and `ceiling_alpha` prunes a step
+whose winner's gain on the min(P, R) component does not
+cover alpha times the pricings that step spent, the pruned
+step recorded and the path stalling there. An alpha-pruned
+candidate's face is written to the store as a ceiling-price
+record (gain, price, and face on the record); later ceiling
+runs read those records and do not re-price what they
+carry, and the exhaustion accounting counts them
+priced-by-record.
 Price and cell faces carry DEV/OOS partitions on the standing
 split, each node's unique contribution against the other
 priced nodes, and each cell's false positives split by gold

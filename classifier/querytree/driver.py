@@ -85,6 +85,24 @@ def owed_set(store, as_of=None):
     return rows
 
 
+def _depth_admitted(store, cell):
+    """Depth beyond 2 is admitted for a cell on its record:
+    a ceiling stall stands for the cell and a pair candidate
+    over the cell's parents has been served and priced."""
+    cls, era = cell.split("|")
+    latest = cells_mod.latest_cells(store).get(cell) or {}
+    if latest.get("state") != "AT_CEILING":
+        return False
+    parents = {n["form_id"] for n in _entries(store, "nodes.jsonl")
+               if n.get("risk_class") == cls
+               and era in (n.get("era_branches") or [])}
+    pair_served = any(c.get("delta") == "pair"
+                      and c.get("parent") in parents
+                      for c in _entries(store, "candidates.jsonl"))
+    rounds = _entries(store, "rounds.jsonl")
+    return pair_served and bool(rounds)
+
+
 def tick(store, hits_path=None):
     """One tick: allocate, run one round, fold the cell faces.
     Under a set hold the tick expands and screens only, folds
@@ -137,15 +155,36 @@ def tick(store, hits_path=None):
                             and r["state"] != "AT_CEILING"]
             budget = config.get("ceiling_budget", 10000)
             beam = config.get("ceiling_beam", 1)
+            alpha = float(config.get("ceiling_alpha", 0))
+            declared_depth = int(config.get("ceiling_depth", 0))
+            dispatch = _entries(store, "dispatch.jsonl")
             for cell in ceiling_owed:
                 face_fn = cells_mod.slice_face_of(
                     store, hits_path, cell)
+                recorded = {r["candidate"] for r in dispatch
+                            if r.get("kind") == "ceiling-price"
+                            and r.get("cell") == cell
+                            and r.get("alpha_pruned")}
+                if declared_depth > 0:
+                    depth_cap = declared_depth
+                elif _depth_admitted(store, cell):
+                    depth_cap = None
+                else:
+                    depth_cap = 2
                 result = ceiling_mod.greedy_ceiling(
                     store, cell, face_fn, budget, beam=beam,
-                    claims_of=getattr(face_fn, "claims_of", None))
+                    claims_of=getattr(face_fn, "claims_of", None),
+                    alpha=alpha, depth_cap=depth_cap,
+                    recorded_pruned=recorded)
                 ceiling_results[cell] = result["state"]
                 cells_mod.append_ceiling_record(
                     store, cell, tick_no, result)
+                if result.get("price_records"):
+                    with Writer(store) as writer:
+                        for rec in result["price_records"]:
+                            writer.append("dispatch.jsonl", dict(
+                                rec, kind="ceiling-price", cell=cell,
+                                tick=tick_no))
     from .store import read_budgets
     from . import census as census_mod
     census = census_mod.dimension_census(store)

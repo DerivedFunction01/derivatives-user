@@ -14,7 +14,9 @@ CHAINED = ("nodes.jsonl", "constructions.jsonl", "frontier.jsonl",
            "screens.jsonl", "cells.jsonl")
 
 BUDGET_KEYS = ("round_node_budget", "ceiling_budget", "pairs_budget",
-               "filler_budget", "ceiling_beam")
+               "filler_budget", "ceiling_beam", "ceiling_depth",
+               "ceiling_alpha")
+FLOAT_BUDGET_KEYS = ("ceiling_alpha",)
 
 DB_NAME = "store.db"
 
@@ -29,6 +31,8 @@ def set_budget(store, key, value):
     config = json.loads(path.read_text())
     if key == "filler_budget":
         config.setdefault("declared_bounds", {})[key] = int(value)
+    elif key in FLOAT_BUDGET_KEYS:
+        config[key] = float(value)
     else:
         config[key] = int(value)
     atomic_write(path, json.dumps(config, indent=1) + "\n")
@@ -47,6 +51,8 @@ def read_budgets(store):
         "filler_budget": (config.get("declared_bounds") or {}).get(
             "filler_budget", 500),
         "ceiling_beam": config.get("ceiling_beam", 1),
+        "ceiling_depth": config.get("ceiling_depth", 0),
+        "ceiling_alpha": config.get("ceiling_alpha", 0),
     }
 
 

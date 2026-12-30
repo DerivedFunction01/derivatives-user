@@ -484,6 +484,67 @@ def test_census_byte_identical_and_catches_planted_family():
                 by_id[parent]["risk_class"]
 
 
+def _ceiling_face(base_len, step_gain):
+    def face_of(nodes):
+        extra = len(nodes) - base_len
+        v = 0.5 + step_gain * extra
+        return {"precision": v, "recall": v}
+    return face_of
+
+
+def test_ceiling_alpha_prunes_records_and_skips_repricing():
+    from classifier.querytree import ceiling as ceiling_mod
+    store = pathlib.Path(tempfile.mkdtemp()) / "s.db"
+    store_mod.init_store(store, SEED_DIR)
+    cell = "fx|fas161"
+    base_len = len(ceiling_mod.serving_nodes(store, cell))
+    face_of = _ceiling_face(base_len, 0.001)
+    first = ceiling_mod.greedy_ceiling(
+        store, cell, face_of, 100000, alpha=0.01)
+    assert first["state"] == "at-ceiling" and not first["path"]
+    assert len(first["price_records"]) == 1
+    rec = first["price_records"][0]
+    assert rec["alpha_pruned"] and rec["gain"] < 0.01 * rec["price"]
+    second = ceiling_mod.greedy_ceiling(
+        store, cell, face_of, 100000, alpha=0.01,
+        recorded_pruned={rec["candidate"]})
+    assert second["priced_by_record"] == 1
+    assert second["combinations_tried"] == \
+        first["combinations_tried"] - 1
+    free = ceiling_mod.greedy_ceiling(
+        store, cell, _ceiling_face(base_len, 0.05), 100000)
+    assert free["path"] and not free["price_records"]
+
+
+def test_ceiling_depth_cap_bounds_the_path():
+    from classifier.querytree import ceiling as ceiling_mod
+    store = pathlib.Path(tempfile.mkdtemp()) / "s.db"
+    store_mod.init_store(store, SEED_DIR)
+    cell = "fx|fas161"
+    base_len = len(ceiling_mod.serving_nodes(store, cell))
+    face_of = _ceiling_face(base_len, 0.05)
+    capped = ceiling_mod.greedy_ceiling(
+        store, cell, face_of, 100000, depth_cap=1)
+    assert len(capped["path"]) == 1
+    assert capped["depth_cap"] == 1
+    deep = ceiling_mod.greedy_ceiling(
+        store, cell, face_of, 100000, depth_cap=None)
+    assert len(deep["path"]) > 1
+
+
+def test_ceiling_budgets_carry_depth_and_alpha():
+    from classifier.querytree.store import read_budgets, set_budget
+    store = pathlib.Path(tempfile.mkdtemp()) / "s.db"
+    store_mod.init_store(store, SEED_DIR)
+    budgets = read_budgets(store)
+    assert budgets["ceiling_depth"] == 0
+    assert budgets["ceiling_alpha"] == 0
+    out = set_budget(store, "ceiling_alpha", "0.05")
+    assert out["ceiling_alpha"] == 0.05
+    out = set_budget(store, "ceiling_depth", "3")
+    assert out["ceiling_depth"] == 3
+
+
 def test_tick_records_delta_classes():
     from classifier.querytree import driver as driver_mod
     with tempfile.TemporaryDirectory() as td:
@@ -514,6 +575,9 @@ if __name__ == "__main__":
     test_pattern_paragraph_fold_claims_inside_the_window()
     test_pattern_emission_and_slot_alternation()
     test_census_byte_identical_and_catches_planted_family()
+    test_ceiling_alpha_prunes_records_and_skips_repricing()
+    test_ceiling_depth_cap_bounds_the_path()
+    test_ceiling_budgets_carry_depth_and_alpha()
     test_ceiling_beam_is_an_operator_budget()
     test_measure_reports_anchor_maxima()
     test_price_and_cells_carry_the_gap_faces()

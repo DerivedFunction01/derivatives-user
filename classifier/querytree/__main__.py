@@ -140,7 +140,7 @@ def main():
         from .store import read_budgets, set_budget
         if args.set:
             key, _, value = args.set.partition("=")
-            out = {"budgets": set_budget(store, key, int(value))}
+            out = {"budgets": set_budget(store, key, value)}
         else:
             out = {"budgets": read_budgets(store)}
     elif args.command == "fixturetest":

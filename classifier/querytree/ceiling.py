@@ -87,10 +87,14 @@ class _Deferred(Exception):
 
 
 def greedy_ceiling(store, cell, face_of, budget, beam=1,
-                   claims_of=None):
+                   claims_of=None, alpha=0.0, depth_cap=None,
+                   recorded_pruned=frozenset()):
     """Price a cell's combinations greedily to its ceiling.
     The budget binds inside the loop; a stall runs one pair
-    probe. Beam width keeps that many path states per step."""
+    probe. Beam width keeps that many path states per step.
+    Alpha prunes a step whose winner's gain on the min(P, R)
+    component does not cover alpha times the pricings the
+    step spent; depth_cap bounds the path's length."""
     cands = neighbours(store, cell)
     base = serving_nodes(store, cell)
     by_id = {n["form_id"]: n for n in base}
@@ -116,6 +120,16 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
     remaining = list(cands)
     pruned_ids, anti_forced = set(), 0
     trailing_narrow = 0
+    price_records, alpha_stall = [], False
+    by_record = 0
+    if recorded_pruned:
+        kept = []
+        for cand in remaining:
+            if node_hash(cand) in recorded_pruned:
+                by_record += 1
+            else:
+                kept.append(cand)
+        remaining = kept
     try:
         best = price(list(base))
         states = [([], [], best)]
@@ -123,6 +137,9 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
             next_states = []
             first_solos = None
             for st_chosen, st_path, st_face in states:
+                if depth_cap is not None \
+                        and len(st_chosen) >= depth_cap:
+                    continue
                 st_ids = {id(c) for c in st_chosen}
                 pool = [c for c in remaining
                         if id(c) not in st_ids
@@ -146,6 +163,18 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
                     first_solos = solos
                 if winner is None or score(winner_face) <= score(st_face):
                     continue
+                if alpha > 0:
+                    gain = score(winner_face)[0] - score(st_face)[0]
+                    if gain < alpha * len(solos):
+                        price_records.append({
+                            "candidate": node_hash(winner),
+                            "gain": gain, "price": len(solos),
+                            "face": {"precision":
+                                     winner_face["precision"],
+                                     "recall": winner_face["recall"]},
+                            "alpha_pruned": True})
+                        alpha_stall = True
+                        continue
                 if st_chosen == chosen:
                     if trailing_narrow >= 2 \
                             and direction(winner) == "tightening":
@@ -173,6 +202,11 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
                              if id(c) not in adopted_ids]
                 chosen, path, best = new_chosen, new_path, new_face
                 continue
+            if alpha_stall:
+                break
+            if depth_cap is not None \
+                    and len(chosen) + 2 > depth_cap:
+                break
             if probed:
                 break
             probed = True
@@ -205,7 +239,10 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
                 "unpriced_remaining": len(cands) - len(chosen),
                 "path": path, "beam": beam,
                 "pruned_by_bound": len(pruned_ids),
-                "anti_narrowing_forced": anti_forced}
+                "anti_narrowing_forced": anti_forced,
+                "price_records": price_records,
+                "priced_by_record": by_record,
+                "depth_cap": depth_cap}
     reached = best["precision"] >= 0.90 and best["recall"] >= 0.90
     return {"cell": cell,
             "state": "unadopted" if reached else "at-ceiling",
@@ -215,4 +252,7 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1,
             "unpriced_remaining": len(remaining) if reached else 0,
             "best_face": best, "path": path, "beam": beam,
             "pruned_by_bound": len(pruned_ids),
-            "anti_narrowing_forced": anti_forced}
+            "anti_narrowing_forced": anti_forced,
+            "price_records": price_records,
+            "priced_by_record": by_record,
+            "depth_cap": depth_cap}
