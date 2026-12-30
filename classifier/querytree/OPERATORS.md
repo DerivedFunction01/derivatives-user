@@ -294,10 +294,18 @@ pairs stage has emitted over the node's own leg anchors.
 
 The ceiling's search carries three declared forms beside the
 greedy path: `ceiling_beam` (a budget key, default 1) keeps
-that many path states per step; dominated solos are pruned by
-bound from later single steps and counted on the result as
-pruned_by_bound (the pair probe still sees them); and after
-two consecutive narrowing additions on a cell's ceiling path
+that many path states per step — each step prices the whole
+remaining candidate sweep per state and selects the best
+continuation, so a path of length L at width W costs about
+W × L × the mean sweep size in pricings, the sweep being the
+constant; pruning is inclusion-only (a candidate whose
+claimed set adds no document over the incumbent union is a
+no-op and is pruned without pricing where the face function
+supplies claimed sets, counted on the result as
+pruned_by_bound, and it remains in unpriced_remaining —
+face-value pruning is refused, a priced face being a
+decision rule, not an admissible bound); and after two
+consecutive narrowing additions on a cell's ceiling path
 the next addition is taken from the widening or neutral
 classes where one improves, counted as anti_narrowing_forced.
 Price and cell faces carry DEV/OOS partitions on the standing

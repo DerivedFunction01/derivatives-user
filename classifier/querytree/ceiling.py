@@ -86,13 +86,18 @@ class _Deferred(Exception):
     """The priced-combination budget is spent; defer on record."""
 
 
-def greedy_ceiling(store, cell, face_of, budget, beam=1):
+def greedy_ceiling(store, cell, face_of, budget, beam=1,
+                   claims_of=None):
     """Price a cell's combinations greedily to its ceiling.
     The budget binds inside the loop; a stall runs one pair probe.
     Beam width keeps that many path states per step (1 is the
-    standing greedy); dominated solos are pruned by bound from
-    later single steps (the probe still sees them); the path's
-    anti-narrowing rule forces a widening step after two
+    standing greedy). Pruning is inclusion-only: where the face
+    function supplies claimed sets, a candidate adding no claimed
+    document over the incumbent union is a no-op and is pruned
+    without pricing (counted on the result, and it remains in
+    unpriced_remaining); face-value pruning is refused, a priced
+    face being a decision rule, not an admissible bound. The
+    path's anti-narrowing rule forces a widening step after two
     consecutive narrowing additions, recorded on the result."""
     cands = neighbours(store, cell)
     base = serving_nodes(store, cell)
@@ -130,6 +135,15 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1):
                 pool = [c for c in remaining
                         if id(c) not in st_ids
                         and id(c) not in pruned_ids]
+                if claims_of is not None:
+                    union = claims_of(list(base) + st_chosen)
+                    kept = []
+                    for cand in pool:
+                        if claims_of([cand]) <= union:
+                            pruned_ids.add(id(cand))
+                        else:
+                            kept.append(cand)
+                    pool = kept
                 winner, winner_face, solos = None, None, []
                 for cand in pool:
                     face = price(list(base) + st_chosen + [cand])
@@ -166,11 +180,6 @@ def greedy_ceiling(store, cell, face_of, budget, beam=1):
                 remaining = [c for c in remaining
                              if id(c) not in adopted_ids]
                 chosen, path, best = new_chosen, new_path, new_face
-                for s_face, cand, face in (first_solos or []):
-                    if face["precision"] <= best["precision"] \
-                            and face["recall"] <= best["recall"] \
-                            and score(face) < score(best):
-                        pruned_ids.add(id(cand))
                 continue
             if probed:
                 break

@@ -200,6 +200,17 @@ def slice_face_of(store, hits_path, cell):
                 "tp": tp, "claimed": len(claimed),
                 "gold_positive": len(gold_docs)}
 
+    def claims_of(node_set):
+        """The union of documents a node set claims, for the
+        ceiling's inclusion pruning (its bound source)."""
+        claimed = set()
+        for node in node_set:
+            for doc in bodies:
+                if claims(node, doc):
+                    claimed.add(doc)
+        return claimed
+
+    face_of.claims_of = claims_of
     return face_of
 
 

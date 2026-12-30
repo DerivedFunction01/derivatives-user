@@ -163,8 +163,28 @@ def test_ceiling_carries_beam_pruning_and_anti_narrowing():
         result = ceiling_mod.greedy_ceiling(
             store, "ir|fas161", face, 50, beam=2)
         assert result["beam"] == 2
-        assert "pruned_by_bound" in result
+        assert result["pruned_by_bound"] == 0
         assert "anti_narrowing_forced" in result
+
+
+def test_inclusion_pruning_counts_and_never_discharges():
+    from classifier.querytree import ceiling as ceiling_mod
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+
+        def face(nodes):
+            return {"precision": 1.0, "recall": 1.0, "tp": 1,
+                    "claimed": 1, "gold_positive": 1}
+
+        def claims_of(nodes):
+            out = set()
+            for n in nodes:
+                out |= set(n.get("claims_docs") or [])
+            return out
+        result = ceiling_mod.greedy_ceiling(
+            store, "ir|fas161", face, 500, claims_of=claims_of)
+        assert result["pruned_by_bound"] > 0
+        assert result["unpriced_remaining"] == result["enumerated"]
 
 
 def test_ceiling_beam_is_an_operator_budget():
@@ -234,6 +254,7 @@ if __name__ == "__main__":
     test_join_variants_need_an_emitted_pair()
     test_extended_delta_names_appear_over_the_seed()
     test_ceiling_carries_beam_pruning_and_anti_narrowing()
+    test_inclusion_pruning_counts_and_never_discharges()
     test_ceiling_beam_is_an_operator_budget()
     test_measure_reports_anchor_maxima()
     test_price_and_cells_carry_the_gap_faces()

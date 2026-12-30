@@ -138,10 +138,11 @@ def tick(store, hits_path=None):
             budget = config.get("ceiling_budget", 10000)
             beam = config.get("ceiling_beam", 1)
             for cell in ceiling_owed:
+                face_fn = cells_mod.slice_face_of(
+                    store, hits_path, cell)
                 result = ceiling_mod.greedy_ceiling(
-                    store, cell,
-                    cells_mod.slice_face_of(store, hits_path, cell),
-                    budget, beam=beam)
+                    store, cell, face_fn, budget, beam=beam,
+                    claims_of=getattr(face_fn, "claims_of", None))
                 ceiling_results[cell] = result["state"]
                 cells_mod.append_ceiling_record(
                     store, cell, tick_no, result)
