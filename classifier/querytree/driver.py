@@ -147,12 +147,19 @@ def tick(store, hits_path=None):
                 cells_mod.append_ceiling_record(
                     store, cell, tick_no, result)
     from .store import read_budgets
+    from . import census as census_mod
+    census = census_mod.dimension_census(store)
     out = {"kind": "tick", "tick": tick_no,
            "budgets": read_budgets(store),
            "served": ordered,
            "reached": sorted(c for c, d in new_deltas.items() if d),
            "new_deltas": new_deltas,
            "delta_classes": delta_classes,
+           "census": {"dimensions": census["dimension_total"],
+                      "pattern_families": len(
+                          census["pattern_families"]),
+                      "patterns": census["pattern_total"]},
+           "unserved": census_mod.unserved(store, census),
            "ticks_since_served": {r["cell"]: r["ticks_since_served"]
                                   for r in owed},
            "owed": [r["cell"] for r in owed_set(store, as_of=tick_no)],

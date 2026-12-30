@@ -344,6 +344,24 @@ structure to evaluate against, so no pattern is generated
 at those grains, as section scope stands ungenerated on
 the same basis.
 
+## The dimension census
+
+`census` runs the package's enumeration script over the
+store: every dimension the generator varies (counted by
+running the generator over the seed's bound nodes, variants
+and nodes touched per dimension), every pattern family
+over the mined windows with its pattern and specimen
+counts, and the standing vocabularies. The record appends
+to the store's dispatch chain and carries the unserved
+sets — dimensions and pattern families the candidates
+chain has never served. The census is derived from reading
+the data: regenerable, and byte-identical on a re-run over
+the same store (its control). A changed count on a re-run
+is a stated event, not a silent drift. Each tick record
+carries the census totals and the unserved sets, so an
+unmined dimension is a visible state on the loop's own
+record, not a forgotten one.
+
 ## The engine's tests
 
 The engine's test entry is the gate: `python3 -m

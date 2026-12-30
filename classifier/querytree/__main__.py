@@ -103,7 +103,8 @@ def main():
                                         "verify", "proxy", "measure",
                                         "pairs", "fixturetest", "hold",
                                         "tick", "budget", "export",
-                                        "barslice", "context-test"])
+                                        "barslice", "context-test",
+                                        "census"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -195,6 +196,13 @@ def main():
         from .store import export_store
         out = {"exported": export_store(store, args.out),
                "out": args.out}
+    elif args.command == "census":
+        from . import census as census_mod
+        record = census_mod.dimension_census(store)
+        record["unserved"] = census_mod.unserved(store, record)
+        with Writer(store) as writer:
+            writer.append("dispatch.jsonl", record)
+        out = record
     elif args.command == "tick":
         from . import driver as driver_mod
         out = driver_mod.tick(store, args.input or None)

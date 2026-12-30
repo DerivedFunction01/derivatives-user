@@ -300,6 +300,30 @@ def test_pattern_emission_and_slot_alternation():
         assert alts
 
 
+def test_census_byte_identical_and_catches_planted_family():
+    from classifier.querytree import census as census_mod
+    from classifier.querytree import expand as expand_mod
+    with tempfile.TemporaryDirectory() as td:
+        store = _store(td)
+        first = census_mod.census_json(store)
+        assert first == census_mod.census_json(store)
+        base = census_mod.dimension_census(store)
+        assert "pattern" not in base["dimensions"]
+        body = ("we periodically enter into forward foreign "
+                "currency contracts to hedge exposures.")
+        (store / "hit-cache-candidates.jsonl").write_text(
+            json.dumps({"body": body, "filing_key": "1_2010",
+                        "span": [0, len(body)],
+                        "boundary_form": "window"}) + "\n")
+        expand_mod._STATIC_CACHE.clear()
+        planted = census_mod.dimension_census(store)
+        assert planted["pattern_total"] >= 1
+        assert planted["dimensions"]["pattern"]["variants"] >= 1
+        un = census_mod.unserved(store, planted)
+        assert sorted(planted["pattern_families"]) == \
+            un["pattern_families"]
+
+
 def test_tick_records_delta_classes():
     from classifier.querytree import driver as driver_mod
     with tempfile.TemporaryDirectory() as td:
@@ -309,6 +333,8 @@ def test_tick_records_delta_classes():
         flat = {d for cell in out["delta_classes"].values()
                 for d in cell}
         assert flat
+        assert out["census"]["dimensions"] > 0
+        assert "dimensions" in out["unserved"]
 
 
 if __name__ == "__main__":
@@ -323,6 +349,7 @@ if __name__ == "__main__":
     test_inclusion_pruning_counts_and_never_discharges()
     test_pattern_decomposition_recomposes_and_bites()
     test_pattern_emission_and_slot_alternation()
+    test_census_byte_identical_and_catches_planted_family()
     test_ceiling_beam_is_an_operator_budget()
     test_measure_reports_anchor_maxima()
     test_price_and_cells_carry_the_gap_faces()
