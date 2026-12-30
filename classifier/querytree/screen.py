@@ -1,0 +1,313 @@
+"""SCREEN: compile under closed vocabularies, then fixture firings.
+
+Artifacts key by the fixture set's fingerprint; width vocabularies
+are seed data (the attested sets), and every leg reports an outcome.
+"""
+import json
+import pathlib
+import re
+
+from ..boilerplate import BOILERPLATE_CLASSES
+from .store import sha
+
+LEG_KINDS = {"phrase", "token", "between", "near_phrase", "near_chain"}
+SCOPES = {"sentence", "section", "local_window"}
+EVALUATED = {"phrase", "token"}
+
+
+def load_vocabularies(store):
+    """The store's width vocabularies: attested sets, served
+    from the database's build-time vocabulary table."""
+    from . import dbstate
+    return dbstate.width_vocabularies(store)
+
+
+def compile_check(node, vocab):
+    """Closed-vocabulary compile; returns a list of defect strings."""
+    defects = []
+    for leg in node.get("legs") or []:
+        if leg["kind"] not in LEG_KINDS:
+            defects.append(f"leg kind {leg['kind']}")
+        if leg["kind"] == "between" and (
+                leg.get("between_width") not in vocab["between"]):
+            defects.append("between_width outside attestation")
+        if leg["kind"] == "near_chain" and not (
+                set(leg.get("near_widths") or []) <= vocab["near"]):
+            defects.append("near width outside attestation")
+    for neg in node.get("negations") or []:
+        if neg.get("scope") not in SCOPES:
+            defects.append(f"negation scope {neg.get('scope')}")
+    for name in node.get("exclude_boilerplate") or []:
+        if name not in BOILERPLATE_CLASSES:
+            defects.append(f"boilerplate class {name}")
+    for leg in node.get("legs") or []:
+        if leg.get("min_firings", 1) not in (1, 2, 3, 5, 10):
+            defects.append("min_firings outside the authored set")
+    if node.get("context_set"):
+        sets = _context_sets()
+        if node["context_set"] not in sets:
+            defects.append(f"context set {node['context_set']}")
+    join = node.get("join")
+    if join and join.get("width") not in vocab.get("governing", set()):
+        defects.append("join width outside the governing set")
+    return defects
+
+
+def _context_sets():
+    """The seed's derived context sets, by name (package copy)."""
+    import json as _json
+    path = pathlib.Path(__file__).parent / "seed" / "context_sets.json"
+    if not path.exists():
+        return {}
+    return _json.loads(path.read_text()).get("sets", {})
+
+
+TOK = re.compile(r"[a-z0-9]+")
+
+
+def _tokens(text):
+    return TOK.findall(text.lower())
+
+
+def _node_matcher(node, legs=True, negations=True):
+    """One Matcher over the node's leg and negation patterns in
+    the screen stream, or None when the node carries no non-empty
+    pattern. Pattern ids name their leg or negation index.
+    Empty-tokenization phrases are left out: the Matcher refuses
+    empty patterns, and the consumers below reproduce the empty
+    edge in their own terms. Imported here, not at module level:
+    trie imports this module, so a module-level import would
+    cycle."""
+    from . import trie as trie_mod
+    patterns = {}
+    if legs:
+        for i, leg in enumerate(node.get("legs") or []):
+            kind = leg["kind"]
+            if kind == "phrase":
+                words = tuple(_tokens(leg["phrase"]))
+                if words:
+                    patterns[f"leg{i}"] = words
+            elif kind == "token":
+                patterns[f"leg{i}"] = (leg["token"].lower(),)
+    if negations:
+        for j, neg in enumerate(node.get("negations") or []):
+            words = tuple(_tokens(neg.get("phrase") or ""))
+            if words:
+                patterns[f"neg{j}"] = words
+    if not patterns:
+        return None
+    return trie_mod.Matcher("screen", patterns)
+
+
+def _starts_by_id(matcher, toks):
+    """Matcher hits grouped by pattern id, starts in hit order.
+    For one pattern every hit has the same length, so hit order
+    is start order."""
+    starts = {}
+    if matcher is not None:
+        for pattern_id, start, _end in matcher.match(toks):
+            starts.setdefault(pattern_id, []).append(start)
+    return starts
+
+
+def _fire_legs(node, sentence, matcher):
+    from . import trie as trie_mod
+    toks, _offsets = trie_mod.tokenize("screen", sentence)
+    hits = _starts_by_id(matcher, toks)
+    outcomes = []
+    for i, leg in enumerate(node.get("legs") or []):
+        kind = leg["kind"]
+        if kind == "phrase":
+            if not _tokens(leg["phrase"]):
+                # The empty-phrase edge, reproduced in the
+                # standing slice scan's terms: the empty slice
+                # matches at every position, so the leg fires
+                # len(toks) + 1 times with first span 0.
+                firings = len(toks) + 1
+                span = 0
+            else:
+                starts = hits.get(f"leg{i}", [])
+                firings = len(starts)
+                span = starts[0] if starts else None
+            outcomes.append({
+                "kind": kind,
+                "outcome": "in-sentence" if firings else "no-fire",
+                "firings": firings,
+                "span": span,
+                "threshold_met": firings >= leg.get(
+                    "min_firings", 1)})
+        elif kind == "token":
+            starts = hits.get(f"leg{i}", [])
+            firings = len(starts)
+            outcomes.append({
+                "kind": kind,
+                "outcome": "in-sentence" if firings else "no-fire",
+                "firings": firings,
+                "span": starts[0] if starts else None,
+                "threshold_met": firings >= leg.get("min_firings", 1)})
+        else:
+            outcomes.append({"kind": kind, "outcome": "not-evaluated"})
+    return outcomes
+
+
+def fire_legs(node, sentence):
+    """Per-leg outcomes for one sentence; unevaluated kinds say so.
+    A phrase outcome carries its firing count and first span; the
+    threshold property reads the count, the scopes read the span.
+    The sentence is tokenized once in the screen stream and every
+    leg pattern is matched in one Matcher pass over it."""
+    return _fire_legs(node, sentence,
+                      _node_matcher(node, negations=False))
+
+
+def _negation_outcomes(node, sentence, leg_outcomes, matcher):
+    from . import trie as trie_mod
+    toks, _offsets = trie_mod.tokenize("screen", sentence)
+    hits = _starts_by_id(matcher, toks)
+    spans = [o["span"] for o in leg_outcomes if o.get("span") is not None]
+    out = []
+    for j, neg in enumerate(node.get("negations") or []):
+        # A negation phrase whose tokenization is empty stands
+        # guarded in the standing form: it is no pattern here,
+        # so its start list is empty and it vetoes nothing.
+        starts = hits.get(f"neg{j}", [])
+        scope = neg.get("scope")
+        if scope == "sentence":
+            veto = bool(starts)
+            basis = "presence in sentence"
+        elif scope == "local_window":
+            width = neg.get("width") or 12
+            veto = any(abs(s - sp) <= width
+                       for s in starts for sp in spans)
+            basis = "presence within width of a fired span"
+        else:
+            veto = False
+            basis = "not-evaluated: no section structure"
+        out.append({"phrase": neg.get("phrase"), "scope": scope,
+                    "veto": veto, "basis": basis})
+    name = node.get("context_set")
+    if name:
+        words = set(_context_sets().get(name, {}).get("words") or [])
+        hit = sorted(words & set(toks))
+        out.append({"context_set": name, "veto": bool(hit),
+                    "basis": "member word present" if hit
+                    else "no member word present"})
+    return out
+
+
+def negation_outcomes(node, sentence, leg_outcomes):
+    """Per-negation scope evaluation over one sentence.
+    Sentence scope vetoes on presence; local_window vetoes on
+    presence within the negation's own width of a fired leg's
+    span; section scope is not evaluated (the fixture documents
+    carry no section structure, the stated basis). A carried
+    context set strikes on any member word's presence. The
+    sentence is tokenized once in the screen stream and every
+    negation phrase is matched in one Matcher pass over it."""
+    return _negation_outcomes(node, sentence, leg_outcomes,
+                              _node_matcher(node, legs=False))
+
+
+_FINGERPRINT_CACHE = []
+
+
+def fixtures_fingerprint(fixtures):
+    """The fingerprint of one fixtures list, computed once per
+    fixtures load. A round screens many candidates against the
+    one list its caller loaded; the cache keys on that list's
+    identity, holds the list so the identity cannot be reused
+    while its entry stands, and keeps only the last few loads.
+    """
+    for held, fingerprint in _FINGERPRINT_CACHE:
+        if held is fixtures:
+            return fingerprint
+    fingerprint = sha(json.dumps(fixtures, sort_keys=True))
+    _FINGERPRINT_CACHE.append((fixtures, fingerprint))
+    del _FINGERPRINT_CACHE[:-4]
+    return fingerprint
+
+
+def _artifact(node, fixtures, vocab, fingerprint):
+    defects = compile_check(node, vocab)
+    matcher = _node_matcher(node)
+    leg_outcomes = []
+    neg_outcomes = []
+    for sentence in fixtures:
+        outcomes = _fire_legs(node, sentence, matcher)
+        leg_outcomes.append(outcomes)
+        neg_outcomes.append(
+            _negation_outcomes(node, sentence, outcomes, matcher))
+    return {
+        "node": node.get("form_id") or node.get("parent"),
+        "compile": "INVALID" if defects else "ok",
+        "defects": defects,
+        "fixture_fingerprint": fingerprint,
+        "leg_outcomes": leg_outcomes,
+        "negation_outcomes": neg_outcomes,
+        "vetoed": [any(o["veto"] for o in nos)
+                   for nos in neg_outcomes],
+        "grounding": {"origin": "generated",
+                      "form": "construction provenance"},
+    }
+
+
+def screen_iter(nodes, fixtures, vocab):
+    """Screen candidate nodes, yielding one artifact at a time.
+
+    The streamed form of screen: a batch caller consumes each
+    node's artifact as it is built and retains none of them, so
+    the standing memory is one artifact, not the product of
+    nodes times fixtures.
+    """
+    fingerprint = fixtures_fingerprint(fixtures)
+    for node in nodes:
+        yield _artifact(node, fixtures, vocab, fingerprint)
+
+
+def screen(nodes, fixtures, vocab):
+    """Screen candidate nodes; returns artifacts keyed by fingerprint."""
+    return list(screen_iter(nodes, fixtures, vocab))
+
+
+def screen_summary(nodes, fixtures, vocab):
+    """Screen candidate nodes, yielding one summary at a time.
+
+    The summary form of screen: per node it carries the compile
+    verdict, the fingerprint, the per-fixture veto flags, the
+    per-fixture per-leg firing counts, and the per-fixture
+    per-negation veto flags, and nothing else. The full leg and
+    negation outcome records are computed fixture by fixture
+    and discarded as each summary row is built, so a caller
+    that needs only the verdicts never materializes them.
+    """
+    fingerprint = fixtures_fingerprint(fixtures)
+    for node in nodes:
+        defects = compile_check(node, vocab)
+        matcher = _node_matcher(node)
+        vetoed = []
+        firings = []
+        negation_vetoes = []
+        for sentence in fixtures:
+            outcomes = _fire_legs(node, sentence, matcher)
+            negations = _negation_outcomes(
+                node, sentence, outcomes, matcher)
+            firings.append([o.get("firings") for o in outcomes])
+            negation_vetoes.append(
+                [bool(o["veto"]) for o in negations])
+            vetoed.append(any(o["veto"] for o in negations))
+        yield {
+            "node": node.get("form_id") or node.get("parent"),
+            "compile": "INVALID" if defects else "ok",
+            "defects": defects,
+            "fixture_fingerprint": fingerprint,
+            "vetoed": vetoed,
+            "firings": firings,
+            "negation_vetoes": negation_vetoes,
+        }
+
+
+def load_fixtures(store):
+    """The store's fixture set, derived at intake and held as
+    a database document (see OPERATORS.md)."""
+    from . import dbstate
+    return dbstate.get_fixtures(store)

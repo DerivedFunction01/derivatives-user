@@ -1,0 +1,149 @@
+{
+ "computed_state": [
+  {
+   "basis": "recomputed at tick open from the latest-state cell relation and the frontier; the tick record carries it as a cache, never as state",
+   "name": "tick work list"
+  }
+ ],
+ "database_documents": [
+  {
+   "name": "config",
+   "role": "operator config and budgets"
+  },
+  {
+   "name": "hold",
+   "role": "operator hold state"
+  },
+  {
+   "name": "fixtures",
+   "role": "fixture set derived at intake"
+  },
+  {
+   "name": "name_sets",
+   "role": "name sets derived at intake"
+  },
+  {
+   "name": "open_slots",
+   "role": "open slots and their fillers"
+  },
+  {
+   "name": "context_sets",
+   "role": "seed context sets"
+  },
+  {
+   "name": "strictness_ordering",
+   "role": "seed strictness ordering"
+  }
+ ],
+ "declared_string_exceptions": [
+  {
+   "class": "output vocabulary: the mine stage's grounding statement",
+   "literal": "only in-sentence specimens ground a construction"
+  },
+  {
+   "class": "seed data vocabulary: the width vocabularies' basis",
+   "literal": "the seed population's attested widths, read from the seed nodes at build"
+  },
+  {
+   "class": "seed data vocabulary: the width vocabularies' governing basis",
+   "literal": "the union of the attested near and between widths, per the generative mining plan (N-1)"
+  },
+  {
+   "class": "seed data vocabulary: the gen-proximity frontier target",
+   "literal": "an attested proximity construction or a priced absence"
+  }
+ ],
+ "derived_at_intake": [],
+ "external_dependencies": [
+  {
+   "name": "duckdb",
+   "role": "the fresh database engine; the store of record is the engine.duckdb file in the store directory"
+  }
+ ],
+ "intake": [
+  {
+   "flag": "--fixtures",
+   "role": "fixtures slice at init; determines the fixture set when supplied"
+  },
+  {
+   "flag": "--input",
+   "role": "named override: hits slice to price; candidates slice to mine (overrides the hit-cache source); faces file to proxy"
+  },
+  {
+   "flag": "--fillers",
+   "role": "filler slice to the mine stage's slot intake"
+  },
+  {
+   "flag": "--node-ids",
+   "role": "node id selection to price"
+  },
+  {
+   "flag": "--store",
+   "role": "the working store's path"
+  },
+  {
+   "flag": "--producer",
+   "role": "the producing seat's identity at init"
+  },
+  {
+   "flag": "--verifier",
+   "role": "the verifying seat's identity at init"
+  },
+  {
+   "flag": "--budget",
+   "role": "the pair round's budget override"
+  },
+  {
+   "flag": "--truth",
+   "role": "the fixture corpus's truth file to fixturetest"
+  },
+  {
+   "flag": "--round",
+   "role": "the folded pair round's id, for resume"
+  },
+  {
+   "flag": "--hit-cache",
+   "role": "hit-cache store in extracts-store form; the mine stage's named source"
+  },
+  {
+   "flag": "--set",
+   "role": "hold verb: set the store's operator hold with this basis"
+  },
+  {
+   "flag": "--clear",
+   "role": "hold verb: clear the store's operator hold"
+  },
+  {
+   "flag": "--out",
+   "role": "export verb: the directory the chain files are written to"
+  }
+ ],
+ "manifest": [
+  "inputs.json"
+ ],
+ "package_data": [
+  "census_basis.json"
+ ],
+ "seed_bundled": [
+  "constructions.jsonl",
+  "context_sets.json",
+  "era_bands.json",
+  "frontier.jsonl",
+  "manifest.json",
+  "nodes.jsonl",
+  "open_slots.json",
+  "section_markers.json",
+  "slot_inventories.json",
+  "strictness_ordering.json",
+  "width_vocabularies.json"
+ ],
+ "shared_machinery": [
+  "classifier.boilerplate:BOILERPLATE_CLASSES"
+ ],
+ "store_state": [
+  ".writer.lock",
+  "engine.duckdb",
+  "engine.duckdb.wal",
+  "hold.json"
+ ]
+}
