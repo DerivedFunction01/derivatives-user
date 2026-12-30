@@ -25,6 +25,18 @@ def era_of_doc(doc, bands=None):
     return build_mod.era_of_year(year, bands) if year else None
 
 
+def _pattern_claims(node, body):
+    """A pattern claims a body only within one sentence."""
+    widths = node["pattern_widths"]
+    for span in screen_mod.sentence_spans(body):
+        text = body[span[0]:span[1]]
+        outcomes = screen_mod.fire_legs(node, text)
+        if any(o["outcome"] == "in-sentence" for o in outcomes) \
+                and _pattern_ordered(node, outcomes, widths):
+            return True
+    return False
+
+
 def _pattern_ordered(node, outcomes, widths):
     """A pattern claims only where its slot legs fire in
     order, each gap within the pattern's own width."""
@@ -126,13 +138,13 @@ def compute_cells(store, hits_path, include_candidates=False):
                 for doc, body in bodies.items():
                     if era_of_doc(doc, bands) != era:
                         continue
-                    outcomes = screen_mod.fire_legs(cand, body)
-                    fired = any(o["outcome"] == "in-sentence"
-                                and o.get("threshold_met", True)
-                                for o in outcomes)
-                    if fired and cand.get("pattern_widths"):
-                        fired = _pattern_ordered(
-                            cand, outcomes, cand["pattern_widths"])
+                    if cand.get("pattern_widths"):
+                        fired = _pattern_claims(cand, body)
+                    else:
+                        outcomes = screen_mod.fire_legs(cand, body)
+                        fired = any(o["outcome"] == "in-sentence"
+                                    and o.get("threshold_met", True)
+                                    for o in outcomes)
                     if fired:
                         claimed.setdefault(cell, set()).add(doc)
     faces = {}
@@ -203,13 +215,18 @@ def slice_face_of(store, hits_path, cell):
         body = bodies.get(doc)
         if not body:
             return False
+        if node.get("pattern_widths"):
+            fired = _pattern_claims(node, body)
+            join = node.get("join")
+            if fired and join:
+                toks = set(screen_mod._tokens(body))
+                fired = join["anchor"] in toks \
+                    and join["other"] in toks
+            return fired
         outcomes = screen_mod.fire_legs(node, body)
         fired = any(o["outcome"] == "in-sentence"
                     and o.get("threshold_met", True)
                     for o in outcomes)
-        widths = node.get("pattern_widths")
-        if fired and widths:
-            fired = _pattern_ordered(node, outcomes, widths)
         join = node.get("join")
         if fired and join:
             toks = set(screen_mod._tokens(body))

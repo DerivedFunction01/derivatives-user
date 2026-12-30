@@ -316,6 +316,46 @@ def test_pattern_bite_bridge_against_its_slots():
         "interest rate swap agreements"
 
 
+def test_pattern_fold_is_sentence_grained():
+    import json as _json
+    from classifier.querytree import cells as cells_mod
+    from classifier.querytree import patterns as patterns_mod
+    from classifier.querytree import store as store_mod
+    store = pathlib.Path(tempfile.mkdtemp()) / "s.db"
+    store_mod.init_store(store, SEED_DIR)
+    anchor = {"form_id": "fx_anchor_t", "risk_class": "fx",
+              "legs": [{"kind": "phrase",
+                        "phrase": "foreign exchange"}],
+              "era_branches": ["fas161"], "bound": True}
+    store_mod.append_entry(store, "nodes",
+                           {"kind": "node", "node": anchor})
+    widths = {3, 4, 5, 6, 8, 10, 16, 18, 20}
+    form = patterns_mod.decompose(
+        "we periodically enter into forward foreign exchange "
+        "contracts", anchor, {"foreign"}, widths)
+    assert form is not None
+    form["era_branches"] = ["fas161"]
+    store_mod.append_entry(store, "candidates", {
+        "kind": "candidate", "node": form,
+        "parent": anchor["form_id"], "round": 1})
+    body_a = ("we periodically enter into forward foreign "
+              "exchange contracts today.")
+    body_b = ("we periodically enter into forward positions. "
+              "foreign exchange contracts are held today.")
+    hits = pathlib.Path(tempfile.mkdtemp()) / "hits.jsonl"
+    rows = [
+        {"doc": "100_2010", "form_id": anchor["form_id"],
+         "gold": "ACTIVE_YE", "body": body_a},
+        {"doc": "101_2010", "form_id": None,
+         "gold": "EXPLICIT_NONE", "body": body_b},
+    ]
+    hits.write_text("\n".join(_json.dumps(r) for r in rows))
+    out = cells_mod.compute_cells(store, hits)
+    face = out["faces"]["fx|fas161"]
+    assert face["tp"] == 1 and face["claimed"] == 1
+    assert face["fp_by_label"] == {}
+
+
 def test_pattern_emission_and_slot_alternation():
     from classifier.querytree import expand as expand_mod
     from classifier.querytree import patterns as patterns_mod
@@ -391,6 +431,7 @@ if __name__ == "__main__":
     test_inclusion_pruning_counts_and_never_discharges()
     test_pattern_decomposition_recomposes_and_bites()
     test_pattern_bite_bridge_against_its_slots()
+    test_pattern_fold_is_sentence_grained()
     test_pattern_emission_and_slot_alternation()
     test_census_byte_identical_and_catches_planted_family()
     test_ceiling_beam_is_an_operator_budget()
