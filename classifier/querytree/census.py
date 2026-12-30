@@ -69,7 +69,7 @@ def closed_states(store):
     at_ceiling = sorted(c for c, r in latest.items()
                         if r.get("state") == "AT_CEILING")
     standing = {}
-    for r in read_chain(store / "dispatch.jsonl"):
+    for r in [e["node"] for e in read_chain(store / "dispatch.jsonl")]:
         if r.get("kind") != "ceiling-price":
             continue
         if r.get("alpha_pruned"):
@@ -94,7 +94,7 @@ def unserved(store, census):
         if cand.get("delta") == "pattern":
             pattern_parents.add(cand.get("parent"))
     looked_cells, looked_cands = set(), set()
-    for r in read_chain(store / "dispatch.jsonl"):
+    for r in [e["node"] for e in read_chain(store / "dispatch.jsonl")]:
         if r.get("kind") == "second-look":
             if r.get("cell"):
                 looked_cells.add(r["cell"])
