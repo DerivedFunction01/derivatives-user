@@ -87,7 +87,7 @@ def test_denylist_casefold_and_unprovisioned():
         assert _rules(findings) == ["denylist/personal"], findings
         assert "Personname" not in findings[0].message
     with _Env(STARTER_DENYLIST_FILE=None):
-        assert denylist.scan(root) == []
+        assert _rules(denylist.scan(root)) == ["denylist/unprovisioned"]
 
 
 def test_portability_home_plan_and_repo_legs():
@@ -260,6 +260,9 @@ def test_registry_and_adapter_forms_cover_every_scanner():
         "typographic_separators",
         "path_discipline",
         "length",
+        "negation_semantics",
+        "cross_class",
+        "auditor_rules",
     }, names
     assert check_scanners.FAILING | check_scanners.FINDINGS == names
     assert not (check_scanners.FAILING & check_scanners.FINDINGS)

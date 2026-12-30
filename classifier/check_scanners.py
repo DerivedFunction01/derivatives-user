@@ -1,34 +1,56 @@
-"""Gate adapter for the policy scanners in classifier/scanners/.
+"""Gate adapter for policy scanners registered in ALL_SCANNERS.
 
-A failing leg returns its error findings as problems; a
-findings leg prints its convictions as a work list and fails
-only when the scanner itself cannot run.
-"""
+Ratchets grandfathered legacy debt while failing closed on new violations."""
 
 from __future__ import annotations
 
+import hashlib
+import json
+import re
 from collections import Counter
 from pathlib import Path
 
 from classifier.scanners.base import SEVERITY_ERROR
-from classifier.scanners.content.denylist import denylist_provisioned
 from classifier.scanners.registry import ALL_SCANNERS
 
 ROOT = Path(__file__).resolve().parent.parent
+BASELINE_PATH = Path("classifier/config/legacy_baseline.json")
+LEDGER_PATH = Path("classifier/rounds/ledger.jsonl")
 
-FAILING = frozenset({"literal", "tracking", "length", "path_discipline"})
-FINDINGS = frozenset(
+# Pinned SHA-256 of legacy_baseline.json. The baseline grandfathers
+# legacy debt, so its content is gate-critical: any edit to the
+# baseline that does not also update this pin in the same commit
+# fails closed. Regenerating the baseline means recomputing the
+# pin here, reviewed as a code change.
+BASELINE_PINNED_SHA256 = "75dcfe638d132c3c68ea128b1ef4d61eb7e68a26ab38031c0f68b8696f04a4b0"
+
+FAILING = frozenset(
     {
         "denylist",
+        "literal",
+        "live_specifics",
+        "tracking",
+        "length",
+        "path_discipline",
+        "negation_semantics",
+        "cross_class",
+        "auditor_rules",
+    }
+)
+FINDINGS = frozenset(
+    {
         "living_dates",
         "portability",
         "prose_length",
         "restatement",
-        "live_specifics",
         "infra_paths",
         "typographic_separators",
     }
 )
+
+# Scanners whose grandfathered legacy debt may be ratcheted via legacy_baseline.json.
+# Note: auditor_rules, denylist, and literal are NEVER ratcheted.
+RATCHET_SCANNERS = frozenset({"live_specifics", "negation_semantics", "cross_class"})
 
 _BY_NAME = {scanner.name: scanner for scanner in ALL_SCANNERS}
 
@@ -39,10 +61,85 @@ def _location(finding) -> str:
     return f"{finding.path}:{finding.line}"
 
 
-def _run(name: str) -> list[str]:
+def finding_key(finding) -> str:
+    """Stable SHA-256 ratchet key for a finding."""
+    payload = f"{finding.scanner}|{finding.rule}|{finding.path}|{finding.message}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
+
+
+def _current_round(root: Path) -> int:
+    ledger = root / LEDGER_PATH
+    if not ledger.is_file():
+        return 0
+    lines = [ln for ln in ledger.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if not lines:
+        return 0
+    try:
+        last = json.loads(lines[-1])
+        m = re.search(r"(\d+)$", str(last.get("round_id", "")))
+        if m:
+            return int(m.group(1))
+    except (json.JSONDecodeError, ValueError):
+        pass
+    return len(lines)
+
+
+def _baseline_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _baseline_pin_problem(root: Path) -> list[str]:
+    """Fail closed when the tree's own baseline differs from its pin.
+
+    The pin binds only the real tree (root == ROOT); fixture roots
+    in tests carry their own baselines as scaffolding."""
+    if Path(root).resolve() != ROOT:
+        return []
+    path = root / BASELINE_PATH
+    if not path.is_file():
+        return ["legacy_baseline.json missing (fail-closed): the pinned baseline is part of the gate"]
+    if _baseline_sha256(path) != BASELINE_PINNED_SHA256:
+        return [
+            "legacy_baseline.json hash differs from BASELINE_PINNED_SHA256 "
+            "in check_scanners.py (fail-closed): a baseline edit must ride "
+            "a pin update in the same commit"
+        ]
+    return []
+
+
+def _load_baseline_state(root: Path, scanner_name: str) -> tuple[set[str], int | None, list[str]]:
+    """Return (allowed_keys, baseline_count, baseline_problems)."""
+    if scanner_name not in RATCHET_SCANNERS:
+        return set(), None, []
+    path = root / BASELINE_PATH
+    if not path.is_file():
+        return set(), None, _baseline_pin_problem(root)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return set(), None, [f"legacy_baseline.json invalid: {exc}"]
+    if not isinstance(data, dict):
+        return set(), None, ["legacy_baseline.json must be an object"]
+    problems: list[str] = _baseline_pin_problem(root)
+    cur_round = _current_round(root)
+    exp = data.get("expires_at_round")
+    if isinstance(exp, int) and cur_round > 0 and exp < cur_round:
+        problems.append(
+            f"legacy_baseline.json expired: expires_at_round={exp} < current_round={cur_round}"
+        )
+    buckets = data.get("scanner_keys", {}) if isinstance(data.get("scanner_keys"), dict) else {}
+    raw = buckets.get(scanner_name, [])
+    keys = set(raw) if isinstance(raw, list) else set()
+    counts_map = data.get("scanner_counts", {}) if isinstance(data.get("scanner_counts"), dict) else {}
+    meta = counts_map.get(scanner_name)
+    base_count = meta.get("total") if isinstance(meta, dict) and isinstance(meta.get("total"), int) else None
+    return keys, base_count, problems
+
+
+def _run(name: str, root: Path = ROOT) -> list[str]:
     scanner = _BY_NAME[name]
     try:
-        findings = scanner.run(ROOT)
+        findings = scanner.run(root)
     except Exception as exc:
         return [f"policy scanner {name} cannot run: {exc}"]
     if name in FINDINGS:
@@ -50,28 +147,38 @@ def _run(name: str) -> list[str]:
             label = "CONVICT" if finding.severity == SEVERITY_ERROR else "NOTICE"
             print(
                 f"{label}    policy-{name}: {_location(finding)}"
-                f" — [{finding.rule}] {finding.message}"
+                f" - [{finding.rule}] {finding.message}"
             )
         counts = Counter(f.rule for f in findings)
         detail = " ".join(f"{rule}={n}" for rule, n in sorted(counts.items()))
         print(f"DIAG       policy-{name}: total={len(findings)} {detail}".rstrip())
-        if name == "denylist" and not denylist_provisioned(ROOT):
-            print(
-                "DIAG       policy-denylist: no denylist provisioned "
-                "in this clone; the leg reports no findings"
-            )
         return []
-    problems = []
+    baseline_keys, base_count, problems = _load_baseline_state(root, name)
+    error_findings = [f for f in findings if f.severity == SEVERITY_ERROR]
+    if base_count is not None and len(error_findings) > base_count:
+        problems.append(
+            f"policy-{name} violation count grew vs legacy_baseline.json "
+            f"({len(error_findings)} > {base_count})"
+        )
+    grandfathered = 0
     for finding in findings:
-        if finding.severity == SEVERITY_ERROR:
-            problems.append(
-                f"{_location(finding)}: [{finding.rule}] {finding.message}"
-            )
-        else:
+        if finding.severity != SEVERITY_ERROR:
             print(
                 f"NOTICE     policy-{name}: {_location(finding)}"
-                f" — [{finding.rule}] {finding.message}"
+                f" - [{finding.rule}] {finding.message}"
             )
+            continue
+        if baseline_keys and finding_key(finding) in baseline_keys:
+            grandfathered += 1
+            continue
+        problems.append(
+            f"{_location(finding)}: [{finding.rule}] {finding.message}"
+        )
+    if grandfathered:
+        print(
+            f"DIAG       policy-{name}: grandfathered={grandfathered} "
+            f"new={len(problems)}"
+        )
     return problems
 
 
@@ -81,6 +188,63 @@ def _make_check(name: str):
 
     check.__name__ = f"check_policy_{name}"
     return check
+
+
+def scanner_checks() -> list[tuple[str, int, object]]:
+    """Auto-discovered (check_name, step, callable) list from ALL_SCANNERS."""
+    out = []
+    for scanner in ALL_SCANNERS:
+        check_name = f"policy-{scanner.name.replace('_', '-')}"
+        out.append((check_name, 6, _make_check(scanner.name)))
+    return out
+
+
+def check_negation_budget_ratchet(root: Path = ROOT) -> list[str]:
+    """Fail if classifier/forms is missing, baseline expired, or new overlength added."""
+    from classifier.tools.check_negation_budget import scan_forms_dir
+
+    forms_dir = root / "classifier" / "forms"
+    if not forms_dir.is_dir():
+        return [f"missing required forms directory: {forms_dir.name} (fail-closed)"]
+    scan = scan_forms_dir(forms_dir)
+    baseline_keys: set[str] = set()
+    problems: list[str] = _baseline_pin_problem(root)
+    bpath = root / BASELINE_PATH
+    if bpath.is_file():
+        try:
+            data = json.loads(bpath.read_text(encoding="utf-8"))
+            raw = data.get("overlength_keys", [])
+            if isinstance(raw, list):
+                baseline_keys = set(raw)
+            exp = data.get("expires_at_round")
+            cur_round = _current_round(root)
+            if isinstance(exp, int) and cur_round > 0 and exp < cur_round:
+                problems.append(
+                    f"legacy_baseline.json expired: expires_at_round={exp} < current_round={cur_round}"
+                )
+            base_ol = data.get("overlength_count")
+            if isinstance(base_ol, int) and scan["overlength_count"] > base_ol:
+                problems.append(
+                    f"overlength count grew vs legacy_baseline.json ({scan['overlength_count']} > {base_ol})"
+                )
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"legacy_baseline.json invalid: {exc}")
+    grandfathered = 0
+    for rec in scan["overlength_phrases"]:
+        key_src = f"{rec.get('form')}|{rec.get('path')}|{rec.get('phrase')}"
+        key = hashlib.sha256(key_src.encode("utf-8")).hexdigest()[:24]
+        if baseline_keys and key in baseline_keys:
+            grandfathered += 1
+            continue
+        problems.append(
+            f"overlength negation ({rec.get('words')} words > {scan['max_phrase_words']}): "
+            f"{rec.get('form')} {rec.get('phrase')!r}"
+        )
+    print(
+        f"DIAG       negation-budget: total_overlength={scan['overlength_count']} "
+        f"grandfathered={grandfathered} new={len(problems)}"
+    )
+    return problems
 
 
 check_policy_denylist = _make_check("denylist")
@@ -95,3 +259,6 @@ check_policy_infra_paths = _make_check("infra_paths")
 check_policy_typographic_separators = _make_check("typographic_separators")
 check_policy_path_discipline = _make_check("path_discipline")
 check_policy_length = _make_check("length")
+check_policy_negation_semantics = _make_check("negation_semantics")
+check_policy_cross_class = _make_check("cross_class")
+check_policy_auditor_rules = _make_check("auditor_rules")

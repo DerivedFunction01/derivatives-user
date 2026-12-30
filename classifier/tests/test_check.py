@@ -1,11 +1,24 @@
-"""The test entry's own fixture test: every check is named with its
-owning step, the Step-1 checks are built, and a registered check is
-either a callable or stands unbuilt. Fictional in construction."""
+"""Tests for classifier.check registry shape and scanner manifest.
+
+Fictional in construction."""
 
 import importlib.util
 from pathlib import Path
 
+from classifier.scanners.registry import ALL_SCANNERS
+
 ENTRY = Path(__file__).resolve().parents[1] / "check.py"
+
+REQUIRED_SCANNERS = frozenset(
+    {
+        "denylist",
+        "literal",
+        "live_specifics",
+        "negation_semantics",
+        "cross_class",
+        "auditor_rules",
+    }
+)
 
 
 def _load_entry():
@@ -23,6 +36,19 @@ def test_registry_shape():
         assert isinstance(name, str) and name
         assert isinstance(step, int) and step >= 1
         assert fn is None or callable(fn)
+
+
+def test_all_scanners_manifest_and_autodiscovery():
+    entry = _load_entry()
+    check_names = {name for name, _, _ in entry.CHECKS}
+    scanner_names = {s.name for s in ALL_SCANNERS}
+    assert len(ALL_SCANNERS) >= 15, f"expected >= 15 scanners, got {len(ALL_SCANNERS)}"
+    missing = REQUIRED_SCANNERS - scanner_names
+    assert not missing, f"missing required scanners: {sorted(missing)}"
+    for s in ALL_SCANNERS:
+        expected = f"policy-{s.name.replace('_', '-')}"
+        assert expected in check_names, f"scanner {s.name} not auto-discovered in CHECKS"
+    assert "negation-budget" in check_names
 
 
 def test_step1_checks_built_and_passing():

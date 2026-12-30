@@ -13,7 +13,7 @@ from pathlib import Path
 from classifier.scanners.base import Finding, Scanner
 from classifier.scanners.files import MIRROR_TEST_PREFIX, rel, walk_tracked
 
-SCAN_SUFFIXES = (".py", ".md", ".toml", ".yaml", ".yml")
+SCAN_SUFFIXES = (".py", ".md", ".toml", ".yaml", ".yml", ".json")
 
 # The scanner mirror tests seed violating strings in fixture
 # trees; their own source is not content under scan.

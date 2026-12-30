@@ -1,9 +1,6 @@
-"""Denylist scanner: personal literals from an untracked file.
+"""Fail-closed denylist scanner for personal and form-level literals.
 
-``STARTER_DENYLIST_FILE`` wins, never falling back; else
-the default under ``var/config/`` applies when present.
-No list, no findings; matching is ``denylist_match``'s.
-"""
+Checks STARTER_DENYLIST_FILE, var/config/denylist.txt, or form_denylist.txt."""
 
 from __future__ import annotations
 
@@ -20,6 +17,15 @@ from classifier.scanners.files import rel
 
 DENYLIST_ENV_VAR = "STARTER_DENYLIST_FILE"
 DEFAULT_DENYLIST_PATH = Path("var/config/denylist.txt")
+FORM_DENYLIST_PATH = Path("classifier/config/form_denylist.txt")
+
+# Exact repo-relative paths exempt because they define denylist/pattern rules.
+EXACT_EXEMPT_PATHS = frozenset(
+    {
+        "classifier/scanners/content/negation_semantics.py",
+        "classifier/config/form_denylist.txt",
+    }
+)
 
 
 def _resolve_denylist(root: Path) -> tuple[Path | None, bool]:
@@ -30,6 +36,9 @@ def _resolve_denylist(root: Path) -> tuple[Path | None, bool]:
     default = root / DEFAULT_DENYLIST_PATH
     if default.is_file():
         return default, False
+    form_default = root / FORM_DENYLIST_PATH
+    if form_default.is_file():
+        return form_default, False
     return None, False
 
 
@@ -61,7 +70,15 @@ def scan(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     literals = _load_denylist(root)
     if not literals:
-        return findings
+        return [
+            Finding(
+                scanner="denylist",
+                rule="denylist/unprovisioned",
+                path=str(FORM_DENYLIST_PATH),
+                line=None,
+                message="no denylist provisioned in this clone (fail-closed)",
+            )
+        ]
     denylist_path, _from_env = _resolve_denylist(root)
     denylist_real = None
     if denylist_path is not None:
@@ -76,6 +93,9 @@ def scan(root: Path) -> list[Finding]:
                     continue  # never scan the denylist itself
             except OSError:
                 pass
+        relpath = rel(root, path)
+        if relpath in EXACT_EXEMPT_PATHS:
+            continue
         lines = _read_lines(path)
         if lines is None:
             continue
@@ -86,10 +106,10 @@ def scan(root: Path) -> list[Finding]:
                     Finding(
                         scanner="denylist",
                         rule="denylist/personal",
-                        path=rel(root, path),
+                        path=relpath,
                         line=lineno,
                         message=(
-                            "personal denylist literal present (content withheld)"
+                            "personal or form denylist literal present (content withheld)"
                         ),
                     )
                 )
@@ -98,6 +118,6 @@ def scan(root: Path) -> list[Finding]:
 
 SCANNER = Scanner(
     name="denylist",
-    description="no personal denylist literals in tracked content",
+    description="fail-closed denylist literals in tracked content",
     run=scan,
 )

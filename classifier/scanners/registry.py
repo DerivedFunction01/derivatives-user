@@ -8,6 +8,12 @@ Consumers import ``ALL_SCANNERS`` from this leaf module.
 from __future__ import annotations
 
 from classifier.scanners.base import Scanner
+from classifier.scanners.content.auditor_rules import (
+    SCANNER as AUDITOR_RULES_SCANNER,
+)
+from classifier.scanners.content.cross_class import (
+    SCANNER as CROSS_CLASS_SCANNER,
+)
 from classifier.scanners.content.denylist import SCANNER as DENYLIST_SCANNER
 from classifier.scanners.content.infra_paths import SCANNER as INFRA_PATHS_SCANNER
 from classifier.scanners.content.literal import SCANNER as LITERAL_SCANNER
@@ -16,6 +22,9 @@ from classifier.scanners.content.live_specifics import (
 )
 from classifier.scanners.content.living_dates import (
     SCANNER as LIVING_DATES_SCANNER,
+)
+from classifier.scanners.content.negation_semantics import (
+    SCANNER as NEGATION_SEMANTICS_SCANNER,
 )
 from classifier.scanners.content.portability import (
     SCANNER as PORTABILITY_SCANNER,
@@ -46,4 +55,7 @@ ALL_SCANNERS: tuple[Scanner, ...] = (
     TYPOGRAPHIC_SEPARATORS_SCANNER,
     PATH_DISCIPLINE_SCANNER,
     LENGTH_SCANNER,
+    NEGATION_SEMANTICS_SCANNER,
+    CROSS_CLASS_SCANNER,
+    AUDITOR_RULES_SCANNER,
 )

@@ -535,18 +535,8 @@ from classifier.check_references import check_references
 from classifier.check_querytree import check_querytree
 from classifier.check_fetch_shapes import check_index_fetch_shapes
 from classifier.check_scanners import (
-    check_policy_denylist,
-    check_policy_infra_paths,
-    check_policy_length,
-    check_policy_literal,
-    check_policy_live_specifics,
-    check_policy_living_dates,
-    check_policy_path_discipline,
-    check_policy_portability,
-    check_policy_prose_length,
-    check_policy_restatement,
-    check_policy_tracking,
-    check_policy_typographic_separators,
+    check_negation_budget_ratchet,
+    scanner_checks,
 )
 from classifier.check_index_fixtures import check_fixture_index_build
 
@@ -569,24 +559,45 @@ CHECKS = [
     ("writeoff-gate", 6, check_writeoff_gate),
     ("reference-resolution", 6, check_references),
     ("querytree-engine", 6, check_querytree),
-    ("policy-denylist", 6, check_policy_denylist),
-    ("policy-literal", 6, check_policy_literal),
-    ("policy-living-dates", 6, check_policy_living_dates),
-    ("policy-portability", 6, check_policy_portability),
-    ("policy-prose-length", 6, check_policy_prose_length),
-    ("policy-restatement", 6, check_policy_restatement),
-    ("policy-tracking", 6, check_policy_tracking),
-    ("policy-live-specifics", 6, check_policy_live_specifics),
-    ("policy-infra-paths", 6, check_policy_infra_paths),
-    ("policy-typographic-separators", 6, check_policy_typographic_separators),
-    ("policy-path-discipline", 6, check_policy_path_discipline),
-    ("policy-length", 6, check_policy_length),
+    ("negation-budget", 6, check_negation_budget_ratchet),
+    *scanner_checks(),
 ]
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    selected: set[str] | None = None
+    i = 0
+    while i < len(args):
+        if args[i] == "--only" and i + 1 < len(args):
+            if selected is None:
+                selected = set()
+            for item in args[i + 1].split(","):
+                item = item.strip()
+                if item:
+                    selected.add(item)
+            i += 2
+        elif args[i].startswith("--only="):
+            if selected is None:
+                selected = set()
+            for item in args[i].split("=", 1)[1].split(","):
+                item = item.strip()
+                if item:
+                    selected.add(item)
+            i += 1
+        else:
+            print(f"FAIL       cli: unknown argument {args[i]!r}")
+            return 1
+    if selected is not None:
+        known = {name for name, _, _ in CHECKS}
+        unknown = sorted(selected - known)
+        if unknown:
+            print(f"FAIL       cli: unknown check(s) {unknown}")
+            return 1
     failed = False
     for name, step, fn in CHECKS:
+        if selected is not None and name not in selected:
+            continue
         if fn is None:
             print(f"NOT BUILT  {name} (step {step})")
             continue

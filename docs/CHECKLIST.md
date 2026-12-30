@@ -24,7 +24,7 @@ behaviors are the program's). This section is the synced surface
 both lines check against: a behavior learned on either side lands
 here in the same movement it is learned. The deterministic gate
 over every entry in this section is the validation path
-(ir99-research/validation_path.py): scanners A-E (binding),
+(python3 -m classifier.check via classifier/scanners/registry.py ALL_SCANNERS): policy scanners including negation_semantics, cross_class, denylist, literal, live_specifics, and auditor_rules, plus historical spec classes A-E (binding),
 L (leaf validity), R (positional root), S (strict core, product
 emissions), Y (fy-pin), G (undefined registry), O (specimen
 patch). A candidate form runs the path before it prices; a hard
