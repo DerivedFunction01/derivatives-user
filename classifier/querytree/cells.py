@@ -177,22 +177,16 @@ def cell_state(face):
 
 
 def latest_cells(store):
-    """The latest record per cell from cells.jsonl, if it stands."""
-    path = pathlib.Path(store) / "cells.jsonl"
-    latest = {}
-    if path.exists():
-        for e in read_chain(path):
-            latest[e["node"]["cell"]] = e["node"]
-    return latest
+    """The latest record per cell from the cells chain."""
+    from .store import latest_by_key
+    return {cell: e["node"] for cell, e in
+            latest_by_key(store, "cells.jsonl").items()}
 
 
 def append_cell_records(store, faces, tick, new_deltas):
     """Fold one priced round's cell faces into cells.jsonl.
-    A stall serving folds no new generated delta for its cell in
-    that serving; the count is computed here from the records.
-    A cell standing AT_CEILING keeps that state across folds
-    until a fold's face reaches target: the ceiling verdict is
-    terminal, and a fold below target never re-opens it."""
+    A stall serving folds no new generated delta for its cell;
+    AT_CEILING stands across folds until a face reaches target."""
     latest = latest_cells(store)
     written = []
     with Writer(store) as writer:

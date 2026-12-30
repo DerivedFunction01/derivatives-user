@@ -778,3 +778,4 @@ def test_hit_store_conversion_matches_hand_fed_candidates():
         assert face["state"] == "mined"
         assert len(face["accepted"]) == 2
         assert face["rejected_at_intake"] == 0
+

@@ -117,13 +117,12 @@ def folded_anchors(store, round_id):
     """The round's folded anchors and pair count, from its progress."""
     folded, count = {}, 0
     path = pathlib.Path(store) / "dispatch.jsonl"
-    if path.exists():
-        for entry in read_chain(path):
-            node = entry["node"]
-            if node.get("kind") == "pair-fold" \
-                    and node.get("round") == round_id:
-                folded[node["anchor"]] = node["pairs"]
-                count += node["pairs"]
+    for entry in read_chain(path):
+        node = entry["node"]
+        if node.get("kind") == "pair-fold" \
+                and node.get("round") == round_id:
+            folded[node["anchor"]] = node["pairs"]
+            count += node["pairs"]
     return folded, count
 
 
@@ -131,12 +130,11 @@ def frontier_pair_ids(store, round_id):
     """Pair ids already in the frontier chain for a round."""
     ids = set()
     path = pathlib.Path(store) / "frontier.jsonl"
-    if path.exists():
-        for entry in read_chain(path):
-            node = entry["node"]
-            if node.get("kind") == "pair" \
-                    and node.get("round") == round_id:
-                ids.add(node["pair_id"])
+    for entry in read_chain(path):
+        node = entry["node"]
+        if node.get("kind") == "pair" \
+                and node.get("round") == round_id:
+            ids.add(node["pair_id"])
     return ids
 
 
@@ -144,14 +142,13 @@ def open_round(store):
     """The store's in-progress pair round, if one stands open."""
     path = pathlib.Path(store) / "dispatch.jsonl"
     opened, closed = [], set()
-    if path.exists():
-        for entry in read_chain(path):
-            node = entry["node"]
-            if node.get("kind") == "pair-round":
-                if node.get("state") == "open":
-                    opened.append(node["round"])
-                elif node.get("state") == "closed":
-                    closed.add(node["round"])
+    for entry in read_chain(path):
+        node = entry["node"]
+        if node.get("kind") == "pair-round":
+            if node.get("state") == "open":
+                opened.append(node["round"])
+            elif node.get("state") == "closed":
+                closed.add(node["round"])
     for round_id in reversed(opened):
         if round_id not in closed:
             return round_id
@@ -268,8 +265,7 @@ def extract_folded(store, rows, budget, round_id=None):
                 dispatch = pathlib.Path(store) / "dispatch.jsonl"
                 opens = sum(1 for e in read_chain(dispatch)
                             if e["node"].get("kind") == "pair-round"
-                            and e["node"].get("state") == "open") \
-                    if dispatch.exists() else 0
+                            and e["node"].get("state") == "open")
                 round_id = f"pair-round-{opens + 1}"
                 writer.append("dispatch.jsonl", {
                     "kind": "pair-round", "round": round_id,

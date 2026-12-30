@@ -12,7 +12,7 @@ from .store import Writer, read_chain
 
 def _entries(store, name):
     path = pathlib.Path(store) / name
-    return [e["node"] for e in read_chain(path)] if path.exists() else []
+    return [e["node"] for e in read_chain(path)]
 
 
 def all_cells(store):
@@ -26,10 +26,8 @@ def all_cells(store):
 
 def remaining_space(store, cell):
     """A cell's unpriced one-step neighbours, counted at open."""
-    from .store import node_hash
-    path = pathlib.Path(store) / "candidates.jsonl"
-    seen = {e["hash"] for e in read_chain(path)} if path.exists() \
-        else set()
+    from .store import candidate_hashes, node_hash
+    seen = candidate_hashes(store)
     return sum(1 for cand in ceiling_mod.neighbours(store, cell)
                if node_hash(dict(cand, state="GENERATED")) not in seen)
 

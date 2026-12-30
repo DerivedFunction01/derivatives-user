@@ -9,8 +9,7 @@ from .store import Writer, node_hash, read_chain, verify_store
 
 
 def _entries(store, name):
-    path = pathlib.Path(store) / name
-    return read_chain(path) if path.exists() else []
+    return read_chain(pathlib.Path(store) / name)
 
 
 def _debt(store):
@@ -30,11 +29,8 @@ class SimulatedKill(Exception):
 
 def unscreened(store):
     """Candidates lacking a screen artifact, as (hash, node) pairs."""
-    screened = {e["node"].get("candidate")
-                for e in _entries(store, "screens.jsonl")}
-    return [(e["hash"], e["node"])
-            for e in _entries(store, "candidates.jsonl")
-            if e["hash"] not in screened]
+    from .store import unscreened_candidates
+    return unscreened_candidates(store)
 
 
 def run_round(store, config, screen_limit=None, nodes_subset=None):

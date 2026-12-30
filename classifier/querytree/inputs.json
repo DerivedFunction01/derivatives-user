@@ -79,6 +79,10 @@
   {
    "flag": "--clear",
    "role": "hold verb: clear the store's operator hold"
+  },
+  {
+   "flag": "--out",
+   "role": "export verb: the directory the chain files are written to"
   }
  ],
  "manifest": [
@@ -109,6 +113,7 @@
   "hit-cache-candidates.jsonl",
   "hold.json",
   "rounds.jsonl",
-  "screens.jsonl"
+  "screens.jsonl",
+  "store.db"
  ]
 }

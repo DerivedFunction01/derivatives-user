@@ -256,7 +256,8 @@ def test_driver_ticks_owed_and_hold():
         first = driver_mod.tick(store, str(hits))
         assert first["price_state"] == "priced"
         assert first["tick"] == 1 and first["served"]
-        cells_after_first = (store / "cells.jsonl").read_text()
+        from classifier.querytree.store import read_chain
+        cells_after_first = len(read_chain(store / "cells.jsonl"))
         owed = driver_mod.owed_set(store)
         assert owed and all(r["state"] in ("OPEN", "UNPRICED")
                             for r in owed)
@@ -273,8 +274,8 @@ def test_driver_ticks_owed_and_hold():
             {"price_mine_hold": True, "basis": "operator test hold"}))
         held = driver_mod.tick(store, str(hits))
         assert held["price_state"] == "refused-held"
-        lines = (store / "cells.jsonl").read_text().count("\n")
-        assert lines == cells_after_first.count("\n") + 1
+        lines = len(read_chain(store / "cells.jsonl"))
+        assert lines == cells_after_first + 1
 
 
 

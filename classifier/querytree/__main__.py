@@ -1,8 +1,6 @@
 """Entry point: python3 -m classifier.querytree <command> [options].
-
-Commands: init, expand, screen, price, mine, iterate, verify, proxy.
-The engine initializes its own store and configuration from the
-bundled seed; nothing outside the engine's tree is required.
+Commands: init, expand, screen, price, mine, iterate, verify, proxy,
+measure, pairs, fixturetest, hold, tick, budget, export.
 """
 import argparse
 import json
@@ -101,7 +99,7 @@ def main():
                                         "price", "mine", "iterate",
                                         "verify", "proxy", "measure",
                                         "pairs", "fixturetest", "hold",
-                                        "tick", "budget"])
+                                        "tick", "budget", "export"])
     ap.add_argument("--store", default="querytree-store")
     ap.add_argument("--verifier", default="")
     ap.add_argument("--producer", default="")
@@ -115,6 +113,7 @@ def main():
     ap.add_argument("--hit-cache", default="")
     ap.add_argument("--set", default="")
     ap.add_argument("--clear", action="store_true")
+    ap.add_argument("--out", default="")
     args = ap.parse_args()
     store = pathlib.Path(args.store)
     if args.command == "init":
@@ -161,6 +160,10 @@ def main():
                                        args.round or None)
     elif args.command == "verify":
         out = verify(store)
+    elif args.command == "export":
+        from .store import export_store
+        out = {"exported": export_store(store, args.out),
+               "out": args.out}
     elif args.command == "tick":
         from . import driver as driver_mod
         out = driver_mod.tick(store, args.input or None)

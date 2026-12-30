@@ -100,16 +100,36 @@ exhaust, and a progress record on the dispatch chain names the
 fold. Re-running the same round id resumes: folded anchors are
 skipped, their pairs never re-emitted or double-counted, and the
 budget counts the round's pairs whole. The store's post-kill
-behavior is stated, not assumed. The writer lock is an flock held
-on an open file descriptor for the writer's life: the OS releases
-it on any death, SIGKILL included, and a successor acquires it
+behavior is stated, not assumed. The store of record is one
+SQLite file, `store.db` (journal mode WAL, synchronous FULL):
+the chains stand as rows in insertion order, each row carrying
+its chain position, its predecessor's hash, its own hash, and
+its payload, and chain verification is the standing hash check
+streamed in that order. The writer lock is an flock held on an
+open file descriptor for the writer's life: the OS releases it
+on any death, SIGKILL included, and a successor acquires it
 with no human hands (a live holder still refuses). Every append
-fsyncs before close. A torn line in a chain file, the tail of an
-interrupted append, reads as the chain's verified prefix with the
-tear's position: reads return the prefix, verify reports the tear
-as a conviction with its prefix count, and the writer's next open
-truncates the file to the prefix and records the repair on the
-dispatch chain. Rounds fold the same way throughout: the round
+is a transaction that commits before it returns, so a kill
+leaves either the committed row or no row; no verb opens the
+database read-only, so the first opener after a kill rolls back
+any hot journal before serving. A store that predates this form
+stands as JSONL chain files: the first open imports each chain
+into the database, verifying as it imports (a torn tail imports
+its verified prefix; the repair is recorded on the dispatch
+chain, which imports first), and commits an import marker per
+chain (its name, its source entry count, its tip hash) in the
+same transaction as the chain's rows, so a kill mid-import
+leaves a chain either fully imported with its marker or not
+imported, and the next open completes any chain lacking its
+marker before serving. The imported-from files stand afterward
+as inert residue, read by nothing. A corrupted row inside the
+database reads as its chain's verified prefix with the tear's
+position: reads return the prefix, verify reports the tear as a
+conviction with its prefix count, and the writer's next open
+deletes the torn tail and records the repair on the dispatch
+chain. The `export --out <dir>` verb writes the chains back out
+as JSONL files, canon lines in insertion order, byte-identical
+to the file form. Rounds fold the same way throughout: the round
 record opens in-progress at round start and its completion
 appends at close, so a killed round stands marked in the record;
 screen artifacts fold per candidate as computed, over every
