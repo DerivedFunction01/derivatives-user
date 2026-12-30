@@ -670,9 +670,9 @@ def test_growth_trigger_reenters_a_closed_cell_on_new_candidates():
         calls = []
         real_ceiling = ceiling_mod.greedy_ceiling
 
-        def counting(*args):
+        def counting(*args, **kwargs):
             calls.append(args[1])
-            return real_ceiling(*args)
+            return real_ceiling(*args, **kwargs)
 
         real_round = driver_mod.iterate_mod.run_round
 
