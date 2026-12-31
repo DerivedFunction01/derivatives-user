@@ -5,8 +5,8 @@ iteration loop. Its governing surfaces are
 [LOOP-SPEC.md](LOOP-SPEC.md) for the iteration's form, the
 disposition order, the conviction classes, the lifecycle, the
 write-off gate, and the review rotation;
-[LOOP_GUARDS.md](../classifier/LOOP_GUARDS.md) for the guards
-on the loop; [SPEC.md](SPEC.md) and `classifier/RULES.md` for
+[check.py](../classifier/check.py) for the gate the loop
+runs under; [SPEC.md](SPEC.md) and `classifier/RULES.md` for
 the disposition and pricing doctrine the loop runs under; the
 write-off register at `classifier/writeoff_register.json`; the
 dimension-challenge register at

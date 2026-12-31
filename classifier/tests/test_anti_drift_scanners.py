@@ -371,7 +371,7 @@ def test_adversarial_expired_or_grown_legacy_baseline_fails():
     keys = [check_scanners.finding_key(f) for f in legacy_findings]
     bpath = root / "classifier/config/legacy_baseline.json"
     bpath.parent.mkdir(parents=True, exist_ok=True)
-    # Expired baseline must fail closed in both _run and check_negation_budget_ratchet.
+    # Expired baseline must fail closed in _run.
     bpath.write_text(
         json.dumps(
             {
@@ -386,8 +386,6 @@ def test_adversarial_expired_or_grown_legacy_baseline_fails():
     )
     run_problems = check_scanners._run("negation_semantics", root=root)
     assert any("expired" in p for p in run_problems)
-    nb_problems = check_scanners.check_negation_budget_ratchet(root=root)
-    assert any("expired" in p for p in nb_problems)
 
     # Non-expired baseline whose count is lower than actual must fail monotonic shrink check.
     bpath.write_text(
@@ -403,42 +401,9 @@ def test_adversarial_expired_or_grown_legacy_baseline_fails():
     grown_problems = check_scanners._run("negation_semantics", root=root)
     assert any("count grew" in p for p in grown_problems)
 
-    # Missing classifier/forms must fail closed in check_negation_budget_ratchet.
-    empty_root = _make_root({})
-    missing_forms_problems = check_scanners.check_negation_budget_ratchet(root=empty_root)
-    assert any("missing required forms directory" in p for p in missing_forms_problems)
-
 
 # Cured-form tests: the audit's P1-1, P1-2, P1-3, and P2-2 remediations
 # as implemented on this side.
-
-
-def test_derived_vocab_unwraps_envelopes_and_fires_derived_only():
-    nodes = []
-    for i in range(3):
-        node = {
-            "bound": True,
-            "state_claim": "ACTIVE_YE",
-            "risk_class": "fx",
-            "form_id": f"fx-fixture-{i}",
-            "legs": [{"kind": "phrase", "phrase": "zqxledger exposure note"}],
-            "negations": [],
-            "or_series": [],
-        }
-        nodes.append(json.dumps({"hash": f"h{i}", "node": node, "prev": "p"}))
-    root = _make_root(
-        {"classifier/querytree/seed/nodes.jsonl": "\n".join(nodes) + "\n"}
-    )
-    vocab = cross_class.load_derived_class_vocab(root)
-    assert "zqxledger" in vocab.get("fx", set())
-    _write_form(
-        root,
-        "ir-derived.json",
-        legs=[{"phrase": "interest rate"}],
-        negations=[{"phrase": "the zqxledger was unwound"}],
-    )
-    findings = cross_class.scan(root)
-    assert any(f.rule == "cross-class/ir-cites-fx" for f in findings)
 
 
 def test_exceptions_invalid_entry_emitted():

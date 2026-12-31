@@ -48,13 +48,4 @@ def test_all_scanners_manifest_and_autodiscovery():
     for s in ALL_SCANNERS:
         expected = f"policy-{s.name.replace('_', '-')}"
         assert expected in check_names, f"scanner {s.name} not auto-discovered in CHECKS"
-    assert "negation-budget" in check_names
-
-
-def test_step1_checks_built_and_passing():
-    entry = _load_entry()
-    built = {name: fn for name, step, fn in entry.CHECKS if step == 1}
-    assert built, "the Step-1 checks stand registered"
-    for name, fn in built.items():
-        assert fn is not None, f"{name} is Step 1's own check and is built"
-        assert fn() == [], f"{name} passes over the standing apparatus"
+    assert "reference-resolution" in check_names

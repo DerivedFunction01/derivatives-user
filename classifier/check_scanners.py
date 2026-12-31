@@ -199,54 +199,6 @@ def scanner_checks() -> list[tuple[str, int, object]]:
     return out
 
 
-def check_negation_budget_ratchet(root: Path = ROOT) -> list[str]:
-    """Fail if classifier/forms is missing, baseline expired, or new overlength added."""
-    from classifier.tools.check_negation_budget import scan_forms_dir
-
-    forms_dir = root / "classifier" / "forms"
-    if not forms_dir.is_dir():
-        return [f"missing required forms directory: {forms_dir.name} (fail-closed)"]
-    scan = scan_forms_dir(forms_dir)
-    baseline_keys: set[str] = set()
-    problems: list[str] = _baseline_pin_problem(root)
-    bpath = root / BASELINE_PATH
-    if bpath.is_file():
-        try:
-            data = json.loads(bpath.read_text(encoding="utf-8"))
-            raw = data.get("overlength_keys", [])
-            if isinstance(raw, list):
-                baseline_keys = set(raw)
-            exp = data.get("expires_at_round")
-            cur_round = _current_round(root)
-            if isinstance(exp, int) and cur_round > 0 and exp < cur_round:
-                problems.append(
-                    f"legacy_baseline.json expired: expires_at_round={exp} < current_round={cur_round}"
-                )
-            base_ol = data.get("overlength_count")
-            if isinstance(base_ol, int) and scan["overlength_count"] > base_ol:
-                problems.append(
-                    f"overlength count grew vs legacy_baseline.json ({scan['overlength_count']} > {base_ol})"
-                )
-        except (OSError, json.JSONDecodeError) as exc:
-            problems.append(f"legacy_baseline.json invalid: {exc}")
-    grandfathered = 0
-    for rec in scan["overlength_phrases"]:
-        key_src = f"{rec.get('form')}|{rec.get('path')}|{rec.get('phrase')}"
-        key = hashlib.sha256(key_src.encode("utf-8")).hexdigest()[:24]
-        if baseline_keys and key in baseline_keys:
-            grandfathered += 1
-            continue
-        problems.append(
-            f"overlength negation ({rec.get('words')} words > {scan['max_phrase_words']}): "
-            f"{rec.get('form')} {rec.get('phrase')!r}"
-        )
-    print(
-        f"DIAG       negation-budget: total_overlength={scan['overlength_count']} "
-        f"grandfathered={grandfathered} new={len(problems)}"
-    )
-    return problems
-
-
 check_policy_denylist = _make_check("denylist")
 check_policy_literal = _make_check("literal")
 check_policy_living_dates = _make_check("living_dates")

@@ -94,13 +94,10 @@ in the tree; they stand in the preservation archive outside it.
   inputs, and negation conditions evaluated at their declared
   scope.
 - The classifier apparatus, under [classifier/](../classifier/):
-  [SCHEMA.md](../classifier/SCHEMA.md) (the form record, the run
-  declaration, the ledger entry, and the job contract),
-  [RULES.md](../classifier/RULES.md) (the standing rules the
-  apparatus runs under), and
-  [LOOP_GUARDS.md](../classifier/LOOP_GUARDS.md) (the guards on the
-  iteration loop). The rounds ledger of record stands in the tree
-  at [classifier/rounds/ledger.jsonl](../classifier/rounds/ledger.jsonl).
+  the hardened gate at [check.py](../classifier/check.py) and
+  the policy and structure scanners under
+  [scanners/](../classifier/scanners/), with the gate's baseline
+  and auditor set under [config/](../classifier/config/).
 
 ## Records
 
