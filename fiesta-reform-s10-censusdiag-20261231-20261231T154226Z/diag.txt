@@ -1,0 +1,22 @@
+diag start: 2026-12-31T15:51:17Z
+--- candidate files ---
+<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/build.log
+<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/heartbeat.log
+<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/census-progress.json
+<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/checkpoint.json
+--- build.log tail (<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/build.log) ---
+job start: 2026-12-31T15:24:17Z want 6aa7390cbb1b4c32b9a5ac5735986d4aa2b89443 budget 5400s
+TREE_SHA ok <venue-workdir>/runs/fiesta-reform-s10-census-20261231-20261231T151603Z/supreme-fiesta
+deps ok
+CENSUS-RED
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+AttributeError: 'HfApi' object has no attribute 'list_bucket_files'. Did you mean: 'list_bucket_tree'?
+--- heartbeat (<venue-workdir>/fiesta-reform-s10-census-20261231-out-fiesta-reform-s10-census-20261231-20261231T151603Z/census-heartbeat.txt) ---
+{
+ "complete": false,
+ "elapsed_s": 0.0,
+ "rows_scanned": 0,
+ "stage": "metadata"
+}
+diag end: 2026-12-31T15:51:19Z
