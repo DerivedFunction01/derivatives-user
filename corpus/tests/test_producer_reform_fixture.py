@@ -117,13 +117,18 @@ class FakeBucketApi:
     """A stand-in hub client with bucket semantics: objects keyed by
     destination path, batch uploads of (local, dest) pairs, and
     downloads of (source, local) pairs. fail_on_dest names a
-    destination whose batch raises, simulating a torn upload."""
+    destination whose batch raises, simulating a torn upload.
+    missing_download names the download contract for an absent
+    source: "raise" raises FileNotFoundError; "skip" is the hub's
+    default form, where the file is skipped, no local file is
+    created, and nothing is raised."""
 
-    def __init__(self, fail_on_dest=None):
+    def __init__(self, fail_on_dest=None, missing_download="raise"):
         self.store = {}
         self.created = []
         self.batches = []
         self.fail_on_dest = fail_on_dest
+        self.missing_download = missing_download
 
     def create_bucket(self, bucket, exist_ok=False):
         self.created.append((bucket, exist_ok))
@@ -140,6 +145,8 @@ class FakeBucketApi:
     def download_bucket_files(self, bucket, files):
         for source, dest in files:
             if source not in self.store:
+                if self.missing_download == "skip":
+                    continue
                 raise FileNotFoundError(source)
             dest_path = pathlib.Path(dest)
             dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -254,6 +261,17 @@ def test_interrupted_corpus_publish_leaves_the_previous_identity(
     assert standing == first
     records = list(read_mod.Corpus(mirror).records())
     assert [r["accession"] for r in records] == [ROWS[0]["accession"]]
+
+
+@pytest.mark.parametrize("missing_download", ["raise", "skip"])
+def test_materialize_reads_an_absent_manifest_as_no_corpus(
+    tmp_path, missing_download
+):
+    api = FakeBucketApi(missing_download=missing_download)
+    cache = cache_mod.BucketCorpusCache(bucket="fictional/working", api=api)
+    cache_dir = tmp_path / "cache"
+    assert cache.materialize(cache_dir) is None
+    assert not (cache_dir / "catalog.json").exists()
 
 
 def test_dag_declarations_match_the_plan():

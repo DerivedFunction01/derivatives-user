@@ -45,7 +45,11 @@ class BucketCorpusCache:
 
     def materialize(self, cache_dir):
         """Download the standing corpus into cache_dir and return its
-        manifest, or None where the bucket carries no corpus yet."""
+        manifest, or None where the bucket carries no corpus yet. The
+        download's missing-file behavior is the hub's own: it may
+        raise, or it may skip the file and create nothing local, so
+        the no-corpus case is read off whether the manifest stands
+        after the call, not off the call's exceptions."""
         cache_dir = pathlib.Path(cache_dir)
         cache_dir.mkdir(parents=True, exist_ok=True)
         spec = build_mod.schema()
@@ -61,6 +65,8 @@ class BucketCorpusCache:
                 bucket, [(manifest_src, str(manifest_dest))]
             )
         except (FileNotFoundError, KeyError):
+            return None
+        if not manifest_dest.exists():
             return None
         manifest = json.loads(manifest_dest.read_text())
         files = []
