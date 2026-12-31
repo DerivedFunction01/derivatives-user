@@ -17,11 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = Path("classifier/config/legacy_baseline.json")
 LEDGER_PATH = Path("classifier/rounds/ledger.jsonl")
 
-# Pinned SHA-256 of legacy_baseline.json. The baseline grandfathers
-# legacy debt, so its content is gate-critical: any edit to the
-# baseline that does not also update this pin in the same commit
-# fails closed. Regenerating the baseline means recomputing the
-# pin here, reviewed as a code change.
+# Pinned SHA-256 of legacy_baseline.json: any edit to the baseline
+# that does not update this pin in the same commit fails closed.
+# Regenerating the baseline means recomputing the pin here.
 BASELINE_PINNED_SHA256 = "75dcfe638d132c3c68ea128b1ef4d61eb7e68a26ab38031c0f68b8696f04a4b0"
 
 FAILING = frozenset(

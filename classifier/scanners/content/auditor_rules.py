@@ -19,13 +19,9 @@ ATTESTATIONS_PATH = Path("classifier/config/auditor_attestations.jsonl")
 LEDGER_PATH = Path("classifier/rounds/ledger.jsonl")
 FORMS_DIR = Path("classifier/forms")
 
-# Initial empty-rules SHA-256 at baseline lock (round 199/200).
-# Any modification away from this hash requires an authorized attestation
-# entry in classifier/config/auditor_attestations.jsonl, the dedicated
-# schema-validated attestation store (prevents dual-edit lock bypass).
-# Attestations never ride the rounds ledger: its rows are round
-# accounting under the ledger schema, and a partial row appended to
-# it corrupts that schema.
+# Initial empty-rules SHA-256 at baseline lock. A modification away
+# from this hash requires an authorized attestation entry in
+# auditor_attestations.jsonl; attestations never ride the rounds ledger.
 INITIAL_EMPTY_RULES_SHA256 = (
     "1eab49590420b0c04066bb914d2922ffb44e926e88e8067df7281ca245e1dcd2"
 )
@@ -80,9 +76,8 @@ def _current_round(root: Path) -> int:
 def _has_attestation(root: Path, rules_sha256: str) -> bool:
     """True if the attestation store holds an authorized attestation.
 
-    An attestation is valid only with an allowed author role and a
-    non-empty producer_session_id distinct from the verifier's; an
-    empty producer never attests."""
+    Valid only with an allowed author role and a non-empty
+    producer_session_id distinct from the verifier's."""
     store = root / ATTESTATIONS_PATH
     if not store.is_file():
         return False

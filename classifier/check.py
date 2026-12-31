@@ -1,8 +1,7 @@
 """The hardened gate: checks register here as data (name, owning
-step, surface); the runner executes the built ones, reports the
-unbuilt by name, and never reports one as a pass.
-Run: python3 -m classifier.check or python3 classifier/check.py
-(repo root); fixtures are fictional."""
+step, surface); built checks run and unbuilt ones report by name,
+never as a pass; fixtures are fictional.
+Run: python3 -m classifier.check or python3 classifier/check.py."""
 
 from __future__ import annotations
 
