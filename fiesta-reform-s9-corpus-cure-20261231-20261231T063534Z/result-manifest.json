@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "2247a05a51a797417d8cec45fc69d0c40b83f3fa65b91eba5026f632688016c8",
+      "bytes": 165
+    },
+    {
+      "path": "build-heartbeat.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}
