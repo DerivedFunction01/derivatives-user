@@ -362,14 +362,26 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
     """One catalog row's document record, per the schema's fields.
 
     Where a raw sink stands, each fetched document lands in it (the
-    raw/ population path) before it is cleaned.
+    raw/ population path) before it is cleaned. The primary entry
+    carries the row's resolution state: name as fetched,
+    catalogued_name as the row's primary_document (empty for a
+    bundle row), and path_source as the row's document_path_source.
+    An exhibit entry's catalogued name is its own name, the name
+    its locator is built from.
     """
     documents = []
     sentences = []
     for role, name, raw in fetcher.fetch(row):
         if raw_sink is not None:
             raw_sink.put(row, role, name, raw)
-        documents.append({"role": role, "name": name, "sha256": _sha256(raw)})
+        entry = {"role": role, "name": name, "sha256": _sha256(raw)}
+        if role == "primary":
+            entry["path_source"] = row.get("document_path_source")
+            entry["catalogued_name"] = row.get("primary_document") or ""
+        else:
+            entry["path_source"] = "primary_document"
+            entry["catalogued_name"] = name
+        documents.append(entry)
         sentences.extend(tokenize_mod.tokenize_text(cleaner(raw)))
     return {
         "filing_key": catalog_mod.filing_key_of(row),
@@ -387,13 +399,13 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
 
 def _standing(out_dir, spec):
     """The standing manifest's parts, covered accessions, row count,
-    and skipped accessions, or an empty standing where no manifest
-    stands. A standing part whose bytes do not verify against the
-    manifest is refused by name: a resumed build never builds over
-    a corrupt cache."""
+    skipped accessions, and fetch-failure entries, or an empty
+    standing where no manifest stands. A standing part whose bytes
+    do not verify against the manifest is refused by name: a
+    resumed build never builds over a corrupt cache."""
     manifest_path = out_dir / spec["manifest_path"]
     if not manifest_path.is_file():
-        return [], set(), 0, []
+        return [], set(), 0, [], []
     manifest = json.loads(manifest_path.read_text())
     if manifest.get("schema") != spec["schema"] or (
         manifest.get("version") != spec["version"]
@@ -415,12 +427,18 @@ def _standing(out_dir, spec):
     skipped = list(
         manifest.get("skipped_rows", {}).get("accessions", [])
     )
-    return list(manifest["parts"]), covered, int(manifest["total_rows"]), skipped
+    failures = list(
+        manifest.get("fetch_failures", {}).get("entries", [])
+    )
+    return (
+        list(manifest["parts"]), covered, int(manifest["total_rows"]),
+        skipped, failures,
+    )
 
 
 def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
                  cleaner=clean_mod.clean_to_text, raw_sink=None,
-                 skipped=()):
+                 skipped=(), retry_failed=False):
     """Build the corpus under out_dir and return its manifest.
 
     Resumes from the standing manifest in out_dir where one stands:
@@ -430,22 +448,44 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
 
     The manifest carries the build's skip record under
     "skipped_rows": the count and the accessions of the catalog rows
-    the intake collected as unfetchable (an empty primary document),
+    the intake collected as unfetchable (no derivable locator),
     merged over the standing manifest's record and this build's
     skipped accessions, each accession once, in first-seen order.
-    The record is the build's completeness face: built rows and
-    skipped rows together account for the intake's rows. It is not
-    part of the corpus identity, which names the built content.
+
+    The manifest carries the fetch record under "fetch_failures":
+    one entry (accession, class, reason) per row whose fetch failed
+    as data, the classes kept distinct, merged over the standing
+    manifest's entries. A failed accession counts as covered under
+    this record alone: a resumed build never re-fetches it, unless
+    retry_failed stands (the build command's --retry-failed), in
+    which case the row fetches again and its outcome replaces or
+    clears its entry. A transport-level fetch failure is not data:
+    it propagates and aborts the build, and no manifest is written
+    for the aborted build.
+
+    The three records are the build's completeness face, an
+    equation: built rows (total_rows) + fetch-failed rows
+    (fetch_failures) + intake-skipped rows (skipped_rows) = the
+    intake rows the build accounts for, each term read from its own
+    record. Neither record is part of the corpus identity, which
+    names the built content.
     """
     out_dir = pathlib.Path(out_dir)
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
     spec = schema()
-    parts, covered, total, skip_accessions = _standing(out_dir, spec)
+    parts, covered, total, skip_accessions, standing_failures = (
+        _standing(out_dir, spec)
+    )
     seen_skips = set(skip_accessions)
     for accession in skipped:
         if accession not in seen_skips:
             seen_skips.add(accession)
             skip_accessions.append(accession)
+    failures = {}
+    for entry in standing_failures:
+        failures[entry["accession"]] = entry
+    if not retry_failed:
+        covered |= set(failures)
     buffer = []
 
     def flush():
@@ -465,12 +505,24 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
     for row in rows:
         if row["accession"] in covered:
             continue
-        buffer.append(record_for(row, fetcher, cleaner, raw_sink))
+        try:
+            record = record_for(row, fetcher, cleaner, raw_sink)
+        except FetchFailure as failure:
+            failures[row["accession"]] = {
+                "accession": row["accession"],
+                "class": failure.failure_class,
+                "reason": failure.reason,
+            }
+            covered.add(row["accession"])
+            continue
+        failures.pop(row["accession"], None)
+        buffer.append(record)
         covered.add(row["accession"])
         total += 1
         if len(buffer) >= part_rows:
             flush()
     flush()
+    failure_entries = list(failures.values())
     manifest = {
         "schema": spec["schema"],
         "version": spec["version"],
@@ -480,6 +532,10 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         "skipped_rows": {
             "count": len(skip_accessions),
             "accessions": skip_accessions,
+        },
+        "fetch_failures": {
+            "count": len(failure_entries),
+            "entries": failure_entries,
         },
     }
     (out_dir / spec["manifest_path"]).write_text(

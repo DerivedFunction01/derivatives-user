@@ -58,6 +58,7 @@ def main(argv=None):
                               default="local")
     build_parser.add_argument("--src", default="")
     build_parser.add_argument("--skips", default="")
+    build_parser.add_argument("--retry-failed", action="store_true")
 
     publish_parser = sub.add_parser("publish")
     publish_parser.add_argument("--dir", required=True)
@@ -71,6 +72,7 @@ def main(argv=None):
                                default="local")
     bucket_parser.add_argument("--src", default="")
     bucket_parser.add_argument("--skips", default="")
+    bucket_parser.add_argument("--retry-failed", action="store_true")
 
     intake_parser = sub.add_parser("intake")
     intake_parser.add_argument("--out", required=True)
@@ -87,20 +89,24 @@ def main(argv=None):
                 catalog_mod.read_catalog_rows(args.catalog),
                 fetcher, args.out,
                 skipped=_skipped_accessions(args.skips),
+                retry_failed=args.retry_failed,
             )
         out = {"built": args.out, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
-               "skipped": manifest["skipped_rows"]["count"]}
+               "skipped": manifest["skipped_rows"]["count"],
+               "failed": manifest["fetch_failures"]["count"]}
     elif args.command == "build-bucket":
         with _fetcher(args) as fetcher:
             manifest = cache_mod.build_bucket_cached(
                 catalog_mod.read_catalog_rows(args.catalog),
                 fetcher, args.cache_dir, bucket=args.bucket or None,
                 skipped=_skipped_accessions(args.skips),
+                retry_failed=args.retry_failed,
             )
         out = {"built": args.cache_dir, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
                "skipped": manifest["skipped_rows"]["count"],
+               "failed": manifest["fetch_failures"]["count"],
                "bucket": args.bucket or manifest["bucket"]}
     elif args.command == "intake":
         if args.source_dir:

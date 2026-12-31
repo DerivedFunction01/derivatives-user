@@ -868,3 +868,133 @@ def test_broker_fetcher_transport_failure_propagates():
     fetcher = build_mod.BrokerFetcher(broker_client=client)
     with pytest.raises(RuntimeError, match="transport failure"):
         fetcher.fetch(row)
+
+
+class _ClassFailingFetcher:
+    """A fetcher double: rows named in failures raise that
+    exception; every other row reads from the fixture tree."""
+
+    def __init__(self, src, failures=None):
+        self.inner = build_mod.LocalFetcher(src)
+        self.failures = failures or {}
+        self.fetched = []
+
+    def fetch(self, row):
+        self.fetched.append(row["accession"])
+        if row["accession"] in self.failures:
+            raise self.failures[row["accession"]]
+        return self.inner.fetch(row)
+
+
+def _read_records(out):
+    import json as json_mod
+
+    records = []
+    for part in sorted((out / "parts").glob("*.jsonl")):
+        for line in part.read_text().splitlines():
+            if line.strip():
+                records.append(json_mod.loads(line))
+    return records
+
+
+def test_build_records_a_per_row_fetch_failure_in_its_own_class(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    fetcher = _ClassFailingFetcher(src, {
+        ROWS[1]["accession"]: build_mod.FetchFailure(
+            "http", "broker http_not_found, status 404"),
+    })
+    manifest = build_mod.build_corpus(
+        ROWS, fetcher, out, cleaner=_double_clean,
+        skipped=["0000000000-00-000000"],
+    )
+    assert manifest["total_rows"] == 2
+    assert manifest["fetch_failures"] == {
+        "count": 1,
+        "entries": [{
+            "accession": ROWS[1]["accession"],
+            "class": "http",
+            "reason": "broker http_not_found, status 404",
+        }],
+    }
+    # The completeness equation closes over the three records.
+    assert (
+        manifest["total_rows"] + manifest["fetch_failures"]["count"]
+        + manifest["skipped_rows"]["count"]
+    ) == len(ROWS) + 1
+
+
+def test_build_resume_never_refetches_a_recorded_failure(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    fetcher = _ClassFailingFetcher(src, {
+        ROWS[1]["accession"]: build_mod.FetchFailure(
+            "ambiguous", "two form matches"),
+    })
+    build_mod.build_corpus(ROWS, fetcher, out, cleaner=_double_clean)
+    fetcher.fetched.clear()
+    resumed = build_mod.build_corpus(
+        ROWS, fetcher, out, cleaner=_double_clean)
+    assert fetcher.fetched == []
+    assert resumed["fetch_failures"]["count"] == 1
+    assert resumed["total_rows"] == 2
+
+
+def test_build_retry_failed_refetches_and_clears_the_entry(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    fetcher = _ClassFailingFetcher(src, {
+        ROWS[1]["accession"]: build_mod.FetchFailure(
+            "http", "broker http_error, status 500"),
+    })
+    build_mod.build_corpus(ROWS, fetcher, out, cleaner=_double_clean)
+    fetcher.failures.clear()
+    fetcher.fetched.clear()
+    retried = build_mod.build_corpus(
+        ROWS, fetcher, out, cleaner=_double_clean, retry_failed=True)
+    assert fetcher.fetched == [ROWS[1]["accession"]]
+    assert retried["fetch_failures"] == {"count": 0, "entries": []}
+    assert retried["total_rows"] == 3
+
+
+def test_build_transport_failure_aborts_and_writes_no_manifest(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    fetcher = _ClassFailingFetcher(src, {
+        ROWS[0]["accession"]: RuntimeError("transport failure"),
+    })
+    with pytest.raises(RuntimeError, match="transport failure"):
+        build_mod.build_corpus(ROWS, fetcher, out, cleaner=_double_clean)
+    assert not (out / "catalog.json").exists()
+
+
+def test_record_carries_the_primary_resolution_state(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    build_mod.build_corpus(
+        [catalog_mod.validate_row(ROWS[0])],
+        build_mod.LocalFetcher(src), out,
+        cleaner=_double_clean,
+    )
+    (record,) = _read_records(out)
+    (entry,) = [d for d in record["documents"] if d["role"] == "primary"]
+    assert entry["name"] == "filing.htm"
+    assert entry["catalogued_name"] == "filing.htm"
+    assert entry["path_source"] == "primary_document"
+
+    bundle_row = _resolved_row(primary_document="")
+    bundle_out = tmp_path / "bundle-corpus"
+
+    class _BundleFetcher:
+        def fetch(self, row):
+            return [("primary", "main.htm", BODY.encode())]
+
+    build_mod.build_corpus(
+        [bundle_row], _BundleFetcher(), bundle_out,
+        cleaner=_double_clean,
+    )
+    (record,) = _read_records(bundle_out)
+    (entry,) = record["documents"]
+    assert entry["name"] == "main.htm"
+    assert entry["catalogued_name"] == ""
+    assert entry["path_source"] == "submission_bundle"
