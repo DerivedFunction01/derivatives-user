@@ -1,0 +1,24 @@
+job start: 2026-12-31T19:34:52Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 5400s
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+CENSUS-RED
+pyarrow.lib.ArrowInvalid: No match for FieldRef.Name(cik) in occurrence_id: string
+document_locator_key: string
+source_cik: string
+accession: string
+form: string
+filing_date: string
+report_date: string
+primary_document: string
+document_path: string
+archive_url: string
+document_path_source: string
+primary_exhibit_like: bool
+reported_size: int64
+is_xbrl: bool
+is_inline_xbrl: bool
+is_xbrl_numeric: bool
+__fragment_index: int32
+__batch_index: int32
+__last_in_fragment: bool
+__filename: string

@@ -1,0 +1,10 @@
+{
+ "catalog_parts": 996,
+ "catalog_snapshot_id": "611ae9793c11a7cf",
+ "complete": false,
+ "elapsed_s": 2507.5,
+ "face_accessions": 14812,
+ "face_filings": 15000,
+ "rows_scanned": 0,
+ "stage": "counting"
+}
