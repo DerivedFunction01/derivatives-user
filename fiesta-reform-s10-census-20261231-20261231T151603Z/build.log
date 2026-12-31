@@ -1,0 +1,7 @@
+job start: 2026-12-31T15:24:17Z want 6aa7390cbb1b4c32b9a5ac5735986d4aa2b89443 budget 5400s
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+CENSUS-RED
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+AttributeError: 'HfApi' object has no attribute 'list_bucket_files'. Did you mean: 'list_bucket_tree'?
