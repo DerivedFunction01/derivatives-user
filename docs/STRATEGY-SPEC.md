@@ -29,7 +29,7 @@ Beside the five class cells stands the **gen record**: the class-independent rec
 
 #### Boundary table
 
-The table's source is the acct-cik tagger's battery (`battery/{core,gen,ir,fx,cp,cr,eq}.json`), inventoried per class before any boundary is authored. The battery is a use spotter: it carries no non-use statement form in any class (a programmatic scan of all seven files finds zero), and its negation apparatus is match restriction only (the core generator's verb lookbehinds, carrying the modals and "not"/"neither"; the suffix lookbehinds, carrying compensation, award, pension, and kin terms). Every EXPLICIT_NONE boundary below is therefore authored residue, grounded in the state's definition; the mention-side and neighbouring-state boundaries are inherited where the battery carries the vocabulary, as marked.
+The table's source is the predecessor tagger's battery (`battery/{core,gen,ir,fx,cp,cr,eq}.json`), inventoried per class before any boundary is authored. The battery is a use spotter: it carries no non-use statement form in any class (a programmatic scan of all seven files finds zero), and its negation apparatus is match restriction only (the core generator's verb lookbehinds, carrying the modals and "not"/"neither"; the suffix lookbehinds, carrying compensation, award, pension, and kin terms). Every EXPLICIT_NONE boundary below is therefore authored residue, grounded in the state's definition; the mention-side and neighbouring-state boundaries are inherited where the battery carries the vocabulary, as marked.
 
 | Boundary | Treatment | Source |
 |---|---|---|

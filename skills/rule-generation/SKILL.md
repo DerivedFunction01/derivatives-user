@@ -42,9 +42,10 @@
   (`classify_temporal_span`) to separate `duration`, `maturity`,
   `point_in_time`, and `{fy}`-relative spans.
 - Source provenance caveat (`classifier/SCHEMA.md` §15.4):
-  `acct-CIK` is old and flawed (true in some places, wrong in
-  others), whereas `generator2` templates and rules are backed by
-  fixtures and eras. Any pattern mined from `acct-CIK` is strictly
+  The predecessor is old and flawed (true in some places,
+  wrong in others), whereas `generator2` templates and rules are
+  backed by fixtures and eras. Any pattern mined from the
+  predecessor is strictly
   an unverified candidate seed that must be priced and tested
   against the fixture-and-era-backed gold set before adoption,
   never treated as authoritative ground truth.
@@ -70,8 +71,8 @@
    `classifier/boilerplate.py` sentence classes, and separate
    duration/tenor expressions from reporting-period `{fy}` anchors
    via `classifier/temporal.py`. Tag any pattern mined from
-   `acct-CIK` as an unverified candidate seed pending gold-set
-   pricing.
+   the predecessor as an unverified candidate seed pending
+   gold-set pricing.
 
 ## Verification
 
@@ -98,6 +99,6 @@
   reusable `classifier/boilerplate.py` sentence class applies, or
   falling back to bare `or_series` where `near_chain`/`between` or
   `classifier/temporal.py` disambiguation applies.
-- Treating patterns mined from `acct-CIK` as authoritative ground
-  truth without pricing them against the fixture-and-era-backed
-  gold set.
+- Treating patterns mined from the predecessor as
+  authoritative ground truth without pricing them against the
+  fixture-and-era-backed gold set.

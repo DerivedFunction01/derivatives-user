@@ -61,7 +61,7 @@ only when the earlier steps stand recorded:
 4. **Write-off is the last resort.** A write-off stands only
    with the combination and tightening record behind it, or
    under a standing owner ruling. The specimen of a ruled
-   write-off: the acct-cik instrument list, struck down to be
+   write-off: the predecessor instrument list, struck down to be
    reduced under the owner's ruling on the ground that few of
    its instruments appear in the query surface at all, the
    reduction stands as its disposition, carried in the

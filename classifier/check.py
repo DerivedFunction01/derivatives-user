@@ -1,7 +1,8 @@
 """The hardened gate: checks register here as data (name, owning
 step, surface); the runner executes the built ones, reports the
 unbuilt by name, and never reports one as a pass.
-Run: python3 -m classifier.check (repo root); fixtures are fictional."""
+Run: python3 -m classifier.check or python3 classifier/check.py
+(repo root); fixtures are fictional."""
 
 from __future__ import annotations
 
@@ -9,6 +10,11 @@ import sys
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent
+
+# Run by path, the interpreter puts this file's directory on
+# sys.path, not the repo root; the entry resolves its own root
+# so the classifier package imports either way.
+sys.path.insert(0, str(HOME.parent))
 
 from classifier.check_references import check_references
 from classifier.check_scanners import scanner_checks
