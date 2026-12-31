@@ -33,7 +33,6 @@ from __future__ import annotations
 import hashlib
 import json
 
-PIN = "edgar-sec-engine==2.1.0"
 HIT_SCHEMA_VERSION = "1.0.0"
 
 
@@ -85,7 +84,8 @@ def _dag_modules():
         )
     except ImportError as exc:
         raise RuntimeError(
-            "DAG publication requires the published dependency " + PIN
+            "DAG publication requires the published dependency "
+            "(the pin stands in pyproject.toml)"
         ) from exc
     return catalog_mod, manifest_mod, publication_mod
 

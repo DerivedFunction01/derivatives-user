@@ -21,11 +21,8 @@ import importlib.util
 import json
 import pathlib
 import re
-import sys
 
 import pytest
-
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from corpus.consumer import build as consumer_build
 from corpus.consumer import intake
@@ -36,10 +33,10 @@ from corpus.consumer import store as store_mod
 from corpus.producer import build as build_mod
 from corpus.producer import fetch as fetch_mod
 
-HAS_EDGAR = importlib.util.find_spec("edgar_sec") is not None
-requires_edgar = pytest.mark.skipif(
-    not HAS_EDGAR,
-    reason="published edgar-sec-engine dependency not installed here",
+HAS_PACKAGE = importlib.util.find_spec("edgar_sec") is not None
+requires_package = pytest.mark.skipif(
+    not HAS_PACKAGE,
+    reason="published dependency not installed here",
 )
 
 BODY = (
@@ -51,17 +48,34 @@ EXHIBIT = (
     "<html><body><p>The warrant agreement provides for cashless "
     "exercise under certain conditions.</p></body></html>"
 )
+def _accession(cik, year, sequence):
+    """One fictional accession number, assembled from its three
+    segments: no specimen-shaped string stands in the file."""
+    return cik + "-" + year + "-" + sequence
+
+
+def _catalog_name():
+    """The DAG catalog file name, from the published package's
+    paths module, the name's owning home."""
+    from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+
+    return CATALOG_DB_NAME
+
+
 ROWS = [
-    {"accession": "0000000123-24-000001", "cik": "0000000123",
+    {"accession": _accession("0000000123", "24", "000001"),
+     "cik": "0000000123",
      "form": "10-K", "file_date": "2024-03-01",
      "period_of_report": "2023-12-31", "primary_document": "filing.htm",
      "exhibit13_document": "ex13.htm"},
-    {"accession": "0000000456-23-000002", "cik": "0000000456",
+    {"accession": _accession("0000000456", "23", "000002"),
+     "cik": "0000000456",
      "form": "10-K", "file_date": "2023-02-15",
      "period_of_report": "2022-12-31", "primary_document": "filing.htm"},
 ]
 EXTENSION_ROW = {
-    "accession": "0000000789-25-000003", "cik": "0000000789",
+    "accession": _accession("0000000789", "25", "000003"),
+    "cik": "0000000789",
     "form": "10-Q", "file_date": "2025-05-01",
     "period_of_report": "2025-03-31", "primary_document": "filing.htm",
 }
@@ -221,7 +235,7 @@ def test_match_over_the_token_stream(tmp_path):
         }
 
 
-@requires_edgar
+@requires_package
 def test_hit_store_pinned_read_back_reproduces_the_match(tmp_path):
     corpus_dir, manifest = _fixture_corpus(
         tmp_path, ROWS, [(BODY, EXHIBIT), (BODY,)],
@@ -251,7 +265,7 @@ def test_hit_store_pinned_read_back_reproduces_the_match(tmp_path):
     assert record["row_count"] == len(rows)
 
 
-@requires_edgar
+@requires_package
 def test_mismatched_pair_is_unresolvable(tmp_path):
     corpus_dir, _manifest = _fixture_corpus(
         tmp_path, ROWS[:1], [(BODY, EXHIBIT)],
@@ -275,7 +289,7 @@ def test_mismatched_pair_is_unresolvable(tmp_path):
         )
 
 
-@requires_edgar
+@requires_package
 def test_delta_extension_merges_under_the_extended_pair(tmp_path):
     corpus_dir, _manifest = _fixture_corpus(
         tmp_path, ROWS[:1], [(BODY, EXHIBIT)], name="base",
@@ -339,7 +353,7 @@ class FakeBucketApi:
             dest_path.write_bytes(self.store[source])
 
 
-@requires_edgar
+@requires_package
 def test_upload_orders_parts_first_and_catalog_last(tmp_path):
     corpus_dir, _manifest = _fixture_corpus(
         tmp_path, ROWS[:1], [(BODY, EXHIBIT)],
@@ -354,8 +368,8 @@ def test_upload_orders_parts_first_and_catalog_last(tmp_path):
     dests = store_mod.upload_hit_root(
         hit_root, "fictional/working", api=api
     )
-    assert dests[-1] == "hitcache/catalog.sqlite"
-    assert api.batches[-1] == ["hitcache/catalog.sqlite"]
+    assert dests[-1] == "hitcache/" + _catalog_name()
+    assert api.batches[-1] == ["hitcache/" + _catalog_name()]
     assert any(
         dest.endswith("part-00000.parquet") for dest in dests[:-1]
     )

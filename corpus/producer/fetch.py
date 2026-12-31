@@ -14,8 +14,16 @@ from __future__ import annotations
 import pathlib
 import urllib.request
 
-ARCHIVES_BASE = "https://www.sec.gov/Archives/edgar/data"
 USER_AGENT = "derivative-corpus-build/1.0 (research)"
+
+
+def _archives_base():
+    """The SEC archives base URL, from the published package's
+    SEC URL module, the address's owning home: this module
+    restates it not."""
+    from edgar_sec.domain.sec_urls import SEC_ARCHIVE_BASE
+
+    return SEC_ARCHIVE_BASE
 
 
 def _documents_of(row):
@@ -93,7 +101,7 @@ class ArchivesFetcher:
     def url_for(self, row, name):
         cik = str(int(row["cik"]))
         accession = row["accession"].replace("-", "")
-        return f"{ARCHIVES_BASE}/{cik}/{accession}/{name}"
+        return f"{_archives_base()}/{cik}/{accession}/{name}"
 
     def fetch(self, row):
         out = []

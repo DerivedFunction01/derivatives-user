@@ -198,7 +198,7 @@
    ]
   },
   {
-   "entry": "[Tt]he\\s+term\\s+[\\\"“].*?[\\\"”]\\s+(?:means?|refers?)",
+   "entry": "[Tt]he\\s+term\\s+[\\\"\u201c].*?[\\\"\u201d]\\s+(?:means?|refers?)",
    "form": "regex",
    "sources": [
     "defs-contract"
@@ -392,7 +392,7 @@
    ]
   },
   {
-   "entry": "\\bOfficer['’]s\\s+Certificate\\b",
+   "entry": "\\bOfficer['\u2019]s\\s+Certificate\\b",
    "form": "regex",
    "sources": [
     "defs-contract",

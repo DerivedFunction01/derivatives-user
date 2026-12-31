@@ -61,7 +61,7 @@
  "external_dependencies": [
   {
    "name": "duckdb",
-   "role": "the fresh database engine; the store of record is the engine.duckdb file in the store directory"
+   "role": "the fresh database engine; the store of record is the engine.db file in the store directory"
   }
  ],
  "intake": [
@@ -178,8 +178,8 @@
  ],
  "store_state": [
   ".writer.lock",
-  "engine.duckdb",
-  "engine.duckdb.wal",
+  "engine.db",
+  "engine.db.wal",
   "hold.json"
  ]
 }

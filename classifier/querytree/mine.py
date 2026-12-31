@@ -210,7 +210,7 @@ def _finish(found, support):
 def nominate(candidates, limit=None):
     """Nominate candidates for evaluation, in score order.
 
-    The score is the candidate's hit-store support, then its
+    The score is the candidate's hit store support, then its
     occurrence count; ties resolve by candidate id, exactly as
     the serial scan resolves them. A nomination carries the
     candidate's re-derived features and its score, and no label:
@@ -279,7 +279,7 @@ def evaluate_parallel(candidates, rows, workers=4):
 
 
 def prune_candidates(candidates, claims):
-    """Inclusion pruning over hit-store claims, with the
+    """Inclusion pruning over hit store claims, with the
     anti-narrowing guard.
 
     A candidate is pruned when another candidate's claimed

@@ -41,11 +41,8 @@ import json
 import pathlib
 import shutil
 
-PIN = "edgar-sec-engine==2.1.0"
 HIT_SCHEMA_VERSION = "1.0.0"
 HITCACHE_PREFIX = "hitcache/"
-CATALOG_DB_NAME = "catalog.sqlite"
-_CATALOG_SIDECARS = ("catalog.sqlite-wal", "catalog.sqlite-shm")
 
 HIT_RELATION = {
     "name": "hits",
@@ -87,7 +84,8 @@ def hit_relation_spec():
         from edgar_sec.infra.storage.dag.spec import RelationSpec
     except ImportError as exc:
         raise RuntimeError(
-            "hit relation specs require the published dependency " + PIN
+            "hit relation specs require the published dependency "
+            "(the pin stands in pyproject.toml)"
         ) from exc
     schema = pa.schema(
         [(name, _arrow_type(kind)) for name, kind in HIT_RELATION["fields"]]
@@ -132,9 +130,21 @@ def _dag_modules():
     except ImportError as exc:
         raise RuntimeError(
             "hit store publication requires the published dependency "
-            + PIN
+            "(the pin stands in pyproject.toml)"
         ) from exc
     return catalog_mod, manifest_mod, publication_mod
+
+
+def _catalog_names():
+    """The catalog file name and its sidecar names, from the
+    published package's DAG paths module, the name's owning home:
+    this module restates neither."""
+    from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+
+    return CATALOG_DB_NAME, (
+        CATALOG_DB_NAME + "-wal",
+        CATALOG_DB_NAME + "-shm",
+    )
 
 
 def _stage_part(root, snapshot_id, rows):
@@ -260,7 +270,7 @@ def publish_hit_store(root, rows, corpus_identity, list_set_identity,
         root, manifest, None,
         expected_parent_id=expected_parent_id, branch_name=branch,
     )
-    _checkpoint_catalog(root / CATALOG_DB_NAME)
+    _checkpoint_catalog(root / _catalog_names()[0])
     catalog_mod, _, _ = _dag_modules()
     catalog = catalog_mod.DAGCatalog(root, read_only=True)
     return {
@@ -394,14 +404,16 @@ class HitStoreReader:
         the next read fetches the root's current catalog. Parts
         already materialized stay; their digests re-verify on
         use."""
-        for name in (CATALOG_DB_NAME,) + _CATALOG_SIDECARS:
+        db_name, sidecars = _catalog_names()
+        for name in (db_name,) + sidecars:
             (self.cache_root / name).unlink(missing_ok=True)
 
     def _catalog(self):
-        catalog_path = self.cache_root / CATALOG_DB_NAME
+        db_name = _catalog_names()[0]
+        catalog_path = self.cache_root / db_name
         if not catalog_path.is_file():
             self.cache_root.mkdir(parents=True, exist_ok=True)
-            self.provider.fetch(CATALOG_DB_NAME, catalog_path)
+            self.provider.fetch(db_name, catalog_path)
         catalog_mod, _, _ = _dag_modules()
         return catalog_mod.DAGCatalog(self.cache_root, read_only=True)
 
@@ -462,10 +474,10 @@ class HitStoreReader:
         from edgar_sec.infra.storage.dag.working.resolution import (
             compile_virtual_views,
         )
-        from edgar_sec.infra.storage.duckdb import connect
+        from edgar_sec.infra.storage import duckdb as duckdb_storage
 
         spec = hit_relation_spec()
-        con = connect(database=":memory:")
+        con = duckdb_storage.connect(database=":memory:")
         try:
             views = compile_virtual_views(
                 con, [spec], lineage, self.cache_root
@@ -508,13 +520,14 @@ def upload_hit_root(local_root, bucket, token=None, api=None,
                     prefix=HITCACHE_PREFIX):
     """Upload one published hit snapshots root to the working
     bucket's hitcache/ prefix, ordered: every part and node file
-    first, in path order, then catalog.sqlite last in its own
+    first, in path order, then the catalog file last in its own
     batch, so a torn upload leaves readers on the previous tip.
     Returns the destination paths in upload order."""
     import os
 
     local_root = pathlib.Path(local_root)
-    catalog_path = local_root / CATALOG_DB_NAME
+    db_name, sidecars = _catalog_names()
+    catalog_path = local_root / db_name
     if not catalog_path.is_file():
         raise FileNotFoundError(
             "hit snapshots root carries no catalog: " + str(local_root)
@@ -526,7 +539,7 @@ def upload_hit_root(local_root, bucket, token=None, api=None,
         api = HfApi(token=token or os.environ.get("HF_TOKEN"))
     adds = []
     for path in sorted(local_root.rglob("*")):
-        if not path.is_file() or path.name in _CATALOG_SIDECARS:
+        if not path.is_file() or path.name in sidecars:
             continue
         if path.name.endswith(".lock"):
             continue
@@ -537,6 +550,6 @@ def upload_hit_root(local_root, bucket, token=None, api=None,
     if adds:
         api.batch_bucket_files(bucket, add=adds)
     api.batch_bucket_files(
-        bucket, add=[(str(catalog_path), prefix + CATALOG_DB_NAME)]
+        bucket, add=[(str(catalog_path), prefix + db_name)]
     )
-    return [dest for _, dest in adds] + [prefix + CATALOG_DB_NAME]
+    return [dest for _, dest in adds] + [prefix + db_name]

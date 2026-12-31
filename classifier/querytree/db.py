@@ -1,6 +1,6 @@
 """The fresh database: one DuckDB file, built from zero.
 
-The store of record is `engine.duckdb` in the store directory.
+The store of record is `engine.db` in the store directory.
 It is built fresh from the intake relation set: the compiled
 list set and the consumer's hit store, loaded by the build path
 in `__main__.init` and the staged loads in dbingest. No seed
@@ -53,7 +53,7 @@ def _q(words):
     return " ".join(words)
 
 
-DB_NAME = "engine.duckdb"
+DB_NAME = "engine.db"
 LOCK_NAME = ".writer.lock"
 
 CHAINS = ("nodes", "constructions", "frontier", "candidates",

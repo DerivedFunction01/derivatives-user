@@ -11,8 +11,8 @@ parts that have not landed. Where a previous manifest is named, only
 the parts it does not already cover upload.
 
 The same ordered form uploads a DAG snapshots root (upload_dag_root):
-every part and node file first, catalog.sqlite last, so a torn upload
-leaves readers on the previous tip. Publication is a venue act in
+every part and node file first, the catalog file last, so a torn
+upload leaves readers on the previous tip. Publication is a venue act in
 production; this module is its code, exercised here only against
 fixture directories and a stand-in hub client.
 """
@@ -23,8 +23,16 @@ import json
 import os
 import pathlib
 
-CATALOG_DB_NAME = "catalog.sqlite"
-_CATALOG_SIDECARS = ("catalog.sqlite-wal", "catalog.sqlite-shm")
+def _catalog_names():
+    """The catalog file name and its sidecar names, from the
+    published package's DAG paths module, the name's owning home:
+    this module restates neither."""
+    from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+
+    return CATALOG_DB_NAME, (
+        CATALOG_DB_NAME + "-wal",
+        CATALOG_DB_NAME + "-shm",
+    )
 
 
 def _api(token):
@@ -99,13 +107,14 @@ def _checkpoint_catalog(catalog_path):
 
 def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
     """Upload one DAG snapshots root to a bucket, ordered: every
-    part and node file first, in path order, then catalog.sqlite
-    last in its own batch. Returns the destination paths in upload
-    order. A failure before the catalog batch leaves the bucket's
-    catalog at the previous tip; the parts that did land are
-    unreferenced until a catalog names them."""
+    part and node file first, in path order, then the catalog
+    file last in its own batch. Returns the destination paths in
+    upload order. A failure before the catalog batch leaves the
+    bucket's catalog at the previous tip; the parts that did land
+    are unreferenced until a catalog names them."""
     local_root = pathlib.Path(local_root)
-    catalog_path = local_root / CATALOG_DB_NAME
+    db_name, sidecars = _catalog_names()
+    catalog_path = local_root / db_name
     if not catalog_path.is_file():
         raise FileNotFoundError(
             "DAG snapshots root carries no catalog: " + str(local_root)
@@ -114,7 +123,7 @@ def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
     api = api or _api(token)
     adds = []
     for path in sorted(local_root.rglob("*")):
-        if not path.is_file() or path.name in _CATALOG_SIDECARS:
+        if not path.is_file() or path.name in sidecars:
             continue
         if path.name.endswith(".lock"):
             continue
@@ -125,6 +134,6 @@ def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
     if adds:
         api.batch_bucket_files(bucket, add=adds)
     api.batch_bucket_files(
-        bucket, add=[(str(catalog_path), prefix + CATALOG_DB_NAME)]
+        bucket, add=[(str(catalog_path), prefix + db_name)]
     )
-    return [dest for _, dest in adds] + [prefix + CATALOG_DB_NAME]
+    return [dest for _, dest in adds] + [prefix + db_name]

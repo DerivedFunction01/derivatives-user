@@ -28,7 +28,7 @@ from . import catalog as catalog_mod
 from . import clean as clean_mod
 from . import tokenize as tokenize_mod
 
-SCHEMA_PATH = pathlib.Path(__file__).resolve().parent.parent / "schema.json"
+from ..paths import SCHEMA_PATH
 PART_ROWS = 500
 
 

@@ -14,7 +14,7 @@ import json
 import os
 import pathlib
 
-SCHEMA_PATH = pathlib.Path(__file__).resolve().parent.parent / "schema.json"
+from corpus.paths import SCHEMA_PATH
 
 
 def schema():

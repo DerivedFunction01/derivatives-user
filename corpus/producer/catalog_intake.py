@@ -5,8 +5,8 @@ Rows arrive from the filing catalog's DAG snapshots root at its
 bucket home under the working bucket's catalog/ prefix, read through
 the published package's RemoteCatalogRoot form, never from an
 untracked scratch script. The read sequence is the remote root's
-own: the root fetches catalog.sqlite into its local cache when the
-cache lacks it (the freshness act), point reads prune parts by the
+own: the root fetches the catalog file into its local cache when
+the cache lacks it (the freshness act), point reads prune parts by the
 declared accession index key and materialize only the located parts,
 digest-verified, and resolution runs unchanged on the cache.
 
@@ -27,7 +27,6 @@ import shutil
 
 from . import catalog as catalog_mod
 
-PIN = "edgar-sec-engine==2.1.0"
 CATALOG_PREFIX = "catalog/"
 TARGET_RELATION = "filing_targets"
 INDEX_KEY = "accession"
@@ -90,7 +89,8 @@ def _remote_root_class():
         from edgar_sec.infra.storage.remote.root import RemoteCatalogRoot
     except ImportError as exc:
         raise RuntimeError(
-            "catalog intake requires the published dependency " + PIN
+            "catalog intake requires the published dependency "
+            "(the pin stands in pyproject.toml)"
         ) from exc
     return RemoteCatalogRoot
 
@@ -132,11 +132,15 @@ class CatalogIntake:
         return self._root
 
     def refresh(self):
-        """The freshness act, forced: drop the cached catalog.sqlite
+        """The freshness act, forced: drop the cached catalog file
         so the next read fetches the bucket's current catalog. Parts
-        already materialized stay; their digests re-verify on use."""
-        for name in ("catalog.sqlite", "catalog.sqlite-wal",
-                     "catalog.sqlite-shm"):
+        already materialized stay; their digests re-verify on use.
+        The catalog file name is the published package's, from its
+        DAG paths module."""
+        from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+
+        for name in (CATALOG_DB_NAME, CATALOG_DB_NAME + "-wal",
+                     CATALOG_DB_NAME + "-shm"):
             (self.cache_root / name).unlink(missing_ok=True)
         self._root = None
 

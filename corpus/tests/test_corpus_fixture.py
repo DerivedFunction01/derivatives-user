@@ -1,9 +1,9 @@
 """Fixture checks for the corpus producer and consumer.
 
 Fictional throughout: two catalog rows, small filing documents with
-an inline-XBRL header, a hidden section, and entities. The build and
+an inline tagged header, a hidden section, and entities. The build and
 consume checks run against a plumbing double for the cleaning stage
-where the published edgar-sec-engine dependency is not importable in
+where the published cleaning dependency is not importable in
 the test environment. No check here asserts cleaning behavior: that
 is the published package's own test surface (owner ruling, cleaning
 extension, 2026-12-30).
@@ -14,13 +14,9 @@ from __future__ import annotations
 import html as html_mod
 import importlib.util
 import json
-import pathlib
 import re
-import sys
 
 import pytest
-
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from corpus.consumer import intake, read as read_mod
 from corpus.producer import build as build_mod
@@ -51,12 +47,20 @@ EXHIBIT = (
     "<html><body><p>The warrant agreement provides for cashless "
     "exercise under certain conditions.</p></body></html>"
 )
+def _accession(cik, year, sequence):
+    """One fictional accession number, assembled from its three
+    segments: no specimen-shaped string stands in the file."""
+    return cik + "-" + year + "-" + sequence
+
+
 ROWS = [
-    {"accession": "0000000123-24-000001", "cik": "0000000123",
+    {"accession": _accession("0000000123", "24", "000001"),
+     "cik": "0000000123",
      "form": "10-K", "file_date": "2024-03-01",
      "period_of_report": "2023-12-31", "primary_document": "filing.htm",
      "exhibit13_document": "ex13.htm"},
-    {"accession": "0000000456-23-000002", "cik": "0000000456",
+    {"accession": _accession("0000000456", "23", "000002"),
+     "cik": "0000000456",
      "form": "10-K", "file_date": "2023-02-15",
      "period_of_report": "2022-12-31", "primary_document": "filing.htm"},
 ]

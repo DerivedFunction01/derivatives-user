@@ -10,7 +10,7 @@ discipline in publication and publish (parts first, catalog last).
 
 Catalog transfer form: the snapshots root moves by server-side
 copy on the hub (batch_bucket_files copy, by xet hash), so no part
-bytes pass through this machine; catalog.sqlite copies last, in
+bytes pass through this machine; the catalog file copies last, in
 its own batch, so a torn transfer leaves readers on no catalog at
 all rather than a catalog naming parts that have not landed. The
 dataset repo's .gitattributes does not transfer: it is git
@@ -55,7 +55,7 @@ same views per DAG through the package's resolution, union each
 relation, and join on accession, CIK, and fiscal year.
 
 Transfer sources are read only: this module carries no act on
-any open-edgar-sec bucket or dataset beyond reading it.
+any source-org bucket or dataset beyond reading it.
 """
 
 from __future__ import annotations

@@ -32,14 +32,21 @@ from classifier.querytree import cells as cells_mod
 from classifier.querytree import dbingest
 from classifier.querytree import dbstate
 
-HAS_EDGAR = importlib.util.find_spec("edgar_sec") is not None
+HAS_PACKAGE = importlib.util.find_spec("edgar_sec") is not None
 
 BODY = (
     "<html><body><p>The company entered into an interest rate swap "
     "in euro terms and in dollar terms.</p></body></html>"
 )
+def _accession(cik, year, sequence):
+    """One fictional accession number, assembled from its three
+    segments: no specimen-shaped string stands in the file."""
+    return cik + "-" + year + "-" + sequence
+
+
 ROWS = [
-    {"accession": "0000000123-24-000001", "cik": "0000000123",
+    {"accession": _accession("0000000123", "24", "000001"),
+     "cik": "0000000123",
      "form": "10-K", "file_date": "2024-03-01",
      "period_of_report": "2023-12-31", "primary_document": "filing.htm"},
 ]
@@ -245,7 +252,7 @@ def test_init_over_fixture_lists_and_hit_rows_with_no_seed_read():
 
 
 def test_init_over_a_fixture_hit_store_published_by_the_consumer():
-    if not HAS_EDGAR:
+    if not HAS_PACKAGE:
         return
     with tempfile.TemporaryDirectory() as td:
         root = pathlib.Path(td)

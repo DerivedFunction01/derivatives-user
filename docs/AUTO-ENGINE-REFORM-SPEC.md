@@ -26,15 +26,17 @@ what the re-formed engine is.
   build/corpus-intake at f3d65bd); a change to the schema is a
   change to this spec.
 - R-4. The word lists are data. They are compiled once from the
-  acct-cik and generator2 set, carried in this repo as data files,
-  and versioned as a set. A list change is a data landing carrying a
-  new set identity, never a code change and never a run-time edit.
+  account-and-CIK recognizer set and the generator2 set, carried
+  in this repo as data files, and versioned as a set. A list
+  change is a data landing carrying a new set identity, never a
+  code change and never a run-time edit.
 - R-5. Cleaning binds the published package. The corpus stage cleans
-  with the document/html forms of edgar-sec-engine 2.0.1, declared
-  as a tracked dependency. No second html cleaner is authored for
+  with the document/html forms of the published cleaning package,
+  declared as a tracked dependency at the version pyproject.toml
+  pins. No second html cleaner is authored for
   the corpus. The repo's section-splitting stripper
   (classifier/sections.py strip_markup) is not a corpus cleaner: it
-  keeps inline XBRL text and non-displaying blocks as tokens, which
+  keeps inline tagged text and non-displaying blocks as tokens, which
   is the leakage of record.
 - R-6. The pricing hold stands. Nothing in the re-form prices
   against the register. Builds and proofs are fixture-form or
@@ -72,7 +74,7 @@ carries it) builds the corpus. Its contract:
   metadata, unwraps the remaining inline tags, decodes numeric and
   named entities, and strips non-displaying blocks. The pipeline
   drops ix:header and ix:hidden whole and strips non-displaying
-  blocks; the taxonomy member tokens and the XBRL context
+  blocks; the taxonomy member tokens and the tagged-context
   repetitions of record live in those blocks. In the text that
   remains, the pipeline decodes numeric and named entities, which
   stand in ordinary body and table text. Dates and identifiers
@@ -133,11 +135,14 @@ carries it) builds the corpus. Its contract:
   a candidate; carried as list data with the templates, and the
   width set a candidate may take is the window forms' spans and
   no other source.
-- Compilation: one act compiles the lists from the acct-cik and
-  generator2 set, read as organized data, into data files in this
-  repo under one named home. The compiled set is versioned as a
-  set and carries a set hash (section 4.3). The compilation is the
-  only act that reads acct-cik or generator2; no run reads them.
+- Compilation: one act compiles the lists from the account-and-CIK
+  recognizer set and the generator2 set, read as organized data,
+  into data files in this repo under one named home. The compiled
+  set is versioned as a set and carries a set hash (section 4.3).
+  The compilation is the only act that reads those source sets;
+  no run reads them. The compiled files write non-ASCII pattern
+  characters in escaped form; the parsed content is the pattern
+  of record, unchanged by the writing form.
 - The strictness ordering is list data: it is compiled into the
   list set at the compilation act and governs proxy
   interchangeability (section 3) and strictness decisions in
@@ -382,13 +387,14 @@ section of this spec the item is cured against.
   form nor a local no-upload cache read stands in the code.
   Cure, against section 4.1: both producer forms stand as
   first-class.
-- D-08. No hit-store cache. Across the standing build, no surface
+- D-08. No hit store cache. Across the standing build, no surface
   publishes a hit store or reads one back under an identity; the
   engine reads a local file copy of the extracts store obtained
   out of band. Cure, against sections 4.2 and 4.3: the hit store
   is cacheable from Hugging Face under its pair identity.
 - D-09. The word lists are absent as engine data. Across the
-  repo, no category list set compiled from acct-cik and
+  repo, no category list set compiled from the account-and-CIK
+  recognizer set and
   generator2 stands as data. The engine's vocabularies are
   seed-derived (inputs.json states the width vocabularies' basis
   as the seed population's attested widths, read from the seed
@@ -415,7 +421,7 @@ section of this spec the item is cured against.
   ruling for the re-formed surfaces.
 - D-12. Corpus bucket placement. On the corpus branch,
   corpus/schema.json names a new bucket
-  (open-edgar-sec/derivative-corpus). The Hugging Face placement
+  (the source org's derivative-corpus bucket). The Hugging Face placement
   of record after the 2026-12-19 consolidation is exactly two
   public buckets (derivatives-bridge, derivative-gold-register)
   and two datasets (filing-catalog, derivative-corpus-phase3).
@@ -427,8 +433,8 @@ section of this spec the item is cured against.
   JSON-lines export (--catalog rows.jsonl). The export's
   producer of record is an untracked scratch script
   (ir99-research/key_index_rebuild.py), and the catalog's
-  versioned schema stands in the other repo (edgar-sec's
-  filing_catalog domain, TARGET_SCHEMA version 1.2.0). Cure,
+  versioned schema stands in the other repo (the published
+  package's catalog domain, TARGET_SCHEMA version 1.2.0). Cure,
   against section 2.2: the catalog-row intake gains an in-repo
   producer or a named standing export surface.
 - D-14. The perf plan carries the seed forward. In the perf
@@ -465,7 +471,7 @@ section of this spec the item is cured against.
 - D-17. No tracked dependency declaration on master. Master
   carries no packaging file at all (no pyproject.toml, setup.py,
   or requirements file); the declaration carrying
-  edgar-sec-engine==2.0.1 and huggingface_hub with the standing
+  the published package and huggingface_hub with the standing
   pin set stands only on the corpus branch (pyproject.toml).
   Cure, against R-5: the re-form's landing carries the tracked
   declaration to master as part of its surface.
@@ -493,7 +499,7 @@ and no other document carries it.
 - An extension minted after a run binds is a new corpus
   identity to that run and is not read by it.
 - Every run record states its corpus identity and its
-  list-set identity, and the hit-store snapshot it pins
+  list-set identity, and the hit store snapshot it pins
   where it reads one.
 - A run whose pair identity (section 4.3) has no resolvable
   hit store performs its own match pass over the bound

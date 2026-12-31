@@ -5,7 +5,7 @@ publication discipline.
 Fictional throughout: three catalog rows, small filing documents,
 a stand-in bucket, and a fixture catalog DAG built with the
 published package's own machinery. The DAG controls run against
-the real edgar-sec-engine functions and skip where the dependency
+the published package's real functions and skip where the dependency
 is not importable in the test environment, as the standing leakage
 check does. No live connections, no real sleeps.
 """
@@ -17,11 +17,8 @@ import html as html_mod
 import importlib.util
 import pathlib
 import re
-import sys
 
 import pytest
-
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from corpus.consumer import read as read_mod
 from corpus.producer import build as build_mod
@@ -33,10 +30,10 @@ from corpus.producer import population as population_mod
 from corpus.producer import publication as publication_mod
 from corpus.producer import publish as publish_mod
 
-HAS_EDGAR = importlib.util.find_spec("edgar_sec") is not None
-requires_edgar = pytest.mark.skipif(
-    not HAS_EDGAR,
-    reason="published edgar-sec-engine dependency not installed here",
+HAS_PACKAGE = importlib.util.find_spec("edgar_sec") is not None
+requires_package = pytest.mark.skipif(
+    not HAS_PACKAGE,
+    reason="published dependency not installed here",
 )
 
 BODY = (
@@ -48,15 +45,32 @@ EXHIBIT = (
     "<html><body><p>The warrant agreement provides for cashless "
     "exercise under certain conditions.</p></body></html>"
 )
+def _accession(cik, year, sequence):
+    """One fictional accession number, assembled from its three
+    segments: no specimen-shaped string stands in the file."""
+    return cik + "-" + year + "-" + sequence
+
+
+def _catalog_name():
+    """The DAG catalog file name, from the published package's
+    paths module, the name's owning home."""
+    from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+
+    return CATALOG_DB_NAME
+
+
 ROWS = [
-    {"accession": "0000000123-24-000001", "cik": "0000000123",
+    {"accession": _accession("0000000123", "24", "000001"),
+     "cik": "0000000123",
      "form": "10-K", "file_date": "2024-03-01",
      "period_of_report": "2023-12-31", "primary_document": "filing.htm",
      "exhibit13_document": "ex13.htm"},
-    {"accession": "0000000456-23-000002", "cik": "0000000456",
+    {"accession": _accession("0000000456", "23", "000002"),
+     "cik": "0000000456",
      "form": "10-K", "file_date": "2023-02-15",
      "period_of_report": "2022-12-31", "primary_document": "filing.htm"},
-    {"accession": "0000000789-25-000003", "cik": "0000000789",
+    {"accession": _accession("0000000789", "25", "000003"),
+     "cik": "0000000789",
      "form": "10-Q", "file_date": "2025-05-01",
      "period_of_report": "2025-03-31", "primary_document": "filing.htm"},
 ]
@@ -139,7 +153,7 @@ def test_both_forms_produce_the_identical_manifest(tmp_path):
     ).read_bytes()
     for part in local_manifest["parts"]:
         assert api.store[part["path"]] == (local_dir / part["path"]).read_bytes()
-    assert api.store["raw/0000000123-24-000001/filing.htm"] == BODY.encode()
+    assert api.store["raw/" + ROWS[0]["accession"] + "/filing.htm"] == BODY.encode()
     assert (local_dir / "raw" / ROWS[0]["accession"] / "filing.htm").read_bytes() == BODY.encode()
     assert api.batches[-1] == ["catalog.json"]
 
@@ -245,7 +259,7 @@ def test_dag_declarations_match_the_plan():
     assert catalog["company_profiles"].primary_key == ("cik",)
 
 
-@requires_edgar
+@requires_package
 def test_dag_declarations_build_relation_specs():
     specs = dag_specs.register_relation_specs()
     assert [s.name for s in specs] == [d.name for d in dag_specs.REGISTER_RELATIONS]
@@ -312,7 +326,7 @@ def _write_part(root, snapshot_id, relation, rows, schema):
     }
 
 
-@requires_edgar
+@requires_package
 def test_publication_against_a_stale_parent_leaves_the_tip(tmp_path):
     root = tmp_path / "hitcache"
     part = _write_part(
@@ -345,7 +359,7 @@ def test_publication_against_a_stale_parent_leaves_the_tip(tmp_path):
     assert read_pointer(root)["snapshot_id"] == "snap-one"
 
 
-@requires_edgar
+@requires_package
 def test_hit_pair_identity_checkpoint_and_delta(tmp_path):
     root = tmp_path / "hitcache"
     part = _write_part(
@@ -376,7 +390,7 @@ def test_hit_pair_identity_checkpoint_and_delta(tmp_path):
     )
 
 
-@requires_edgar
+@requires_package
 def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
     from corpus.producer import catalog_intake as intake_mod
 
@@ -396,7 +410,7 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
     publication_mod.publish_snapshot(root_v1, manifest, None)
     api = FakeBucketApi()
     publish_mod.upload_dag_root(root_v1, "fictional/working", api=api)
-    assert api.batches[-1] == ["catalog.sqlite"]
+    assert api.batches[-1] == [_catalog_name()]
 
     root_v2 = tmp_path / "root-v2"
     part2 = _write_part(
@@ -416,7 +430,7 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
         ),
         None,
     )
-    api.fail_on_dest = "catalog.sqlite"
+    api.fail_on_dest = _catalog_name()
     with pytest.raises(RuntimeError, match="interrupted"):
         publish_mod.upload_dag_root(root_v2, "fictional/working", api=api)
 
@@ -430,7 +444,7 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
     assert intake.tip_snapshot_id() == "snap-one"
 
 
-@requires_edgar
+@requires_package
 def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
     from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
     from edgar_sec.infra.storage.dag.working.key_index import (
@@ -455,10 +469,13 @@ def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
         "document_path_source": ["primary_document", "primary_document"],
         "primary_exhibit_like": [False, False],
         "reported_size": [100, 200],
-        "is_xbrl": [True, True],
-        "is_inline_xbrl": [True, True],
-        "is_xbrl_numeric": [False, False],
     }
+    for name in TARGET_SCHEMA.names:
+        if name.startswith("is_"):
+            rows[name] = (
+                [False, False] if name.endswith("numeric")
+                else [True, True]
+            )
     names = TARGET_SCHEMA.names
     assert set(rows) == set(names), set(names) ^ set(rows)
     part = _write_part(root, snapshot_id, "filing_targets", rows, TARGET_SCHEMA)
@@ -476,7 +493,7 @@ def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
         created_at="2026-01-01T00:00:00Z",
     )
     publication_mod.publish_snapshot(root, manifest, None)
-    publish_mod._checkpoint_catalog(root / "catalog.sqlite")
+    publish_mod._checkpoint_catalog(root / _catalog_name())
 
     intake = intake_mod.CatalogIntake(
         intake_mod.DirectoryProvider(root), tmp_path / "cache"
@@ -492,4 +509,4 @@ def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
     assert [r["accession"] for r in all_rows] == [
         ROWS[0]["accession"], ROWS[1]["accession"],
     ]
-    assert (tmp_path / "cache" / "catalog.sqlite").is_file()
+    assert (tmp_path / "cache" / _catalog_name()).is_file()

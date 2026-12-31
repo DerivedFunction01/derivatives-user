@@ -39,7 +39,7 @@ from . import lists as lists_mod
 REGEX_WINDOW_MAX = 8
 
 _CORPUS_STREAM_PATTERN = re.compile(
-    r"[a-z]+(?:['’\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
+    r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
 )
 
 if "corpus" not in trie_mod.STREAMS:

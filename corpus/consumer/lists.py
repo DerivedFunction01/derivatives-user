@@ -4,7 +4,7 @@ a set manifest, with the set hash as the list-set identity.
 The set stands at classifier/querytree/lists/ on the branch (the
 compilation act's home). Each file the manifest names is verified
 against the manifest's per-file sha256 before it is read; the
-manifest's set_hash is the list-set identity every hit-store pair
+manifest's set_hash is the list-set identity every hit store pair
 records. A file whose digest differs from the manifest is refused
 by name, and a set with no set_hash carries no identity and is
 refused.
@@ -44,7 +44,7 @@ import pathlib
 import re
 
 _TOKEN_RE = re.compile(
-    r"[a-z]+(?:['’\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
+    r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
 )
 
 def default_lists_dir():

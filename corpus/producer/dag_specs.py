@@ -30,8 +30,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PIN = "edgar-sec-engine==2.1.0"
-
 
 @dataclass(frozen=True)
 class RelationDeclaration:
@@ -171,7 +169,8 @@ def _spec_module():
         from edgar_sec.infra.storage.dag.spec import RelationSpec
     except ImportError as exc:
         raise RuntimeError(
-            "DAG relation specs require the published dependency " + PIN
+            "DAG relation specs require the published dependency "
+            "(the pin stands in pyproject.toml)"
         ) from exc
     return RelationSpec
 
@@ -215,6 +214,6 @@ def catalog_relation_specs():
     except ImportError as exc:
         raise RuntimeError(
             "catalog relation specs require the published dependency "
-            + PIN
+            "(the pin stands in pyproject.toml)"
         ) from exc
     return CATALOG_RELATION_SPECS

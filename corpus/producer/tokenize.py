@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import re
 
-_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“])")
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"\u201c])")
 _TOKEN_RE = re.compile(
-    r"[a-z]+(?:['’\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
+    r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
 )
 
 

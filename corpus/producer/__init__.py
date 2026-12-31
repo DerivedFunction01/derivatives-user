@@ -3,7 +3,7 @@
 Reads filing catalog rows (from a JSON-lines export, or from the
 filing catalog's DAG snapshot through catalog_intake), fetches each
 accession the rows name, cleans the filing documents with the
-edgar-sec-engine document/html forms, tokenizes them end to end,
+published package's document/html forms, tokenizes them end to end,
 and publishes the corpus parts and manifest to the bucket
 corpus/schema.json names, in both cache forms (cache). The DAG
 relation declarations stand in dag_specs, the common publication
