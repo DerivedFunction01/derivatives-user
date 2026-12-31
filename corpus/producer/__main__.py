@@ -102,7 +102,11 @@ def main(argv=None):
                "bucket": args.bucket or manifest["bucket"]}
     elif args.command == "intake":
         if args.source_dir:
-            provider = intake_mod.DirectoryProvider(args.source_dir)
+            from edgar_sec.infra.storage.remote.local import (
+                LocalDirectoryProvider,
+            )
+
+            provider = LocalDirectoryProvider(args.source_dir)
         else:
             provider = intake_mod.BucketPrefixProvider(
                 args.bucket or build_mod.schema()["bucket"]

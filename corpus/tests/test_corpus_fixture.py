@@ -144,6 +144,29 @@ def test_catalog_refuses_a_row_missing_fields(tmp_path):
     with pytest.raises(ValueError, match="missing required fields"):
         list(catalog_mod.read_catalog_rows(bad))
 
+    # A row missing its locator refuses: no document_path, and an
+    # accession that cannot ground the bundle derivation.
+    no_locator = tmp_path / "no-locator.jsonl"
+    no_locator.write_text(json.dumps({
+        "accession": "x", "cik": "0000000123", "form": "10-K",
+        "file_date": "2024-03-01",
+    }) + "\n")
+    with pytest.raises(ValueError, match="document_path"):
+        list(catalog_mod.read_catalog_rows(no_locator))
+
+    # A row missing only primary_document resolves: the missing
+    # primary class resolves to the bundle row.
+    bundle_accession = _accession("0000000999", "26", "000009")
+    resolves = tmp_path / "resolves.jsonl"
+    resolves.write_text(json.dumps({
+        "accession": bundle_accession, "cik": "0000000999",
+        "form": "10-K", "file_date": "2026-03-01",
+        "period_of_report": "2025-12-31",
+    }) + "\n")
+    rows = list(catalog_mod.read_catalog_rows(resolves))
+    assert rows[0]["document_path"] == bundle_accession + ".txt"
+    assert rows[0]["document_path_source"] == "submission_bundle"
+
 
 class _FakeApi:
     def __init__(self):

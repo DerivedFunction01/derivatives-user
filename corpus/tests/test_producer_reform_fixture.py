@@ -59,6 +59,17 @@ def _catalog_name():
     return CATALOG_DB_NAME
 
 
+def _directory_provider(root):
+    """The published package's local directory provider over a
+    fixture snapshots root: the provider form the intake reads
+    through."""
+    from edgar_sec.infra.storage.remote.local import (
+        LocalDirectoryProvider,
+    )
+
+    return LocalDirectoryProvider(root)
+
+
 ROWS = [
     {"accession": _accession("0000000123", "24", "000001"),
      "cik": "0000000123",
@@ -449,6 +460,12 @@ def _catalog_fixture_root(tmp_path, targets):
     rows (dicts of the target fields the intake reads), published
     as one snapshot through the package's own machinery, in the
     standing intake control's form."""
+    from edgar_sec.domain.document.path_facts import (
+        PLACEHOLDER_PRIMARY_FILENAMES,
+    )
+    from edgar_sec.domain.filing_catalog.document_names import (
+        is_primary_exhibit_filename,
+    )
     from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
     from edgar_sec.infra.storage.dag.working.key_index import (
         build_index_parts,
@@ -459,6 +476,47 @@ def _catalog_fixture_root(tmp_path, targets):
     root = tmp_path / "catalog-root"
     snapshot_id = "catalog-fixture-skips"
     count = len(targets)
+
+    def materialized(target):
+        """One target's materialized resolution columns, in the
+        filing catalog pipeline's own form: a present primary
+        document is its own path; a placeholder name's archive URL
+        carries the accession-qualified name; a missing primary
+        resolves to the bundle path with the bundle source."""
+        primary = target["primary_document"]
+        if primary:
+            leaf = (
+                target["accession"] + "-" + primary
+                if primary in PLACEHOLDER_PRIMARY_FILENAMES
+                else primary
+            )
+            return {
+                "document_path": target.get(
+                    "document_path", primary),
+                "document_path_source": target.get(
+                    "document_path_source", "primary_document"),
+                "archive_url": target.get(
+                    "archive_url",
+                    f"https://example.invalid/"
+                    f"{target['accession']}/{leaf}"),
+                "primary_exhibit_like": target.get(
+                    "primary_exhibit_like",
+                    is_primary_exhibit_filename(primary)),
+            }
+        bundle = target["accession"] + ".txt"
+        return {
+            "document_path": target.get("document_path", bundle),
+            "document_path_source": target.get(
+                "document_path_source", "submission_bundle"),
+            "archive_url": target.get(
+                "archive_url",
+                f"https://example.invalid/"
+                f"{target['accession']}/{bundle}"),
+            "primary_exhibit_like": target.get(
+                "primary_exhibit_like", False),
+        }
+
+    resolved = [materialized(t) for t in targets]
     rows = {
         "occurrence_id": [f"occ-{i + 1}" for i in range(count)],
         "document_locator_key": [f"loc-{i + 1}" for i in range(count)],
@@ -468,12 +526,14 @@ def _catalog_fixture_root(tmp_path, targets):
         "filing_date": [t["filing_date"] for t in targets],
         "report_date": [t["report_date"] for t in targets],
         "primary_document": [t["primary_document"] for t in targets],
-        "document_path": [t["primary_document"] for t in targets],
-        "archive_url": [
-            f"https://example.invalid/{i + 1}" for i in range(count)
+        "document_path": [r["document_path"] for r in resolved],
+        "archive_url": [r["archive_url"] for r in resolved],
+        "document_path_source": [
+            r["document_path_source"] for r in resolved
         ],
-        "document_path_source": ["primary_document"] * count,
-        "primary_exhibit_like": [False] * count,
+        "primary_exhibit_like": [
+            r["primary_exhibit_like"] for r in resolved
+        ],
         "reported_size": [100] * count,
     }
     for name in TARGET_SCHEMA.names:
@@ -502,7 +562,7 @@ def _catalog_fixture_root(tmp_path, targets):
     publication_mod.publish_snapshot(root, manifest, None)
     publish_mod._checkpoint_catalog(root / _catalog_name())
     return intake_mod.CatalogIntake(
-        intake_mod.DirectoryProvider(root), tmp_path / "cache"
+        _directory_provider(root), tmp_path / "cache"
     )
 
 
@@ -520,7 +580,7 @@ def _target(row, **overrides):
 
 
 @requires_package
-def test_catalog_intake_collects_an_empty_primary_document_row(tmp_path):
+def test_catalog_intake_collects_an_empty_primary_document_row_as_a_bundle_row(tmp_path):
     empty_accession = _accession("0000000999", "26", "000009")
     intake = _catalog_fixture_root(tmp_path, [
         _target(ROWS[0]),
@@ -530,30 +590,59 @@ def test_catalog_intake_collects_an_empty_primary_document_row(tmp_path):
     ])
     rows = intake.all_rows()
     assert [r["accession"] for r in rows] == [
-        ROWS[0]["accession"], ROWS[2]["accession"],
+        ROWS[0]["accession"], empty_accession, ROWS[2]["accession"],
     ]
-    assert intake.skipped == [
-        {"accession": empty_accession,
-         "missing": ["primary_document"]},
-    ]
+    assert intake.skipped == []
+    bundle_row = rows[1]
+    assert bundle_row["primary_document"] == ""
+    assert bundle_row["document_path"] == empty_accession + ".txt"
+    assert bundle_row["document_path_source"] == "submission_bundle"
+    assert bundle_row["archive_url"].endswith(
+        empty_accession + ".txt"
+    )
+    assert bundle_row["primary_exhibit_like"] is False
 
-    src = _fixture_tree(tmp_path)
-    out = tmp_path / "corpus"
-    manifest = cache_mod.build_local(
-        rows, fetch_mod.LocalFetcher(src), out, cleaner=_double_clean,
-        skipped=[entry["accession"] for entry in intake.skipped],
-    )
-    assert manifest["total_rows"] == 2
-    assert manifest["skipped_rows"] == {
-        "count": 1, "accessions": [empty_accession],
-    }
-    resumed = cache_mod.build_local(
-        rows, fetch_mod.LocalFetcher(src), out, cleaner=_double_clean,
-    )
-    assert resumed["skipped_rows"] == {
-        "count": 1, "accessions": [empty_accession],
-    }
-    assert resumed["total_rows"] == 2
+
+@requires_package
+def test_catalog_derivation_matches_the_materialized_form(tmp_path):
+    """The specimen pin for the sanctioned divergence: the catalog
+    module's derivation for column-less rows reproduces the
+    pipeline's materialized outputs across the three classes (a
+    true primary, a missing primary's bundle row, a placeholder
+    stub, an exhibit-like primary). The archive URL pin is on the
+    leaf the URL names: the fixture root carries example.invalid
+    URLs, the derivation builds the package's archive URL."""
+    bundle_accession = _accession("0000000999", "26", "000009")
+    stub_accession = _accession("0000000999", "26", "000010")
+    exhibit_accession = _accession("0000000999", "26", "000011")
+    intake = _catalog_fixture_root(tmp_path, [
+        _target(ROWS[0]),
+        _target(ROWS[1], accession=bundle_accession,
+                primary_document=""),
+        _target(ROWS[1], accession=stub_accession,
+                primary_document="0001.htm"),
+        _target(ROWS[1], accession=exhibit_accession,
+                primary_document="ex-101.htm"),
+    ])
+    materialized = {r["accession"]: r for r in intake.all_rows()}
+    assert materialized[stub_accession][
+        "document_path_source"] == "primary_document"
+    assert materialized[exhibit_accession][
+        "primary_exhibit_like"] is True
+    for accession, row in materialized.items():
+        columnless = {
+            "accession": row["accession"], "cik": row["cik"],
+            "form": row["form"], "file_date": row["file_date"],
+            "period_of_report": row["period_of_report"],
+            "primary_document": row["primary_document"],
+        }
+        derived = catalog_mod.validate_row(columnless)
+        for field in ("document_path", "document_path_source",
+                      "primary_exhibit_like"):
+            assert derived[field] == row[field], (accession, field)
+        assert derived["archive_url"].endswith(
+            row["archive_url"].rsplit("/", 1)[-1]
+        ), accession
 
 
 @requires_package
@@ -625,7 +714,7 @@ def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
     publish_mod._checkpoint_catalog(root / _catalog_name())
 
     intake = intake_mod.CatalogIntake(
-        intake_mod.DirectoryProvider(root), tmp_path / "cache"
+        _directory_provider(root), tmp_path / "cache"
     )
     assert intake.tip_snapshot_id() == snapshot_id
     picked = intake.rows_for_accessions([ROWS[1]["accession"]])

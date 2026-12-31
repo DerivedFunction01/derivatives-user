@@ -14,49 +14,28 @@ The producer does not republish the catalog: later snapshots arrive
 by the catalog pipeline's own publication to the bucket, and this
 intake only reads. Providers are the package's fetch-by-path form:
 the bucket provider rides the hub API against the working bucket's
-catalog/ prefix; the directory provider reads a local snapshots root
-(the fixture and staging form). Rows map from the catalog's target
-schema fields to the corpus schema's catalog-row fields and validate
-through the catalog module, the one validation home: a row whose
-only missing field is the primary document is collected into the
-intake's skip record (see CatalogIntake.skipped) and the intake
-proceeds over the remaining rows; every other validation failure
-refuses the intake.
+catalog/ prefix; the directory provider is the published package's
+LocalDirectoryProvider over a local snapshots root (the fixture and
+staging form). Rows map from the catalog's target schema fields to
+the corpus schema's catalog-row fields, carrying the catalog's
+materialized resolution columns (document_path,
+document_path_source, archive_url, primary_exhibit_like) beside the
+standing fields, and validate through the catalog module, the one
+validation home: a row with no derivable locator at all is
+collected into the intake's skip record (see CatalogIntake.skipped)
+and the intake proceeds over the remaining rows; every other
+validation failure refuses the intake.
 """
 
 from __future__ import annotations
 
 import pathlib
-import shutil
 
 from . import catalog as catalog_mod
 
 CATALOG_PREFIX = "catalog/"
 TARGET_RELATION = "filing_targets"
 INDEX_KEY = "accession"
-
-
-class DirectoryProvider:
-    """Fetch-by-path over a local snapshots root: the fixture and
-    staging provider, with the same contract as the bucket provider."""
-
-    def __init__(self, root, prefix=""):
-        self.root = pathlib.Path(root)
-        self.prefix = prefix
-
-    @property
-    def name(self):
-        return "directory " + str(self.root)
-
-    def fetch(self, relative_path, dest):
-        source = self.root / self.prefix / relative_path
-        if not source.is_file():
-            raise FileNotFoundError(
-                self.name + ": no object at " + relative_path
-            )
-        dest = pathlib.Path(dest)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
 
 
 class BucketPrefixProvider:
@@ -103,7 +82,10 @@ def map_target(target):
     """One filing_targets row mapped to the corpus catalog-row
     fields, unvalidated: accession, CIK (the target's source_cik),
     form, file date (the target's filing_date), period of report
-    (the target's report_date), and the primary document. The target
+    (the target's report_date), the primary document, and the
+    catalog's materialized resolution columns (document_path,
+    document_path_source, archive_url, primary_exhibit_like),
+    carried beside the standing fields, never discarded. The target
     schema carries no Exhibit 13 document name, so the row names
     none."""
     return {
@@ -114,6 +96,10 @@ def map_target(target):
         "period_of_report": target.get("report_date") or None,
         "primary_document": target["primary_document"],
         "exhibit13_document": None,
+        "document_path": target.get("document_path"),
+        "document_path_source": target.get("document_path_source"),
+        "archive_url": target.get("archive_url"),
+        "primary_exhibit_like": target.get("primary_exhibit_like"),
     }
 
 
@@ -125,10 +111,10 @@ def row_of_target(target):
 class CatalogIntake:
     """The intake over one catalog snapshots root: a provider and a
     local cache directory, read through the remote root form. Rows
-    the intake cannot fetch (an empty primary document, the one
-    skippable defect) collect in self.skipped, in read order, each
-    entry naming the accession and the missing field; the reads
-    return only the buildable rows."""
+    with no derivable locator at all (the one skippable defect)
+    collect in self.skipped, in read order, each entry naming the
+    accession and the missing field; the reads return only the
+    buildable rows."""
 
     def __init__(self, provider, cache_root, branch=None):
         self.provider = provider
