@@ -146,13 +146,18 @@ class FakeBucketApi:
             dest_path.write_bytes(self.store[source])
 
 
-def test_both_forms_produce_the_identical_manifest(tmp_path):
+def test_both_forms_produce_the_identical_manifest(tmp_path, monkeypatch):
     src = _fixture_tree(tmp_path)
     local_dir = tmp_path / "local"
     local_manifest = cache_mod.build_local(
         ROWS, build_mod.LocalFetcher(src), local_dir, cleaner=_double_clean,
     )
     api = FakeBucketApi()
+
+    def _upload(bucket_id, add=None, **_kwargs):
+        api.batch_bucket_files(bucket_id, add=add)
+
+    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
     bucket_manifest = cache_mod.build_bucket_cached(
         ROWS, build_mod.LocalFetcher(src), tmp_path / "cached",
         bucket="fictional/working", api=api, cleaner=_double_clean,
@@ -197,9 +202,16 @@ def test_resumed_build_produces_only_the_uncovered_parts(tmp_path):
     assert build_mod.corpus_identity(resumed) != build_mod.corpus_identity(first)
 
 
-def test_resumed_bucket_form_uploads_only_uncovered_parts(tmp_path):
+def test_resumed_bucket_form_uploads_only_uncovered_parts(
+    tmp_path, monkeypatch
+):
     src = _fixture_tree(tmp_path)
     api = FakeBucketApi()
+
+    def _upload(bucket_id, add=None, **_kwargs):
+        api.batch_bucket_files(bucket_id, add=add)
+
+    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
     cache_mod.build_bucket_cached(
         ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
         bucket="fictional/working", api=api, cleaner=_double_clean,
@@ -216,9 +228,16 @@ def test_resumed_bucket_form_uploads_only_uncovered_parts(tmp_path):
     assert manifest["total_rows"] == 2
 
 
-def test_interrupted_corpus_publish_leaves_the_previous_identity(tmp_path):
+def test_interrupted_corpus_publish_leaves_the_previous_identity(
+    tmp_path, monkeypatch
+):
     src = _fixture_tree(tmp_path)
     api = FakeBucketApi()
+
+    def _upload(bucket_id, add=None, **_kwargs):
+        api.batch_bucket_files(bucket_id, add=add)
+
+    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
     first = cache_mod.build_bucket_cached(
         ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
         bucket="fictional/working", api=api, cleaner=_double_clean,

@@ -133,22 +133,35 @@ class DirectoryRawSink:
 class BucketRawSink:
     """The bucket-cached form's raw landing: each fetched document
     uploads to the working bucket's raw/ prefix, one object per
-    document under its accession, before any cleaning runs. The hub
-    client is injectable for fixture runs; the staged bytes land
-    under the build's cache directory first."""
+    document under its accession, before any cleaning runs, through
+    the published package's bucket provider (its put form). The
+    provider is injectable for fixture runs; the staged bytes land
+    under the build's cache directory first, and an upload failure
+    raises the provider's RemoteUploadError naming the provider and
+    the destination. Staging is path-keyed, so a resumed build
+    re-stages each destination idempotently."""
 
-    def __init__(self, bucket, staging_dir, api=None):
+    def __init__(self, bucket, staging_dir, provider=None, token=None):
         self.bucket = bucket
         self.staging_dir = pathlib.Path(staging_dir)
-        self.api = api
+        self.provider = provider
+        self.token = token
+
+    def _provider(self):
+        if self.provider is None:
+            from edgar_sec.infra.storage.remote.factory import (
+                build_provider,
+            )
+
+            self.provider = build_provider(
+                "huggingface-bucket", self.bucket, token=self.token
+            )
+        return self.provider
 
     def put(self, row, role, name, raw):
-        from . import publish as publish_mod
-
         local = DirectoryRawSink(self.staging_dir).put(row, role, name, raw)
         dest = f"raw/{row['accession']}/{name}"
-        api = self.api or publish_mod._api(None)
-        api.batch_bucket_files(self.bucket, add=[(local, dest)])
+        self._provider().put_many([(dest, pathlib.Path(local))])
         return dest
 
 

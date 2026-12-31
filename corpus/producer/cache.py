@@ -97,7 +97,7 @@ def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
     previous = cache.materialize(cache_dir)
     bucket_id, _prefix = build_mod.bucket_parts(bucket)
     raw_sink = build_mod.BucketRawSink(
-        bucket_id, cache_dir / ".raw-stage", api=cache._client()
+        bucket_id, cache_dir / ".raw-stage", token=token
     )
     manifest = build_mod.build_corpus(
         rows, fetcher, cache_dir, part_rows=part_rows, cleaner=cleaner,
