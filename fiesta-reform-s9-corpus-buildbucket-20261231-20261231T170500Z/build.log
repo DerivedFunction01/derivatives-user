@@ -1,0 +1,27 @@
+job start: 2026-12-31T17:06:25Z want 2bb51fd2ce395df73aa9b2d91560903612e46847 budget 3300s window_rows 2500
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'corpus/catalog.json' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'corpus/catalog.json' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+BUILD-RED rc=1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/__main__.py", line 149, in <module>
+    main()
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/__main__.py", line 99, in main
+    with _fetcher(args) as fetcher:
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 217, in __enter__
+    self.start()
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 236, in start
+    http_client=SecHttpClient(user_agent=self.user_agent),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/edgar_sec/infra/sec_http/client.py", line 67, in __init__
+    self.headers = default_headers(user_agent)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/edgar_sec/infra/sec_http/client.py", line 37, in default_headers
+    raise ValueError(
+ValueError: user_agent must be formatted as 'AppName/1.0 contact@example.com' or 'Company Admin@domain.com'

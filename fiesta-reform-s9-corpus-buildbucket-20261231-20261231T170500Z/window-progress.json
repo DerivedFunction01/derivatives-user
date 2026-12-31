@@ -1,0 +1,10 @@
+{
+ "elapsed_s": 132,
+ "fetch_failures": 0,
+ "manifest_parts": 0,
+ "manifest_present": false,
+ "manifest_total_rows": 0,
+ "skipped_rows": 0,
+ "stage": "building",
+ "window_rows": 2500
+}
