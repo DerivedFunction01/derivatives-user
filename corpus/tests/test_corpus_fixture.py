@@ -52,6 +52,12 @@ def _accession(cik, year, sequence):
     return cik + "-" + year + "-" + sequence
 
 
+def _flat_accession(cik, year, sequence):
+    """The same fictional accession in the flat spelling the
+    catalog's rows carry: the three segments, unhyphenated."""
+    return cik + year + sequence
+
+
 ROWS = [
     {"accession": _accession("0000000123", "24", "000001"),
      "cik": "0000000123",
@@ -167,6 +173,59 @@ def test_catalog_refuses_a_row_missing_fields(tmp_path):
     rows = list(catalog_mod.read_catalog_rows(resolves))
     assert rows[0]["document_path"] == bundle_accession + ".txt"
     assert rows[0]["document_path_source"] == "submission_bundle"
+
+
+def test_catalog_derives_flat_accession_rows_in_the_materialized_form():
+    # The catalog's rows carry the flat accession spelling and
+    # the derivation's contract takes the hyphenated one. Each
+    # class below derives, from the flat spelling, the locator
+    # the materialization produces from the hyphenated one; the
+    # row itself keeps the spelling it arrived with.
+    base = {"form": "10-K", "file_date": "2026-03-01",
+            "period_of_report": "2025-12-31"}
+
+    # Missing primary: the bundle locator is the hyphenated
+    # accession's complete-submission file.
+    bundle = catalog_mod.resolve_row({
+        **base, "cik": "0000000999",
+        "accession": _flat_accession("0000000999", "26", "000009"),
+    })
+    assert bundle["document_path"] == (
+        _accession("0000000999", "26", "000009") + ".txt"
+    )
+    assert bundle["document_path_source"] == "submission_bundle"
+    assert bundle["accession"] == _flat_accession(
+        "0000000999", "26", "000009")
+
+    # Placeholder primary: the qualified archive locator names
+    # the hyphenated accession's stub file, and the constructed
+    # marker stands.
+    stub = catalog_mod.resolve_row({
+        **base, "cik": "0000000789",
+        "accession": _flat_accession("0000000789", "25", "000003"),
+        "primary_document": "0001.txt",
+    })
+    assert stub["archive_url"].endswith(
+        "/" + _accession("0000000789", "25", "000003") + "-0001.txt"
+    )
+    assert stub["archive_url_constructed"] is True
+
+    # True primary: the flat spelling derives exactly what the
+    # hyphenated spelling derives, field for field.
+    flat_resolved = catalog_mod.resolve_row({
+        **base, "cik": "0000000123",
+        "accession": _flat_accession("0000000123", "24", "000001"),
+        "primary_document": "filing.htm",
+    })
+    hyphenated_resolved = catalog_mod.resolve_row({
+        **base, "cik": "0000000123",
+        "accession": _accession("0000000123", "24", "000001"),
+        "primary_document": "filing.htm",
+    })
+    for field in ("primary_document", "document_path",
+                  "document_path_source", "archive_url",
+                  "primary_exhibit_like"):
+        assert flat_resolved[field] == hyphenated_resolved[field]
 
 
 class _FakeApi:

@@ -34,8 +34,10 @@ PATH_SOURCE_BUNDLE = "submission_bundle"
 def _resolution_surface():
     """The published package's resolution surface, imported at
     call time as clean.py imports the cleaner: the callable
-    primary-resolution derivation, and the placeholder filename
-    set its stub class names."""
+    primary-resolution derivation, the placeholder filename
+    set its stub class names, and the accession identity type
+    whose from_any form normalizes either accession spelling
+    to the hyphenated one."""
     try:
         from edgar_sec.domain.document.path_facts import (
             PLACEHOLDER_PRIMARY_FILENAMES,
@@ -43,12 +45,13 @@ def _resolution_surface():
         from edgar_sec.domain.filing_catalog.primary_resolution import (
             resolve_primary_document,
         )
+        from edgar_sec.domain.identity import AccessionNumber
     except ImportError as exc:
         raise RuntimeError(
             "catalog resolution requires the published dependency "
             "(the pin stands in pyproject.toml)"
         ) from exc
-    return resolve_primary_document, PLACEHOLDER_PRIMARY_FILENAMES
+    return resolve_primary_document, PLACEHOLDER_PRIMARY_FILENAMES, AccessionNumber
 
 
 def resolve_row(row):
@@ -64,6 +67,17 @@ def resolve_row(row):
     no document_path, so validation names the lack instead of
     this function raising over it.
 
+    The callable's contract takes the hyphenated accession, and
+    the catalog's rows carry the flat spelling, so the accession
+    is normalized here, at this one derivation home, through the
+    package's identity surface before the call: without it the
+    bundle and stub classes derive locators off the flat string,
+    which the materialization never produces. The row itself
+    keeps its own spelling; only the derivation input is
+    normalized. A string that is no accession in either spelling
+    passes through unchanged, under the derivation's standing
+    behavior over it.
+
     One marker is this side's own: a derived placeholder-stub
     locator (the primary names one of the package's placeholder
     filenames) is locator construction, not evidence authorizing
@@ -78,11 +92,17 @@ def resolve_row(row):
     accession = str(row.get("accession") or "").strip()
     if not accession:
         return dict(row)
-    resolve_primary_document, placeholder_names = _resolution_surface()
+    resolve_primary_document, placeholder_names, accession_type = (
+        _resolution_surface()
+    )
+    try:
+        accession_number = accession_type.from_any(accession).value
+    except ValueError:
+        accession_number = accession
     primary = str(row.get("primary_document") or "").strip() or None
     resolution = resolve_primary_document(
         source_cik=row.get("cik"),
-        accession_number=accession,
+        accession_number=accession_number,
         primary_document=primary,
         archive_url=row.get("archive_url"),
     )
