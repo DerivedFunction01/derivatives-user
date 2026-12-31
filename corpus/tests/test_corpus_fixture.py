@@ -193,3 +193,21 @@ def test_publish_against_a_stand_in_client(tmp_path):
     assert added_paths == [prefix + "/parts/part-0000.jsonl"]
     final_paths = [dest for _, dest in api.added[-1][1]]
     assert final_paths == [prefix + "/catalog.json"]
+
+
+def test_build_records_carry_the_stepped_resolution_fields(tmp_path):
+    src, catalog = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    rows = list(catalog_mod.read_catalog_rows(catalog))
+    manifest = build_mod.build_corpus(
+        rows, build_mod.LocalFetcher(src), out, cleaner=CLEANER,
+    )
+    assert manifest["fetch_failures"] == {"count": 0, "entries": []}
+    records = list(intake.documents(read_mod.Corpus(out)))
+    by_key = {r["filing_key"]: r for r in records}
+    primary = by_key["0000000123_2023"]["documents"][0]
+    assert primary["path_source"] == "primary_document"
+    assert primary["catalogued_name"] == "filing.htm"
+    exhibit = by_key["0000000123_2023"]["documents"][1]
+    assert exhibit["role"] == "exhibit13"
+    assert exhibit["catalogued_name"] == "ex13.htm"

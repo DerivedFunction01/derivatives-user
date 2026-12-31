@@ -998,3 +998,108 @@ def test_record_carries_the_primary_resolution_state(tmp_path):
     assert entry["name"] == "main.htm"
     assert entry["catalogued_name"] == ""
     assert entry["path_source"] == "submission_bundle"
+
+
+def test_bundle_row_builds_with_the_selected_sub_document(tmp_path):
+    row = _resolved_row(primary_document="")
+    bundle = _bundle_bytes([
+        ("EX-101", "exhibit.htm", "exhibit body"),
+        ("10-K", "main.htm", "primary body"),
+    ])
+    client = _FakeBrokerClient({row["archive_url"]: _ok(bundle)})
+    out = tmp_path / "corpus"
+    manifest = build_mod.build_corpus(
+        [row], build_mod.BrokerFetcher(broker_client=client), out,
+        cleaner=_double_clean,
+    )
+    assert manifest["total_rows"] == 1
+    (record,) = _read_records(out)
+    (entry,) = record["documents"]
+    assert entry["name"] == "main.htm"
+    assert entry["path_source"] == "submission_bundle"
+    assert entry["catalogued_name"] == ""
+    text = " ".join(s for group in record["sentences"] for s in group)
+    assert "primary" in text
+    assert "exhibit" not in text
+
+
+def test_stub_row_builds_under_its_qualified_name(tmp_path):
+    qualified = ROWS[0]["accession"] + "-0001.htm"
+    row = _resolved_row(primary_document="0001.htm")
+    row["archive_url"] = (
+        "https://example.invalid/" + ROWS[0]["accession"] + "/"
+        + qualified
+    )
+    row.pop("archive_url_constructed")
+    client = _FakeBrokerClient({row["archive_url"]: _ok(b"stub body")})
+    out = tmp_path / "corpus"
+    manifest = build_mod.build_corpus(
+        [row], build_mod.BrokerFetcher(broker_client=client), out,
+        cleaner=_double_clean,
+    )
+    assert manifest["total_rows"] == 1
+    (record,) = _read_records(out)
+    (entry,) = record["documents"]
+    assert entry["name"] == qualified
+    assert entry["catalogued_name"] == "0001.htm"
+    assert entry["path_source"] == "primary_document"
+
+
+def test_exhibit_like_classification_lands_on_the_catalog_row_and_builds(
+    tmp_path,
+):
+    row = _resolved_row(primary_document="ex-101.htm")
+    assert row["primary_exhibit_like"] is True
+    src = tmp_path / "src"
+    folder = src / row["accession"]
+    folder.mkdir(parents=True)
+    (folder / "ex-101.htm").write_text(BODY)
+    out = tmp_path / "corpus"
+    manifest = build_mod.build_corpus(
+        [row], build_mod.LocalFetcher(src), out, cleaner=_double_clean,
+    )
+    assert manifest["total_rows"] == 1
+    (record,) = _read_records(out)
+    (entry,) = [d for d in record["documents"] if d["role"] == "primary"]
+    assert entry["name"] == "ex-101.htm"
+
+
+def test_bundle_ambiguous_and_required_missing_are_distinct_build_failures(
+    tmp_path,
+):
+    row = _resolved_row(primary_document="")
+    cases = [
+        ([("10-K", "one.htm", "one"), ("10-K", "two.htm", "two")],
+         "ambiguous"),
+        ([("EX-101", "exhibit.htm", "exhibit body")],
+         "required-missing"),
+    ]
+    for index, (documents, failure_class) in enumerate(cases):
+        client = _FakeBrokerClient({
+            row["archive_url"]: _ok(_bundle_bytes(documents)),
+        })
+        out = tmp_path / f"corpus-{index}"
+        manifest = build_mod.build_corpus(
+            [row], build_mod.BrokerFetcher(broker_client=client), out,
+            cleaner=_double_clean,
+        )
+        assert manifest["total_rows"] == 0
+        assert manifest["fetch_failures"]["count"] == 1
+        (entry,) = manifest["fetch_failures"]["entries"]
+        assert entry["class"] == failure_class
+        assert entry["accession"] == row["accession"]
+
+
+def test_placeholder_unresolved_row_is_recorded_not_fetched(tmp_path):
+    row = _resolved_row(primary_document="0001.htm")
+    assert row["archive_url_constructed"] is True
+    client = _FakeBrokerClient({})
+    out = tmp_path / "corpus"
+    manifest = build_mod.build_corpus(
+        [row], build_mod.BrokerFetcher(broker_client=client), out,
+        cleaner=_double_clean,
+    )
+    assert manifest["total_rows"] == 0
+    (entry,) = manifest["fetch_failures"]["entries"]
+    assert entry["class"] == "placeholder-unresolved"
+    assert client.requested == []
