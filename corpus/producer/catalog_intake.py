@@ -17,7 +17,11 @@ the bucket provider rides the hub API against the working bucket's
 catalog/ prefix; the directory provider reads a local snapshots root
 (the fixture and staging form). Rows map from the catalog's target
 schema fields to the corpus schema's catalog-row fields and validate
-through catalog.validate_row, the one validation home.
+through the catalog module, the one validation home: a row whose
+only missing field is the primary document is collected into the
+intake's skip record (see CatalogIntake.skipped) and the intake
+proceeds over the remaining rows; every other validation failure
+refuses the intake.
 """
 
 from __future__ import annotations
@@ -95,13 +99,14 @@ def _remote_root_class():
     return RemoteCatalogRoot
 
 
-def row_of_target(target):
-    """One filing_targets row as a corpus catalog row: accession,
-    CIK (the target's source_cik), form, file date (the target's
-    filing_date), period of report (the target's report_date), and
-    the primary document. The target schema carries no Exhibit 13
-    document name, so the row names none."""
-    row = {
+def map_target(target):
+    """One filing_targets row mapped to the corpus catalog-row
+    fields, unvalidated: accession, CIK (the target's source_cik),
+    form, file date (the target's filing_date), period of report
+    (the target's report_date), and the primary document. The target
+    schema carries no Exhibit 13 document name, so the row names
+    none."""
+    return {
         "accession": target["accession"],
         "cik": target["source_cik"],
         "form": target["form"],
@@ -110,18 +115,27 @@ def row_of_target(target):
         "primary_document": target["primary_document"],
         "exhibit13_document": None,
     }
-    return catalog_mod.validate_row(row)
+
+
+def row_of_target(target):
+    """One filing_targets row as a validated corpus catalog row."""
+    return catalog_mod.validate_row(map_target(target))
 
 
 class CatalogIntake:
     """The intake over one catalog snapshots root: a provider and a
-    local cache directory, read through the remote root form."""
+    local cache directory, read through the remote root form. Rows
+    the intake cannot fetch (an empty primary document, the one
+    skippable defect) collect in self.skipped, in read order, each
+    entry naming the accession and the missing field; the reads
+    return only the buildable rows."""
 
     def __init__(self, provider, cache_root, branch=None):
         self.provider = provider
         self.cache_root = pathlib.Path(cache_root)
         self.branch = branch
         self._root = None
+        self.skipped = []
 
     def root(self):
         if self._root is None:
@@ -149,6 +163,11 @@ class CatalogIntake:
         catalog."""
         return self.root().tip_snapshot_id()
 
+    def _collect_skip(self, skip):
+        if all(entry["accession"] != skip["accession"]
+               for entry in self.skipped):
+            self.skipped.append(skip)
+
     def _read_rows(self, paths, accessions=None):
         import pyarrow.parquet as pq
 
@@ -160,7 +179,13 @@ class CatalogIntake:
                     target["accession"] not in accessions
                 ):
                     continue
-                rows.append(row_of_target(target))
+                row, skip = catalog_mod.partition_row(
+                    map_target(target)
+                )
+                if skip is not None:
+                    self._collect_skip(skip)
+                    continue
+                rows.append(row)
         return rows
 
     def rows_for_accessions(self, accessions):

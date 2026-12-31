@@ -14,6 +14,14 @@ import pathlib
 
 REQUIRED = ("accession", "cik", "form", "file_date", "primary_document")
 
+SKIPPABLE_MISSING = ("primary_document",)
+
+
+def missing_fields(row):
+    """The required fields a catalog row lacks, in declaration
+    order."""
+    return [name for name in REQUIRED if not row.get(name)]
+
 
 def validate_row(row):
     """Return one catalog row, or refuse it by name.
@@ -23,12 +31,35 @@ def validate_row(row):
     (a JSON-lines export, the catalog DAG intake in catalog_intake)
     validates through this one home.
     """
-    missing = [name for name in REQUIRED if not row.get(name)]
+    missing = missing_fields(row)
     if missing:
         raise ValueError(
             "catalog row missing required fields: " + ", ".join(missing)
         )
     return row
+
+
+def partition_row(row):
+    """One catalog row's intake disposition, as a (row, skip) pair.
+
+    A row that validates returns (row, None). A row whose only
+    missing field is the primary document returns (None, skip):
+    the catalog of record carries such rows at scale, no fetch can
+    cure the defect (the row names no document to fetch), and the
+    intake collects the row under the build's skip record instead
+    of refusing the whole intake on it. The skip entry names the
+    row's accession and the missing field. Every other defect
+    refuses through validate_row, by name.
+    """
+    missing = missing_fields(row)
+    if not missing:
+        return row, None
+    if tuple(missing) == SKIPPABLE_MISSING:
+        return None, {
+            "accession": row.get("accession"),
+            "missing": list(missing),
+        }
+    return validate_row(row), None
 
 
 def read_catalog_rows(path):

@@ -6,7 +6,10 @@ build-bucket (the bucket-cached form: resume from the bucket's
 manifest in a cache directory, publish the new parts and the
 manifest last), publish (a built directory to its bucket), intake
 (catalog rows from the filing catalog's DAG snapshot, through the
-remote root form, to a JSON-lines file the build commands read).
+remote root form, to a JSON-lines file the build commands read;
+the rows the intake collects as unfetchable land in a skips file
+beside it, and a build given that file through --skips carries
+them into the manifest's skip record).
 The builds' fetcher is local (a directory by accession) or archives
 (the production form, venue work only).
 """
@@ -31,6 +34,19 @@ def _fetcher(args):
     )
 
 
+def _skipped_accessions(path):
+    """The skipped accessions a skips file names: a JSON list of
+    skip entries (the intake's form, each carrying its accession)
+    or of accession strings."""
+    if not path:
+        return ()
+    entries = json.loads(pathlib.Path(path).read_text())
+    return tuple(
+        entry["accession"] if isinstance(entry, dict) else entry
+        for entry in entries
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="corpus.producer")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -41,6 +57,7 @@ def main(argv=None):
     build_parser.add_argument("--fetcher", choices=["local", "archives"],
                               default="local")
     build_parser.add_argument("--src", default="")
+    build_parser.add_argument("--skips", default="")
 
     publish_parser = sub.add_parser("publish")
     publish_parser.add_argument("--dir", required=True)
@@ -53,6 +70,7 @@ def main(argv=None):
     bucket_parser.add_argument("--fetcher", choices=["local", "archives"],
                                default="local")
     bucket_parser.add_argument("--src", default="")
+    bucket_parser.add_argument("--skips", default="")
 
     intake_parser = sub.add_parser("intake")
     intake_parser.add_argument("--out", required=True)
@@ -60,22 +78,27 @@ def main(argv=None):
     intake_parser.add_argument("--source-dir", default="")
     intake_parser.add_argument("--bucket", default="")
     intake_parser.add_argument("--accessions", default="")
+    intake_parser.add_argument("--skips-out", default="")
 
     args = parser.parse_args(argv)
     if args.command == "build":
         manifest = cache_mod.build_local(
             catalog_mod.read_catalog_rows(args.catalog),
             _fetcher(args), args.out,
+            skipped=_skipped_accessions(args.skips),
         )
         out = {"built": args.out, "rows": manifest["total_rows"],
-               "parts": len(manifest["parts"])}
+               "parts": len(manifest["parts"]),
+               "skipped": manifest["skipped_rows"]["count"]}
     elif args.command == "build-bucket":
         manifest = cache_mod.build_bucket_cached(
             catalog_mod.read_catalog_rows(args.catalog),
             _fetcher(args), args.cache_dir, bucket=args.bucket or None,
+            skipped=_skipped_accessions(args.skips),
         )
         out = {"built": args.cache_dir, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
+               "skipped": manifest["skipped_rows"]["count"],
                "bucket": args.bucket or manifest["bucket"]}
     elif args.command == "intake":
         if args.source_dir:
@@ -95,7 +118,12 @@ def main(argv=None):
             handle.writelines(
                 json.dumps(row, sort_keys=True) + "\n" for row in rows
             )
+        skips_out = args.skips_out or (args.out + ".skips.json")
+        pathlib.Path(skips_out).write_text(
+            json.dumps(intake.skipped, indent=1, sort_keys=True) + "\n"
+        )
         out = {"intake": args.out, "rows": len(rows),
+               "skipped": len(intake.skipped), "skips": skips_out,
                "tip": intake.tip_snapshot_id()}
     else:
         manifest = publish_mod.publish_dir(args.dir, args.bucket or None)

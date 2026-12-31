@@ -83,10 +83,12 @@ class BucketCorpusCache:
 
 def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
                         token=None, part_rows=build_mod.PART_ROWS,
-                        cleaner=clean_mod.clean_to_text):
+                        cleaner=clean_mod.clean_to_text, skipped=()):
     """The bucket-cached build: resume from the bucket's manifest,
     produce only the uncovered rows, publish the new parts and the
-    manifest last. Returns the manifest as published."""
+    manifest last. Returns the manifest as published. The skipped
+    accessions are the intake's collected unfetchable rows; they
+    land in the manifest's skip record (see build.build_corpus)."""
     cache_dir = pathlib.Path(cache_dir)
     cache = BucketCorpusCache(bucket=bucket, api=api, token=token)
     previous = cache.materialize(cache_dir)
@@ -96,7 +98,7 @@ def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
     )
     manifest = build_mod.build_corpus(
         rows, fetcher, cache_dir, part_rows=part_rows, cleaner=cleaner,
-        raw_sink=raw_sink,
+        raw_sink=raw_sink, skipped=skipped,
     )
     publish_mod.publish_dir(
         cache_dir, bucket=bucket, api=cache._client(),
@@ -106,14 +108,15 @@ def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
 
 
 def build_local(rows, fetcher, out_dir, part_rows=build_mod.PART_ROWS,
-                cleaner=clean_mod.clean_to_text):
+                cleaner=clean_mod.clean_to_text, skipped=()):
     """The local build: the output directory is the cache, the build
     resumes from any standing manifest in it, the fetched documents
     land under its raw/ tree, and nothing uploads. Returns the
-    manifest."""
+    manifest. The skipped accessions land in the manifest's skip
+    record, as in the bucket-cached form."""
     out_dir = pathlib.Path(out_dir)
     raw_sink = fetch_mod.DirectoryRawSink(out_dir / "raw")
     return build_mod.build_corpus(
         rows, fetcher, out_dir, part_rows=part_rows, cleaner=cleaner,
-        raw_sink=raw_sink,
+        raw_sink=raw_sink, skipped=skipped,
     )

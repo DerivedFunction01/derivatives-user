@@ -103,13 +103,14 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
 
 
 def _standing(out_dir, spec):
-    """The standing manifest's parts, covered accessions, and row
-    count, or an empty standing where no manifest stands. A standing
-    part whose bytes do not verify against the manifest is refused
-    by name: a resumed build never builds over a corrupt cache."""
+    """The standing manifest's parts, covered accessions, row count,
+    and skipped accessions, or an empty standing where no manifest
+    stands. A standing part whose bytes do not verify against the
+    manifest is refused by name: a resumed build never builds over
+    a corrupt cache."""
     manifest_path = out_dir / spec["manifest_path"]
     if not manifest_path.is_file():
-        return [], set(), 0
+        return [], set(), 0, []
     manifest = json.loads(manifest_path.read_text())
     if manifest.get("schema") != spec["schema"] or (
         manifest.get("version") != spec["version"]
@@ -128,22 +129,40 @@ def _standing(out_dir, spec):
         for line in data.decode().splitlines():
             if line.strip():
                 covered.add(json.loads(line)["accession"])
-    return list(manifest["parts"]), covered, int(manifest["total_rows"])
+    skipped = list(
+        manifest.get("skipped_rows", {}).get("accessions", [])
+    )
+    return list(manifest["parts"]), covered, int(manifest["total_rows"]), skipped
 
 
 def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
-                 cleaner=clean_mod.clean_to_text, raw_sink=None):
+                 cleaner=clean_mod.clean_to_text, raw_sink=None,
+                 skipped=()):
     """Build the corpus under out_dir and return its manifest.
 
     Resumes from the standing manifest in out_dir where one stands:
     rows it already covers are skipped entire, and the returned
     manifest names the standing parts first, unchanged, then the new
     parts this build produced.
+
+    The manifest carries the build's skip record under
+    "skipped_rows": the count and the accessions of the catalog rows
+    the intake collected as unfetchable (an empty primary document),
+    merged over the standing manifest's record and this build's
+    skipped accessions, each accession once, in first-seen order.
+    The record is the build's completeness face: built rows and
+    skipped rows together account for the intake's rows. It is not
+    part of the corpus identity, which names the built content.
     """
     out_dir = pathlib.Path(out_dir)
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
     spec = schema()
-    parts, covered, total = _standing(out_dir, spec)
+    parts, covered, total, skip_accessions = _standing(out_dir, spec)
+    seen_skips = set(skip_accessions)
+    for accession in skipped:
+        if accession not in seen_skips:
+            seen_skips.add(accession)
+            skip_accessions.append(accession)
     buffer = []
 
     def flush():
@@ -175,6 +194,10 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         "bucket": spec["bucket"],
         "parts": parts,
         "total_rows": total,
+        "skipped_rows": {
+            "count": len(skip_accessions),
+            "accessions": skip_accessions,
+        },
     }
     (out_dir / spec["manifest_path"]).write_text(
         json.dumps(manifest, indent=1, sort_keys=True) + "\n"

@@ -444,6 +444,135 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
     assert intake.tip_snapshot_id() == "snap-one"
 
 
+def _catalog_fixture_root(tmp_path, targets):
+    """A fixture catalog DAG root over the given filing_targets
+    rows (dicts of the target fields the intake reads), published
+    as one snapshot through the package's own machinery, in the
+    standing intake control's form."""
+    from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
+    from edgar_sec.infra.storage.dag.working.key_index import (
+        build_index_parts,
+    )
+
+    from corpus.producer import catalog_intake as intake_mod
+
+    root = tmp_path / "catalog-root"
+    snapshot_id = "catalog-fixture-skips"
+    count = len(targets)
+    rows = {
+        "occurrence_id": [f"occ-{i + 1}" for i in range(count)],
+        "document_locator_key": [f"loc-{i + 1}" for i in range(count)],
+        "source_cik": [t["source_cik"] for t in targets],
+        "accession": [t["accession"] for t in targets],
+        "form": [t["form"] for t in targets],
+        "filing_date": [t["filing_date"] for t in targets],
+        "report_date": [t["report_date"] for t in targets],
+        "primary_document": [t["primary_document"] for t in targets],
+        "document_path": [t["primary_document"] for t in targets],
+        "archive_url": [
+            f"https://example.invalid/{i + 1}" for i in range(count)
+        ],
+        "document_path_source": ["primary_document"] * count,
+        "primary_exhibit_like": [False] * count,
+        "reported_size": [100] * count,
+    }
+    for name in TARGET_SCHEMA.names:
+        if name.startswith("is_"):
+            rows[name] = (
+                [False] * count if name.endswith("numeric")
+                else [True] * count
+            )
+    assert set(rows) == set(TARGET_SCHEMA.names)
+    part = _write_part(
+        root, snapshot_id, "filing_targets", rows, TARGET_SCHEMA
+    )
+    spec = dag_specs.catalog_relation_specs()[0]
+    staging = root / snapshot_id
+    index_relations = build_index_parts(
+        [(root / part["path"], part["path"])], spec, staging,
+        path_prefix=f"{snapshot_id}/",
+    )
+    relations = {"filing_targets": [part], **index_relations}
+    manifest = publication_mod.build_manifest(
+        snapshot_id, "checkpoint", relations,
+        schema_versions={"filing_targets": "1.2.0",
+                         "company_profiles": "1.0.0"},
+        created_at="2026-01-01T00:00:00Z",
+    )
+    publication_mod.publish_snapshot(root, manifest, None)
+    publish_mod._checkpoint_catalog(root / _catalog_name())
+    return intake_mod.CatalogIntake(
+        intake_mod.DirectoryProvider(root), tmp_path / "cache"
+    )
+
+
+def _target(row, **overrides):
+    target = {
+        "source_cik": row["cik"],
+        "accession": row["accession"],
+        "form": row["form"],
+        "filing_date": row["file_date"],
+        "report_date": row["period_of_report"],
+        "primary_document": row["primary_document"],
+    }
+    target.update(overrides)
+    return target
+
+
+@requires_package
+def test_catalog_intake_collects_an_empty_primary_document_row(tmp_path):
+    empty_accession = _accession("0000000999", "26", "000009")
+    intake = _catalog_fixture_root(tmp_path, [
+        _target(ROWS[0]),
+        _target(ROWS[1], accession=empty_accession,
+                primary_document=""),
+        _target(ROWS[2]),
+    ])
+    rows = intake.all_rows()
+    assert [r["accession"] for r in rows] == [
+        ROWS[0]["accession"], ROWS[2]["accession"],
+    ]
+    assert intake.skipped == [
+        {"accession": empty_accession,
+         "missing": ["primary_document"]},
+    ]
+
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    manifest = cache_mod.build_local(
+        rows, fetch_mod.LocalFetcher(src), out, cleaner=_double_clean,
+        skipped=[entry["accession"] for entry in intake.skipped],
+    )
+    assert manifest["total_rows"] == 2
+    assert manifest["skipped_rows"] == {
+        "count": 1, "accessions": [empty_accession],
+    }
+    resumed = cache_mod.build_local(
+        rows, fetch_mod.LocalFetcher(src), out, cleaner=_double_clean,
+    )
+    assert resumed["skipped_rows"] == {
+        "count": 1, "accessions": [empty_accession],
+    }
+    assert resumed["total_rows"] == 2
+
+
+@requires_package
+def test_catalog_intake_refuses_other_validation_failures(tmp_path):
+    intake = _catalog_fixture_root(tmp_path, [
+        _target(ROWS[0], form=""),
+    ])
+    with pytest.raises(ValueError, match="missing required fields"):
+        intake.all_rows()
+    assert intake.skipped == []
+
+    intake = _catalog_fixture_root(tmp_path / "second", [
+        _target(ROWS[0], form="", primary_document=""),
+    ])
+    with pytest.raises(ValueError, match="missing required fields"):
+        intake.all_rows()
+    assert intake.skipped == []
+
+
 @requires_package
 def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
     from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
