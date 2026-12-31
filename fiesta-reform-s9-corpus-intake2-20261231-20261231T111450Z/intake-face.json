@@ -1,0 +1,12 @@
+{
+ "catalog_restored_files": 3993,
+ "catalog_snapshot_id": "611ae9793c11a7cf",
+ "complete": true,
+ "elapsed_s": 1279.9,
+ "intake_artifact": "derivatives-user/derivatives/corpus/intake/intake-manifest.json",
+ "row_parts": 105,
+ "rows": 26009725,
+ "skip_parts": 5,
+ "skipped_rows": 1195444,
+ "source_rows": 27474268
+}

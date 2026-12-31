@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "bb01a2510bc37eec9c488ac6fde6097b13362be0d0d3c2fc4d53a06fe7ef1ec7",
+      "bytes": 483
+    },
+    {
+      "path": "intake-progress.json",
+      "sha256": "0ba9c104357d50d03da4498047c6a6a777b550d7e8d6d4ed93527a8deb1cb873",
+      "bytes": 267
+    },
+    {
+      "path": "intake-face.json",
+      "sha256": "d447c38127756a447d70ad2ac6948302fb4f2c98d28454ae28fde072b5d5a032",
+      "bytes": 316
+    },
+    {
+      "path": "build-heartbeat.txt",
+      "sha256": "0ba9c104357d50d03da4498047c6a6a777b550d7e8d6d4ed93527a8deb1cb873",
+      "bytes": 267
+    }
+  ]
+}

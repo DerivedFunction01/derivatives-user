@@ -1,0 +1,12 @@
+{
+ "catalog_parts_done": 996,
+ "catalog_parts_total": 996,
+ "catalog_restored_files": 3993,
+ "catalog_snapshot_id": "611ae9793c11a7cf",
+ "complete": true,
+ "elapsed_s": 1279.9,
+ "rows_out": 26009725,
+ "rows_scanned": 27474268,
+ "skipped": 1195444,
+ "stage": "done"
+}
