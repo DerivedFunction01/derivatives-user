@@ -27,7 +27,6 @@ import pathlib
 
 from . import build as build_mod
 from . import clean as clean_mod
-from . import fetch as fetch_mod
 from . import publish as publish_mod
 
 
@@ -93,7 +92,7 @@ def build_bucket_cached(rows, fetcher, cache_dir, bucket=None, api=None,
     cache = BucketCorpusCache(bucket=bucket, api=api, token=token)
     previous = cache.materialize(cache_dir)
     bucket_id, _prefix = build_mod.bucket_parts(bucket)
-    raw_sink = fetch_mod.BucketRawSink(
+    raw_sink = build_mod.BucketRawSink(
         bucket_id, cache_dir / ".raw-stage", api=cache._client()
     )
     manifest = build_mod.build_corpus(
@@ -115,7 +114,7 @@ def build_local(rows, fetcher, out_dir, part_rows=build_mod.PART_ROWS,
     manifest. The skipped accessions land in the manifest's skip
     record, as in the bucket-cached form."""
     out_dir = pathlib.Path(out_dir)
-    raw_sink = fetch_mod.DirectoryRawSink(out_dir / "raw")
+    raw_sink = build_mod.DirectoryRawSink(out_dir / "raw")
     return build_mod.build_corpus(
         rows, fetcher, out_dir, part_rows=part_rows, cleaner=cleaner,
         raw_sink=raw_sink, skipped=skipped,

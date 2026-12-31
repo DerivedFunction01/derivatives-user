@@ -25,7 +25,6 @@ from corpus.producer import build as build_mod
 from corpus.producer import cache as cache_mod
 from corpus.producer import catalog as catalog_mod
 from corpus.producer import dag_specs
-from corpus.producer import fetch as fetch_mod
 from corpus.producer import population as population_mod
 from corpus.producer import publication as publication_mod
 from corpus.producer import publish as publish_mod
@@ -106,7 +105,7 @@ def _fixture_tree(tmp_path):
 
 class _CountingFetcher:
     def __init__(self, src):
-        self.inner = fetch_mod.LocalFetcher(src)
+        self.inner = build_mod.LocalFetcher(src)
         self.fetched = []
 
     def fetch(self, row):
@@ -151,11 +150,11 @@ def test_both_forms_produce_the_identical_manifest(tmp_path):
     src = _fixture_tree(tmp_path)
     local_dir = tmp_path / "local"
     local_manifest = cache_mod.build_local(
-        ROWS, fetch_mod.LocalFetcher(src), local_dir, cleaner=_double_clean,
+        ROWS, build_mod.LocalFetcher(src), local_dir, cleaner=_double_clean,
     )
     api = FakeBucketApi()
     bucket_manifest = cache_mod.build_bucket_cached(
-        ROWS, fetch_mod.LocalFetcher(src), tmp_path / "cached",
+        ROWS, build_mod.LocalFetcher(src), tmp_path / "cached",
         bucket="fictional/working", api=api, cleaner=_double_clean,
     )
     assert bucket_manifest == local_manifest
@@ -202,12 +201,12 @@ def test_resumed_bucket_form_uploads_only_uncovered_parts(tmp_path):
     src = _fixture_tree(tmp_path)
     api = FakeBucketApi()
     cache_mod.build_bucket_cached(
-        ROWS[:1], fetch_mod.LocalFetcher(src), tmp_path / "c1",
+        ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
         bucket="fictional/working", api=api, cleaner=_double_clean,
     )
     api.batches.clear()
     manifest = cache_mod.build_bucket_cached(
-        ROWS[:2], fetch_mod.LocalFetcher(src), tmp_path / "c2",
+        ROWS[:2], build_mod.LocalFetcher(src), tmp_path / "c2",
         bucket="fictional/working", api=api, cleaner=_double_clean,
     )
     uploaded = [dest for batch in api.batches for dest in batch]
@@ -221,13 +220,13 @@ def test_interrupted_corpus_publish_leaves_the_previous_identity(tmp_path):
     src = _fixture_tree(tmp_path)
     api = FakeBucketApi()
     first = cache_mod.build_bucket_cached(
-        ROWS[:1], fetch_mod.LocalFetcher(src), tmp_path / "c1",
+        ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
         bucket="fictional/working", api=api, cleaner=_double_clean,
     )
     api.fail_on_dest = "catalog.json"
     with pytest.raises(RuntimeError, match="interrupted"):
         cache_mod.build_bucket_cached(
-            ROWS[:2], fetch_mod.LocalFetcher(src), tmp_path / "c2",
+            ROWS[:2], build_mod.LocalFetcher(src), tmp_path / "c2",
             bucket="fictional/working", api=api, cleaner=_double_clean,
         )
     mirror = tmp_path / "mirror"
@@ -728,3 +727,144 @@ def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
         ROWS[0]["accession"], ROWS[1]["accession"],
     ]
     assert (tmp_path / "cache" / _catalog_name()).is_file()
+
+
+class _FakeBrokerClient:
+    """A stand-in broker client in the SecBrokerClient.fetch form:
+    each URL maps to its fetch result dict; requested URLs record
+    in order."""
+
+    def __init__(self, results):
+        self.results = results
+        self.requested = []
+
+    def fetch(self, url, force_refresh=False):
+        self.requested.append(url)
+        return self.results[url]
+
+
+def _ok(payload):
+    return {"status": "ok", "error": None, "payload": payload,
+            "cache_source": "network"}
+
+
+def _bundle_bytes(documents):
+    """One fictional complete-submission bundle: (type, filename,
+    body) documents in SGML form."""
+    parts = []
+    for index, (doc_type, filename, body) in enumerate(documents, 1):
+        parts.append(
+            f"<DOCUMENT>\n<TYPE>{doc_type}\n<SEQUENCE>{index}\n"
+            f"<FILENAME>{filename}\n<TEXT>{body}</TEXT>\n</DOCUMENT>"
+        )
+    return ("\n".join(parts) + "\n").encode()
+
+
+def _resolved_row(**fields):
+    """One catalog row in its resolved shape, derived through the
+    catalog module from the column-less form."""
+    row = {
+        "accession": ROWS[0]["accession"], "cik": ROWS[0]["cik"],
+        "form": "10-K", "file_date": "2024-03-01",
+        "period_of_report": "2023-12-31",
+        "primary_document": "filing.htm",
+    }
+    row.update(fields)
+    return catalog_mod.validate_row(row)
+
+
+def test_broker_fetcher_acquires_a_direct_primary():
+    row = _resolved_row()
+    client = _FakeBrokerClient({row["archive_url"]: _ok(b"body")})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    assert fetcher.fetch(row) == [("primary", "filing.htm", b"body")]
+    assert client.requested == [row["archive_url"]]
+
+
+def test_broker_fetcher_acquires_a_materialized_stub_under_its_qualified_name():
+    qualified = ROWS[0]["accession"] + "-0001.htm"
+    row = _resolved_row(primary_document="0001.htm")
+    row["archive_url"] = (
+        "https://example.invalid/" + ROWS[0]["accession"] + "/"
+        + qualified
+    )
+    row.pop("archive_url_constructed")
+    client = _FakeBrokerClient({row["archive_url"]: _ok(b"stub body")})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    assert fetcher.fetch(row) == [("primary", qualified, b"stub body")]
+
+
+def test_broker_fetcher_lands_a_constructed_stub_placeholder_unresolved():
+    row = _resolved_row(primary_document="0001.htm")
+    assert row["archive_url_constructed"] is True
+    client = _FakeBrokerClient({})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    with pytest.raises(build_mod.FetchFailure) as caught:
+        fetcher.fetch(row)
+    assert caught.value.failure_class == "placeholder-unresolved"
+    assert client.requested == []
+
+
+def test_broker_fetcher_selects_the_bundle_member_by_type():
+    row = _resolved_row(primary_document="")
+    bundle = _bundle_bytes([
+        ("EX-101", "exhibit.htm", "exhibit body"),
+        ("10-K", "main.htm", "primary body"),
+    ])
+    client = _FakeBrokerClient({row["archive_url"]: _ok(bundle)})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    assert fetcher.fetch(row) == [
+        ("primary", "main.htm", b"primary body")
+    ]
+
+
+def test_broker_fetcher_bundle_with_two_matches_is_ambiguous():
+    row = _resolved_row(primary_document="")
+    bundle = _bundle_bytes([
+        ("10-K", "one.htm", "one"),
+        ("10-K", "two.htm", "two"),
+    ])
+    client = _FakeBrokerClient({row["archive_url"]: _ok(bundle)})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    with pytest.raises(build_mod.FetchFailure) as caught:
+        fetcher.fetch(row)
+    assert caught.value.failure_class == "ambiguous"
+
+
+def test_broker_fetcher_bundle_with_no_match_is_required_missing():
+    row = _resolved_row(primary_document="")
+    bundle = _bundle_bytes([("EX-101", "exhibit.htm", "exhibit body")])
+    client = _FakeBrokerClient({row["archive_url"]: _ok(bundle)})
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    with pytest.raises(build_mod.FetchFailure) as caught:
+        fetcher.fetch(row)
+    assert caught.value.failure_class == "required-missing"
+
+
+def test_broker_fetcher_http_failure_is_a_per_row_class():
+    row = _resolved_row()
+    client = _FakeBrokerClient({
+        row["archive_url"]: {
+            "status": "failed", "error": "not found",
+            "error_code": "http_not_found", "status_code": 404,
+            "payload": None,
+        },
+    })
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    with pytest.raises(build_mod.FetchFailure) as caught:
+        fetcher.fetch(row)
+    assert caught.value.failure_class == "http"
+
+
+def test_broker_fetcher_transport_failure_propagates():
+    row = _resolved_row()
+    client = _FakeBrokerClient({
+        row["archive_url"]: {
+            "status": "failed", "error": "connection reset",
+            "error_code": "transport_error", "status_code": None,
+            "payload": None,
+        },
+    })
+    fetcher = build_mod.BrokerFetcher(broker_client=client)
+    with pytest.raises(RuntimeError, match="transport failure"):
+        fetcher.fetch(row)

@@ -39,7 +39,7 @@ POPULATION_PATHS = (
                       "document lands under its accession before any "
                       "cleaning, by the bucket form's bucket raw sink "
                       "or the local form's directory raw sink",
-        "module": "corpus.producer.fetch",
+        "module": "corpus.producer.build",
         "producer_writes": True,
     },
     {

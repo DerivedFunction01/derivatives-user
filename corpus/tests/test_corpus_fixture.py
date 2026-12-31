@@ -22,7 +22,6 @@ from corpus.consumer import intake, read as read_mod
 from corpus.producer import build as build_mod
 from corpus.producer import catalog as catalog_mod
 from corpus.producer import clean as clean_mod
-from corpus.producer import fetch as fetch_mod
 from corpus.producer import publish as publish_mod
 
 HEADER = (
@@ -104,7 +103,7 @@ def test_build_and_consume(tmp_path):
     out = tmp_path / "corpus"
     rows = list(catalog_mod.read_catalog_rows(catalog))
     manifest = build_mod.build_corpus(
-        rows, fetch_mod.LocalFetcher(src), out, cleaner=CLEANER,
+        rows, build_mod.LocalFetcher(src), out, cleaner=CLEANER,
     )
     assert manifest["total_rows"] == 2
     assert manifest["parts"][0]["rows"] == 2
@@ -130,7 +129,7 @@ def test_consumer_refuses_a_tampered_part(tmp_path):
     src, catalog = _fixture_tree(tmp_path)
     out = tmp_path / "corpus"
     rows = list(catalog_mod.read_catalog_rows(catalog))
-    build_mod.build_corpus(rows, fetch_mod.LocalFetcher(src), out,
+    build_mod.build_corpus(rows, build_mod.LocalFetcher(src), out,
                            cleaner=CLEANER)
     part = out / "parts" / "part-0000.jsonl"
     part.write_bytes(part.read_bytes() + b" ")
@@ -184,7 +183,7 @@ def test_publish_against_a_stand_in_client(tmp_path):
     src, catalog = _fixture_tree(tmp_path)
     out = tmp_path / "corpus"
     rows = list(catalog_mod.read_catalog_rows(catalog))
-    build_mod.build_corpus(rows, fetch_mod.LocalFetcher(src), out,
+    build_mod.build_corpus(rows, build_mod.LocalFetcher(src), out,
                            cleaner=CLEANER)
     api = _FakeApi()
     manifest = publish_mod.publish_dir(out, api=api)

@@ -16,6 +16,22 @@ re-emitted. Only the uncovered rows produce new parts, appended after
 the standing parts in the manifest. The bucket-cached form and the
 local form share this build entire; they differ only in where the
 standing manifest and parts come from (corpus/producer/cache.py).
+
+The fetch forms stand here beside the build they serve: the local
+fetcher (a directory laid out by accession; the fixture and staging
+form), the raw sinks (the local and bucket landings for fetched
+documents), and the production fetcher. The production form is the
+primary-resolution plan's fallback form, landed on its deciding
+check's evidence: the package's pipeline mode cannot pin the
+corpus's per-class dispositions (planning pins a missing primary
+to a bundle scan only before filing year 2000, to a bundle
+sequence only for exact-form lazy-index families, and otherwise
+to no retrieval at all, and it constructs a direct URL for a
+catalog-only placeholder where the corpus's ruling lands the
+class placeholder-unresolved), so the fetch leg runs
+broker-mediated transport in this tree: a managed broker with
+SecBrokerClient as its only transport, and the package's bundle
+library forms consumed for sub-document selection.
 """
 
 from __future__ import annotations
@@ -23,6 +39,7 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
+import tempfile
 
 from . import catalog as catalog_mod
 from . import clean as clean_mod
@@ -30,6 +47,272 @@ from . import tokenize as tokenize_mod
 
 from ..paths import SCHEMA_PATH
 PART_ROWS = 500
+
+USER_AGENT = "derivative-corpus-build/1.0 (research)"
+
+# The build record's fetch-failure classes (Step 5 carries them
+# onto the manifest): a per-row HTTP failure is data; the bundle
+# dispositions are distinct; a catalog-only placeholder is never
+# fetched on a constructed locator. A transport-level failure (no
+# HTTP response, broker unreachable) is none of these: it raises
+# as itself and aborts the build.
+FAILURE_HTTP = "http"
+FAILURE_AMBIGUOUS = "ambiguous"
+FAILURE_REQUIRED_MISSING = "required-missing"
+FAILURE_NOT_FILED = "not-filed"
+FAILURE_PLACEHOLDER = "placeholder-unresolved"
+
+# Broker error codes under which an HTTP response stood: the
+# failure is the row's data. Every other broker failure (timeout,
+# transport error, an exchange that never completed) is a
+# transport-level fact.
+_HTTP_FAILURE_CODES = (
+    "http_not_found", "http_error", "empty_body",
+    "response_too_large", "unsafe_redirect",
+)
+
+
+class FetchFailure(Exception):
+    """One row's fetch failure, as data: the failure class the
+    build record carries and the reason. Transport-level failures
+    never raise this; they propagate and abort the build."""
+
+    def __init__(self, failure_class, reason):
+        super().__init__(reason)
+        self.failure_class = failure_class
+        self.reason = reason
+
+
+def _documents_of(row):
+    docs = [("primary", row["primary_document"])]
+    if row.get("exhibit13_document"):
+        docs.append(("exhibit13", row["exhibit13_document"]))
+    return docs
+
+
+class LocalFetcher:
+    """Reads filing documents from a local directory: one directory
+    per accession, named by the dashed accession, holding the
+    documents under the names the catalog row carries. The fixture
+    and staging fetcher."""
+
+    def __init__(self, root):
+        self.root = pathlib.Path(root)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def fetch(self, row):
+        out = []
+        for role, name in _documents_of(row):
+            path = self.root / row["accession"] / name
+            out.append((role, name, path.read_bytes()))
+        return out
+
+
+class DirectoryRawSink:
+    """The local form's raw landing: each fetched document lands
+    under a local raw directory, one directory per accession, under
+    the name the catalog row carries. A later publish uploads these
+    files unchanged to the working bucket's raw/ prefix."""
+
+    def __init__(self, root):
+        self.root = pathlib.Path(root)
+
+    def put(self, row, role, name, raw):
+        path = self.root / row["accession"] / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not (path.is_file() and path.read_bytes() == raw):
+            path.write_bytes(raw)
+        return str(path)
+
+
+class BucketRawSink:
+    """The bucket-cached form's raw landing: each fetched document
+    uploads to the working bucket's raw/ prefix, one object per
+    document under its accession, before any cleaning runs. The hub
+    client is injectable for fixture runs; the staged bytes land
+    under the build's cache directory first."""
+
+    def __init__(self, bucket, staging_dir, api=None):
+        self.bucket = bucket
+        self.staging_dir = pathlib.Path(staging_dir)
+        self.api = api
+
+    def put(self, row, role, name, raw):
+        from . import publish as publish_mod
+
+        local = DirectoryRawSink(self.staging_dir).put(row, role, name, raw)
+        dest = f"raw/{row['accession']}/{name}"
+        api = self.api or publish_mod._api(None)
+        api.batch_bucket_files(self.bucket, add=[(local, dest)])
+        return dest
+
+
+def _placeholder_names():
+    from edgar_sec.domain.document.path_facts import (
+        PLACEHOLDER_PRIMARY_FILENAMES,
+    )
+
+    return PLACEHOLDER_PRIMARY_FILENAMES
+
+
+def _archives_url(cik, accession, name):
+    """One archive document URL, built by the published package's
+    URL builder, the address's owning home: this module restates
+    no URL shape."""
+    from edgar_sec.engine.submissions.helpers import archives_url
+
+    return archives_url(cik, accession, name)
+
+
+class BrokerFetcher:
+    """The production fetcher: broker-mediated transport over the
+    package's managed SEC broker, SecBrokerClient as the fetch
+    leg's only transport. Venue work, never run from the authoring
+    machine.
+
+    Each row fetches on its resolved locator (the catalog row's
+    archive_url, verbatim). A bundle row (document_path_source
+    submission_bundle) fetches the bundle and selects the filing's
+    own document inside it by form type, through the package's
+    bundle library form: exactly one match is acquired, multiple
+    matches fail ambiguous, none fails required-missing. A stub
+    row whose locator this side's derivation constructed (the
+    catalog row carries archive_url_constructed) is not fetched:
+    locator construction is not retrieval authorization, and the
+    row fails placeholder-unresolved. Per-row HTTP failures raise
+    FetchFailure with their class; transport failures propagate.
+
+    The broker stands for the fetcher's lifetime: enter the
+    fetcher (or call start) before fetching, and close it after.
+    A broker client may be injected (the fixture form); an
+    injected client is not closed here.
+    """
+
+    def __init__(self, user_agent=USER_AGENT, broker_client=None):
+        self.user_agent = user_agent
+        self._client = broker_client
+        self._injected = broker_client is not None
+        self._broker_context = None
+        self._socket_dir = None
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
+    def start(self):
+        if self._client is not None:
+            return self._client
+        from edgar_sec.infra.broker.daemon import managed_broker
+        from edgar_sec.infra.sec_http.client import SecHttpClient
+
+        self._socket_dir = tempfile.TemporaryDirectory(
+            prefix="corpus-broker-"
+        )
+        socket_path = pathlib.Path(self._socket_dir.name) / "broker.sock"
+        self._broker_context = managed_broker(
+            socket_path,
+            http_client=SecHttpClient(user_agent=self.user_agent),
+        )
+        self._client = self._broker_context.__enter__()
+        return self._client
+
+    def close(self):
+        if self._broker_context is not None:
+            self._broker_context.__exit__(None, None, None)
+            self._broker_context = None
+            self._client = None
+        if self._socket_dir is not None:
+            self._socket_dir.cleanup()
+            self._socket_dir = None
+
+    def _fetch_bytes(self, url):
+        client = self._client or self.start()
+        result = client.fetch(url)
+        if result.get("status") == "ok":
+            return result["payload"]
+        code = result.get("error_code")
+        if code in _HTTP_FAILURE_CODES:
+            raise FetchFailure(
+                FAILURE_HTTP,
+                f"{url}: broker {code}, status "
+                f"{result.get('status_code')}: {result.get('error')}",
+            )
+        raise RuntimeError(
+            "archive transport failure for " + url + ": "
+            + str(result.get("error"))
+        )
+
+    def _select_bundle_member(self, row, raw):
+        """The filing's own document inside a fetched bundle, by
+        form type, through the package's bundle library form:
+        (name, bytes) for the one match, a FetchFailure in its own
+        class otherwise."""
+        from edgar_sec.engine.document.unpacking.streaming import (
+            BundleExtractionFailure,
+            extract_bundle_document_by_type,
+        )
+
+        with tempfile.TemporaryDirectory(
+            prefix="corpus-bundle-"
+        ) as staging:
+            source = pathlib.Path(staging) / "bundle.txt"
+            source.write_bytes(raw)
+            destination = pathlib.Path(staging) / "selected"
+            result = extract_bundle_document_by_type(
+                source, row["form"], destination
+            )
+            if isinstance(result, BundleExtractionFailure):
+                if result.code == "duplicate_document_type":
+                    raise FetchFailure(
+                        FAILURE_AMBIGUOUS,
+                        f"{row['accession']}: bundle carries "
+                        f"{result.matching_sequences} documents of "
+                        f"type {row['form']}",
+                    )
+                raise FetchFailure(
+                    FAILURE_REQUIRED_MISSING,
+                    f"{row['accession']}: bundle carries no document "
+                    f"of type {row['form']} ({result.code})",
+                )
+            name = result.selected.filename or row["document_path"]
+            return name, destination.read_bytes()
+
+    def _primary(self, row):
+        primary = str(row.get("primary_document") or "").strip()
+        if (
+            primary in _placeholder_names()
+            and row.get("archive_url_constructed")
+        ):
+            raise FetchFailure(
+                FAILURE_PLACEHOLDER,
+                f"{row['accession']}: catalog-only placeholder "
+                f"{primary}; its locator is this side's construction, "
+                "not retrieval authorization",
+            )
+        if row.get("document_path_source") == "submission_bundle":
+            raw = self._fetch_bytes(row["archive_url"])
+            name, selected = self._select_bundle_member(row, raw)
+            return ("primary", name, selected)
+        url = row["archive_url"]
+        name = url.rsplit("/", 1)[-1] if url else row["document_path"]
+        return ("primary", name, self._fetch_bytes(url))
+
+    def fetch(self, row):
+        out = [self._primary(row)]
+        if row.get("exhibit13_document"):
+            name = row["exhibit13_document"]
+            url = _archives_url(row["cik"], row["accession"], name)
+            out.append(("exhibit13", name, self._fetch_bytes(url)))
+        return out
 
 
 def schema():

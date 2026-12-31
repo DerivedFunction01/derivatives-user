@@ -11,7 +11,8 @@ the rows the intake collects as unfetchable land in a skips file
 beside it, and a build given that file through --skips carries
 them into the manifest's skip record).
 The builds' fetcher is local (a directory by accession) or archives
-(the production form, venue work only).
+(the production form: broker-mediated transport over the package's
+managed SEC broker, venue work only).
 """
 
 import argparse
@@ -22,15 +23,14 @@ from . import build as build_mod
 from . import cache as cache_mod
 from . import catalog as catalog_mod
 from . import catalog_intake as intake_mod
-from . import fetch as fetch_mod
 from . import publish as publish_mod
 
 
 def _fetcher(args):
     return (
-        fetch_mod.LocalFetcher(args.src)
+        build_mod.LocalFetcher(args.src)
         if args.fetcher == "local"
-        else fetch_mod.ArchivesFetcher()
+        else build_mod.BrokerFetcher()
     )
 
 
@@ -82,20 +82,22 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.command == "build":
-        manifest = cache_mod.build_local(
-            catalog_mod.read_catalog_rows(args.catalog),
-            _fetcher(args), args.out,
-            skipped=_skipped_accessions(args.skips),
-        )
+        with _fetcher(args) as fetcher:
+            manifest = cache_mod.build_local(
+                catalog_mod.read_catalog_rows(args.catalog),
+                fetcher, args.out,
+                skipped=_skipped_accessions(args.skips),
+            )
         out = {"built": args.out, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
                "skipped": manifest["skipped_rows"]["count"]}
     elif args.command == "build-bucket":
-        manifest = cache_mod.build_bucket_cached(
-            catalog_mod.read_catalog_rows(args.catalog),
-            _fetcher(args), args.cache_dir, bucket=args.bucket or None,
-            skipped=_skipped_accessions(args.skips),
-        )
+        with _fetcher(args) as fetcher:
+            manifest = cache_mod.build_bucket_cached(
+                catalog_mod.read_catalog_rows(args.catalog),
+                fetcher, args.cache_dir, bucket=args.bucket or None,
+                skipped=_skipped_accessions(args.skips),
+            )
         out = {"built": args.cache_dir, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
                "skipped": manifest["skipped_rows"]["count"],

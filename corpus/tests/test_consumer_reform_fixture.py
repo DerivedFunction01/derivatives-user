@@ -31,7 +31,6 @@ from corpus.consumer import match as match_mod
 from corpus.consumer import read as read_mod
 from corpus.consumer import store as store_mod
 from corpus.producer import build as build_mod
-from corpus.producer import fetch as fetch_mod
 
 HAS_PACKAGE = importlib.util.find_spec("edgar_sec") is not None
 requires_package = pytest.mark.skipif(
@@ -99,7 +98,7 @@ def _fixture_corpus(tmp_path, rows, bodies, name="corpus"):
             (folder / doc_name).write_text(body)
     out = tmp_path / name
     manifest = build_mod.build_corpus(
-        rows, fetch_mod.LocalFetcher(src), out, cleaner=_double_clean,
+        rows, build_mod.LocalFetcher(src), out, cleaner=_double_clean,
     )
     return out, manifest
 

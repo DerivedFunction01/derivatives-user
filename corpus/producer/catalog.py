@@ -89,8 +89,17 @@ def resolve_row(row):
     if primary:
         resolved["document_path"] = primary
         resolved["document_path_source"] = PATH_SOURCE_PRIMARY
-        url, _reason = build_archive_url(cik, accession, primary)
+        url, reason = build_archive_url(cik, accession, primary)
         resolved["archive_url"] = url
+        if reason and reason.startswith("primary_document_stub:"):
+            # A derived stub locator is locator construction, not
+            # evidence authorizing retrieval: the marker carries
+            # that fact to the fetch leg, which lands such rows
+            # under the placeholder-unresolved class instead of
+            # fetching on the strength of the construction. A
+            # catalog-materialized stub row carries no marker: its
+            # qualified locator is the catalog's own.
+            resolved["archive_url_constructed"] = True
     elif bundle_name:
         resolved["document_path"] = bundle_name
         resolved["document_path_source"] = PATH_SOURCE_BUNDLE
