@@ -1,0 +1,29 @@
+{
+ "catalog_snapshot_id": "611ae9793c11a7cf",
+ "complete": true,
+ "elapsed_s": 862.7,
+ "engine_sha": "988373210d1cf5c975551a5ed066ae0c55886179",
+ "intake_artifact": "derivatives-user/derivatives/corpus/intake/intake-manifest.json",
+ "row_parts": 105,
+ "rows": 26009725,
+ "sample": {
+  "empty_primary": {
+   "checked": 25,
+   "first_mismatch": null,
+   "mismatches": 0
+  },
+  "placeholder": {
+   "checked": 25,
+   "first_mismatch": null,
+   "mismatches": 0
+  },
+  "true_primary": {
+   "checked": 25,
+   "first_mismatch": null,
+   "mismatches": 0
+  }
+ },
+ "skipped_rows": 1195444,
+ "source_rows": 27474268,
+ "version": "1.1.0"
+}
