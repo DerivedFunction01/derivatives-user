@@ -1,0 +1,16 @@
+job start: 2026-12-31T10:51:36Z want 4ea8361400a1636eb01a29e7371fe6279719c668 budget 14400s
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+ARTIFACT {"artifact_rows": 26009725, "artifact_skipped": 1195444, "catalog_snapshot_id": "611ae9793c11a7cf"}
+intake rows=26009725 skipped=1195444
+RESUME-RED
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/cache.py", line 66, in materialize
+    manifest = json.loads(manifest_dest.read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<venue-workdir>/work/corpus/catalog.json'

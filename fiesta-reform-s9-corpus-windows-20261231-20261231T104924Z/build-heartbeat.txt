@@ -1,0 +1,1 @@
+{"documents_processed": 0, "slices_done": 0, "slices_total": 0}
