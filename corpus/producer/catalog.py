@@ -31,28 +31,24 @@ PATH_SOURCE_PRIMARY = "primary_document"
 PATH_SOURCE_BUNDLE = "submission_bundle"
 
 
-def _resolution_functions():
+def _resolution_surface():
     """The published package's resolution surface, imported at
-    call time as clean.py imports the cleaner: the archive URL
-    builder (which qualifies the placeholder stub names), the
-    hyphenated accession form (the bundle name's shape), and the
-    exhibit-like filename classification."""
+    call time as clean.py imports the cleaner: the callable
+    primary-resolution derivation, and the placeholder filename
+    set its stub class names."""
     try:
-        from edgar_sec.domain.filing_catalog.document_names import (
-            is_primary_exhibit_filename,
+        from edgar_sec.domain.document.path_facts import (
+            PLACEHOLDER_PRIMARY_FILENAMES,
         )
-        from edgar_sec.engine.submissions.helpers import (
-            accession_hyphenated,
-            build_archive_url,
+        from edgar_sec.domain.filing_catalog.primary_resolution import (
+            resolve_primary_document,
         )
     except ImportError as exc:
         raise RuntimeError(
             "catalog resolution requires the published dependency "
             "(the pin stands in pyproject.toml)"
         ) from exc
-    return build_archive_url, accession_hyphenated, (
-        is_primary_exhibit_filename
-    )
+    return resolve_primary_document, PLACEHOLDER_PRIMARY_FILENAMES
 
 
 def resolve_row(row):
@@ -60,54 +56,46 @@ def resolve_row(row):
 
     A row that already carries document_path is the catalog's
     materialized form and returns unchanged. A row without it
-    derives the same fields: the stub and URL half goes through
-    the package's build_archive_url; the bundle half (a missing
-    primary document resolves to the hyphenated accession plus
-    .txt, source submission_bundle) is a local mirror of the
-    catalog materialization's rule, declared in the plan a
-    sanctioned divergence with this module as its one home,
-    pinned by a specimen test against the materialized outputs.
-    A row whose accession cannot ground a derivation keeps no
-    document_path, so validation names the lack instead of this
-    function raising over it.
+    derives the same fields through the package's callable
+    derivation (resolve_primary_document), whose semantics the
+    package pins against its materialization across the classes;
+    this module carries no derivation rule of its own. A row
+    whose accession is empty cannot ground a derivation and keeps
+    no document_path, so validation names the lack instead of
+    this function raising over it.
+
+    One marker is this side's own: a derived placeholder-stub
+    locator (the primary names one of the package's placeholder
+    filenames) is locator construction, not evidence authorizing
+    retrieval, so the row carries archive_url_constructed and
+    the fetch leg lands it under the placeholder-unresolved
+    class instead of fetching on the strength of the
+    construction. A catalog-materialized stub row carries no
+    marker: its qualified locator is the catalog's own.
     """
     if row.get("document_path"):
         return dict(row)
-    build_archive_url, accession_hyphenated, (
-        is_primary_exhibit_filename
-    ) = _resolution_functions()
-    resolved = dict(row)
+    accession = str(row.get("accession") or "").strip()
+    if not accession:
+        return dict(row)
+    resolve_primary_document, placeholder_names = _resolution_surface()
     primary = str(row.get("primary_document") or "").strip() or None
-    accession = row.get("accession")
-    cik = row.get("cik")
-    bundle_name = None
-    if not primary and accession:
-        try:
-            bundle_name = accession_hyphenated(accession) + ".txt"
-        except (TypeError, ValueError):
-            bundle_name = None
-    if primary:
-        resolved["document_path"] = primary
-        resolved["document_path_source"] = PATH_SOURCE_PRIMARY
-        url, reason = build_archive_url(cik, accession, primary)
-        resolved["archive_url"] = url
-        if reason and reason.startswith("primary_document_stub:"):
-            # A derived stub locator is locator construction, not
-            # evidence authorizing retrieval: the marker carries
-            # that fact to the fetch leg, which lands such rows
-            # under the placeholder-unresolved class instead of
-            # fetching on the strength of the construction. A
-            # catalog-materialized stub row carries no marker: its
-            # qualified locator is the catalog's own.
-            resolved["archive_url_constructed"] = True
-    elif bundle_name:
-        resolved["document_path"] = bundle_name
-        resolved["document_path_source"] = PATH_SOURCE_BUNDLE
-        url, _reason = build_archive_url(cik, accession, bundle_name)
-        resolved["archive_url"] = url
-    resolved["primary_exhibit_like"] = bool(
-        primary and is_primary_exhibit_filename(primary)
+    resolution = resolve_primary_document(
+        source_cik=row.get("cik"),
+        accession_number=accession,
+        primary_document=primary,
+        archive_url=row.get("archive_url"),
     )
+    resolved = dict(row)
+    resolved["primary_document"] = resolution.primary_document
+    resolved["document_path"] = resolution.document_path
+    resolved["document_path_source"] = resolution.document_path_source
+    resolved["archive_url"] = resolution.archive_url
+    resolved["primary_exhibit_like"] = resolution.primary_exhibit_like
+    if primary is not None:
+        stub_name = primary[1:] if primary.startswith("/") else primary
+        if stub_name in placeholder_names:
+            resolved["archive_url_constructed"] = True
     return resolved
 
 

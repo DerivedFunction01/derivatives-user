@@ -353,7 +353,9 @@ class FakeBucketApi:
 
 
 @requires_package
-def test_upload_orders_parts_first_and_catalog_last(tmp_path):
+def test_upload_orders_parts_first_and_catalog_last(
+    tmp_path, monkeypatch
+):
     corpus_dir, _manifest = _fixture_corpus(
         tmp_path, ROWS[:1], [(BODY, EXHIBIT)],
     )
@@ -372,11 +374,15 @@ def test_upload_orders_parts_first_and_catalog_last(tmp_path):
     assert any(
         dest.endswith("part-00000.parquet") for dest in dests[:-1]
     )
+    def _download(bucket_id, files, **_kwargs):
+        api.download_bucket_files(bucket_id, files)
+
+    monkeypatch.setattr(
+        "huggingface_hub.download_bucket_files", _download
+    )
     cache = tmp_path / "reader-cache"
     reader = store_mod.HitStoreReader(
-        store_mod.BucketPrefixProvider(
-            "fictional/working", api=api
-        ),
+        store_mod.bucket_provider("fictional/working"),
         cache,
     )
     rows = reader.rows_for_pair(record["corpus_identity"], set_hash)

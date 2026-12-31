@@ -13,7 +13,8 @@ digest-verified, and resolution runs unchanged on the cache.
 The producer does not republish the catalog: later snapshots arrive
 by the catalog pipeline's own publication to the bucket, and this
 intake only reads. Providers are the package's fetch-by-path form:
-the bucket provider rides the hub API against the working bucket's
+the bucket provider is the published package's bucket provider,
+built through its factory and composed with the working bucket's
 catalog/ prefix; the directory provider is the published package's
 LocalDirectoryProvider over a local snapshots root (the fixture and
 staging form). Rows map from the catalog's target schema fields to
@@ -38,33 +39,37 @@ TARGET_RELATION = "filing_targets"
 INDEX_KEY = "accession"
 
 
-class BucketPrefixProvider:
-    """Fetch-by-path over one bucket prefix, through the hub API:
-    the catalog root's provider at its bucket home."""
+class PrefixedProvider:
+    """One provider composed with a bucket prefix: the wrapped
+    provider addresses a bucket-rooted store, and this root lives
+    under a prefix of a shared bucket, so fetches join the prefix
+    before delegating. Carries no hub logic of its own: the
+    download, the token, and the failure form are the wrapped
+    provider's."""
 
-    def __init__(self, bucket, prefix=CATALOG_PREFIX, api=None, token=None):
-        self.bucket = bucket
+    def __init__(self, provider, prefix=CATALOG_PREFIX):
+        self.provider = provider
         self.prefix = prefix
-        self.api = api
-        self.token = token
 
     @property
     def name(self):
-        return "bucket " + self.bucket + " prefix " + self.prefix
+        return self.provider.name + " prefix " + self.prefix
 
     def fetch(self, relative_path, dest):
-        from . import publish as publish_mod
+        return self.provider.fetch(self.prefix + relative_path, dest)
 
-        api = self.api or publish_mod._api(self.token)
-        dest = pathlib.Path(dest)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        api.download_bucket_files(
-            self.bucket, [(self.prefix + relative_path, str(dest))]
-        )
-        if not dest.is_file():
-            raise FileNotFoundError(
-                self.name + ": no object at " + relative_path
-            )
+
+def bucket_provider(bucket, token=None, prefix=CATALOG_PREFIX):
+    """The catalog root's bucket provider: the published package's
+    bucket provider, built through its factory and composed with
+    the catalog/ prefix the snapshots root lives under in the
+    working bucket."""
+    from edgar_sec.infra.storage.remote.factory import build_provider
+
+    return PrefixedProvider(
+        build_provider("huggingface-bucket", bucket, token=token),
+        prefix=prefix,
+    )
 
 
 def _remote_root_class():

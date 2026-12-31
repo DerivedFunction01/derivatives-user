@@ -331,37 +331,37 @@ def manifest_record(root, snapshot_id):
     }
 
 
-class BucketPrefixProvider:
-    """Fetch-by-path over the working bucket's hitcache/ prefix,
-    through the hub API: the hit store's bucket provider."""
+class PrefixedProvider:
+    """One provider composed with a bucket prefix: the wrapped
+    provider addresses a bucket-rooted store, and the hit root
+    lives under a prefix of the working bucket, so fetches join
+    the prefix before delegating. Carries no hub logic of its
+    own: the download, the token, and the failure form are the
+    wrapped provider's."""
 
-    def __init__(self, bucket, prefix=HITCACHE_PREFIX, api=None,
-                 token=None):
-        self.bucket = bucket
+    def __init__(self, provider, prefix=HITCACHE_PREFIX):
+        self.provider = provider
         self.prefix = prefix
-        self.api = api
-        self.token = token
 
     @property
     def name(self):
-        return "bucket " + self.bucket + " prefix " + self.prefix
+        return self.provider.name + " prefix " + self.prefix
 
     def fetch(self, relative_path, dest):
-        if self.api is None:
-            import os
+        return self.provider.fetch(self.prefix + relative_path, dest)
 
-            from huggingface_hub import HfApi
 
-            self.api = HfApi(token=self.token or os.environ.get("HF_TOKEN"))
-        dest = pathlib.Path(dest)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        self.api.download_bucket_files(
-            self.bucket, [(self.prefix + relative_path, str(dest))]
-        )
-        if not dest.is_file():
-            raise FileNotFoundError(
-                self.name + ": no object at " + relative_path
-            )
+def bucket_provider(bucket, token=None, prefix=HITCACHE_PREFIX):
+    """The hit store's bucket provider: the published package's
+    bucket provider, built through its factory and composed with
+    the hitcache/ prefix the hit root lives under in the working
+    bucket."""
+    from edgar_sec.infra.storage.remote.factory import build_provider
+
+    return PrefixedProvider(
+        build_provider("huggingface-bucket", bucket, token=token),
+        prefix=prefix,
+    )
 
 
 class HitStoreReader:

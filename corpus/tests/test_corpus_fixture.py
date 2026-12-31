@@ -143,11 +143,13 @@ def test_catalog_refuses_a_row_missing_fields(tmp_path):
     with pytest.raises(ValueError, match="missing required fields"):
         list(catalog_mod.read_catalog_rows(bad))
 
-    # A row missing its locator refuses: no document_path, and an
-    # accession that cannot ground the bundle derivation.
+    # A row missing its locator refuses: no document_path, and no
+    # accession to ground the derivation (the package derivation
+    # grounds a locator on any non-empty accession, so the empty
+    # accession is the no-locator form).
     no_locator = tmp_path / "no-locator.jsonl"
     no_locator.write_text(json.dumps({
-        "accession": "x", "cik": "0000000123", "form": "10-K",
+        "accession": "", "cik": "0000000123", "form": "10-K",
         "file_date": "2024-03-01",
     }) + "\n")
     with pytest.raises(ValueError, match="document_path"):

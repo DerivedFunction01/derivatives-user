@@ -401,7 +401,9 @@ def test_hit_pair_identity_checkpoint_and_delta(tmp_path):
 
 
 @requires_package
-def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
+def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(
+    tmp_path, monkeypatch
+):
     from corpus.producer import catalog_intake as intake_mod
 
     root_v1 = tmp_path / "root-v1"
@@ -444,11 +446,15 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(tmp_path):
     with pytest.raises(RuntimeError, match="interrupted"):
         publish_mod.upload_dag_root(root_v2, "fictional/working", api=api)
 
+    def _download(bucket_id, files, **_kwargs):
+        api.download_bucket_files(bucket_id, files)
+
+    monkeypatch.setattr(
+        "huggingface_hub.download_bucket_files", _download
+    )
     cache = tmp_path / "reader-cache"
     intake = intake_mod.CatalogIntake(
-        intake_mod.BucketPrefixProvider(
-            "fictional/working", prefix="", api=api
-        ),
+        intake_mod.bucket_provider("fictional/working", prefix=""),
         cache,
     )
     assert intake.tip_snapshot_id() == "snap-one"
@@ -600,48 +606,6 @@ def test_catalog_intake_collects_an_empty_primary_document_row_as_a_bundle_row(t
         empty_accession + ".txt"
     )
     assert bundle_row["primary_exhibit_like"] is False
-
-
-@requires_package
-def test_catalog_derivation_matches_the_materialized_form(tmp_path):
-    """The specimen pin for the sanctioned divergence: the catalog
-    module's derivation for column-less rows reproduces the
-    pipeline's materialized outputs across the three classes (a
-    true primary, a missing primary's bundle row, a placeholder
-    stub, an exhibit-like primary). The archive URL pin is on the
-    leaf the URL names: the fixture root carries example.invalid
-    URLs, the derivation builds the package's archive URL."""
-    bundle_accession = _accession("0000000999", "26", "000009")
-    stub_accession = _accession("0000000999", "26", "000010")
-    exhibit_accession = _accession("0000000999", "26", "000011")
-    intake = _catalog_fixture_root(tmp_path, [
-        _target(ROWS[0]),
-        _target(ROWS[1], accession=bundle_accession,
-                primary_document=""),
-        _target(ROWS[1], accession=stub_accession,
-                primary_document="0001.htm"),
-        _target(ROWS[1], accession=exhibit_accession,
-                primary_document="ex-101.htm"),
-    ])
-    materialized = {r["accession"]: r for r in intake.all_rows()}
-    assert materialized[stub_accession][
-        "document_path_source"] == "primary_document"
-    assert materialized[exhibit_accession][
-        "primary_exhibit_like"] is True
-    for accession, row in materialized.items():
-        columnless = {
-            "accession": row["accession"], "cik": row["cik"],
-            "form": row["form"], "file_date": row["file_date"],
-            "period_of_report": row["period_of_report"],
-            "primary_document": row["primary_document"],
-        }
-        derived = catalog_mod.validate_row(columnless)
-        for field in ("document_path", "document_path_source",
-                      "primary_exhibit_like"):
-            assert derived[field] == row[field], (accession, field)
-        assert derived["archive_url"].endswith(
-            row["archive_url"].rsplit("/", 1)[-1]
-        ), accession
 
 
 @requires_package

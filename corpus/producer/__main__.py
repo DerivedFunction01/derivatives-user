@@ -116,7 +116,7 @@ def main(argv=None):
 
             provider = LocalDirectoryProvider(args.source_dir)
         else:
-            provider = intake_mod.BucketPrefixProvider(
+            provider = intake_mod.bucket_provider(
                 args.bucket or build_mod.schema()["bucket"]
             )
         intake = intake_mod.CatalogIntake(provider, args.cache)
