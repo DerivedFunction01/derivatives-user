@@ -48,7 +48,7 @@ from . import tokenize as tokenize_mod
 from ..paths import SCHEMA_PATH
 PART_ROWS = 500
 
-USER_AGENT = "derivative-corpus-build/1.0 (research)"
+USER_AGENT = "derivative-corpus-build/1.0 ytdli08@gmail.com"
 
 # The build record's fetch-failure classes (Step 5 carries them
 # onto the manifest): a per-row HTTP failure is data; the bundle
