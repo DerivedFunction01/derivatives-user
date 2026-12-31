@@ -1,0 +1,31 @@
+job start: 2026-12-31T13:25:45Z want 4ea8361400a1636eb01a29e7371fe6279719c668 budget 14400s
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+ARTIFACT {"artifact_rows": 26009725, "artifact_skipped": 1195444, "catalog_snapshot_id": "611ae9793c11a7cf"}
+intake rows=26009725 skipped=1195444
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'corpus/catalog.json' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+no standing bucket manifest; fresh corpus directory
+split: output file suffixes exhausted
+slices total 100000
+SLICE-FALLBACK slice-00000
+SLICE-FALLBACK slice-00001
+SLICE-FALLBACK slice-00002
+SLICE-FALLBACK slice-00003
+SLICE-FALLBACK slice-00004
+SLICE-FALLBACK slice-00005
+SLICE-FALLBACK slice-00006
+SLICE-FALLBACK slice-00007
+SLICE-FALLBACK slice-00008
+SLICE-FALLBACK slice-00009
+PUBLISH-RED
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/publish.py", line 75, in publish_dir
+    manifest = json.loads((local_dir / "catalog.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<venue-workdir>/work/corpus/catalog.json'
