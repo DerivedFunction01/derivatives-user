@@ -1,0 +1,61 @@
+job start: 2026-12-31T21:25:52Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2026-12-31T21:26:16Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 125s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 42,
+ "parts": 4,
+ "rows": 958,
+ "skipped": 1195444
+}
+chunk 001 start: 2026-12-31T21:28:24Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 42,
+ "parts": 4,
+ "rows": 958,
+ "skipped": 1195444
+}
+chunk 002 start: 2026-12-31T21:30:29Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 42,
+ "parts": 4,
+ "rows": 958,
+ "skipped": 1195444
+}
+chunk 003 start: 2026-12-31T21:32:34Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 42,
+ "parts": 4,
+ "rows": 958,
+ "skipped": 1195444
+}
+chunk 004 start: 2026-12-31T21:34:40Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 859s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 5,
+ "rows": 1204,
+ "skipped": 1195444
+}
+chunk 005 start: 2026-12-31T21:49:01Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 1104s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 006 start: 2026-12-31T22:07:28Z file <venue-workdir>/work/chunk-006.jsonl
+BUDGET-EXHAUSTED after 3300s at chunk 006; the 6 staged chunks stand credited, a re-fire resumes
