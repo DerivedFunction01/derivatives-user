@@ -1,0 +1,13 @@
+{
+ "chunk_rows": 250,
+ "chunks_staged": 8,
+ "chunks_total": 10,
+ "elapsed_s": 3354,
+ "fetch_failures": 46,
+ "manifest_parts": 8,
+ "manifest_present": true,
+ "manifest_total_rows": 1954,
+ "skipped_rows": 1195444,
+ "stage": "budget-exhausted",
+ "window_rows": 2500
+}

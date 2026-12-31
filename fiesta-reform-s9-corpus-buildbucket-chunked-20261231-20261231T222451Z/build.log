@@ -1,0 +1,79 @@
+job start: 2026-12-31T22:27:51Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2026-12-31T22:28:12Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 001 start: 2026-12-31T22:30:17Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 002 start: 2026-12-31T22:32:23Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 003 start: 2026-12-31T22:34:28Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 004 start: 2026-12-31T22:36:33Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 005 start: 2026-12-31T22:38:38Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 123s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 6,
+ "rows": 1454,
+ "skipped": 1195444
+}
+chunk 006 start: 2026-12-31T22:40:44Z file <venue-workdir>/work/chunk-006.jsonl
+chunk 006 staged in 737s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 7,
+ "rows": 1704,
+ "skipped": 1195444
+}
+chunk 007 start: 2026-12-31T22:53:03Z file <venue-workdir>/work/chunk-007.jsonl
+chunk 007 staged in 1104s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 46,
+ "parts": 8,
+ "rows": 1954,
+ "skipped": 1195444
+}
+chunk 008 start: 2026-12-31T23:11:30Z file <venue-workdir>/work/chunk-008.jsonl
+BUDGET-EXHAUSTED after 3300s at chunk 008; the 8 staged chunks stand credited, a re-fire resumes
