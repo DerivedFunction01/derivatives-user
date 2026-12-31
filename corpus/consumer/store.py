@@ -39,7 +39,6 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
-import shutil
 
 HIT_SCHEMA_VERSION = "1.0.0"
 HITCACHE_PREFIX = "hitcache/"
@@ -332,30 +331,6 @@ def manifest_record(root, snapshot_id):
     }
 
 
-class DirectoryProvider:
-    """Fetch-by-path over a local snapshots root: the fixture and
-    staging provider, with the same contract as the bucket
-    provider."""
-
-    def __init__(self, root, prefix=""):
-        self.root = pathlib.Path(root)
-        self.prefix = prefix
-
-    @property
-    def name(self):
-        return "directory " + str(self.root)
-
-    def fetch(self, relative_path, dest):
-        source = self.root / self.prefix / relative_path
-        if not source.is_file():
-            raise FileNotFoundError(
-                self.name + ": no object at " + relative_path
-            )
-        dest = pathlib.Path(dest)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
-
-
 class BucketPrefixProvider:
     """Fetch-by-path over the working bucket's hitcache/ prefix,
     through the hub API: the hit store's bucket provider."""
@@ -502,8 +477,13 @@ class HitStoreReader:
 
 def read_local(root, corpus_identity, list_set_identity, cache_root):
     """The pinned read over a local snapshots root, through the
-    reader form above with a directory provider."""
-    reader = HitStoreReader(DirectoryProvider(root), cache_root)
+    reader form above with the published package's local
+    directory provider."""
+    from edgar_sec.infra.storage.remote.local import (
+        LocalDirectoryProvider,
+    )
+
+    reader = HitStoreReader(LocalDirectoryProvider(root), cache_root)
     return reader.rows_for_pair(corpus_identity, list_set_identity)
 
 
