@@ -88,6 +88,11 @@ in the tree; they stand in the preservation archive outside it.
 - [TRACKING.md](TRACKING.md): what this repo tracks, and why: the
   tracked sources of record against the actual tree, the untracked
   regenerable classes, and the external homes.
+- [RERUN-SPEC.md](RERUN-SPEC.md): the rerun spec: the mechanism
+  requirements the rebuilt classifier apparatus carries from
+  its first form: quantitative cue aggregates as decision
+  inputs, and negation conditions evaluated at their declared
+  scope.
 - The classifier apparatus, under [classifier/](../classifier/):
   [SCHEMA.md](../classifier/SCHEMA.md) (the form record, the run
   declaration, the ledger entry, and the job contract),
