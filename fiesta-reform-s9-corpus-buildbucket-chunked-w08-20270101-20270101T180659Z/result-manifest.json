@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "ed1cf6a412b2a1cf698f1cc732d5baab982d06c5234ba6a2e6794f364c612a7d",
+      "bytes": 4053
+    },
+    {
+      "path": "window-progress.json",
+      "sha256": "5e605c798afc7060688b581a7cd0888996914f31560a37847b602ace19b50485",
+      "bytes": 264
+    },
+    {
+      "path": "build-heartbeat.txt",
+      "sha256": "5e605c798afc7060688b581a7cd0888996914f31560a37847b602ace19b50485",
+      "bytes": 264
+    }
+  ]
+}

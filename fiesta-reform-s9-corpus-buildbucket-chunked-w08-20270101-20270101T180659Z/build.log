@@ -1,0 +1,108 @@
+job start: 2027-01-01T18:08:45Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2027-01-01T18:08:56Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 001 start: 2027-01-01T18:10:59Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 121s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 002 start: 2027-01-01T18:13:01Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 003 start: 2027-01-01T18:15:04Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 121s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 004 start: 2027-01-01T18:17:06Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 005 start: 2027-01-01T18:19:09Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 121s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 006 start: 2027-01-01T18:21:11Z file <venue-workdir>/work/chunk-006.jsonl
+chunk 006 staged in 122s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 284,
+ "parts": 77,
+ "rows": 18916,
+ "skipped": 1195444
+}
+chunk 007 start: 2027-01-01T18:23:14Z file <venue-workdir>/work/chunk-007.jsonl
+chunk 007 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 285,
+ "parts": 78,
+ "rows": 19147,
+ "skipped": 1195444
+}
+chunk 008 start: 2027-01-01T18:31:21Z file <venue-workdir>/work/chunk-008.jsonl
+chunk 008 staged in 485s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 290,
+ "parts": 79,
+ "rows": 19333,
+ "skipped": 1195444
+}
+chunk 009 start: 2027-01-01T18:39:27Z file <venue-workdir>/work/chunk-009.jsonl
+CHUNK-RED idx=009 rc=1; the 9 staged chunks stand credited
+    manifest = cache_mod.build_bucket_cached(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/cache.py", line 108, in build_bucket_cached
+    manifest = build_mod.build_corpus(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 522, in build_corpus
+    record = record_for(row, fetcher, cleaner, raw_sink)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 387, in record_for
+    for role, name, raw in fetcher.fetch(row):
+                           ^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 323, in fetch
+    out = [self._primary(row)]
+           ^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 320, in _primary
+    return ("primary", name, self._fetch_bytes(url))
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 262, in _fetch_bytes
+    raise RuntimeError(
+RuntimeError: archive transport failure for https://www.sec.gov/Archives/edgar/data/2664/000168386320004329/f3992d1.htm: timed out
