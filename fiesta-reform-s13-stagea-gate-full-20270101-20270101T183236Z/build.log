@@ -1,0 +1,5 @@
+job start: 2027-01-01T18:33:58Z treatment full want 837165baf02e3e77d919c639e7ab6af47f64ce5c
+TREE_SHA ok
+payload ok
+treatment=full docs=50 claiming_seed=82 frontier_claiming=4113 false_drop_sentences=0 vetoes=35
+job end: 2027-01-01T18:33:59Z rc 0
