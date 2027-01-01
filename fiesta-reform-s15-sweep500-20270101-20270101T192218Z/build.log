@@ -1,0 +1,547 @@
+job start: 2027-01-01T19:24:29Z sweep500 want 837165baf02e3e77d919c639e7ab6af47f64ce5c
+TREE_SHA ok
+payload ok
+{
+ "combination_pricing": {
+  "space": {
+   "raw_combinations": 96,
+   "run_combinations": 49,
+   "excluded_combinations": 47
+  },
+  "rates_from_the_50_document_proof": {
+   "era_matched_evaluations_per_document": 208,
+   "session_seconds_per_document_per_combination": 0.02,
+   "tagger_seconds_per_sentence": 0.01,
+   "tagger_import_seconds": 10.4
+  },
+  "priced_cost": {
+   "per_combination_seconds": 10.0,
+   "sweep_claim_work_seconds": 490.0,
+   "tagger_one_time_seconds": 23.9,
+   "total_priced_seconds": 513.9
+  },
+  "exclusions": [
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "filtered"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   }
+  ]
+ }
+}
+combo signal=none grouping=binary grain=sentence distance=blind treatment=full wall=12.021s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=binary grain=document distance=labels treatment=full wall=11.873s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=binary grain=document distance=labels treatment=filtered wall=7.682s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=binary grain=document distance=blind treatment=filtered wall=7.766s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=binary grain=paragraph distance=labels treatment=full wall=11.607s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=binary grain=paragraph distance=labels treatment=filtered wall=7.978s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=binary grain=paragraph distance=blind treatment=filtered wall=7.867s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=binary grain=sentence distance=labels treatment=full wall=11.873s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=binary grain=sentence distance=labels treatment=filtered wall=8.023s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=binary grain=sentence distance=blind treatment=filtered wall=7.83s seed=82 frontier=4082 vetoes=121
+combo signal=families grouping=specific grain=document distance=labels treatment=full wall=11.4s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=specific grain=document distance=labels treatment=filtered wall=7.586s seed=84 frontier=4174 vetoes=123
+combo signal=families grouping=specific grain=document distance=blind treatment=filtered wall=7.568s seed=84 frontier=4174 vetoes=123
+combo signal=families grouping=specific grain=paragraph distance=labels treatment=full wall=11.756s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=specific grain=paragraph distance=labels treatment=filtered wall=8.393s seed=84 frontier=4174 vetoes=123
+combo signal=families grouping=specific grain=paragraph distance=blind treatment=filtered wall=8.033s seed=84 frontier=4174 vetoes=123
+combo signal=families grouping=specific grain=sentence distance=labels treatment=full wall=11.343s seed=89 frontier=4430 vetoes=217
+combo signal=families grouping=specific grain=sentence distance=labels treatment=filtered wall=8.215s seed=85 frontier=4220 vetoes=137
+combo signal=families grouping=specific grain=sentence distance=blind treatment=filtered wall=8.397s seed=85 frontier=4220 vetoes=137
+combo signal=tagger grouping=binary grain=document distance=labels treatment=full wall=11.856s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=binary grain=document distance=labels treatment=filtered wall=1.308s seed=59 frontier=3016 vetoes=10
+combo signal=tagger grouping=binary grain=document distance=blind treatment=filtered wall=1.546s seed=59 frontier=3016 vetoes=10
+combo signal=tagger grouping=binary grain=paragraph distance=labels treatment=full wall=13.465s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=binary grain=paragraph distance=labels treatment=filtered wall=1.828s seed=59 frontier=3016 vetoes=20
+combo signal=tagger grouping=binary grain=paragraph distance=blind treatment=filtered wall=1.663s seed=59 frontier=3016 vetoes=20
+combo signal=tagger grouping=binary grain=sentence distance=labels treatment=full wall=12.412s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=binary grain=sentence distance=labels treatment=filtered wall=3.497s seed=59 frontier=3016 vetoes=75
+combo signal=tagger grouping=binary grain=sentence distance=blind treatment=filtered wall=3.633s seed=59 frontier=3016 vetoes=75
+combo signal=tagger grouping=specific grain=document distance=labels treatment=full wall=11.748s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=specific grain=document distance=labels treatment=filtered wall=2.191s seed=72 frontier=3640 vetoes=70
+combo signal=tagger grouping=specific grain=document distance=blind treatment=filtered wall=2.328s seed=72 frontier=3640 vetoes=70
+combo signal=tagger grouping=specific grain=paragraph distance=labels treatment=full wall=12.05s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=specific grain=paragraph distance=labels treatment=filtered wall=2.584s seed=72 frontier=3640 vetoes=75
+combo signal=tagger grouping=specific grain=paragraph distance=blind treatment=filtered wall=2.75s seed=72 frontier=3640 vetoes=75
+combo signal=tagger grouping=specific grain=sentence distance=labels treatment=full wall=11.952s seed=89 frontier=4430 vetoes=217
+combo signal=tagger grouping=specific grain=sentence distance=labels treatment=filtered wall=4.36s seed=72 frontier=3640 vetoes=87
+combo signal=tagger grouping=specific grain=sentence distance=blind treatment=filtered wall=4.333s seed=72 frontier=3640 vetoes=87
+combo signal=tagpart grouping=binary grain=document distance=labels treatment=filtered wall=11.198s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=binary grain=document distance=blind treatment=filtered wall=11.823s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=binary grain=paragraph distance=labels treatment=filtered wall=11.595s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=binary grain=paragraph distance=blind treatment=filtered wall=11.5s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=binary grain=sentence distance=labels treatment=filtered wall=11.802s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=binary grain=sentence distance=blind treatment=filtered wall=12.038s seed=80 frontier=3990 vetoes=75
+combo signal=tagpart grouping=specific grain=document distance=labels treatment=filtered wall=12.401s seed=84 frontier=4200 vetoes=87
+combo signal=tagpart grouping=specific grain=document distance=blind treatment=filtered wall=13.361s seed=84 frontier=4200 vetoes=87
+combo signal=tagpart grouping=specific grain=paragraph distance=labels treatment=filtered wall=11.451s seed=84 frontier=4200 vetoes=87
+combo signal=tagpart grouping=specific grain=paragraph distance=blind treatment=filtered wall=11.455s seed=84 frontier=4200 vetoes=87
+combo signal=tagpart grouping=specific grain=sentence distance=labels treatment=filtered wall=16.231s seed=84 frontier=4200 vetoes=87
+combo signal=tagpart grouping=specific grain=sentence distance=blind treatment=filtered wall=12.166s seed=84 frontier=4200 vetoes=87
+sweep complete: 49 combinations
+job end: 2027-01-01T19:31:52Z rc 0
