@@ -1,0 +1,17 @@
+{
+ "catalog_parts": 996,
+ "catalog_snapshot_id": "611ae9793c11a7cf",
+ "complete": true,
+ "elapsed_s": 35.9,
+ "face_accessions": 14812,
+ "face_filings": 15000,
+ "parts_done": 121,
+ "rows_scanned": 353699,
+ "slice_count": 8,
+ "slice_declared_rows": 353699,
+ "slice_first_part": 875,
+ "slice_index": 7,
+ "slice_last_part": 996,
+ "slice_parts": 121,
+ "stage": "done"
+}
