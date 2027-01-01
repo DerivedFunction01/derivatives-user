@@ -1,0 +1,25 @@
+job start: 2027-01-01T08:38:12Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s chunk_rows 250
+TREE_SHA ok 825c905f3ffab45317d5a20525097d8e9792c390
+deps ok
+prep ok: sample rows 377 ; skips 0 ; drawn 377
+split ok: 2 chunks of 250 rows
+chunk 000 start: 2027-01-01T08:38:15Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 121s: {
+ "bucket": "derivatives-user/derivatives/staging-proof",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 0,
+ "parts": 2,
+ "rows": 377,
+ "skipped": 0
+}
+chunk 001 start: 2027-01-01T08:40:17Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 121s: {
+ "bucket": "derivatives-user/derivatives/staging-proof",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 0,
+ "parts": 2,
+ "rows": 377,
+ "skipped": 0
+}
+{"built_by_class": {"bundle": 125, "exhibit_like": 2, "stub": 125, "true_primary": 125}, "built_rows": 377, "closures": {"built_by_class_sums_to_built": true, "built_plus_failed_equals_buildable": true, "completeness_equation": true, "no_record_mismatches": true}, "complete": true, "drawn_by_class": {"bundle": 125, "exhibit_like": 2, "stub": 125, "true_primary": 125}, "drawn_total": 377, "elapsed_s": 250, "fetch_failed_by_draw_class": {}, "fetch_failed_rows": 0, "fetch_failure_classes": {}, "intake_skipped_rows": 0, "record_mismatches": [], "records_checked": 377, "sample_artifact": "derivatives-user/derivatives/corpus/proof-intake/intake-manifest.json", "sample_buildable_rows": 377, "staging_prefix": "staging-proof"}
+job end: 2027-01-01T08:42:22Z

@@ -1,0 +1,33 @@
+{
+ "built_by_class": {
+  "bundle": 125,
+  "exhibit_like": 2,
+  "stub": 125,
+  "true_primary": 125
+ },
+ "built_rows": 377,
+ "closures": {
+  "built_by_class_sums_to_built": true,
+  "built_plus_failed_equals_buildable": true,
+  "completeness_equation": true,
+  "no_record_mismatches": true
+ },
+ "complete": true,
+ "drawn_by_class": {
+  "bundle": 125,
+  "exhibit_like": 2,
+  "stub": 125,
+  "true_primary": 125
+ },
+ "drawn_total": 377,
+ "elapsed_s": 250,
+ "fetch_failed_by_draw_class": {},
+ "fetch_failed_rows": 0,
+ "fetch_failure_classes": {},
+ "intake_skipped_rows": 0,
+ "record_mismatches": [],
+ "records_checked": 377,
+ "sample_artifact": "derivatives-user/derivatives/corpus/proof-intake/intake-manifest.json",
+ "sample_buildable_rows": 377,
+ "staging_prefix": "staging-proof"
+}
