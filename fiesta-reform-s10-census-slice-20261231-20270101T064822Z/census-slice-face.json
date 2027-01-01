@@ -1,0 +1,60 @@
+{
+ "catalog_counts": {
+  "document_path_source": {
+   "primary_document": 2129276,
+   "submission_bundle": 1
+  },
+  "primary_exhibit_like": 6,
+  "rows": 2129277,
+  "stubs": 0
+ },
+ "closures": {
+  "catalog_distribution_sums_to_rows": true,
+  "register_distribution_sums_to_rows": true,
+  "slice_rows_equal_declared": true
+ },
+ "complete": true,
+ "elapsed_s": 51.6,
+ "face_rows_emitted": 804,
+ "frame": {
+  "catalog_bucket": "derivatives-user/derivatives",
+  "catalog_parts": 996,
+  "catalog_prefix": "catalog/",
+  "catalog_snapshot_id": "611ae9793c11a7cf",
+  "engine_sha": "825c905f3ffab45317d5a20525097d8e9792c390",
+  "read_at": "2027-01-01T06:50:21Z",
+  "register_bucket": "derivatives-user/derivative-gold-register",
+  "slice_count": 8,
+  "slice_declared_rows": 2129277,
+  "slice_first_part": 500,
+  "slice_index": 4,
+  "slice_last_part": 625
+ },
+ "register_counts": {
+  "document_path_source": {
+   "primary_document": 804
+  },
+  "primary_exhibit_like": 0,
+  "rows": 804,
+  "stubs": 0
+ },
+ "register_face": {
+  "face_accessions": 14812,
+  "face_accessions_found_in_slice": 804,
+  "face_accessions_unique_in_slice": 795,
+  "face_filings": 15000,
+  "tranches": {
+   "seen": {
+    "bridge_rows": 10284,
+    "filings_rows": 10284
+   },
+   "unseen": {
+    "bridge_rows": 4716,
+    "filings_rows": 4716
+   }
+  }
+ },
+ "rows_bucket": "derivatives-user/derivatives",
+ "rows_key": "census-slices/slice-4/census-slice-rows.jsonl",
+ "rows_sha256": "f5902bd394179c979cd934489b1d38d0c69314197c367a96ea118052c822653b"
+}
