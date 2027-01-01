@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "bff6870550d6dba26e202a4ab5996ebb0026b328f58068a97c73a7a46e4a0a8d",
+      "bytes": 9467
+    },
+    {
+      "path": "draw-progress.json",
+      "sha256": "74bb0f98ac597eae6c987bc95bb3bbd2eeb674bc99a84ebf84c7f23e408d2931",
+      "bytes": 100
+    },
+    {
+      "path": "draw-face.json",
+      "sha256": "517b34166fa523fc096194517704c11b4164d101b6be92733ada1f687c95ffd2",
+      "bytes": 10915
+    },
+    {
+      "path": "draw-heartbeat.txt",
+      "sha256": "74bb0f98ac597eae6c987bc95bb3bbd2eeb674bc99a84ebf84c7f23e408d2931",
+      "bytes": 100
+    }
+  ]
+}
