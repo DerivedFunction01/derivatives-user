@@ -1,0 +1,54 @@
+job start: 2027-01-01T15:40:55Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2027-01-01T15:41:07Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 365s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 250,
+ "parts": 71,
+ "rows": 17500,
+ "skipped": 1195444
+}
+chunk 001 start: 2027-01-01T15:47:13Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 365s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 252,
+ "parts": 72,
+ "rows": 17748,
+ "skipped": 1195444
+}
+chunk 002 start: 2027-01-01T15:53:20Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 365s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 260,
+ "parts": 73,
+ "rows": 17990,
+ "skipped": 1195444
+}
+chunk 003 start: 2027-01-01T15:59:26Z file <venue-workdir>/work/chunk-003.jsonl
+CHUNK-RED idx=003 rc=1; the 3 staged chunks stand credited
+  File "<frozen runpy>", line 88, in _run_code
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/__main__.py", line 149, in <module>
+    main()
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/__main__.py", line 100, in main
+    manifest = cache_mod.build_bucket_cached(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/cache.py", line 108, in build_bucket_cached
+    manifest = build_mod.build_corpus(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 522, in build_corpus
+    record = record_for(row, fetcher, cleaner, raw_sink)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 389, in record_for
+    raw_sink.put(row, role, name, raw)
+  File "<venue-workdir>/supreme-fiesta/corpus/producer/build.py", line 164, in put
+    self._provider().put_many([(dest, pathlib.Path(local))])
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/edgar_sec/infra/storage/remote/huggingface.py", line 194, in put_many
+    raise RemoteUploadError(
+edgar_sec.infra.storage.remote.provider.RemoteUploadError: huggingface bucket derivatives-user/derivatives: failed to store raw/000114420409047480/v159984_424b3.htm: Failed to apply 1 out of 1 operation(s) on bucket 'derivatives-user/derivatives':
+  - raw/000114420409047480/v159984_424b3.htm: File not found in Xet storage
