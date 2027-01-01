@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "d2dce0fa9ef9a4693342a0116ef5f92889381ca5be451171da678ba7e05226a9",
+      "bytes": 1584
+    },
+    {
+      "path": "census-slice-progress.json",
+      "sha256": "d30e5d400e52cb956dfc56620b760ac1f00661154b01ea4015e9a12b4a17074e",
+      "bytes": 367
+    },
+    {
+      "path": "census-slice-face.json",
+      "sha256": "87479c0b1ed435e37c1a25e4533f999dec49173494d783271a3e8a2916d094e6",
+      "bytes": 1513
+    },
+    {
+      "path": "census-slice-heartbeat.txt",
+      "sha256": "d30e5d400e52cb956dfc56620b760ac1f00661154b01ea4015e9a12b4a17074e",
+      "bytes": 367
+    }
+  ]
+}
