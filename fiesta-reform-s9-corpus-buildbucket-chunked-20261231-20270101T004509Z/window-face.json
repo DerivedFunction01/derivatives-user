@@ -1,0 +1,51 @@
+{
+ "chunk_elapsed_s": {
+  "000": 123,
+  "001": 122,
+  "002": 123,
+  "003": 123,
+  "004": 123,
+  "005": 122,
+  "006": 123,
+  "007": 123,
+  "008": 1105,
+  "009": 1104
+ },
+ "chunk_rows": 250,
+ "chunks_staged": 10,
+ "chunks_total": 10,
+ "cli": {
+  "bucket": "derivatives-user/derivatives/staging",
+  "built": "<venue-workdir>/work/cache",
+  "failed": 49,
+  "parts": 10,
+  "rows": 2451,
+  "skipped": 1195444
+ },
+ "complete": true,
+ "elapsed_s": 3243,
+ "fetch_failure_classes": {
+  "http": 4,
+  "placeholder-unresolved": 45
+ },
+ "fetch_failures": 49,
+ "form": "chunked-staged",
+ "manifest_parts": 10,
+ "manifest_total_rows": 2451,
+ "part_rows": [
+  244,
+  216,
+  249,
+  249,
+  246,
+  250,
+  250,
+  250,
+  248,
+  249
+ ],
+ "skipped_rows": 1195444,
+ "staging_prefix": "staging",
+ "window": 1,
+ "window_rows_target": 2500
+}
