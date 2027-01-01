@@ -1,0 +1,5 @@
+job start: 2027-01-01T18:12:21Z treatment filtered want 825c905f3ffab45317d5a20525097d8e9792c390
+TREE_SHA ok
+payload ok
+treatment=filtered docs=50 claiming_seed=80 frontier_claiming=1694 false_drop_sentences=4 vetoes=0
+job end: 2027-01-01T18:12:22Z rc 0

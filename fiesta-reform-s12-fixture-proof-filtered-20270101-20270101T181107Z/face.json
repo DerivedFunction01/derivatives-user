@@ -1,0 +1,3657 @@
+{
+ "treatment": "filtered",
+ "bound_nodes": 225,
+ "claim_evaluations": 10400,
+ "veto_authored_evaluations": 170,
+ "vetoes_fired": 0,
+ "per_doc": [
+  {
+   "doc": "fxp-dev-sub-ir_2011",
+   "split": "dev",
+   "profile": "substantive",
+   "target_class": "ir",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c5-programme-without-use"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c5-programme-without-use"
+     ],
+     "fx|UNSPLIT_MENTION": [
+      "fx-prose-c5-programme-without-use"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c5-programme-without-use"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c5-programme-without-use"
+     ],
+     "fx|UNSPLIT_MENTION": [
+      "fx-prose-c5-programme-without-use"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-sub-fx_2011",
+   "split": "dev",
+   "profile": "substantive",
+   "target_class": "fx",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-sub-cp_2011",
+   "split": "dev",
+   "profile": "substantive",
+   "target_class": "cp",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "raw": {
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-sub-cr_2011",
+   "split": "dev",
+   "profile": "substantive",
+   "target_class": "cr",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-sub-eq_2011",
+   "split": "dev",
+   "profile": "substantive",
+   "target_class": "eq",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-6m-eqprograms-asr-plain"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ]
+    },
+    "raw": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-6m-eqprograms-asr-plain"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-none-ir_2011",
+   "split": "dev",
+   "profile": "explicit_negation",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "ir|EXPLICIT_NONE": [
+      "ir-gen2-f6-express-nonuse",
+      "ir-gen2-f5-looked-absent"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "ir|EXPLICIT_NONE": [
+      "ir-gen2-f6-express-nonuse",
+      "ir-gen2-f5-looked-absent"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-none-fx_2011",
+   "split": "dev",
+   "profile": "explicit_negation",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|EXPLICIT_NONE": [
+      "fx-gen2-f6-express-nonuse",
+      "seed-nonuse-fx-not-held-statement"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|EXPLICIT_NONE": [
+      "fx-gen2-f6-express-nonuse",
+      "seed-nonuse-fx-not-held-statement"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-none-cp_2011",
+   "split": "dev",
+   "profile": "explicit_negation",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11"
+     ],
+     "cp|EXPLICIT_NONE": [
+      "seed-nonuse-cp-not-held-statement",
+      "cp-gen2-f5",
+      "cp-gen2-f6"
+     ]
+    },
+    "raw": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11"
+     ],
+     "cp|EXPLICIT_NONE": [
+      "seed-nonuse-cp-not-held-statement",
+      "cp-gen2-f5",
+      "cp-gen2-f6"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-none-cr_2011",
+   "split": "dev",
+   "profile": "explicit_negation",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-gen2-6m-credit-negation",
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "cr|EXPLICIT_NONE": [
+      "seed-nonuse-cr-none-outstanding",
+      "cr-gen2-f6-express-nonuse"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-gen2-6m-credit-negation",
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "cr|EXPLICIT_NONE": [
+      "seed-nonuse-cr-none-outstanding",
+      "cr-gen2-f6-express-nonuse"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-none-eq_2011",
+   "split": "dev",
+   "profile": "explicit_negation",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|EXPLICIT_NONE": [
+      "seed-nonuse-eq-not-held-statement"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "raw": {
+     "eq|EXPLICIT_NONE": [
+      "seed-nonuse-eq-not-held-statement"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-zero-ir_2011",
+   "split": "dev",
+   "profile": "explicit_zero",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-zero-fx_2011",
+   "split": "dev",
+   "profile": "explicit_zero",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-zero-cp_2011",
+   "split": "dev",
+   "profile": "explicit_zero",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f3",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-gen2-f15"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "raw": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f3",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-gen2-f15"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-zero-cr_2011",
+   "split": "dev",
+   "profile": "explicit_zero",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-zero-eq_2011",
+   "split": "dev",
+   "profile": "explicit_zero",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held",
+      "eq-gen2-f15-embedded"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held",
+      "eq-gen2-f15-embedded"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-noise-def_2011",
+   "split": "dev",
+   "profile": "noise_only",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "credit_agreement_definition"
+    ],
+    "1": [
+     "isda_swap_definition"
+    ],
+    "2": [
+     "designation_definition"
+    ],
+    "3": [
+     "credit_agreement_definition"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "isda_swap_definition"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "designation_definition"
+     ]
+    },
+    {
+     "idx": 3,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-noise-lit_2011",
+   "split": "dev",
+   "profile": "noise_only",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "litigation_reference"
+    ],
+    "1": [
+     "litigation_reference"
+    ],
+    "2": [
+     "litigation_reference"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-noise-risk_2011",
+   "split": "dev",
+   "profile": "noise_only",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "policy_may_use"
+    ],
+    "1": [
+     "speculative_trading_disclaimer"
+    ],
+    "2": [
+     "risk_factor_non_derivative_policy"
+    ],
+    "3": [
+     "hypothetical_rate_sensitivity_boilerplate"
+    ]
+   },
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-prose-c4-permission",
+      "fx-prose-c7-hypothetical-routine"
+     ],
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c7-hypothetical-routine",
+      "ir-gen2-f28-standards-adoption",
+      "ir-prose-c4-permission"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-6m-npns-blanket-policy",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-prose-c5-programme-without-use",
+      "eq-prose-c4-permission"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-prose-c4-permission",
+      "fx-prose-c7-hypothetical-routine"
+     ],
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c7-hypothetical-routine",
+      "ir-gen2-f28-standards-adoption",
+      "ir-prose-c4-permission"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-6m-npns-blanket-policy",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-prose-c5-programme-without-use",
+      "eq-prose-c4-permission"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11",
+      "cp-prose-a7-instrument-menu"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-noise-policy_2011",
+   "split": "dev",
+   "profile": "noise_only",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "accounting_standard_summary"
+    ],
+    "1": [
+     "asc815_generic_hedge_rule",
+     "derivative_accounting_note"
+    ],
+    "2": [
+     "hedge_documentation"
+    ],
+    "3": [
+     "embedded_derivative_standard_summary"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "accounting_standard_summary"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "asc815_generic_hedge_rule",
+      "derivative_accounting_note"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "hedge_documentation"
+     ]
+    },
+    {
+     "idx": 3,
+     "role": "noise",
+     "labels": [
+      "embedded_derivative_standard_summary"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-noise-furn_2011",
+   "split": "dev",
+   "profile": "noise_only",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "filing_furniture"
+    ],
+    "1": [
+     "market_risk_item_heading"
+    ],
+    "2": [
+     "cross_reference_pointer"
+    ],
+    "3": [
+     "cds_market_indicator_reference",
+     "fair_value_input_hierarchy"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "filing_furniture"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "market_risk_item_heading"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "cross_reference_pointer"
+     ]
+    },
+    {
+     "idx": 3,
+     "role": "noise",
+     "labels": [
+      "cds_market_indicator_reference",
+      "fair_value_input_hierarchy"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-mix-def_2011",
+   "split": "dev",
+   "profile": "mixed",
+   "target_class": "ir",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "credit_agreement_definition"
+    ],
+    "1": [
+     "credit_agreement_definition"
+    ],
+    "2": [
+     "designation_definition"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "substantive",
+     "labels": [
+      "designation_definition"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-mix-lit_2011",
+   "split": "dev",
+   "profile": "mixed",
+   "target_class": "fx",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "litigation_reference"
+    ],
+    "1": [
+     "litigation_reference"
+    ]
+   },
+   "removed": [
+    0,
+    1
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c7-hypothetical-routine"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c7-hypothetical-routine"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c7-hypothetical-routine"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c7-hypothetical-routine"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-mix-policy_2011",
+   "split": "dev",
+   "profile": "mixed",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "hedge_documentation"
+    ],
+    "1": [
+     "accounting_standard_summary"
+    ],
+    "2": [
+     "hedge_documentation"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "hedge_documentation"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "accounting_standard_summary"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "nonuse",
+     "labels": [
+      "hedge_documentation"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-silent-a_2011",
+   "split": "dev",
+   "profile": "silent",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-dev-silent-b_2011",
+   "split": "dev",
+   "profile": "silent",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-sub-ir_2011",
+   "split": "test",
+   "profile": "substantive",
+   "target_class": "ir",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held"
+     ],
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f2-designated-held"
+     ],
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f2-designated-held"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-sub-fx_2011",
+   "split": "test",
+   "profile": "substantive",
+   "target_class": "fx",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-sub-cp_2011",
+   "split": "test",
+   "profile": "substantive",
+   "target_class": "cp",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f3",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f15"
+     ]
+    },
+    "raw": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f2",
+      "cp-gen2-f3",
+      "cp-gen2-f1",
+      "cp-gen2-f9",
+      "cp-gen2-f15"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-sub-cr_2011",
+   "split": "test",
+   "profile": "substantive",
+   "target_class": "cr",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-sub-eq_2011",
+   "split": "test",
+   "profile": "substantive",
+   "target_class": "eq",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ]
+    },
+    "raw": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-none-ir_2011",
+   "split": "test",
+   "profile": "explicit_negation",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "non_use_statement"
+    ]
+   },
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "ir|EXPLICIT_NONE": [
+      "ir-gen2-f6-express-nonuse",
+      "ir-gen2-f5-looked-absent"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held",
+      "ir-gen2-f2-designated-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "ir|EXPLICIT_NONE": [
+      "ir-gen2-f6-express-nonuse",
+      "ir-gen2-f5-looked-absent"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-none-fx_2011",
+   "split": "test",
+   "profile": "explicit_negation",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "non_use_statement"
+    ]
+   },
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|EXPLICIT_NONE": [
+      "fx-gen2-f6-express-nonuse",
+      "seed-nonuse-fx-not-held-statement",
+      "seed-nonuse-fx-none-outstanding"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|EXPLICIT_NONE": [
+      "fx-gen2-f6-express-nonuse",
+      "seed-nonuse-fx-not-held-statement",
+      "seed-nonuse-fx-none-outstanding"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-none-cp_2011",
+   "split": "test",
+   "profile": "explicit_negation",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11"
+     ],
+     "cp|EXPLICIT_NONE": [
+      "cp-gen2-f5",
+      "cp-gen2-f6"
+     ]
+    },
+    "raw": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11"
+     ],
+     "cp|EXPLICIT_NONE": [
+      "cp-gen2-f5",
+      "cp-gen2-f6"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-none-cr_2011",
+   "split": "test",
+   "profile": "explicit_negation",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-gen2-6m-credit-negation",
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "cr|EXPLICIT_NONE": [
+      "cr-gen2-f6-express-nonuse"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-gen2-6m-credit-negation",
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "cr|EXPLICIT_NONE": [
+      "cr-gen2-f6-express-nonuse"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-none-eq_2011",
+   "split": "test",
+   "profile": "explicit_negation",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "eq|EXPLICIT_NONE": [
+      "eq-gen2-f5-looked-absent",
+      "eq-gen2-f6-express-nonuse"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    },
+    "raw": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "eq|EXPLICIT_NONE": [
+      "eq-gen2-f5-looked-absent",
+      "eq-gen2-f6-express-nonuse"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f11"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-zero-ir_2011",
+   "split": "test",
+   "profile": "explicit_zero",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "raw": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "ir|ACTIVE_YE": [
+      "ir-gen2-f1-held"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ],
+     "ir|EXITED_YE": [
+      "ir-gen2-f4-exited"
+     ]
+    },
+    "cs": {
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c6-potential-only",
+      "ir-prose-c7-hypothetical-routine",
+      "ir-prose-d1-policy-mitigation-risk-management",
+      "ir-gen2-f28-standards-adoption",
+      "ir-gen2-f24-boilerplate",
+      "ir-prose-c4-permission",
+      "ir-prose-c5-programme-without-use",
+      "ir-prose-c8-policy-mechanics-false-friend"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-zero-fx_2011",
+   "split": "test",
+   "profile": "explicit_zero",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "fx|ACTIVE_YE": [
+      "fx-gen2-f2-designated-held",
+      "fx-gen2-f1-held"
+     ],
+     "fx|EXITED_YE": [
+      "fx-gen2-f4-exited"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "fx|UNSPLIT_MENTION": [
+      "fx-gen2-f28-standards-adoption",
+      "fx-gen2-f24-boilerplate",
+      "fx-prose-c4-permission",
+      "fx-prose-c6-potential-only",
+      "fx-prose-c7-hypothetical-routine",
+      "fx-prose-c8-policy-mechanics-false-friend",
+      "fx-prose-c5-programme-without-use",
+      "fx-prose-d1-policy-mitigation-risk-management"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-zero-cp_2011",
+   "split": "test",
+   "profile": "explicit_zero",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-gen2-f15",
+      "cp-prose-a7-instrument-menu"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "raw": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-6m-npns-physical-election",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-6m-npns-election-agreements",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-gen2-f3",
+      "cp-gen2-f9",
+      "cp-gen2-f11",
+      "cp-gen2-f15",
+      "cp-prose-a7-instrument-menu"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    },
+    "cs": {
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c6-potential-only",
+      "cp-prose-c4-permission",
+      "cp-prose-c7-hypothetical-routine",
+      "cp-gen2-f28",
+      "cp-prose-d1-policy-mitigation",
+      "cp-gen2-f24",
+      "cp-prose-c5-programme-without-use",
+      "cp-prose-c8-policy-mechanics-false-friend"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-zero-cr_2011",
+   "split": "test",
+   "profile": "explicit_zero",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only",
+      "cr-gen2-f28-standards-adoption"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-zero-eq_2011",
+   "split": "test",
+   "profile": "explicit_zero",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": true
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held",
+      "eq-gen2-f15-embedded"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "raw": {
+     "eq|ACTIVE_YE": [
+      "eq-gen2-f1-held",
+      "eq-gen2-f10-conjunction-split",
+      "eq-gen2-f2-designated-held",
+      "eq-gen2-f15-embedded"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-6m-npns-election-agreements"
+     ]
+    },
+    "cs": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-gen2-f28-standards-adoption",
+      "eq-prose-c7-hypothetical-routine",
+      "eq-gen2-f24-boilerplate",
+      "eq-prose-c8-policy-mechanics-false-friend",
+      "eq-prose-c4-permission",
+      "eq-prose-c6-potential-only",
+      "eq-prose-d1-policy-mitigation"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-noise-def_2011",
+   "split": "test",
+   "profile": "noise_only",
+   "target_class": "fx",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "credit_agreement_definition"
+    ],
+    "1": [
+     "designation_definition"
+    ],
+    "2": [
+     "credit_agreement_definition"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "designation_definition"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-noise-lit_2011",
+   "split": "test",
+   "profile": "noise_only",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "litigation_reference"
+    ],
+    "1": [
+     "litigation_reference"
+    ],
+    "2": [
+     "litigation_reference"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-noise-risk_2011",
+   "split": "test",
+   "profile": "noise_only",
+   "target_class": "cr",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "policy_may_use"
+    ],
+    "1": [
+     "receivables_credit_risk_concentration"
+    ],
+    "2": [
+     "cva_dva_valuation_adjustment"
+    ]
+   },
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c4-permission",
+      "cp-6m-npns-election-agreements"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c4-permission"
+     ],
+     "fx|UNSPLIT_MENTION": [
+      "fx-prose-c4-permission"
+     ],
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c4-permission"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c4-permission",
+      "cp-6m-npns-election-agreements"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-prose-c4-permission",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c4-permission"
+     ],
+     "fx|UNSPLIT_MENTION": [
+      "fx-prose-c4-permission"
+     ],
+     "ir|UNSPLIT_MENTION": [
+      "ir-prose-c4-permission"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-prose-a7-instrument-menu"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ],
+     "gen|UNSPLIT_MENTION": [
+      "gen-prose-d4-no-trading-trap"
+     ],
+     "cp|ACTIVE_YE": [
+      "cp-prose-a7-instrument-menu"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-noise-policy_2011",
+   "split": "test",
+   "profile": "noise_only",
+   "target_class": "ir",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "libor_transition"
+    ],
+    "1": [
+     "asc815_generic_hedge_rule",
+     "derivative_accounting_note"
+    ],
+    "2": [
+     "hedge_documentation"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "libor_transition"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "asc815_generic_hedge_rule",
+      "derivative_accounting_note"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "hedge_documentation"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-noise-furn_2011",
+   "split": "test",
+   "profile": "noise_only",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "filing_furniture"
+    ],
+    "1": [
+     "cross_reference_pointer"
+    ],
+    "2": [
+     "earnings_per_share_note"
+    ],
+    "3": [
+     "equity_comp_plan"
+    ]
+   },
+   "removed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "filing_furniture"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "cross_reference_pointer"
+     ]
+    },
+    {
+     "idx": 2,
+     "role": "noise",
+     "labels": [
+      "earnings_per_share_note"
+     ]
+    },
+    {
+     "idx": 3,
+     "role": "noise",
+     "labels": [
+      "equity_comp_plan"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-mix-def_2011",
+   "split": "test",
+   "profile": "mixed",
+   "target_class": "fx",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "credit_agreement_definition"
+    ],
+    "1": [
+     "designation_definition"
+    ]
+   },
+   "removed": [
+    0,
+    1
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "credit_agreement_definition"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "substantive",
+     "labels": [
+      "designation_definition"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-mix-lit_2011",
+   "split": "test",
+   "profile": "mixed",
+   "target_class": "cr",
+   "truth": {
+    "use": true,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "litigation_reference"
+    ],
+    "1": [
+     "litigation_reference"
+    ]
+   },
+   "removed": [
+    0,
+    1
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "noise",
+     "labels": [
+      "litigation_reference"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "raw": {
+     "cr|ACTIVE_YE": [
+      "cr-gen2-f15-embedded",
+      "cr-gen2-f11-never-designated",
+      "cr-gen2-f1-held",
+      "cr-gen2-f2-designated-held"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    },
+    "cs": {
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c8-policy-mechanics-false-friend",
+      "cr-prose-c7-hypothetical-routine",
+      "cr-prose-c5-programme-without-use",
+      "cr-gen2-f24-boilerplate",
+      "cr-prose-d1-policy-mitigation",
+      "cr-prose-c6-potential-only"
+     ]
+    }
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-mix-policy_2011",
+   "split": "test",
+   "profile": "mixed",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": true,
+    "zero": false
+   },
+   "tags": {
+    "0": [
+     "hedge_documentation"
+    ],
+    "1": [
+     "hedge_documentation"
+    ]
+   },
+   "removed": [
+    0,
+    1
+   ],
+   "removed_roles": [
+    {
+     "idx": 0,
+     "role": "noise",
+     "labels": [
+      "hedge_documentation"
+     ]
+    },
+    {
+     "idx": 1,
+     "role": "nonuse",
+     "labels": [
+      "hedge_documentation"
+     ]
+    }
+   ],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-silent-a_2011",
+   "split": "test",
+   "profile": "silent",
+   "target_class": "cp",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c5-programme-without-use"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c5-programme-without-use"
+     ]
+    },
+    "raw": {
+     "eq|UNSPLIT_MENTION": [
+      "eq-prose-c5-programme-without-use"
+     ],
+     "cr|UNSPLIT_MENTION": [
+      "cr-prose-c5-programme-without-use"
+     ],
+     "cp|UNSPLIT_MENTION": [
+      "cp-prose-c5-programme-without-use"
+     ]
+    },
+    "cs": {}
+   },
+   "suppressed": []
+  },
+  {
+   "doc": "fxp-test-silent-b_2011",
+   "split": "test",
+   "profile": "silent",
+   "target_class": "eq",
+   "truth": {
+    "use": false,
+    "none_assert": false,
+    "zero": false
+   },
+   "tags": {},
+   "removed": [],
+   "removed_roles": [],
+   "claims": {
+    "screen": {},
+    "raw": {},
+    "cs": {}
+   },
+   "suppressed": []
+  }
+ ],
+ "aggregates": {
+  "dev|substantive": {
+   "docs": 5,
+   "screen_use": 5,
+   "screen_none": 0,
+   "screen_exited": 2,
+   "screen_mention": 4,
+   "raw_use": 5,
+   "cs_use": 2,
+   "cs_none": 0
+  },
+  "dev|explicit_negation": {
+   "docs": 5,
+   "screen_use": 4,
+   "screen_none": 5,
+   "screen_exited": 2,
+   "screen_mention": 5,
+   "raw_use": 4,
+   "cs_use": 1,
+   "cs_none": 0
+  },
+  "dev|explicit_zero": {
+   "docs": 5,
+   "screen_use": 5,
+   "screen_none": 0,
+   "screen_exited": 2,
+   "screen_mention": 5,
+   "raw_use": 5,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "dev|noise_only": {
+   "docs": 5,
+   "screen_use": 1,
+   "screen_none": 0,
+   "screen_exited": 0,
+   "screen_mention": 1,
+   "raw_use": 1,
+   "cs_use": 1,
+   "cs_none": 0
+  },
+  "dev|mixed": {
+   "docs": 3,
+   "screen_use": 1,
+   "screen_none": 0,
+   "screen_exited": 1,
+   "screen_mention": 1,
+   "raw_use": 1,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "dev|silent": {
+   "docs": 2,
+   "screen_use": 0,
+   "screen_none": 0,
+   "screen_exited": 0,
+   "screen_mention": 0,
+   "raw_use": 0,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "test|substantive": {
+   "docs": 5,
+   "screen_use": 5,
+   "screen_none": 0,
+   "screen_exited": 2,
+   "screen_mention": 5,
+   "raw_use": 5,
+   "cs_use": 1,
+   "cs_none": 0
+  },
+  "test|explicit_negation": {
+   "docs": 5,
+   "screen_use": 5,
+   "screen_none": 5,
+   "screen_exited": 2,
+   "screen_mention": 5,
+   "raw_use": 5,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "test|explicit_zero": {
+   "docs": 5,
+   "screen_use": 5,
+   "screen_none": 0,
+   "screen_exited": 2,
+   "screen_mention": 5,
+   "raw_use": 5,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "test|noise_only": {
+   "docs": 5,
+   "screen_use": 1,
+   "screen_none": 0,
+   "screen_exited": 0,
+   "screen_mention": 1,
+   "raw_use": 1,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "test|mixed": {
+   "docs": 3,
+   "screen_use": 1,
+   "screen_none": 0,
+   "screen_exited": 0,
+   "screen_mention": 1,
+   "raw_use": 1,
+   "cs_use": 0,
+   "cs_none": 0
+  },
+  "test|silent": {
+   "docs": 2,
+   "screen_use": 0,
+   "screen_none": 0,
+   "screen_exited": 0,
+   "screen_mention": 1,
+   "raw_use": 0,
+   "cs_use": 0,
+   "cs_none": 0
+  }
+ },
+ "false_drop_sentences": 4,
+ "false_drops_by_family": {
+  "designation_definition": 2,
+  "hedge_documentation": 2
+ },
+ "generation": {
+  "claiming_seed_nodes": 80,
+  "frontier_over_claiming": 1694,
+  "frontier_over_all_bound_fullprice": 11425,
+  "boilerplate_toggles_per_node": 9
+ }
+}
