@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "bf97e41c3b4a478b27c8ba6382be6761c432b08724ccfa39a69b99ced34d442b",
+      "bytes": 932
+    },
+    {
+      "path": "census-slice-progress.json",
+      "sha256": "16286d8577febee21bcb6caa048a40d514e0c2740d8f34de1254ef0c0009faa0",
+      "bytes": 372
+    },
+    {
+      "path": "census-slice-heartbeat.txt",
+      "sha256": "16286d8577febee21bcb6caa048a40d514e0c2740d8f34de1254ef0c0009faa0",
+      "bytes": 372
+    }
+  ]
+}

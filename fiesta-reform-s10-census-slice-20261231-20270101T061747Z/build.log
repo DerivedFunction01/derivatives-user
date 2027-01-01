@@ -1,0 +1,15 @@
+job start: 2027-01-01T06:19:59Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 5400s slice 3 of 8
+TREE_SHA ok 825c905f3ffab45317d5a20525097d8e9792c390
+deps ok
+CENSUS-SLICE-RED
+Traceback (most recent call last):
+  File "<stdin>", line 266, in <module>
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 2242, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 6070, in upload_file
+    raise ValueError(f"Invalid repo type, must be one of {constants.REPO_TYPES_WITH_KERNEL}")
+ValueError: Invalid repo type, must be one of [None, 'model', 'dataset', 'space', 'kernel']
