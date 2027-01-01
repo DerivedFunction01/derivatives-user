@@ -1,0 +1,624 @@
+job start: 2027-01-01T22:39:21Z futureyear want 2855b1e7dbe55ad9933a8d58de2f18f853773653
+TREE_SHA ok
+payload ok
+{
+ "combination_pricing": {
+  "space": {
+   "raw_combinations": 153,
+   "run_combinations": 103,
+   "excluded_combinations": 50
+  },
+  "rates_from_the_50_document_proof": {
+   "era_matched_evaluations_per_document": 208,
+   "session_seconds_per_document_per_combination": 0.02,
+   "tagger_seconds_per_sentence": 0.01,
+   "tagger_import_seconds": 10.4
+  },
+  "tagpart_series": {
+   "pools": [
+    "evidence",
+    "noise",
+    "untagged"
+   ],
+   "series_per_pool": "the forms whose counted support stands in the pool, per risk class and claim",
+   "intra_combinations_admitted": [
+    "intra2"
+   ],
+   "inter_combinations_admitted": [
+    "inter2",
+    "nonegate"
+   ],
+   "other_rules": [
+    "single",
+    "any2"
+   ],
+   "weight_scheme_W": {
+    "admitted_side_support": 1.0,
+    "untagged_support": 0.6,
+    "threshold_single": 1.0,
+    "threshold_pair": 2.0
+   }
+  },
+  "priced_cost": {
+   "per_legacy_combination_seconds": 112.68,
+   "legacy_claim_work_seconds": 5521.3,
+   "derived_families": "the tagpart, cascade and year cells derive from shared evaluation passes (the full-text support pass, the families-filtered support pass, the tagger faces): their marginal price is the derivation itself, measured as actuals in the run lines, not priced per cell here",
+   "derived_cells": 54,
+   "tagger_one_time_seconds": 399.4,
+   "total_priced_seconds": 5920.7
+  },
+  "exclusions": [
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "none",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "filtered",
+     "family": "legacy"
+    },
+    "reason": "duplicate: with no separation signal the grouping, grain and distance dimensions are moot and filtered removes nothing"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "families",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagger",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: separation computed but never applied and no labels passed; identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "binary",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "document",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "paragraph",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "labels",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "signal": "tagpart",
+     "grouping": "specific",
+     "grain": "sentence",
+     "distance": "blind",
+     "treatment": "full",
+     "family": "legacy"
+    },
+    "reason": "duplicate: the partition is the treatment; unfiltered tagpart reads the union pool, identical to the standing full-text arm"
+   },
+   {
+    "combo": {
+     "family": "tagpart",
+     "rule": "weighted-removal",
+     "grain": "sentence",
+     "order": "taxonomy",
+     "weight": "weighted",
+     "distance": "labels"
+    },
+    "reason": "unsupported: weighting prices claim support; a removal arm has no support counting to weigh, so the weight dimension does not reach it"
+   },
+   {
+    "combo": {
+     "family": "year",
+     "base": "full",
+     "yearform": "off",
+     "cascade": "off"
+    },
+    "reason": "duplicate: yearform off over a base is the base arm itself, already in the space"
+   },
+   {
+    "combo": {
+     "family": "year",
+     "base": "tagpart",
+     "yearform": "off",
+     "cascade": "off"
+    },
+    "reason": "duplicate: yearform off over a base is the base arm itself, already in the space"
+   }
+  ]
+ }
+}
+combo family=year {'base': 'full', 'yearform': 'seq-sec', 'cascade': 'off'} wall=318.19s useP=0.19051414906337186 useR=0.9954185755935027 frontier=4430
+combo family=year {'base': 'full', 'yearform': 'seq-tab', 'cascade': 'off'} wall=0.55s useP=0.19051414906337186 useR=0.9954185755935027 frontier=4430
+combo family=year {'base': 'tagpart', 'yearform': 'seq-sec', 'cascade': 'off'} wall=0.67s useP=0.23014214046822742 useR=0.9171178675551853 frontier=3990
+combo family=year {'base': 'tagpart', 'yearform': 'seq-tab', 'cascade': 'off'} wall=0.69s useP=0.23014214046822742 useR=0.9171178675551853 frontier=3990
+sweep complete: 4 combinations
+merged cells: 4 -> <venue-workdir>/merged10k.json
+== tagpart sentence/taxonomy/unweighted ==
+single MISSING
+intra2 MISSING
+inter2 MISSING
+any2 MISSING
+nonegate MISSING
+== tagpart single across grains ==
+== order/weight at sentence (any2) ==
+== cascade ==
+== year support attribution (full base, cascade off) ==
+seq-sec: support acc 0.957 (35467/37057) claims-at-doc-year 27957/32050
+seq-tab: support acc 0.766 (28389/37057) claims-at-doc-year 19516/32050
+== legacy confirmation cells ==
+full/seq-sec: support acc delta 0.0, claims-at-doc-year delta 2216
+full/seq-tab: support acc delta 0.18924899479180723, claims-at-doc-year delta 8621
+tagpart/seq-sec: support acc delta 0.0, claims-at-doc-year delta 0
+tagpart/seq-tab: support acc delta 0.06866394582230795, claims-at-doc-year delta 1893
+wrote <venue-workdir>/sweep-faces.jsonl
+job end: 2027-01-01T22:56:53Z rc 0

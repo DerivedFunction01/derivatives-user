@@ -1,0 +1,738 @@
+{
+ "full/seq-sec": {
+  "documents": 5634,
+  "claim_year_diffs": 0,
+  "claim_diffs": 0,
+  "note": "aggregate diff only: merged file carries no per-doc records",
+  "year_face": {
+   "support_scored": 37057,
+   "support_correct": 35467,
+   "claim_years": 32050,
+   "claims_at_document_year": 30173
+  },
+  "baseline_year_face": {
+   "support_scored": 37057,
+   "support_correct": 35467,
+   "claim_years": 32050,
+   "claims_at_document_year": 27957
+  },
+  "support_accuracy_delta": 0.0,
+  "claims_at_document_year_delta": 2216,
+  "accounting": {
+   "use": {
+    "per_class": {
+     "ir": {
+      "tp": 449,
+      "fp": 1666,
+      "fn": 11,
+      "tn": 3508,
+      "precision": 0.21229314420803783,
+      "recall": 0.9760869565217392
+     },
+     "fx": {
+      "tp": 499,
+      "fp": 1700,
+      "fn": 0,
+      "tn": 3435,
+      "precision": 0.22692132787630742,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 485,
+      "fp": 2912,
+      "fn": 0,
+      "tn": 2237,
+      "precision": 0.14277303503090963,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 465,
+      "fp": 1782,
+      "fn": 0,
+      "tn": 3387,
+      "precision": 0.20694259012016022,
+      "recall": 1.0
+     },
+     "eq": {
+      "tp": 492,
+      "fp": 2095,
+      "fn": 0,
+      "tn": 3047,
+      "precision": 0.19018167761886354,
+      "recall": 1.0
+     }
+    },
+    "pooled": {
+     "tp": 2390,
+     "fp": 10155,
+     "fn": 11,
+     "tn": 15614,
+     "precision": 0.19051414906337186,
+     "recall": 0.9954185755935027
+    }
+   },
+   "none": {
+    "per_class": {
+     "ir": {
+      "tp": 233,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5401,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "fx": {
+      "tp": 207,
+      "fp": 6,
+      "fn": 0,
+      "tn": 5421,
+      "precision": 0.971830985915493,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5434,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 177,
+      "fp": 0,
+      "fn": 27,
+      "tn": 5430,
+      "precision": 1.0,
+      "recall": 0.8676470588235294
+     },
+     "eq": {
+      "tp": 185,
+      "fp": 0,
+      "fn": 25,
+      "tn": 5424,
+      "precision": 1.0,
+      "recall": 0.8809523809523809
+     }
+    },
+    "pooled": {
+     "tp": 1002,
+     "fp": 6,
+     "fn": 52,
+     "tn": 27110,
+     "precision": 0.9940476190476191,
+     "recall": 0.9506641366223909
+    }
+   },
+   "exited": {
+    "per_class": {
+     "ir": {
+      "tp": 0,
+      "fp": 1031,
+      "fn": 0,
+      "tn": 4603,
+      "precision": 0.0,
+      "recall": null
+     },
+     "fx": {
+      "tp": 0,
+      "fp": 1087,
+      "fn": 0,
+      "tn": 4547,
+      "precision": 0.0,
+      "recall": null
+     },
+     "cp": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "cr": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "eq": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     }
+    },
+    "pooled": {
+     "tp": 0,
+     "fp": 2118,
+     "fn": 0,
+     "tn": 26052,
+     "precision": 0.0,
+     "recall": null
+    }
+   },
+   "misuse": {
+    "negation_documents": 1054,
+    "negation_documents_claiming_use": 932,
+    "zero_documents": 778,
+    "zero_documents_claiming_use": 0
+   }
+  }
+ },
+ "full/seq-tab": {
+  "documents": 5634,
+  "claim_year_diffs": 0,
+  "claim_diffs": 0,
+  "note": "aggregate diff only: merged file carries no per-doc records",
+  "year_face": {
+   "support_scored": 37057,
+   "support_correct": 35402,
+   "claim_years": 32050,
+   "claims_at_document_year": 28137
+  },
+  "baseline_year_face": {
+   "support_scored": 37057,
+   "support_correct": 28389,
+   "claim_years": 32050,
+   "claims_at_document_year": 19516
+  },
+  "support_accuracy_delta": 0.18924899479180723,
+  "claims_at_document_year_delta": 8621,
+  "accounting": {
+   "use": {
+    "per_class": {
+     "ir": {
+      "tp": 449,
+      "fp": 1666,
+      "fn": 11,
+      "tn": 3508,
+      "precision": 0.21229314420803783,
+      "recall": 0.9760869565217392
+     },
+     "fx": {
+      "tp": 499,
+      "fp": 1700,
+      "fn": 0,
+      "tn": 3435,
+      "precision": 0.22692132787630742,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 485,
+      "fp": 2912,
+      "fn": 0,
+      "tn": 2237,
+      "precision": 0.14277303503090963,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 465,
+      "fp": 1782,
+      "fn": 0,
+      "tn": 3387,
+      "precision": 0.20694259012016022,
+      "recall": 1.0
+     },
+     "eq": {
+      "tp": 492,
+      "fp": 2095,
+      "fn": 0,
+      "tn": 3047,
+      "precision": 0.19018167761886354,
+      "recall": 1.0
+     }
+    },
+    "pooled": {
+     "tp": 2390,
+     "fp": 10155,
+     "fn": 11,
+     "tn": 15614,
+     "precision": 0.19051414906337186,
+     "recall": 0.9954185755935027
+    }
+   },
+   "none": {
+    "per_class": {
+     "ir": {
+      "tp": 233,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5401,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "fx": {
+      "tp": 207,
+      "fp": 6,
+      "fn": 0,
+      "tn": 5421,
+      "precision": 0.971830985915493,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5434,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 177,
+      "fp": 0,
+      "fn": 27,
+      "tn": 5430,
+      "precision": 1.0,
+      "recall": 0.8676470588235294
+     },
+     "eq": {
+      "tp": 185,
+      "fp": 0,
+      "fn": 25,
+      "tn": 5424,
+      "precision": 1.0,
+      "recall": 0.8809523809523809
+     }
+    },
+    "pooled": {
+     "tp": 1002,
+     "fp": 6,
+     "fn": 52,
+     "tn": 27110,
+     "precision": 0.9940476190476191,
+     "recall": 0.9506641366223909
+    }
+   },
+   "exited": {
+    "per_class": {
+     "ir": {
+      "tp": 0,
+      "fp": 1031,
+      "fn": 0,
+      "tn": 4603,
+      "precision": 0.0,
+      "recall": null
+     },
+     "fx": {
+      "tp": 0,
+      "fp": 1087,
+      "fn": 0,
+      "tn": 4547,
+      "precision": 0.0,
+      "recall": null
+     },
+     "cp": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "cr": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "eq": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     }
+    },
+    "pooled": {
+     "tp": 0,
+     "fp": 2118,
+     "fn": 0,
+     "tn": 26052,
+     "precision": 0.0,
+     "recall": null
+    }
+   },
+   "misuse": {
+    "negation_documents": 1054,
+    "negation_documents_claiming_use": 932,
+    "zero_documents": 778,
+    "zero_documents_claiming_use": 0
+   }
+  }
+ },
+ "tagpart/seq-sec": {
+  "documents": 5634,
+  "claim_year_diffs": 0,
+  "claim_diffs": 0,
+  "note": "aggregate diff only: merged file carries no per-doc records",
+  "year_face": {
+   "support_scored": 22297,
+   "support_correct": 20707,
+   "claim_years": 17424,
+   "claims_at_document_year": 16072
+  },
+  "baseline_year_face": {
+   "support_scored": 22297,
+   "support_correct": 20707,
+   "claim_years": 17424,
+   "claims_at_document_year": 16072
+  },
+  "support_accuracy_delta": 0.0,
+  "claims_at_document_year_delta": 0,
+  "accounting": {
+   "use": {
+    "per_class": {
+     "ir": {
+      "tp": 405,
+      "fp": 1419,
+      "fn": 55,
+      "tn": 3755,
+      "precision": 0.22203947368421054,
+      "recall": 0.8804347826086957
+     },
+     "fx": {
+      "tp": 460,
+      "fp": 1462,
+      "fn": 39,
+      "tn": 3673,
+      "precision": 0.2393340270551509,
+      "recall": 0.9218436873747495
+     },
+     "cp": {
+      "tp": 452,
+      "fp": 1645,
+      "fn": 33,
+      "tn": 3504,
+      "precision": 0.21554601812112542,
+      "recall": 0.931958762886598
+     },
+     "cr": {
+      "tp": 433,
+      "fp": 1454,
+      "fn": 32,
+      "tn": 3715,
+      "precision": 0.2294647588765236,
+      "recall": 0.9311827956989247
+     },
+     "eq": {
+      "tp": 452,
+      "fp": 1386,
+      "fn": 40,
+      "tn": 3756,
+      "precision": 0.24591947769314473,
+      "recall": 0.9186991869918699
+     }
+    },
+    "pooled": {
+     "tp": 2202,
+     "fp": 7366,
+     "fn": 199,
+     "tn": 18403,
+     "precision": 0.23014214046822742,
+     "recall": 0.9171178675551853
+    }
+   },
+   "none": {
+    "per_class": {
+     "ir": {
+      "tp": 233,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5401,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "fx": {
+      "tp": 207,
+      "fp": 6,
+      "fn": 0,
+      "tn": 5421,
+      "precision": 0.971830985915493,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5434,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 177,
+      "fp": 0,
+      "fn": 27,
+      "tn": 5430,
+      "precision": 1.0,
+      "recall": 0.8676470588235294
+     },
+     "eq": {
+      "tp": 185,
+      "fp": 0,
+      "fn": 25,
+      "tn": 5424,
+      "precision": 1.0,
+      "recall": 0.8809523809523809
+     }
+    },
+    "pooled": {
+     "tp": 1002,
+     "fp": 6,
+     "fn": 52,
+     "tn": 27110,
+     "precision": 0.9940476190476191,
+     "recall": 0.9506641366223909
+    }
+   },
+   "exited": {
+    "per_class": {
+     "ir": {
+      "tp": 0,
+      "fp": 476,
+      "fn": 0,
+      "tn": 5158,
+      "precision": 0.0,
+      "recall": null
+     },
+     "fx": {
+      "tp": 0,
+      "fp": 610,
+      "fn": 0,
+      "tn": 5024,
+      "precision": 0.0,
+      "recall": null
+     },
+     "cp": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "cr": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "eq": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     }
+    },
+    "pooled": {
+     "tp": 0,
+     "fp": 1086,
+     "fn": 0,
+     "tn": 27084,
+     "precision": 0.0,
+     "recall": null
+    }
+   },
+   "misuse": {
+    "negation_documents": 1054,
+    "negation_documents_claiming_use": 246,
+    "zero_documents": 778,
+    "zero_documents_claiming_use": 0
+   }
+  }
+ },
+ "tagpart/seq-tab": {
+  "documents": 5634,
+  "claim_year_diffs": 0,
+  "claim_diffs": 0,
+  "note": "aggregate diff only: merged file carries no per-doc records",
+  "year_face": {
+   "support_scored": 22297,
+   "support_correct": 20642,
+   "claim_years": 17424,
+   "claims_at_document_year": 14036
+  },
+  "baseline_year_face": {
+   "support_scored": 22297,
+   "support_correct": 19111,
+   "claim_years": 17424,
+   "claims_at_document_year": 12143
+  },
+  "support_accuracy_delta": 0.06866394582230795,
+  "claims_at_document_year_delta": 1893,
+  "accounting": {
+   "use": {
+    "per_class": {
+     "ir": {
+      "tp": 405,
+      "fp": 1419,
+      "fn": 55,
+      "tn": 3755,
+      "precision": 0.22203947368421054,
+      "recall": 0.8804347826086957
+     },
+     "fx": {
+      "tp": 460,
+      "fp": 1462,
+      "fn": 39,
+      "tn": 3673,
+      "precision": 0.2393340270551509,
+      "recall": 0.9218436873747495
+     },
+     "cp": {
+      "tp": 452,
+      "fp": 1645,
+      "fn": 33,
+      "tn": 3504,
+      "precision": 0.21554601812112542,
+      "recall": 0.931958762886598
+     },
+     "cr": {
+      "tp": 433,
+      "fp": 1454,
+      "fn": 32,
+      "tn": 3715,
+      "precision": 0.2294647588765236,
+      "recall": 0.9311827956989247
+     },
+     "eq": {
+      "tp": 452,
+      "fp": 1386,
+      "fn": 40,
+      "tn": 3756,
+      "precision": 0.24591947769314473,
+      "recall": 0.9186991869918699
+     }
+    },
+    "pooled": {
+     "tp": 2202,
+     "fp": 7366,
+     "fn": 199,
+     "tn": 18403,
+     "precision": 0.23014214046822742,
+     "recall": 0.9171178675551853
+    }
+   },
+   "none": {
+    "per_class": {
+     "ir": {
+      "tp": 233,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5401,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "fx": {
+      "tp": 207,
+      "fp": 6,
+      "fn": 0,
+      "tn": 5421,
+      "precision": 0.971830985915493,
+      "recall": 1.0
+     },
+     "cp": {
+      "tp": 200,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5434,
+      "precision": 1.0,
+      "recall": 1.0
+     },
+     "cr": {
+      "tp": 177,
+      "fp": 0,
+      "fn": 27,
+      "tn": 5430,
+      "precision": 1.0,
+      "recall": 0.8676470588235294
+     },
+     "eq": {
+      "tp": 185,
+      "fp": 0,
+      "fn": 25,
+      "tn": 5424,
+      "precision": 1.0,
+      "recall": 0.8809523809523809
+     }
+    },
+    "pooled": {
+     "tp": 1002,
+     "fp": 6,
+     "fn": 52,
+     "tn": 27110,
+     "precision": 0.9940476190476191,
+     "recall": 0.9506641366223909
+    }
+   },
+   "exited": {
+    "per_class": {
+     "ir": {
+      "tp": 0,
+      "fp": 476,
+      "fn": 0,
+      "tn": 5158,
+      "precision": 0.0,
+      "recall": null
+     },
+     "fx": {
+      "tp": 0,
+      "fp": 610,
+      "fn": 0,
+      "tn": 5024,
+      "precision": 0.0,
+      "recall": null
+     },
+     "cp": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "cr": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     },
+     "eq": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5634,
+      "precision": null,
+      "recall": null
+     }
+    },
+    "pooled": {
+     "tp": 0,
+     "fp": 1086,
+     "fn": 0,
+     "tn": 27084,
+     "precision": 0.0,
+     "recall": null
+    }
+   },
+   "misuse": {
+    "negation_documents": 1054,
+    "negation_documents_claiming_use": 246,
+    "zero_documents": 778,
+    "zero_documents_claiming_use": 0
+   }
+  }
+ }
+}
