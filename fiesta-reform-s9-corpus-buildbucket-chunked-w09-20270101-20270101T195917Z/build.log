@@ -1,0 +1,61 @@
+job start: 2027-01-01T20:00:06Z want 855e405919ef9a3a64154e289f1a449dc8488eb0 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2027-01-01T20:00:16Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 485s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 298,
+ "parts": 81,
+ "rows": 19788,
+ "skipped": 1195444
+}
+chunk 001 start: 2027-01-01T20:08:23Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 298,
+ "parts": 82,
+ "rows": 20038,
+ "skipped": 1195444
+}
+chunk 002 start: 2027-01-01T20:16:30Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 307,
+ "parts": 83,
+ "rows": 20279,
+ "skipped": 1195444
+}
+chunk 003 start: 2027-01-01T20:24:38Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 485s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 312,
+ "parts": 84,
+ "rows": 20524,
+ "skipped": 1195444
+}
+chunk 004 start: 2027-01-01T20:32:44Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 850s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 314,
+ "parts": 85,
+ "rows": 20772,
+ "skipped": 1195444
+}
+chunk 005 start: 2027-01-01T20:46:55Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 365s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 314,
+ "parts": 86,
+ "rows": 21022,
+ "skipped": 1195444
+}
+chunk 006 start: 2027-01-01T20:53:01Z file <venue-workdir>/work/chunk-006.jsonl
+BUDGET-EXHAUSTED after 3300s at chunk 006; the 6 staged chunks stand credited, a re-fire resumes
