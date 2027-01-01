@@ -1,0 +1,97 @@
+job start: 2027-01-01T05:55:47Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of part 0's 250000 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2027-01-01T05:55:54Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 243s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 51,
+ "parts": 11,
+ "rows": 2699,
+ "skipped": 1195444
+}
+chunk 001 start: 2027-01-01T05:59:58Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 363s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 53,
+ "parts": 12,
+ "rows": 2947,
+ "skipped": 1195444
+}
+chunk 002 start: 2027-01-01T06:06:02Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 54,
+ "parts": 13,
+ "rows": 3196,
+ "skipped": 1195444
+}
+chunk 003 start: 2027-01-01T06:10:05Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 363s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 56,
+ "parts": 14,
+ "rows": 3444,
+ "skipped": 1195444
+}
+chunk 004 start: 2027-01-01T06:16:10Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 56,
+ "parts": 15,
+ "rows": 3694,
+ "skipped": 1195444
+}
+chunk 005 start: 2027-01-01T06:20:13Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 56,
+ "parts": 16,
+ "rows": 3944,
+ "skipped": 1195444
+}
+chunk 006 start: 2027-01-01T06:24:16Z file <venue-workdir>/work/chunk-006.jsonl
+chunk 006 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 56,
+ "parts": 17,
+ "rows": 4194,
+ "skipped": 1195444
+}
+chunk 007 start: 2027-01-01T06:28:19Z file <venue-workdir>/work/chunk-007.jsonl
+chunk 007 staged in 363s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 58,
+ "parts": 18,
+ "rows": 4442,
+ "skipped": 1195444
+}
+chunk 008 start: 2027-01-01T06:34:23Z file <venue-workdir>/work/chunk-008.jsonl
+chunk 008 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 60,
+ "parts": 19,
+ "rows": 4690,
+ "skipped": 1195444
+}
+chunk 009 start: 2027-01-01T06:38:26Z file <venue-workdir>/work/chunk-009.jsonl
+chunk 009 staged in 363s: {
+ "bucket": "derivatives-user/derivatives/staging",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 61,
+ "parts": 20,
+ "rows": 4939,
+ "skipped": 1195444
+}
+{"chunk_elapsed_s": {"000": 243, "001": 363, "002": 242, "003": 363, "004": 242, "005": 242, "006": 242, "007": 363, "008": 242, "009": 363}, "chunk_rows": 250, "chunks_staged": 10, "chunks_total": 10, "cli": {"bucket": "derivatives-user/derivatives/staging", "built": "<venue-workdir>/work/cache", "failed": 61, "parts": 20, "rows": 4939, "skipped": 1195444}, "complete": true, "elapsed_s": 2925, "fetch_failure_classes": {"http": 14, "placeholder-unresolved": 47}, "fetch_failures": 61, "form": "chunked-staged", "manifest_parts": 20, "manifest_total_rows": 4939, "part_rows": [244, 216, 249, 249, 246, 250, 250, 250, 248, 249, 248, 248, 249, 248, 250, 250, 250, 248, 248, 249], "skipped_rows": 1195444, "staging_prefix": "staging", "window": 1, "window_rows_target": 2500}
+job end: 2027-01-01T06:44:32Z
