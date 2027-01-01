@@ -1,0 +1,39 @@
+job start: 2027-01-01T08:26:21Z want 825c905f3ffab45317d5a20525097d8e9792c390 budget 3300s chunk_rows 250
+TREE_SHA ok 825c905f3ffab45317d5a20525097d8e9792c390
+deps ok
+prep ok: sample rows 377 ; skips 0 ; drawn 377
+split ok: 2 chunks of 250 rows
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'staging-proof/catalog.json' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+chunk 000 start: 2027-01-01T08:26:23Z file <venue-workdir>/work/chunk-000.jsonl
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'staging-proof/catalog.json' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+chunk 000 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging-proof",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 0,
+ "parts": 1,
+ "rows": 250,
+ "skipped": 0
+}
+chunk 001 start: 2027-01-01T08:30:25Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 242s: {
+ "bucket": "derivatives-user/derivatives/staging-proof",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 0,
+ "parts": 2,
+ "rows": 377,
+ "skipped": 0
+}
+<venue-workdir>/work/venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py:15913: UserWarning: File 'parts/part-0000.jsonl' not found in bucket 'derivatives-user/derivatives'. Skipping.
+  warnings.warn(f"File '{path}' not found in bucket '{bucket_id}'. Skipping.")
+Traceback (most recent call last):
+  File "<stdin>", line 31, in <module>
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<venue-workdir>/work/built-part-0000.jsonl'
+FACE-RED
