@@ -1,0 +1,61 @@
+job start: 2027-01-02T02:05:49Z want 2855b1e7dbe55ad9933a8d58de2f18f853773653 budget 3300s window_rows 2500 chunk_rows 250
+TREE_SHA ok <venue-workdir>/supreme-fiesta
+deps ok
+prep ok: window rows 2500 of the artifact's 26009725 ; skips 1195444
+split ok: 10 chunks of 250 rows
+chunk 000 start: 2027-01-02T02:06:00Z file <venue-workdir>/work/chunk-000.jsonl
+chunk 000 staged in 487s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 31,
+ "parts": 11,
+ "rows": 2719,
+ "skipped": 1195444
+}
+chunk 001 start: 2027-01-02T02:14:08Z file <venue-workdir>/work/chunk-001.jsonl
+chunk 001 staged in 608s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 32,
+ "parts": 12,
+ "rows": 2968,
+ "skipped": 1195444
+}
+chunk 002 start: 2027-01-02T02:24:18Z file <venue-workdir>/work/chunk-002.jsonl
+chunk 002 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 38,
+ "parts": 13,
+ "rows": 3212,
+ "skipped": 1195444
+}
+chunk 003 start: 2027-01-02T02:32:25Z file <venue-workdir>/work/chunk-003.jsonl
+chunk 003 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 47,
+ "parts": 14,
+ "rows": 3453,
+ "skipped": 1195444
+}
+chunk 004 start: 2027-01-02T02:40:33Z file <venue-workdir>/work/chunk-004.jsonl
+chunk 004 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 47,
+ "parts": 15,
+ "rows": 3703,
+ "skipped": 1195444
+}
+chunk 005 start: 2027-01-02T02:48:40Z file <venue-workdir>/work/chunk-005.jsonl
+chunk 005 staged in 486s: {
+ "bucket": "derivatives-user/derivatives/staging/shard-1",
+ "built": "<venue-workdir>/work/cache",
+ "failed": 47,
+ "parts": 16,
+ "rows": 3953,
+ "skipped": 1195444
+}
+chunk 006 start: 2027-01-02T02:56:48Z file <venue-workdir>/work/chunk-006.jsonl
+BUDGET-EXHAUSTED after 3300s at chunk 006; the 6 staged chunks stand credited, a re-fire resumes
