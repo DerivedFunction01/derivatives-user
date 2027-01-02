@@ -1,0 +1,50 @@
+{
+ "chunk_elapsed_s": {
+  "000": 121,
+  "001": 121,
+  "002": 121,
+  "003": 122,
+  "004": 243,
+  "005": 365,
+  "006": 365,
+  "007": 486,
+  "008": 486,
+  "009": 486
+ },
+ "chunk_rows": 250,
+ "chunks_staged": 10,
+ "chunks_total": 10,
+ "cli": {
+  "bucket": "derivatives-user/derivatives/staging/shard-1",
+  "built": "<venue-workdir>/work/cache",
+  "failed": 31,
+  "parts": 10,
+  "rows": 2469,
+  "skipped": 1195444
+ },
+ "complete": true,
+ "elapsed_s": 2944,
+ "fetch_failure_classes": {
+  "placeholder-unresolved": 31
+ },
+ "fetch_failures": 31,
+ "form": "chunked-staged",
+ "manifest_parts": 10,
+ "manifest_total_rows": 2469,
+ "part_rows": [
+  248,
+  250,
+  250,
+  250,
+  250,
+  250,
+  230,
+  247,
+  246,
+  248
+ ],
+ "skipped_rows": 1195444,
+ "staging_prefix": "staging/shard-1",
+ "window": 1,
+ "window_rows_target": 2500
+}
